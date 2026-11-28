@@ -478,6 +478,8 @@ ProcPtr NewEkrDragonBg2ScrollHandler(void)
 
     proc = Proc_Start(ProcScr_EkrDragonBg2ScrollHandler, PROC_TREE_3);
     proc->timer = 0;
+
+    return proc;
 }
 
 void EkrDragonBg2ScrollHandler_Loop(struct ProcEkrDragonFx * proc)
