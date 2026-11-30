@@ -61,3 +61,81 @@ void sub_807CF94(struct ProcFlameBreathfx * proc)
         Proc_Break(proc);
     }
 }
+
+void sub_807CFEC(struct ProcFlameBreathfx * proc)
+{
+    int timer;
+    int timer2;
+    int bld_amt;
+
+    proc->timer += 2;
+
+    timer = timer2 = proc->timer;
+
+    if (timer < 0)
+    {
+        timer += 15;
+    }
+
+    if ((s16)(timer2 - (timer >> 4 << 4)) <= 7)
+    {
+        timer = timer2;
+        if (timer2 < 0)
+        {
+            timer = timer2 + 7;
+        }
+        bld_amt = 16 - (s16)(timer2 - (timer >> 3 << 3));
+    }
+    else
+    {
+        timer = timer2;
+        if (timer2 < 0)
+        {
+            timer = timer2 + 7;
+        }
+        bld_amt = (s16)(timer2 - (timer >> 3 << 3)) + 8;
+    }
+
+    SetBlendConfig(1, bld_amt, 16 - (bld_amt >> 1), 0);
+
+    if (proc->timer == 16)
+    {
+        proc->timer = 0;
+        Proc_Break(proc);
+    }
+}
+
+void sub_807D088(struct ProcFlameBreathfx * proc)
+{
+    int bld_amt;
+
+    bld_amt = proc->timer++ >> 1;
+
+    SetBlendConfig(1, 16 - bld_amt, (bld_amt >> 1) + 8, 0);
+
+    if (bld_amt == 16)
+    {
+        Proc_Break(proc);
+    }
+}
+
+void sub_807D0E0(struct ProcFlameBreathfx * proc)
+{
+    (void)proc;
+    TmFill(gBg0Tm, 0);
+    EnableBgSync(BG_1);
+    SetOnHBlankA(NULL);
+
+    SetBlendConfig(0, 0, 0, 0);
+}
+
+void StartFlameBreathfx(int type, int x, int y, ProcPtr parent)
+{
+    struct ProcFlameBreathfx *proc;
+
+    proc = Proc_StartBlocking(ProcScr_FlameBreathfx, parent);
+
+    proc->type = type;
+    proc->x = x;
+    proc->y = y;
+}
