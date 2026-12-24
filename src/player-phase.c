@@ -503,7 +503,7 @@ else_stmt:
         return;
 
     case ACT_INFOSCREEN:
-        if (Proc_Find(ProcScr_UnkEvt))
+        if (Proc_Find(ProcScr_Event))
             break;
 
         uid = gBmMapUnit[gBmSt.cursor.y][gBmSt.cursor.x];

@@ -102,11 +102,11 @@ void Event_FadeOutOfSkip(struct EventProc * proc);
 void StartEvent();
 // StartEventLocking
 // StartEventInternal
-// sub_800B02C
-// sub_800B040
-// sub_800B04C
-// sub_800B06C
-// sub_800B0BC
+// Event_OnInit
+// Event_OnEnd
+// Event_ResetText
+// Event_RestartFromQueued
+// Event_MaybeEndMapMain
 // sub_800B0D4
 // sub_800B100
 // sub_800B12C
@@ -631,7 +631,7 @@ extern u32 CONST_DATA gUnk_08BFFE88;
 // ??? gUnk_08BFFEF8
 // ??? gUnk_08BFFF30
 // ??? gUnk_08BFFF58
-extern struct ProcCmd ProcScr_UnkEvt[];
+extern struct ProcCmd ProcScr_Event[];
 // ??? gUnk_08C00018
 // ??? gEventCmdTable
 // ??? gUnk_08C0003C
