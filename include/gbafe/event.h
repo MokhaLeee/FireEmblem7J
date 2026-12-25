@@ -261,10 +261,10 @@ enum event_func_ret_idx
 // sub_800A604
 void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc);
 void FakeLoadUnit(struct UnitDefinition const *def, struct Unit *unit);
-void sub_800A720(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move);
-bool sub_800A7A4(void);
-int sub_800A7C0(void);
-int sub_800A7D0(void);
+void LoadUnit_ApplyMovement(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move);
+bool Popup_IsRButtonHeld(void);
+int Popup_ResetScriptIndex(void);
+int Popup_ReadScriptByte(void);
 int ParsePopupInstAndGetLen(struct PopupProc *proc);
 void GeneratePopupText(struct PopupInstruction const *inst, struct Text text);
 void PopupProc_Init(struct PopupProc *proc);
@@ -294,7 +294,7 @@ void sub_800AE34(ProcPtr proc);
 extern struct Unit *gPopupUnit;
 extern u16 gPopupItem;
 extern u32 gPopupNumber;
-extern int gUnk_03000100;
+extern int gPopupScriptIndex;
 ProcPtr StartEvent();
 ProcPtr StartEventLocking(EventScr const *script, ProcPtr parent);
 ProcPtr StartEventInternal(EventScr const *script, ProcPtr parent);
@@ -830,8 +830,8 @@ int sub_80125EC(struct EventProc *proc);
 extern struct UnitDefinition sEventLoadUnitBuf;
 
 extern u32 CONST_DATA gUnk_08BFFE88;
-extern u8 gUnk_08BFFE8C[];
-extern struct ProcCmd gUnk_08BFFE90[];
+extern u8 gPopupScriptData[];
+extern struct ProcCmd ProcScr_Popup[];
 extern struct ProcCmd gUnk_08BFFEF0[];
 extern struct ProcCmd gUnk_08BFFEF8[];
 extern struct ProcCmd gUnk_08BFFF30[];

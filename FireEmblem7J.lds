@@ -218,7 +218,7 @@ SECTIONS
 		. = 0x0000C8; sTalkText = .;
 		. = 0x0000E0; sTalkChoiceResult = .;
 		. = 0x0000E8; sTalkFont = .;
-		. = 0x000100; gUnk_03000100 = .;
+		. = 0x000100; gPopupScriptIndex = .;
 		. = 0x000104; gPopupUnit = .;
 		. = 0x000108; gPopupItem = .;
 		. = 0x00010C; gPopupNumber = .;
@@ -498,6 +498,7 @@ SECTIONS
 		. = ALIGN(4); data/data_08BFFB20.o(.data)
 		. = ALIGN(4); src/talk-advance.o(.data)
 		. = ALIGN(4); src/event.o(.data)
+		. = ALIGN(4); src/event_popup.o(.data)
 		. = ALIGN(4); data/data_event.o(.data)
 		. = ALIGN(4); src/eventscr_snowstormfx.o(.data)
 		. = ALIGN(4); src/eventscr_dragonflamebg.o(.data)

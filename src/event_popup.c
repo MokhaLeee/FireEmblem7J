@@ -1,6 +1,8 @@
 #include "gbafe.h"
 
-bool sub_800A7A4(void)
+u8 CONST_DATA gPopupScriptData[] = { 0, 0, 0, 0 };
+
+bool Popup_IsRButtonHeld(void)
 {
 	if (gpKeySt->held & R_BUTTON)
 		return TRUE;
@@ -8,15 +10,15 @@ bool sub_800A7A4(void)
 	return FALSE;
 }
 
-int sub_800A7C0(void)
+int Popup_ResetScriptIndex(void)
 {
-	gUnk_03000100 = 0;
+	gPopupScriptIndex = 0;
 	return 1;
 }
 
-int sub_800A7D0(void)
+int Popup_ReadScriptByte(void)
 {
-	return gUnk_08BFFE8C[gUnk_03000100++];
+	return gPopupScriptData[gPopupScriptIndex++];
 }
 
 int ParsePopupInstAndGetLen(struct PopupProc *proc)
@@ -270,14 +272,29 @@ ProcPtr NewPopup_Simple(struct PopupInstruction const *inst, int clock, int wind
 	return NewPopupCore(inst, clock, window_kind, 0x240, 4, parent);
 }
 
+struct ProcCmd CONST_DATA ProcScr_Popup[] = {
+	PROC_SET_END_CB(PopupProc_GfxClear),
+	PROC_CALL(PopupProc_Init),
+	PROC_SLEEP(10),
+	PROC_CALL(PopupProc_PrepareGfx),
+	PROC_CALL(PopupProc_MaybeSetVolume),
+	PROC_YIELD,
+	PROC_CALL(PopupProc_PlaySound),
+	PROC_CALL(PopupProc_GfxDraw),
+	PROC_REPEAT(PopupProc_WaitForPress),
+	PROC_CALL(PopupProc_MaybeResetVolume),
+	PROC_YIELD,
+	PROC_END,
+};
+
 ProcPtr NewPopupCore(struct PopupInstruction const *inst, int clock, int window_kind, int icon_chr, int icon_pal, ProcPtr parent)
 {
 	struct PopupProc *proc;
 
 	if (parent != NULL)
-		proc = Proc_StartBlocking(gUnk_08BFFE90, parent);
+		proc = Proc_StartBlocking(ProcScr_Popup, parent);
 	else
-		proc = Proc_Start(gUnk_08BFFE90, PROC_TREE_3);
+		proc = Proc_Start(ProcScr_Popup, PROC_TREE_3);
 
 	proc->clock = clock;
 	proc->inst = inst;
@@ -290,5 +307,5 @@ ProcPtr NewPopupCore(struct PopupInstruction const *inst, int clock, int window_
 
 void EndPopups(void)
 {
-	Proc_EndEach(gUnk_08BFFE90);
+	Proc_EndEach(ProcScr_Popup);
 }

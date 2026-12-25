@@ -54,17 +54,17 @@ void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc)
 	if ((gPlaySt.chapterStateBits & PLAY_FLAG_HARD) && gPlaySt.chapterModeIndex == 3 && def->faction_id == FACTION_ID_RED)
 		UnitApplyBonusLevels(unit, GetChapterInfo(gPlaySt.chapterIndex)->hard_bonus_levels);
 
-	sub_800A720(def, unit, proc, TRUE);
+	LoadUnit_ApplyMovement(def, unit, proc, TRUE);
 	RefreshEntityMaps();
 }
 
 void FakeLoadUnit(struct UnitDefinition const *def, struct Unit *unit)
 {
-	sub_800A720(def, unit, NULL, FALSE);
+	LoadUnit_ApplyMovement(def, unit, NULL, FALSE);
 	RefreshEntityMaps();
 }
 
-void sub_800A720(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move)
+void LoadUnit_ApplyMovement(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move)
 {
 	if (unit == NULL)
 		return;
