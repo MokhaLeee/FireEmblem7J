@@ -209,7 +209,7 @@ void sub_80211D8(ProcPtr parent, int x, int y);
 // sub_80214E8
 void sub_8021550(ProcPtr parent, int x1, int y1, int x2, int y2);
 void sub_80215B8(void);
-// sub_80215D0
+void sub_80215D0(void);
 void SwingSwordfx_Init(struct ProcBmFx * proc);
 void SwingSwordfx_Loop(struct ProcBmFx * proc);
 void SwingSwordfx_End(struct ProcBmFx * proc);

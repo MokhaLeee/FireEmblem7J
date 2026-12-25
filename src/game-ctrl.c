@@ -386,11 +386,11 @@ void sub_8013128(void)
     switch (gPlaySt.chapterModeIndex)
     {
         case CHAPTER_MODE_ELIWOOD:
-            StartEvent(gUnk_08D8A0E0);
+            StartEvent(EventScr_080D8A0E0);
             return;
 
         case CHAPTER_MODE_HECTOR:
-            StartEvent(gUnk_08D8A114);
+            StartEvent(EventScr_080D8A114);
             return;
     }
 }
@@ -402,11 +402,11 @@ void sub_8013160(void)
     switch (gPlaySt.chapterModeIndex)
     {
         case CHAPTER_MODE_ELIWOOD:
-            StartEvent(gUnk_08D8A148);
+            StartEvent(EventScr_080D8A148);
             return;
 
         case CHAPTER_MODE_HECTOR:
-            StartEvent(gUnk_08D8A1B4);
+            StartEvent(EventScr_080D8A1B4);
             return;
     }
 }

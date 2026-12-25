@@ -91,12 +91,6 @@ void EventDragonsSpritefx_Loop(struct ProcEventDragonsSpritefx * proc)
     }
 }
 
-struct ProcCmd CONST_DATA ProcScr_EventDragonsSpritefx[] = {
-    PROC_CALL(EventDragonsSpritefx_Init),
-    PROC_SET_END_CB(EventDragonsSpritefx_End),
-    PROC_REPEAT(EventDragonsSpritefx_Loop),
-    PROC_END,
-};
 
 void StartEventDragonsSpriteDeamon(int kind, ProcPtr parent)
 {
@@ -243,12 +237,6 @@ void StartEventDragonsSpriteMovefx(ProcPtr proc)
     PutFireDragonSpritefx(2, FACING_LEFT,  0, 0, 0, 0);
 }
 
-struct ProcCmd CONST_DATA ProcScr_DragonFlameImpact[] = {
-    PROC_CALL(DragonFlameImpact_Init),
-    PROC_SET_END_CB(DragonFlameImpact_End),
-    PROC_REPEAT(DragonFlameImpact_Loop),
-    PROC_END,
-};
 
 void DragonFlameImpact_Init(struct ProcDragonFlameImpact * proc)
 {
@@ -322,11 +310,6 @@ void EventCall_FinalFireDragonReStandUp(ProcPtr proc)
     PutFireDragonSpritefx(0, FACING_LEFT,  0, 0, FIREDRAGONSPRIT_ACTION_RESTAND, 0);
 }
 
-struct ProcCmd CONST_DATA ProcScr_08D87F68[] = {
-    PROC_CALL(sub_807F9EC),
-    PROC_REPEAT(sub_807FA64),
-    PROC_END,
-};
 
 void sub_807F9EC(struct ProcEventCutscene * proc)
 {

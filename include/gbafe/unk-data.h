@@ -2319,3 +2319,5 @@ extern struct ProcCmd ProcScr_Unk_08DB8088[];
 
 /* titlescreen.h */
 /* opanim.h */
+extern u8 Img_EventSpriteAnim_NinianDragonDead[];
+extern u16 ApConf_EventSpriteAnim_NinianDragonDead[];

@@ -561,13 +561,13 @@ void ClearFlag_145(void);
 // sub_807BB48
 // DragonGatefxSetHBlank
 // DragonGatefx_End
-// EventCall_StartDragonGatefx
-// DrawDragonGateDragonfx
+void EventCall_StartDragonGatefx(ProcPtr parent);
+void DrawDragonGateDragonfx(void);
 void EndDragonGatefx(ProcPtr);
 // DragonSpriteBlinking_Init
 // DragonSpriteBlinking_Loop
-// StartDragonSpriteBlinking
-// EndDragonSpriteBlinking
+void StartDragonSpriteBlinking(ProcPtr parent);
+void EndDragonSpriteBlinking(void);
 // PutDragonGateFlame
 // sub_807BD6C
 // DragonFlamefx_Handler
@@ -579,9 +579,9 @@ void EndDragonGatefx(ProcPtr);
 // sub_807C080
 // sub_807C108
 // sub_807C170
-// StartDragonFlamefx
-// EndDragonFlamefx
-// DragonFlamefxFlashingOut
+void StartDragonFlamefx(ProcPtr parent);
+void EndDragonFlamefx(void);
+void DragonFlamefxFlashingOut(void);
 // sub_807C228
 // DeadDragonFlame_Init
 // DeadDragonFlame_Rotation
@@ -590,17 +590,17 @@ void EndDragonGatefx(ProcPtr);
 // sub_807C490
 // sub_807C58C
 // sub_807C5A4
-// StartDeadDragonFlamefx
+void StartDeadDragonFlamefx(ProcPtr parent);
 void sub_807C66C(const char *);
 // CandleFlameFx_ScanlineEffect
-// StartCandleFlameFx
-// EndCandleFlamePaletteFx
+void StartCandleFlameFx(ProcPtr proc);
+void EndCandleFlamePaletteFx(void);
 // ZephielEpilogue_Init
 // ZephielEpilogue_EnableBg2
 // ZephielEpilogue_LoadNewCg
 // ZephielEpilogue_Loop_BlendCgs
 // ZephielEpilogue_End
-// StartZephielJahnEpilogueCg
+void StartZephielJahnEpilogueCg(ProcPtr parent);
 
 struct ProcEventAnimfx
 {
@@ -661,8 +661,8 @@ struct ProcFlameBreathfx {
     /* 64 */ s16 bg_offset;
 };
 
-// sub_807CDEC
-// sub_807CE00
+bool sub_807CDEC(void);
+bool sub_807CE00(void);
 // sub_807CE14
 
 void sub_807CE90(struct ProcFlameBreathfx * proc);
@@ -688,7 +688,7 @@ void IceCrystalfx_Start(struct ProcIceCrystal * proc);
 void IceCrystalfx_ResetPalette(struct ProcIceCrystal * proc);
 void IceCrystalfx_RefrainPalette(struct ProcIceCrystal * proc);
 void IceCrystalfx_Paluse(struct ProcIceCrystal * proc);
-// StartLoadIceCrystal
+void StartLoadIceCrystal(ProcPtr proc);
 void sub_807D328(ProcPtr proc);
 void sub_807D370(void);
 void sub_807D3E0(ProcPtr proc);
@@ -907,13 +907,13 @@ struct ProcEventCutscene
 
 void sub_807F9EC(struct ProcEventCutscene * proc);
 void sub_807FA64(struct ProcEventCutscene * proc);
-// sub_807FAE8
-// ForceCenteredDragon
-// sub_807FB34
-// IsStartButtonHeld
-// IsSelectButtonHeld
+void sub_807FAE8(ProcPtr proc);
+void ForceCenteredDragon(ProcPtr proc);
+void sub_807FB34(void);
+bool IsStartButtonHeld(void);
+bool IsSelectButtonHeld(void);
 // sub_807FB68
-// IsBButtonHeld
+bool IsBButtonHeld(void);
 // sub_807FB80
 // sub_807FB98
 // sub_807FBB0
@@ -921,41 +921,41 @@ void sub_807FA64(struct ProcEventCutscene * proc);
 // sub_807FBE8
 bool GetLynModeDeathFlag(void);
 void SetLynModeDeathFlag(void);
-// IsDorcasRecruited
-// IsSerraRecruited
-// IsErkRecruited
-// IsChapterInOccupationsShadow
-// IsChapterBeyondTheBorders
-// IsChapterBloodOfPride
-// IsChapterNightOfFarewells
-// IsAnyLordInCombat
-// IsNinoRecruited
-// IsRathRecruited
-// IsHectorInCombat
+bool IsDorcasRecruited(void);
+bool IsSerraRecruited(void);
+bool IsErkRecruited(void);
+bool IsChapterInOccupationsShadow(void);
+bool IsChapterBeyondTheBorders(void);
+bool IsChapterBloodOfPride(void);
+bool IsChapterNightOfFarewells(void);
+bool IsAnyLordInCombat(void);
+bool IsNinoRecruited(void);
+bool IsRathRecruited(void);
+bool IsHectorInCombat(void);
 // sub_807FD58
 void TransferLynModeUnits(void);
 void SetPostLynModeChapter(void);
-// LoadOneYearLaterCg
+void LoadOneYearLaterCg(void);
 // sub_807FF4C
 // sub_807FF5C
-// sub_807FF6C
-// sub_807FF7C
+void sub_807FF6C(void);
+void sub_807FF7C(void);
 // sub_807FF8C
-// NilsEpilogueIntro_Init
-// NilsEpilogueIntro_CopyBg3ToBg1
-// NilsEpilogueIntro_LoadCg
-// NilsEpilogueIntro_Loop_BlendCg
-// NilsEpilogueIntro_ClearBg1Bg2
-// NilsEpilogueIntro_ReloadCg
-// StartNilsEpilogueIntro
-// NilsEpilogueOutro_Init
-// NilsEpilogueOutro_LoadNilsInDragonsGate
-// NilsEpilogueOutro_Loop_BlendCgs
-// NilsEpilogueOutro_ClearBg0
-// NilsEpilogueOutro_FadeNilsToWhite
-// NilsEpilogueOutro_FadeDragonsGateToBlack
-// StartNilsEpilogueOutro
-// sub_8080480
+void NilsEpilogueIntro_Init(void);
+void NilsEpilogueIntro_CopyBg3ToBg1(void);
+void NilsEpilogueIntro_LoadCg(struct ProcEventCutscene *proc);
+void NilsEpilogueIntro_Loop_BlendCg(struct ProcEventCutscene *proc);
+void NilsEpilogueIntro_ClearBg1Bg2(ProcPtr proc);
+void NilsEpilogueIntro_ReloadCg(void);
+void StartNilsEpilogueIntro(ProcPtr proc);
+void NilsEpilogueOutro_Init(void);
+void NilsEpilogueOutro_LoadNilsInDragonsGate(struct ProcEventCutscene *proc);
+void NilsEpilogueOutro_Loop_BlendCgs(struct ProcEventCutscene *proc);
+void NilsEpilogueOutro_ClearBg0(void);
+void NilsEpilogueOutro_FadeNilsToWhite(ProcPtr proc);
+void NilsEpilogueOutro_FadeDragonsGateToBlack(ProcPtr proc);
+void StartNilsEpilogueOutro(ProcPtr proc);
+void sub_8080480(ProcPtr proc);
 
 extern struct ProcCmd ProcScr_EventHorizontalQuakefx[];
 extern struct ProcCmd ProcScr_EventVerticalQuakefx[];
@@ -984,7 +984,7 @@ extern struct ProcCmd ProcScr_EventDragonsSpritefx[];
 extern EventScr EventScr_DeathQuoteOnEnd[];
 // ??? ProcScr_NilsEpilogueIntro
 // ??? ProcScr_NilsEpilogueOutro
-extern EventScr gUnk_08D8A0E0[];
-extern EventScr gUnk_08D8A114[];
-extern EventScr gUnk_08D8A148[];
-extern EventScr gUnk_08D8A1B4[];
+extern EventScr EventScr_080D8A0E0[];
+extern EventScr EventScr_080D8A114[];
+extern EventScr EventScr_080D8A148[];
+extern EventScr EventScr_080D8A1B4[];

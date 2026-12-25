@@ -1076,7 +1076,7 @@ void sub_80B698C(void);
 // WorldFlushInit
 // WorldFlushOut
 // sub_80B7018
-// sub_80B7070
+ProcPtr sub_80B7070(ProcPtr parent);
 int sub_80B7084(int x);
 int sub_80B7094(int y);
 // sub_80B70A4
@@ -1171,7 +1171,7 @@ void sub_80B7980(u16 *, int, int, int, int);
 // sub_80B91D8
 // sub_80B9244
 // sub_80B9250
-// sub_80B9270
+void sub_80B9270(ProcPtr parent);
 // sub_80B9284
 // sub_80B92E8
 // sub_80B94A0
@@ -1209,11 +1209,11 @@ void sub_80B9C0C(/* TODO */);
 // sub_80BAA80
 // sub_80BAA8C
 void sub_80BAAB8(/* TODO */);
-// sub_80BAACC
+void sub_80BAACC(ProcPtr parent);
 // sub_80BAAE0
 // sub_80BAC14
 // sub_80BAD64
 // sub_80BAE14
-// sub_80BAE58
+void sub_80BAE58(ProcPtr parent);
 // sub_80BAE6C
 // sub_80BAEA8

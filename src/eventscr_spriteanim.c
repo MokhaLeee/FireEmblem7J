@@ -128,7 +128,12 @@ PROC_LABEL(0),
 };
 
 u16 CONST_DATA gUnk_08C016F4[] = {
-	0x403, 0x402, 0x400, 0x401
+	0x403, 0x402, 0x400
+};
+
+CONST_DATA u8 const MoveScr_08C016FA[] = {
+	MOVE_CMD_MOVE_RIGHT,
+	MOVE_CMD_HALT,
 };
 
 int EvtCmd_MixPalette(struct EventProc *proc)
