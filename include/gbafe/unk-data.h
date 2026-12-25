@@ -3,7 +3,7 @@
 #include "proc.h"
 #include "gba/m4a_internal.h"
 
-extern EWRAM_DATA u16 * gManimScanlineBufs[2];
+extern EWRAM_DATA u16 *gManimScanlineBufs[2];
 
 extern s8 MoveTable_Flying[];
 extern s8 MoveTable_Ballista[];
@@ -289,17 +289,17 @@ extern u16 Pal_Unk_08432694[];
 // ??? gUnk_08433A90
 // ??? gUnk_08433C0C
 // ??? gUnk_08433CA0
-extern u8  Img_ModeSelect_Sprites[];
+extern u8 Img_ModeSelect_Sprites[];
 extern u16 Pal_08434448[];
 // ??? gUnk_08434460
-extern u8  Tsa_ModeSelect_Menu[];
-extern u8  Img_ModeSelect_Menu[];
+extern u8 Tsa_ModeSelect_Menu[];
+extern u8 Img_ModeSelect_Menu[];
 extern u16 Pal_ModeSelect_Menu[];
-extern u8  Tsa_084352FC[];
+extern u8 Tsa_084352FC[];
 extern u16 Pal_ModeSelect_Sprites[];
 extern u16 Pal_TactInfoBg[];
-extern u8  Img_TactInfoBg[];
-extern u8  Tsa_TactInfoBg[];
+extern u8 Img_TactInfoBg[];
+extern u8 Tsa_TactInfoBg[];
 // ??? gUnk_08438D90
 // ??? gUnk_08439190
 // ??? gUnk_0843927C
@@ -1549,19 +1549,19 @@ extern u8 Img_SysBlackBox[];
 // ??? gUnk_0841D0F4
 // ??? gUnk_0841D0FC
 extern u16 Pal_0841D100[];
-extern u8  Img_0841D120[];
-extern u8  Tsa_0841D614[];
+extern u8 Img_0841D120[];
+extern u8 Tsa_0841D614[];
 // ??? gUnk_0841D838
 // ??? gUnk_0841DBCC
 // ??? gUnk_0841DE88
-extern u8  Img_MenuScrollBar[];
+extern u8 Img_MenuScrollBar[];
 extern u16 Pal_MenuScrollBar[];
 // ??? gUnk_0841E0A4
 // ??? gUnk_0841E45C
 // ??? Img_0841E49C
 // ??? Img_0841E634
 // ??? gUnk_0841E7F4
-extern u8  Img_PrepScreenTitle[];
+extern u8 Img_PrepScreenTitle[];
 extern u16 Pal_SysBrownBox[];
 // ??? gUnk_0841ECB0
 extern u16 SpriteAnim_0841ECD0[];
@@ -1578,16 +1578,16 @@ extern u8 TSA_0842162C[];
 extern u8 TSA_08421644[];
 extern u8 TSA_08421684[];
 // ??? gUnk_08421C24
-extern u8  Img_PrepMuralBackground[];
+extern u8 Img_PrepMuralBackground[];
 extern u16 TsaConfig_PrepMuralBackground[];
 extern u16 Pal_PrepMuralBackground[];
-extern u8  gUnk_08427974[];
-extern u8  gUnk_08427A48[];
+extern u8 gUnk_08427974[];
+extern u8 gUnk_08427A48[];
 // ??? gUnk_08427BFC
 // ??? gUnk_08428114
 extern u16 gUnk_08428A40[];
 extern u16 Pal_08428A80[];
-extern u8  Img_PrepAtMenuUpfx[];
+extern u8 Img_PrepAtMenuUpfx[];
 extern u16 Pal_PrepAtMenuUpfx[];
 extern u16 Pal_PrepScreenTitleSprites[];
 extern u8 Img_PrepTextShadow[];
@@ -1619,16 +1619,16 @@ extern u8 Img_SysBrownBox[];
 // ??? gUnk_0842CF1C
 // ??? gUnk_0842CF2C
 // ??? gUnk_0842CF3C
-// ??? gUnk_0842CF5C
-// ??? gUnk_0842CF64
-// ??? gUnk_0842CF6C
-// ??? gUnk_0842CF74
-// ??? gUnk_0842CF84
-// ??? gUnk_0842CF94
-// ??? gUnk_0842CFA4
-// ??? gUnk_0842CFAC
-// ??? gUnk_0842CFB4
-// ??? gUnk_0842CFBC
+extern char gUnk_0842CF5C[];
+extern char gUnk_0842CF64[];
+extern char gUnk_0842CF6C[];
+extern char gUnk_0842CF74[];
+extern char gUnk_0842CF84[];
+extern u16 const *const gUnk_0842CF94[];
+extern char gUnk_0842CFA4[];
+extern char gUnk_0842CFAC[];
+extern char gUnk_0842CFB4[];
+extern char gUnk_0842CFBC[];
 // ??? gUnk_0842CFC4
 // ??? gUnk_0842CFCC
 // ??? gUnk_0842CFDC

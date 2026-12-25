@@ -1,31 +1,32 @@
 #include "global.h"
 
-enum interpolate_method_idx {
-    INTERPOLATE_LINEAR,
-    INTERPOLATE_SQUARE,
-    INTERPOLATE_CUBIC,
-    INTERPOLATE_POW4,
-    INTERPOLATE_RSQUARE,
-    INTERPOLATE_RCUBIC,
+enum interpolate_method_idx
+{
+	INTERPOLATE_LINEAR,
+	INTERPOLATE_SQUARE,
+	INTERPOLATE_CUBIC,
+	INTERPOLATE_POW4,
+	INTERPOLATE_RSQUARE,
+	INTERPOLATE_RCUBIC,
 };
 
 int Interpolate(int method, int lo, int hi, int x, int end);
 // ??? nullsub_33
-bool StringEquals(char const * strA, char const * strB);
-void StringCopy(char * dst, char const * src);
+bool StringEquals(char const *strA, char const *strB);
+void StringCopy(char *dst, char const *src);
 // ??? sub_8013614
 // ??? sub_8013658
-void Decompress(void const * src, void * dst);
-int GetDataSize(void const * data);
+void Decompress(void const *src, void *dst);
+int GetDataSize(void const *data);
 // ??? sub_80136D0
 // ??? sub_80136E8
 // ??? sub_8013718
-void Register2dChrMove(u8 const * img, u8 * vram, int width, int height);
-void Copy2dChr(void const * src, u8 * dst, int width, int height);
-void ApplyBitmap(u8 const * src, void * dst, int width, int height);
-void ApplyBitmapLine(u8 const * src, void * dst, int width);
+void Register2dChrMove(u8 const *img, u8 *vram, int width, int height);
+void Copy2dChr(void const *src, u8 *dst, int width, int height);
+void ApplyBitmap(u8 const *src, void *dst, int width, int height);
+void ApplyBitmapLine(u8 const *src, void *dst, int width);
 // ??? sub_80137F4
-void PutAppliedBitmap(u16 * tm, int tileref, int width, int height);
+void PutAppliedBitmap(u16 *tm, int tileref, int width, int height);
 // ??? PutDigits
 // ??? sub_80138A0
 // ??? sub_80138A8
@@ -37,7 +38,7 @@ void PutAppliedBitmap(u16 * tm, int tileref, int width, int height);
 // ??? nullsub_34
 // ??? sub_8013B24
 // ??? GetPalFadeSt
-// ??? sub_8013B4C
+void sub_8013B4C(int a, int b, int c);
 // ??? SetPalFadeStClkEnd1
 // ??? SetPalFadeStClkEnd2
 // ??? SetPalFadeStClkEnd3
@@ -56,18 +57,19 @@ bool sub_8013F3C(void); // fe8u: sub_8013844
 // ??? StartSpacialSeTest
 // ??? nullsub_35
 
-struct PalFadeSt {
-    /* 00 */ u16 from_colors[0x10];
-    /* 20 */ u16 const * to_colors;
-    /* 24 */ u16 * pal;
-    /* 28 */ u16 clock;
-    /* 2A */ u16 clock_end;
-    /* 2C */ u16 clock_stop;
+struct PalFadeSt
+{
+	/* 00 */ u16 from_colors[0x10];
+	/* 20 */ u16 const *to_colors;
+	/* 24 */ u16 *pal;
+	/* 28 */ u16 clock;
+	/* 2A */ u16 clock_end;
+	/* 2C */ u16 clock_stop;
 };
 
 void StartPalFadeToBlack(int palid, int duration, ProcPtr parent);
 void StartPalFadeToWhite(int palid, int duration, ProcPtr parent);
-struct PalFadeSt * StartPalFade(u16 const * colors, int pal, int duration, ProcPtr parent);
+struct PalFadeSt *StartPalFade(u16 const *colors, int pal, int duration, ProcPtr parent);
 // ??? sub_8014080
 // ??? sub_8014090
 // ??? sub_8014094
@@ -142,7 +144,7 @@ void WaitForFade(ProcPtr proc);
 // ??? sub_8014970
 void sub_80149B4(ProcPtr proc, int arg_1);
 // ??? sub_80149D0
-int sub_80149EC(int number, char * buf);
+int sub_80149EC(int number, char *buf);
 // ??? sub_8014AB0
 // ??? sub_8014B14
 // ??? sub_8014B58

@@ -14,10 +14,10 @@ ProcScr_PrepItemUseScreen:	@ 0x08D8CFBC
 	.word 0x0
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8095824
+	.word PrepItemUse_OnInit
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8095830
+	.word PrepItemUse_InitDisplay
 	@ PROC_CALL_ARG
 	.short 0x18, 0x10
 	.word NewFadeIn
@@ -29,16 +29,16 @@ ProcScr_PrepItemUseScreen:	@ 0x08D8CFBC
 	.word 0x0
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8095B64
+	.word PrepItemUse_CtrlLoop
 	@ PROC_LABEL
 	.short 0xb, 0x2
 	.word 0x0
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8095D38
+	.word PrepItemUse_ConfirmWindowInit
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8095D58
+	.word PrepItemUse_ConfirmWindowCtrlLoop
 	@ PROC_GOTO
 	.short 0xc, 0x1
 	.word 0x0
@@ -89,7 +89,7 @@ ProcScr_PrepItemUseScreen:	@ 0x08D8CFBC
 	.word PrepItemUse_PostPromotion
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8095830
+	.word PrepItemUse_InitDisplay
 	@ PROC_CALL_ARG
 	.short 0x18, 0x10
 	.word NewFadeIn
@@ -116,7 +116,7 @@ ProcScr_PrepItemUseScreen:	@ 0x08D8CFBC
 	.word 0x0
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8095C90
+	.word ProcPrepItemUse_OnEnd
 	@ PROC_END
 	.short 0x0, 0x0
 	.word 0x0

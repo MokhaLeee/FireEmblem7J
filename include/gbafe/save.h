@@ -3,90 +3,97 @@
 #include "global.h"
 #include "bm.h"
 
-enum save_chunk_idx {
-    SAVE_GAME0,
-    SAVE_GAME1,
-    SAVE_GAME2,
-    SAVE_SUSPEND,
-    SAVE_SUSPEND_ALT,
-    SAVE_MULTIARENA,
-    SAVE_XMAP,
-    SAVE_COUNT,
+enum save_chunk_idx
+{
+	SAVE_GAME0,
+	SAVE_GAME1,
+	SAVE_GAME2,
+	SAVE_SUSPEND,
+	SAVE_SUSPEND_ALT,
+	SAVE_MULTIARENA,
+	SAVE_XMAP,
+	SAVE_COUNT,
 };
 
-enum save_kind_idx {
-    SAVE_KIND_GAME,
-    SAVE_KIND_SUSPEND,
-    SAVE_KIND_MULTIARENA,
-    SAVE_KIND_XMAP,
+enum save_kind_idx
+{
+	SAVE_KIND_GAME,
+	SAVE_KIND_SUSPEND,
+	SAVE_KIND_MULTIARENA,
+	SAVE_KIND_XMAP,
 
-    SAVE_KIND_INVALID = UINT8_MAX,
+	SAVE_KIND_INVALID = UINT8_MAX,
 };
 
-enum save_chunk_magics {
-    SAVE_MAGIC32 = 0x30317,
-    SAVE_MAGIC32_SAV = 0x11217,
-    SAVE_MAGIC32_SUS = 0x20509,
-    SAVE_MAGIC32_MULTIARENA = 0x20112,
-    SAVE_MAGIC32_XMAP = 0x20223,
-    SAVE_MAGIC16 = 0x200A,
+enum save_chunk_magics
+{
+	SAVE_MAGIC32 = 0x30317,
+	SAVE_MAGIC32_SAV = 0x11217,
+	SAVE_MAGIC32_SUS = 0x20509,
+	SAVE_MAGIC32_MULTIARENA = 0x20112,
+	SAVE_MAGIC32_XMAP = 0x20223,
+	SAVE_MAGIC16 = 0x200A,
 };
 
 #define MAX_CLEARED_PLAYTHROUGHS 12
 
-struct GlobalSaveInfo {
-    /* 00 */ char name[0x8];
-    /* 08 */ u32 magic32;
-    /* 0C */ u16 magic16;
+struct GlobalSaveInfo
+{
+	/* 00 */ char name[0x8];
+	/* 08 */ u32 magic32;
+	/* 0C */ u16 magic16;
 
-    /* 0E */ u8 completed  : 1;
-             u8 flag0E_1 : 1;
-             u8 Eirk_mode_easy : 1;
-             u8 Eirk_mode_norm : 1;
-             u8 Eirk_mode_hard : 1;
-             u8 Ephy_mode_easy : 1;
-             u8 Ephy_mode_norm : 1;
-             u8 Ephy_mode_hard : 1;
+	/* 0E */ u8 completed : 1;
+	u8 flag0E_1 : 1;
+	u8 Eirk_mode_easy : 1;
+	u8 Eirk_mode_norm : 1;
+	u8 Eirk_mode_hard : 1;
+	u8 Ephy_mode_easy : 1;
+	u8 Ephy_mode_norm : 1;
+	u8 Ephy_mode_hard : 1;
 
-    /* 0F */ u8 game_end;
+	/* 0F */ u8 game_end;
 
-    /* 10 */ u32 unk10_00 : 8;
-             u32 unk10_08 : 16;
-             u32 unk10_18 : 5;
-             u32 unk10_1D : 3;
+	/* 10 */ u32 unk10_00 : 8;
+	u32 unk10_08 : 16;
+	u32 unk10_18 : 5;
+	u32 unk10_1D : 3;
 
-    /* 14 */ u8 cleared_playthroughs[MAX_CLEARED_PLAYTHROUGHS];
-    /* 20 */ u8 SuppordRecord[0x40 - 0x20];
-    /* 40 */ u8 charKnownFlags[0x60 - 0x40];
+	/* 14 */ u8 cleared_playthroughs[MAX_CLEARED_PLAYTHROUGHS];
+	/* 20 */ u8 SuppordRecord[0x40 - 0x20];
+	/* 40 */ u8 charKnownFlags[0x60 - 0x40];
 
-    /* 60 */ u16 checksum;
-    /* 62 */ u8 last_game_save_id;
-    /* 63 */ u8 last_suspend_slot;
+	/* 60 */ u16 checksum;
+	/* 62 */ u8 last_game_save_id;
+	/* 63 */ u8 last_suspend_slot;
 };
 
-struct SaveBlockInfo {
-    /* 00 */ u32 magic32;
-    /* 04 */ u16 magic16;
-    /* 06 */ u8 kind;
-    /* 08 */ u16 offset;
-    /* 0A */ u16 size;
-    /* 0C */ u32 checksum32;
+struct SaveBlockInfo
+{
+	/* 00 */ u32 magic32;
+	/* 04 */ u16 magic16;
+	/* 06 */ u8 kind;
+	/* 08 */ u16 offset;
+	/* 0A */ u16 size;
+	/* 0C */ u32 checksum32;
 };
 
-struct ExtraMapInfo {
-    /* 00 */ const struct ChapterInfo * chapter_info;
-    /* 04 */ const void * map_change_info;
-    /* 08 */ const struct ChapterEventGroup * event_info;
-    /* 0C */ const char * chapter_title;
+struct ExtraMapInfo
+{
+	/* 00 */ const struct ChapterInfo *chapter_info;
+	/* 04 */ const void *map_change_info;
+	/* 08 */ const struct ChapterEventGroup *event_info;
+	/* 0C */ const char *chapter_title;
 };
 
-extern CONST_DATA struct ExtraMapInfo * gExtraMapInfo;
+extern CONST_DATA struct ExtraMapInfo *gExtraMapInfo;
 
-struct SramMain {
-    struct GlobalSaveInfo head;
-    struct SaveBlockInfo block_info[SAVE_COUNT];
+struct SramMain
+{
+	struct GlobalSaveInfo head;
+	struct SaveBlockInfo block_info[SAVE_COUNT];
 
-    /* Todo */
+	/* Todo */
 };
 
 #define GLOBALSIZEINFO_SIZE_FOR_CHECKSUM 0x50
@@ -97,20 +104,20 @@ struct SramMain {
 void SramInit(void);
 bool IsSramWorking(void);
 void WipeSram(void);
-u16 Checksum16(void const * data, int size);
-bool ReadGlobalSaveInfo(struct GlobalSaveInfo * info);
-void WriteGlobalSaveInfo(struct GlobalSaveInfo * info);
-void WriteGlobalSaveInfoNoChecksum(struct GlobalSaveInfo * info);
+u16 Checksum16(void const *data, int size);
+bool ReadGlobalSaveInfo(struct GlobalSaveInfo *info);
+void WriteGlobalSaveInfo(struct GlobalSaveInfo *info);
+void WriteGlobalSaveInfoNoChecksum(struct GlobalSaveInfo *info);
 void InitGlobalSaveInfo(void);
 void ResetFe6LinkSaveInfo(void);
 void EraseBonusContentData(void);
-void * SramOffsetToAddr(u16 off);
-u16 SramAddrToOffset(void * addr);
-bool ReadSaveBlockInfo(struct SaveBlockInfo * block_info, int save_id);
-void WriteSaveBlockInfo(struct SaveBlockInfo * block_info, int save_id);
+void *SramOffsetToAddr(u16 off);
+u16 SramAddrToOffset(void *addr);
+bool ReadSaveBlockInfo(struct SaveBlockInfo *block_info, int save_id);
+void WriteSaveBlockInfo(struct SaveBlockInfo *block_info, int save_id);
 // ??? EraseSaveBlockInfo
-void * GetSaveWriteAddr(int save_id);
-void * GetSaveReadAddr(int save_id);
+void *GetSaveWriteAddr(int save_id);
+void *GetSaveReadAddr(int save_id);
 // ??? sub_809F344
 // ??? sub_809F364
 // ??? sub_809F384
@@ -122,26 +129,55 @@ s32 sub_809F40C(void);
 // ??? sub_809F48C
 // ??? sub_809F490
 // ??? sub_809F4C8
+struct GameRankSaveData
+{
+	/* 00 */ u32 valid : 0x01;
+	u32 overall_rank : 0x03;
+	u32 tactics_rank : 0x03;
+	u32 survival_rank : 0x03;
+	u32 funds_rank : 0x03;
+	u32 exp_rank : 0x03;
+	u32 combat_rank : 0x03;
+
+	u32 chapter_mode : 0x02;
+	u32 difficulty : 0x01;
+	u32 unk00_16 : 0x01;
+	u32 unk00_17 : 0x08;
+	u32 cuteguy : 0x08;
+
+	u32 hours : 0x0A;
+	u32 minutes : 0x06;
+	u32 seconds : 0x06;
+	u32 gold : 0x18;
+
+	/* 08 */ u32 unk08_15 : 0x06;
+	u32 unk08_1F : 0x01;
+
+	/* 0C */ char tactician_name[0xB];
+
+	/* 17 */ u8 luckydog;
+};
+
 // ??? sub_809F4F0
 // ??? sub_809F50C
 // ??? sub_809F588
 // ??? sub_809F5B0
-// ??? GetUnitsAverageSupportValue
+int GetUnitsAverageSupportValue(int charA, int charB);
 // ??? sub_809F660
 // ??? sub_809F688
-// ??? GetTotalSupportCollection
+int GetTotalSupportCollection(void);
 // ??? GetGlobalBestSupport
-// ??? GetGlobalSupportListFromSave
+void GetGlobalSupportListFromSave(int pid, u8 *data, struct GlobalSaveInfo *info);
 bool UpdateBestGlobalSupportValue(int unitA, int unitB, int supportRank);
-// ??? sub_809F908
-// ??? GGM_IsCharacterKnown
+void sub_809F908(int pid, struct GlobalSaveInfo *info);
+bool GGM_IsCharacterKnown(int pid, struct GlobalSaveInfo *info);
 // ??? GGM_IsAnyCharacterKnown
 // ??? nullsub_82
 // ??? nullsub_83
 bool IsGamePlayedThrough(void);
 int CheckLinkedToFE6(void);
 // ??? ReadFe6LinkSaveInfo
-void WriteFe6LinkSaveInfo(void * buf);
+void WriteFe6LinkSaveInfo(void *buf);
 // ??? sub_809FAC0
 // ??? sub_809FADC
 // ??? sub_809FAF4
@@ -149,11 +185,11 @@ void WriteFe6LinkSaveInfo(void * buf);
 // ??? sub_809FB10
 // ??? LoadAndVerfyRankData
 // ??? LoadBonusContentData
-void SaveBonusContentData(void * buf);
+void SaveBonusContentData(void *buf);
 // ??? sub_809FC00
 // ??? sub_809FC30
 // ??? sub_809FC54
-// ??? sub_809FC60
+int sub_809FC60(void *buf, int chapter_mode, int difficulty);
 // ??? sub_809FCC4
 // ??? sub_809FD04
 // ??? sub_809FDC4
@@ -162,7 +198,7 @@ void SaveEndgameRankings(void);
 // ??? LoadAndVerifySoundRoomData
 // ??? WriteSoundRoomSaveData
 // ??? IsSoundRoomSongUnlocked
-void UnlockSoundRoomSong(void * buf, int song);
+void UnlockSoundRoomSong(void *buf, int song);
 // ??? sub_80A01C8
 // ??? sub_80A01EC
 // ??? sub_80A0244
@@ -172,20 +208,20 @@ void LoadAndVerifySramSaveData(void);
 
 struct PidStats
 {
-    u32 loss_count      : 8;
-    u32 favval          : 16;
-    u32 act_count       : 8;
-    u32 stat_view_count : 8;
-    u32 defeat_chapter  : 6;
-    u32 defeat_turn     : 10;
-    u32 deploy_count    : 6;
-    u32 move_count      : 10;
-    u32 defeat_cause    : 4;
-    u32 exp_gained      : 12;
-    u32 win_count       : 10;
-    u32 battle_count    : 12;
-    u32 killer_pid      : 9;
-    u32 : 0; // unused/padding (15 bits)
+	u32 loss_count : 8;
+	u32 favval : 16;
+	u32 act_count : 8;
+	u32 stat_view_count : 8;
+	u32 defeat_chapter : 6;
+	u32 defeat_turn : 10;
+	u32 deploy_count : 6;
+	u32 move_count : 10;
+	u32 defeat_cause : 4;
+	u32 exp_gained : 12;
+	u32 win_count : 10;
+	u32 battle_count : 12;
+	u32 killer_pid : 9;
+	u32 : 0; // unused/padding (15 bits)
 };
 
 // ??? ClearPidChStatsSaveData
@@ -228,13 +264,13 @@ int sub_80A0BA8(u8 pid);
 void PidStatsRecordBattleRes(void);
 bool IsPlaythroughIdUnique(int index);
 int GetNewPlaythroughId(void);
-int GetGlobalCompletionCntByInfo(struct GlobalSaveInfo * info);
+int GetGlobalCompletionCntByInfo(struct GlobalSaveInfo *info);
 int GetGlobalCompletionCount(void);
-bool RegisterCompletedPlaythrough(struct GlobalSaveInfo * info, int index);
+bool RegisterCompletedPlaythrough(struct GlobalSaveInfo *info, int index);
 void SavePlayThroughData(void);
 // ??? sub_80A0DFC
 // ??? WriteCompletedPlaythroughSaveData
-struct PidStats * GetPidStats(u8 pid);
+struct PidStats *GetPidStats(u8 pid);
 // ??? sub_80A0F08
 // ??? sub_80A0F14
 // ??? sub_80A0F20
@@ -266,9 +302,9 @@ u8 IsValidSuspendSave(int);
 // ??? sub_80A22AC
 // ??? sub_80A22CC
 // ??? WriteSwappedSuspendSaveId
-int SramChecksum32(void const * sram_src, int size);
-bool VerifySaveBlockChecksum(struct SaveBlockInfo * block_info);
-void PopulateSaveBlockChecksum(struct SaveBlockInfo * block_info);
+int SramChecksum32(void const *sram_src, int size);
+bool VerifySaveBlockChecksum(struct SaveBlockInfo *block_info);
+void PopulateSaveBlockChecksum(struct SaveBlockInfo *block_info);
 // ??? sub_80A236C
 // ??? sub_80A2440
 // ??? sub_80A2448
@@ -288,7 +324,7 @@ void PopulateSaveBlockChecksum(struct SaveBlockInfo * block_info);
 // ??? sub_80A294C
 // ??? LoadAndVerfySuspendSave
 // ??? ReadExtraMapSaveHead
-void const * GetExtraMapMapReadAddr(void);
+void const *GetExtraMapMapReadAddr(void);
 u32 GetExtraMapMapSize(void);
 // ??? GetExtraMapInfoReadAddr
 // ??? GetExtraMapInfoSize

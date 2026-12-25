@@ -4,12 +4,12 @@
 
 int GetPlayerLeaderUnitId(void);
 int GetItemIndex(int item);
-void UnitHideIfUnderRoof(struct Unit * unit);
-void CharStoreAI(struct Unit * unit, const struct UnitDefinition * uDef);
+void UnitHideIfUnderRoof(struct Unit *unit);
+void CharStoreAI(struct Unit *unit, const struct UnitDefinition *uDef);
 int GetAutoleveledStatIncrease(int growth, int levelCount);
 int GetCurrentPromotedLevelBonus(void);
 int GetStatIncrease(int growth);
-void ClearUnitSupports(struct Unit * unit);
+void ClearUnitSupports(struct Unit *unit);
 void sub_802A21C(void);
 void PidStatsAddMove(u8 pid, int amount);
 void PidStatsSubFavval08(u8 pid);
@@ -22,14 +22,14 @@ void StartMapFade(bool locksGame);
 void RefreshUnitSprites(void);
 void sub_807B32C(void);
 void sub_80799E4(void);
-char * DecodeMsg(int id);
+char *DecodeMsg(int id);
 void EnableAllLightRunes(void);
 void DisableAllLightRunes(void);
 void PidStatsRecordBattleRes(void);
-void PidStatsAddBattleAmt(struct Unit * unit);
+void PidStatsAddBattleAmt(struct Unit *unit);
 int GetBallistaItemAt(int xPos, int yPos);
-int GetUnitSupportBonuses(struct Unit * unit, struct SupportBonuses * bonuses);
-bool sub_8028620(struct Unit * unit);
+int GetUnitSupportBonuses(struct Unit *unit, struct SupportBonuses *bonuses);
+bool sub_8028620(struct Unit *unit);
 void PidStatsAddExpGained(u8 pid, int expGain);
 int GetMapChangeIdAt(int x, int y);
 void StartBattleManim(void);
@@ -38,9 +38,9 @@ void PutUiHand(int x, int y);
 void DisplayBmTextShadow(int x, int y);
 void TryLockParentProc(ProcPtr);
 void TryUnlockParentProc(ProcPtr);
-int sub_802D1E8(struct Unit * unit, int slot);
-void sub_802D148(struct Unit * unit, int item);
-struct Trap * sub_802C6DC(struct Trap * trap);
+int sub_802D1E8(struct Unit *unit, int slot);
+void sub_802D148(struct Unit *unit, int item);
+struct Trap *sub_802C6DC(struct Trap *trap);
 
 /* sprite-anim.h */
 /* game-ctrl.h */
@@ -80,18 +80,18 @@ void sub_802EB7C(/* TODO */);
 void sub_802EBA0(/* TODO */);
 char *GetTacticianName();
 void SetTacticianName(const char *name);
-// sub_802EBCC
-// sub_802EBD4
+u16 *sub_802EBCC(void);
+void sub_802EBD4(void);
 // sub_802EBF8
-// GetConvoyItemCount
-// AddItemToConvoy
+int GetConvoyItemCount(void);
+int AddItemToConvoy(int item);
 // RemoveItemFromConvoy
 // GetConvoyItemSlot
 // sub_802ECE4
 // sub_802ED30
 // GetSupplyUnit
-void InitUnitStack(void * buf);
-void PushUnit(struct Unit * unit);
+void InitUnitStack(void *buf);
+void PushUnit(struct Unit *unit);
 void LoadPlayerUnitsFromUnitStack(void);
 // LoadPlayerUnitsFromUnitStack2
 // sub_802EE6C
@@ -113,7 +113,7 @@ void LoadPlayerUnitsFromUnitStack(void);
 // sub_802F5AC
 // sub_802F5B8
 // sub_802F5C4
-// sub_802F624
+s8 sub_802F624(struct Unit *unit);
 // sub_802F64C
 // sub_802F6A0
 // sub_802F6C4
@@ -209,7 +209,7 @@ bool CanCharacterBePrepMoved(int);
 // sub_8031634
 // sub_8031648
 // sub_8031664
-// EndPrepScreen
+void EndPrepScreen(void);
 // PrepScreenExists
 // sub_8031758
 // sub_80317EC
@@ -219,11 +219,11 @@ bool CanCharacterBePrepMoved(int);
 // sub_80318EC
 // sub_803192C
 // sub_8031958
-void sub_8031994(struct Unit * unit);
+void sub_8031994(struct Unit *unit);
 // GetChapterInfo
 // GetChapterMapPointer
 // GetChapterMapChanges
-struct ChapterEventGroup * GetChapterEventInfo(u32);
+struct ChapterEventGroup *GetChapterEventInfo(u32);
 // GetChapterTitleName
 // IsChapterSakaba
 // IsDifficultMode
@@ -295,7 +295,7 @@ void sub_8032CF4(ProcPtr proc, const char *str);
 // sub_8033254
 // sub_8033280
 // sub_80332AC
-void StartStatusHealEffect(struct Unit * unit, ProcPtr proc);
+void StartStatusHealEffect(struct Unit *unit, ProcPtr proc);
 // TerrainHealDisplay_Init
 // MassEffectDisplay_Check
 // MassEffectDisplay_Watch
@@ -414,7 +414,7 @@ s8 HandlePostActionTraps(ProcPtr proc);
 /* eventcall.h */
 /* statscreen.h */
 
-void LoadHelpBoxGfx(void * vram, int palId);
+void LoadHelpBoxGfx(void *vram, int palId);
 // sub_8083000
 void PutSpriteTalkBox(int x, int y, int w, int h, int unk);
 // sub_8083268
@@ -450,7 +450,7 @@ void ClearHelpBoxText(void);
 bool sub_8083B80(void);
 void SetDialogueBoxConfig(int a);
 u16 GetDialogueBoxConfig(void);
-void InitBoxDialogue(void * vram_dst, int pal);
+void InitBoxDialogue(void *vram_dst, int pal);
 // GetDialogueBoxConfig
 // sub_8083BB4
 // InitBoxDialogue
@@ -465,7 +465,7 @@ void InitBoxDialogue(void * vram_dst, int pal);
 // sub_8083FBC
 // EndMergeBoxDialogue
 void StartBoxDialogueSimple(int x, int y, int msg, ProcPtr parent);
-void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr parent);
+void StartBoxDialogueExt(int x, int y, int msgId, u16 *unkA, int unkB, ProcPtr parent);
 // GetBoxDialogueSize
 // DialogBoxGetGlyphLen
 // DrawBoxDialogueText
@@ -515,13 +515,13 @@ void sub_80850A8(void *);
 // sub_8087B00
 // sub_8087B2C
 // NewChapterStatusScreen
-// sub_8087B80
+void sub_8087B80(ProcPtr proc);
 // sub_8087B98
 // sub_8087C6C
 void SetCgTextFlags(int flags);
 // SetCgTextFlag
 // ClearCgTextFlag
-// GetCgTextFlags
+int GetCgTextFlags(void);
 // SetCgTextBlendControl
 // GetCgTextBlendControl
 // sub_8087EC8
@@ -555,7 +555,7 @@ bool sub_80886E0(void);
 // sub_8089394
 // sub_80893BC
 // sub_80893E0
-// sub_80893F4
+bool sub_80893F4(void);
 // sub_808940C
 // StartYesNoChoice
 // sub_808954C
@@ -589,7 +589,7 @@ bool sub_80886E0(void);
 // sub_808B0CC
 // sub_808B288
 // sub_808B450
-// sub_808B468
+void sub_808B468(ProcPtr parent);
 // sub_808B4C0
 // sub_808B4F0
 // sub_808B520
@@ -600,71 +600,75 @@ bool sub_80886E0(void);
 
 /* prepscreen.h */
 
+struct SupportScreenProc;
+struct SupportTactProc;
+struct SubScreenProc;
+
 int GetSupportScreenUnitCount(void);
-// GetNextSupportScreenUnit
+int GetNextSupportScreenUnit(int num);
 int GetPreviousSupportScreenUnit(int num);
 int GetSupportScreenPartnerSupportLevel(int idx, int partner);
 int GetSupportScreenPartnerClassId(int idx, int partner);
-bool GetSupportScreenPartnerIsAlive(int idx, int partner);
+s8 GetSupportScreenPartnerIsAlive(int idx, int partner);
 int GetSupportScreenPartnerCharId(int idx, int partner);
 int GetSupportScreenCharIdAt(int);
 int GetSupportScreenClassIdAt(int idx);
 int GetSupportClassForCharId(int charId);
-// sub_809BB30
-// sub_809BB58
-// SupportScreen_SetupUnits
-// sub_809BE18
+s8 sub_809BB30(int charId);
+void sub_809BB58(void);
+void SupportScreen_SetupUnits(struct SupportScreenProc *proc);
+void sub_809BE18(struct SupportScreenProc *proc);
 int GetTotalSupportLevel(int idx);
-// Support_GetSupportLevelTextColor
-// DrawSupportScreenText
-// SupportScreen_OnInit
-// DrawSupportScreenUnitSprites
-// sub_809C038
-// SupportScreen_SetupGraphics
-// SupportScreen_OnEnd
-// sub_809C410
-// sub_809C448
-// sub_809C7B4
-// sub_809C7CC
-// StartSupportScreenFromPrepScreen
-// StartSupportScreen
-// sub_809C838
-// sub_809C92C
-// UiSupport_GetSupportTalkSong
-// sub_809C980
-// sub_809C9F8
-// sub_809CAFC
-// sub_809CB24
-// sub_809CD78
-// sub_809CDA0
-// sub_809CDD0
-// sub_809CE20
+int Support_GetSupportLevelTextColor(s8 flag, int idx);
+void DrawSupportScreenText(void);
+void SupportScreen_OnInit(struct SupportScreenProc *proc);
+void DrawSupportScreenUnitSprites(struct SupportScreenProc *proc);
+void sub_809C038(struct SupportScreenProc *proc);
+void SupportScreen_SetupGraphics(struct SupportScreenProc *proc);
+void SupportScreen_OnEnd(ProcPtr proc);
+void sub_809C410(struct SupportScreenProc *proc);
+void sub_809C448(struct SupportScreenProc *proc);
+void sub_809C7B4(struct SupportScreenProc *proc);
+void sub_809C7CC(struct SupportScreenProc *proc);
+void StartSupportScreenFromPrepScreen(ProcPtr parent);
+void StartSupportScreen(ProcPtr parent);
+void sub_809C838(struct SupportScreenProc *proc, int line);
+void sub_809C92C(int idx);
+int UiSupport_GetSupportTalkSong(int idx, int partner, int rank);
+void sub_809C980(struct SupportTactProc *proc);
+void sub_809C9F8(void);
+void sub_809CAFC(struct SupportTactProc *proc);
+void sub_809CB24(struct SupportTactProc *proc);
+void sub_809CD78(ProcPtr proc);
+void sub_809CDA0(struct SupportTactProc *proc);
+void sub_809CDD0(ProcPtr proc);
+void sub_809CE20(void);
 int GetSupportScreenPartnerCount(int charId);
-// sub_809CEC8
-// DrawSupportSubScreenUnitPartnerText
-// DrawSupportSubScreenRemainingText
-// InitSupportSubScreenPartners
-// sub_809D420
-// sub_809D450
-// sub_809D4D0
-// sub_809D528
-// sub_809D5A4
-// sub_809D5F0
-// sub_809D648
-// sub_809D850
-// sub_809DA10
-// sub_809DAD4
-// sub_809DB74
-// sub_809DC44
-// sub_809DCEC
-// sub_809DD98
-// sub_809DE40
-// sub_809DEEC
-// sub_809DFE8
-// sub_809E0C0
-// SupportSubScreen_PrepareSupportConvo
-// sub_809E134
-// StartSupportUnitSubScreen
+void sub_809CEC8(struct SubScreenProc *proc);
+void DrawSupportSubScreenUnitPartnerText(struct SubScreenProc *proc, int idx);
+void DrawSupportSubScreenRemainingText(struct SubScreenProc *proc);
+void InitSupportSubScreenPartners(struct SubScreenProc *proc);
+void sub_809D420(struct SubScreenProc *proc);
+void sub_809D450(struct SubScreenProc *proc);
+void sub_809D4D0(struct SubScreenProc *proc);
+void sub_809D528(struct SubScreenProc *proc, int partnerIdx, int step);
+void sub_809D5A4(struct SubScreenProc *proc);
+void sub_809D5F0(void);
+void sub_809D648(struct SubScreenProc *proc);
+void sub_809D850(struct SubScreenProc *proc);
+void sub_809DA10(struct SubScreenProc *proc);
+void sub_809DAD4(struct SubScreenProc *proc);
+void sub_809DB74(u32 xBase);
+void sub_809DC44(struct SubScreenProc *proc);
+void sub_809DCEC(struct SubScreenProc *proc);
+void sub_809DD98(struct SubScreenProc *proc);
+void sub_809DE40(struct SubScreenProc *proc);
+void sub_809DEEC(struct SubScreenProc *proc);
+void sub_809DFE8(struct SubScreenProc *proc);
+void sub_809E0C0(struct SubScreenProc *proc);
+void SupportSubScreen_PrepareSupportConvo(struct SubScreenProc *proc);
+void sub_809E134(struct SubScreenProc *proc);
+void StartSupportUnitSubScreen(s8 fromPrepScreen, int unitIndex, ProcPtr parent);
 // sub_809E190
 // sub_809E1A8
 // sub_809E1B8
@@ -867,9 +871,9 @@ int sub_80B10D4(int, int);
 // sub_80B1148
 // sub_80B1174
 // sub_80B11DC
-void sub_80B11FC(struct Unit * unit, u16 * shopItems);
-void sub_80B121C(struct Unit * unit, u16 * shopItems);
-void sub_80B123C(struct Unit * unit, u16 * shopItems);
+void sub_80B11FC(struct Unit *unit, u16 *shopItems);
+void sub_80B121C(struct Unit *unit, u16 *shopItems);
+void sub_80B123C(struct Unit *unit, u16 *shopItems);
 // sub_80B125C
 // sub_80B127C
 // sub_80B1348
@@ -919,7 +923,7 @@ void sub_80B123C(struct Unit * unit, u16 * shopItems);
 // sub_80B2A9C
 // sub_80B2AF8
 // sub_80B2B64
-// sub_80B2BB4
+u16 sub_80B2BB4(int item);
 // sub_80B2BDC
 // sub_80B2C14
 // sub_80B2C4C
@@ -1086,7 +1090,7 @@ int sub_80B71F8(void);
 int sub_80B7230(void);
 int sub_80B7328(void);
 int sub_80B735C(void);
-// sub_80B73FC
+int sub_80B73FC(int a, int b, int c, int d, int e);
 // sub_80B7448
 // sub_80B7480
 // sub_80B74C0
@@ -1217,3 +1221,5 @@ void sub_80BAACC(ProcPtr parent);
 void sub_80BAE58(ProcPtr parent);
 // sub_80BAE6C
 // sub_80BAEA8
+
+void SetupDebugFontForOBJ(int vram, int pal);

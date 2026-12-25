@@ -5,151 +5,159 @@
 
 #define BATTLE_MAX_DAMAGE 127
 
-struct BattleUnit {
-    /* 00 */ struct Unit unit;
+struct BattleUnit
+{
+	/* 00 */ struct Unit unit;
 
-    /* 48 */ u16 weapon;
-    /* 4A */ u16 weaponBefore;
-    /* 4C */ u32 weaponAttributes;
-    /* 50 */ u8 weaponType;
-    /* 51 */ u8 weaponSlotIndex;
+	/* 48 */ u16 weapon;
+	/* 4A */ u16 weaponBefore;
+	/* 4C */ u32 weaponAttributes;
+	/* 50 */ u8 weaponType;
+	/* 51 */ u8 weaponSlotIndex;
 
-    /* 52 */ s8 canCounter;
+	/* 52 */ s8 canCounter;
 
-    /* 53 */ s8 wTriangleHitBonus;
-    /* 54 */ s8 wTriangleDmgBonus;
+	/* 53 */ s8 wTriangleHitBonus;
+	/* 54 */ s8 wTriangleDmgBonus;
 
-    /* 55 */ u8 terrainId;
-    /* 56 */ s8 terrainDefense;
-    /* 57 */ s8 terrainAvoid;
-    /* 58 */ s8 terrainResistance;
-    /* 59 */ /* pad */
+	/* 55 */ u8 terrainId;
+	/* 56 */ s8 terrainDefense;
+	/* 57 */ s8 terrainAvoid;
+	/* 58 */ s8 terrainResistance;
+	/* 59 */ /* pad */
 
-    /* 5A */ short battleAttack;
-    /* 5C */ short battleDefense;
-    /* 5E */ short battleSpeed;
-    /* 60 */ short battleHitRate;
-    /* 62 */ short battleAvoidRate;
-    /* 64 */ short battleEffectiveHitRate;
-    /* 66 */ short battleCritRate;
-    /* 68 */ short battleDodgeRate;
-    /* 6A */ short battleEffectiveCritRate;
-    /* 6C */ short battleSilencerRate;
+	/* 5A */ short battleAttack;
+	/* 5C */ short battleDefense;
+	/* 5E */ short battleSpeed;
+	/* 60 */ short battleHitRate;
+	/* 62 */ short battleAvoidRate;
+	/* 64 */ short battleEffectiveHitRate;
+	/* 66 */ short battleCritRate;
+	/* 68 */ short battleDodgeRate;
+	/* 6A */ short battleEffectiveCritRate;
+	/* 6C */ short battleSilencerRate;
 
-    /* 6E */ s8 expGain;
-    /* 6F */ s8 statusOut;
-    /* 70 */ s8 levelPrevious;
-    /* 71 */ s8 expPrevious;
+	/* 6E */ s8 expGain;
+	/* 6F */ s8 statusOut;
+	/* 70 */ s8 levelPrevious;
+	/* 71 */ s8 expPrevious;
 
-    /* 72 */ s8 hpInitial;
+	/* 72 */ s8 hpInitial;
 
-    /* 73 */ s8 changeHP;
-    /* 74 */ s8 changePow;
-    /* 75 */ s8 changeSkl;
-    /* 76 */ s8 changeSpd;
-    /* 77 */ s8 changeDef;
-    /* 78 */ s8 changeRes;
-    /* 79 */ s8 changeLck;
-    /* 7A */ s8 changeCon;
+	/* 73 */ s8 changeHP;
+	/* 74 */ s8 changePow;
+	/* 75 */ s8 changeSkl;
+	/* 76 */ s8 changeSpd;
+	/* 77 */ s8 changeDef;
+	/* 78 */ s8 changeRes;
+	/* 79 */ s8 changeLck;
+	/* 7A */ s8 changeCon;
 
-    /* 7B */ s8 wexpMultiplier;
-    /* 7C */ s8 nonZeroDamage;
-    /* 7D */ s8 weaponBroke;
+	/* 7B */ s8 wexpMultiplier;
+	/* 7C */ s8 nonZeroDamage;
+	/* 7D */ s8 weaponBroke;
 
-    /* 7E */ s8 hasItemEffectTarget;
-    /* 7F */ /* pad */
+	/* 7E */ s8 hasItemEffectTarget;
+	/* 7F */ /* pad */
 };
 
 extern struct BattleUnit gBattleActor, gBattleTarget;
 
-enum {
-    // For use with BattleStats:config
+enum
+{
+	// For use with BattleStats:config
 
-    BATTLE_CONFIG_REAL = (1 << 0),
-    BATTLE_CONFIG_SIMULATE = (1 << 1),
-    BATTLE_CONFIG_BIT2 = (1 << 2),
-    BATTLE_CONFIG_BALLISTA = (1 << 3),
-    BATTLE_CONFIG_PROMOTION = (1 << 4),
-    BATTLE_CONFIG_ARENA = (1 << 5),
-    BATTLE_CONFIG_REFRESH = (1 << 6),
-    BATTLE_CONFIG_MAPANIMS = (1 << 7),
-    BATTLE_CONFIG_PROMOTION_PREP = (1 << 8),
-    BATTLE_CONFIG_DANCERING = (1 << 9),
+	BATTLE_CONFIG_REAL = (1 << 0),
+	BATTLE_CONFIG_SIMULATE = (1 << 1),
+	BATTLE_CONFIG_BIT2 = (1 << 2),
+	BATTLE_CONFIG_BALLISTA = (1 << 3),
+	BATTLE_CONFIG_PROMOTION = (1 << 4),
+	BATTLE_CONFIG_ARENA = (1 << 5),
+	BATTLE_CONFIG_REFRESH = (1 << 6),
+	BATTLE_CONFIG_MAPANIMS = (1 << 7),
+	BATTLE_CONFIG_PROMOTION_PREP = (1 << 8),
+	BATTLE_CONFIG_DANCERING = (1 << 9),
 };
 
-struct BattleStats {
-    /* 00 */ u16 config;
+struct BattleStats
+{
+	/* 00 */ u16 config;
 
-    /* 02 */ u8 range;
+	/* 02 */ u8 range;
 
-    /* 04 */ short damage;
-    /* 06 */ short attack;
-    /* 08 */ short defense;
-    /* 0A */ short hitRate;
-    /* 0C */ short critRate;
-    /* 0E */ short silencerRate;
+	/* 04 */ short damage;
+	/* 06 */ short attack;
+	/* 08 */ short defense;
+	/* 0A */ short hitRate;
+	/* 0C */ short critRate;
+	/* 0E */ short silencerRate;
 
-    /* 10 */ struct Unit *taUnitA;
-    /* 14 */ struct Unit *taUnitB;
+	/* 10 */ struct Unit *taUnitA;
+	/* 14 */ struct Unit *taUnitB;
 };
 
 extern struct BattleStats gBattleStats;
 
-enum {
-    BATTLE_HIT_ATTR_CRIT      = (1 << 0),
-    BATTLE_HIT_ATTR_MISS      = (1 << 1),
-    BATTLE_HIT_ATTR_FOLLOWUP  = (1 << 2),
-    BATTLE_HIT_ATTR_RETALIATE = (1 << 3),
-    BATTLE_HIT_ATTR_BRAVE     = (1 << 4),
-    BATTLE_HIT_ATTR_5         = (1 << 5), // unused?
-    BATTLE_HIT_ATTR_POISON    = (1 << 6),
-    BATTLE_HIT_ATTR_DEVIL     = (1 << 7),
-    BATTLE_HIT_ATTR_HPSTEAL   = (1 << 8),
-    BATTLE_HIT_ATTR_HPHALVE   = (1 << 9),
-    BATTLE_HIT_ATTR_TATTACK   = (1 << 10), // triangle attack!
-    BATTLE_HIT_ATTR_SILENCER  = (1 << 11),
-    BATTLE_HIT_ATTR_12        = (1 << 12), // unused?
-    BATTLE_HIT_ATTR_PETRIFY   = (1 << 13),
-    BATTLE_HIT_ATTR_SURESHOT  = (1 << 14),
-    BATTLE_HIT_ATTR_GREATSHLD = (1 << 15),
-    BATTLE_HIT_ATTR_PIERCE    = (1 << 16),
-    BATTLE_HIT_ATTR_17        = (1 << 17), // unused?
-    BATTLE_HIT_ATTR_18        = (1 << 18), // unused?
+enum
+{
+	BATTLE_HIT_ATTR_CRIT = (1 << 0),
+	BATTLE_HIT_ATTR_MISS = (1 << 1),
+	BATTLE_HIT_ATTR_FOLLOWUP = (1 << 2),
+	BATTLE_HIT_ATTR_RETALIATE = (1 << 3),
+	BATTLE_HIT_ATTR_BRAVE = (1 << 4),
+	BATTLE_HIT_ATTR_5 = (1 << 5), // unused?
+	BATTLE_HIT_ATTR_POISON = (1 << 6),
+	BATTLE_HIT_ATTR_DEVIL = (1 << 7),
+	BATTLE_HIT_ATTR_HPSTEAL = (1 << 8),
+	BATTLE_HIT_ATTR_HPHALVE = (1 << 9),
+	BATTLE_HIT_ATTR_TATTACK = (1 << 10), // triangle attack!
+	BATTLE_HIT_ATTR_SILENCER = (1 << 11),
+	BATTLE_HIT_ATTR_12 = (1 << 12), // unused?
+	BATTLE_HIT_ATTR_PETRIFY = (1 << 13),
+	BATTLE_HIT_ATTR_SURESHOT = (1 << 14),
+	BATTLE_HIT_ATTR_GREATSHLD = (1 << 15),
+	BATTLE_HIT_ATTR_PIERCE = (1 << 16),
+	BATTLE_HIT_ATTR_17 = (1 << 17), // unused?
+	BATTLE_HIT_ATTR_18 = (1 << 18), // unused?
 };
 
-enum {
-    BATTLE_HIT_INFO_BEGIN        = (1 << 0),
-    BATTLE_HIT_INFO_FINISHES     = (1 << 1),
-    BATTLE_HIT_INFO_KILLS_TARGET = (1 << 2),
-    BATTLE_HIT_INFO_RETALIATION  = (1 << 3),
-    BATTLE_HIT_INFO_END          = (1 << 7),
+enum
+{
+	BATTLE_HIT_INFO_BEGIN = (1 << 0),
+	BATTLE_HIT_INFO_FINISHES = (1 << 1),
+	BATTLE_HIT_INFO_KILLS_TARGET = (1 << 2),
+	BATTLE_HIT_INFO_RETALIATION = (1 << 3),
+	BATTLE_HIT_INFO_END = (1 << 7),
 };
 
-struct BattleHit {
-    u16 attributes;
-    u8 info;
-    u8 hpChange;
+struct BattleHit
+{
+	u16 attributes;
+	u8 info;
+	u8 hpChange;
 };
 
 #define BATTLE_HIT_MAX 7
 extern struct BattleHit gBattleHitArray[BATTLE_HIT_MAX];
 extern struct BattleHit *gBattleHitIterator;
 
-enum {
-    // Special item slot identifiers understood by SetBattleUnitWeapon and other functions
+enum
+{
+	// Special item slot identifiers understood by SetBattleUnitWeapon and other functions
 
-    BU_ISLOT_AUTO           = -1,
-    BU_ISLOT_OVERFLOW       = UNIT_ITEM_COUNT + 0,
-    BU_ISLOT_ARENA_PLAYER   = UNIT_ITEM_COUNT + 1,
-    BU_ISLOT_ARENA_OPPONENT = UNIT_ITEM_COUNT + 2,
-    BU_ISLOT_BALLISTA       = UNIT_ITEM_COUNT + 3,
+	BU_ISLOT_AUTO = -1,
+	BU_ISLOT_OVERFLOW = UNIT_ITEM_COUNT + 0,
+	BU_ISLOT_ARENA_PLAYER = UNIT_ITEM_COUNT + 1,
+	BU_ISLOT_ARENA_OPPONENT = UNIT_ITEM_COUNT + 2,
+	BU_ISLOT_BALLISTA = UNIT_ITEM_COUNT + 3,
 };
 
-struct WeaponTriangleRule {
-    s8 attackerWeaponType;
-    s8 defenderWeaponType;
-    s8 hitBonus;
-    s8 atkBonus;
+struct WeaponTriangleRule
+{
+	s8 attackerWeaponType;
+	s8 defenderWeaponType;
+	s8 hitBonus;
+	s8 atkBonus;
 };
 
 extern struct WeaponTriangleRule WeaponTriangleRules[];
@@ -161,21 +169,21 @@ extern struct WeaponTriangleRule WeaponTriangleRules[];
 void BattleGenerateReal(struct Unit *actor, struct Unit *target);
 // BattleGenerateBallistaSimulation
 void BattleGenerateBallistaReal(struct Unit *actor, struct Unit *target);
-void BattleGenerate(struct Unit * actor, struct Unit * target);
-void BattleGenerateUiStats(struct Unit * unit, s8 itemSlot);
+void BattleGenerate(struct Unit *actor, struct Unit *target);
+void BattleGenerateUiStats(struct Unit *unit, s8 itemSlot);
 bool BattleRoll1RN(u16 threshold, bool simulationResult);
 bool BattleRoll2RN(u16 threshold, bool simulationResult);
-void InitBattleUnit(struct BattleUnit * bu, struct Unit * unit);
+void InitBattleUnit(struct BattleUnit *bu, struct Unit *unit);
 // InitBattleUnitWithoutBonuses
 // SetBattleUnitTerrainBonuses
-void SetBattleUnitTerrainBonusesAuto(struct BattleUnit * bu);
-void SetBattleUnitWeapon(struct BattleUnit * bu, int itemSlot);
-void SetBattleUnitWeaponBallista(struct BattleUnit * bu);
+void SetBattleUnitTerrainBonusesAuto(struct BattleUnit *bu);
+void SetBattleUnitWeapon(struct BattleUnit *bu, int itemSlot);
+void SetBattleUnitWeaponBallista(struct BattleUnit *bu);
 // nullsub_42
-void ComputeBattleUnitStats(struct BattleUnit * attacker, struct BattleUnit * defender);
-void ComputeBattleUnitEffectiveStats(struct BattleUnit * attacker, struct BattleUnit * defender);
-void ComputeBattleUnitSupportBonuses(struct BattleUnit * attacker, struct BattleUnit * defender);
-void ComputeBattleUnitDefense(struct BattleUnit * attacker, struct BattleUnit * defender);
+void ComputeBattleUnitStats(struct BattleUnit *attacker, struct BattleUnit *defender);
+void ComputeBattleUnitEffectiveStats(struct BattleUnit *attacker, struct BattleUnit *defender);
+void ComputeBattleUnitSupportBonuses(struct BattleUnit *attacker, struct BattleUnit *defender);
+void ComputeBattleUnitDefense(struct BattleUnit *attacker, struct BattleUnit *defender);
 void ComputeBattleUnitBaseDefense(struct BattleUnit *bu);
 void ComputeBattleUnitStatusBonuses(struct BattleUnit *bu);
 void ComputeBattleUnitSpecialWeaponStats(struct BattleUnit *attacker, struct BattleUnit *defender);
@@ -215,7 +223,7 @@ void CheckBattleUnitLevelUp(struct BattleUnit *bu);
 void CheckBattleUnitStatCaps(struct Unit *unit, struct BattleUnit *bu);
 void BattleApplyUnitUpdates(void);
 // sub_8029FA8
-int GetBattleUnitUpdatedWeaponExp(struct BattleUnit* bu);
+int GetBattleUnitUpdatedWeaponExp(struct BattleUnit *bu);
 bool HasBattleUnitGainedWeaponLevel(struct BattleUnit *bu);
 void UpdateUnitFromBattle(struct Unit *unit, struct BattleUnit *bu);
 void UpdateUnitDuringBattle(struct Unit *unit, struct BattleUnit *bu);
@@ -240,6 +248,7 @@ void BattleInitTargetCanCounter(void);
 void ComputeBattleObstacleStats(void);
 void UpdateObstacleFromBattle(struct BattleUnit *bu);
 void BeginBattleAnimations(void);
+void sub_802D06C(struct Unit *unit, int slot, int unused);
 // GetUnitSoloBattleAnimType
 // GetBattleAnimType
 void BattlePrintDebugUnitInfo(struct BattleUnit *actor, struct BattleUnit *target);
@@ -256,6 +265,6 @@ bool BattleIsTriangleAttack(void);
 void SetScriptedBattle(struct BattleHit *hits);
 // BattleGenerateHitScriptedDamage
 void BattleUnwindScripted(void);
-void UnitLevelUp(struct Unit * unit);
+void UnitLevelUp(struct Unit *unit);
 void BattleHitAdvance(void);
 void BattleHitTerminate(void);

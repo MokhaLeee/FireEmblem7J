@@ -26,9 +26,22 @@ SECTIONS
 		. = 0x01068C; src/prepscreen.o(ewram_overlay_0);
 		. = 0x012468; gUnk_02012468 = .;
 		. = 0x012968; gUnk_02012968 = .;
+		. = 0x012970; gUnk_02012970 = .;
+		. = 0x012990; gPrepItemTextFont = .;
 		. = 0x0129A8; gPrepItemTexts = .;
 		. = 0x012AA0; gPrepUnitTexts = .;
+		. = 0x012B50; PrepItemSuppyTexts = .;
 		. = 0x012BF8; sSupportScreenUnitCount = .;
+		. = 0x012BFC; gUnk_02012BFC = .;
+		. = 0x0143FC; gPasswordBitsPerChar = .;
+		. = 0x014400; gPasswordCharMask = .;
+		. = 0x014404; gPasswordCharCount = .;
+		. = 0x014408; gPasswordUnk_02014408 = .;
+		. = 0x01440C; gPasswordUnk_0201440C = .;
+		. = 0x014434; gPasswordSeed = .;
+		. = 0x014438; gPasswordBuf = .;
+		. = 0x0144D8; gPasswordData = .;
+		. = 0x0144E0; gPasswordInfo = .;
 	}
 
 	. = __ewram_overlay_beg;
@@ -201,6 +214,7 @@ SECTIONS
 		. = ALIGN(4); src/chapter-title.o(ewram_data);
 		. = 0x03E760;
 		. = ALIGN(4); src/prepscreen.o(ewram_data);
+		. = 0x03E768; gUnk_0203E768 = .;
 		. = 0x03E772; gIsSramWorking = .;
 		. = 0x03EE28; gExtraMapSaveHead = .;
 	}
@@ -377,27 +391,24 @@ SECTIONS
 		src/preputil_atmenuitem.o(.text);
 		src/preputil_unitlist.o(.text);
 		src/prep_atmenu.o(.text);
-		asm/prep_atmenu.o(.text);
 		src/prepscreenfx.o(.text);
 		src/prep_menu.o(.text);
 		src/prep_menuscroll.o(.text);
 		src/prep_bgscroll.o(.text);
 		src/prep_sallycir.o(.text);
 		src/prep_utils.o(.text);
-		asm/prep_utils.o(.text);
 		src/prep_itemscreen.o(.text);
-		asm/prep_itemscreen.o(.text);
-		asm/prep_unitselect.o(.text);
-		asm/prep_itemtrade.o(.text);
-		asm/prep_itemuse.o(.text);
+		src/prep_unitselect.o(.text);
+		src/prep_itemtrade.o(.text);
+		src/prep_itemuse.o(.text);
 		src/prep_itemusemind.o(.text);
-		asm/prep_itemsupply.o(.text);
-		asm/prep_itemlist.o(.text);
-		asm/prep_itemsell.o(.text);
-		asm/prep_fortune.o(.text);
-		asm/prep_8099D18.o(.text);
-		asm/prep_uisupport.o(.text);
-		asm/prep.o(.text);
+		src/prep_itemsupply.o(.text);
+		src/prep_itemlist.o(.text);
+		src/prep_itemsell.o(.text);
+		src/prep_fortune.o(.text);
+		src/prep_8099D18.o(.text);
+		src/prep_uisupport.o(.text);
+		src/prep_password.o(.text);
 		src/save_core.o(.text);
 		asm/save.o(.text);
 		src/savemenu.o(.text);
@@ -484,7 +495,12 @@ SECTIONS
 		. = ALIGN(4); data/const_data_0841CD8C.o(.rodata)
 		. = ALIGN(4); src/prepscreen.o(.rodata)
 		. = ALIGN(4); src/prep_atmenu.o(.rodata)
+		. = ALIGN(4); src/prep_itemscreen.o(.rodata)
 		. = ALIGN(4); data/const_prepscreen.o(.rodata)
+		. = ALIGN(4); src/prep_itemtrade.o(.rodata)
+		. = ALIGN(4); data/const_prepscreen2.o(.rodata)
+		. = ALIGN(4); src/prep_itemuse.o(.rodata)
+		. = ALIGN(4); data/const_prepscreen3.o(.rodata)
 		. = ALIGN(4); src/save_core.o(.rodata)
 		. = ALIGN(4); data/const_data_0842D270.o(.rodata)
 		. = ALIGN(4); src/savemenu_tactician.o(.rodata)

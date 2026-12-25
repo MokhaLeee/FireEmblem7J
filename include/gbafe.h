@@ -36,6 +36,7 @@
 #include "gbafe/banim_ekrdragon.h"
 #include "gbafe/icon.h"
 #include "gbafe/prepscreen.h"
+#include "gbafe/password.h"
 #include "gbafe/savemenu.h"
 #include "gbafe/tactician.h"
 #include "gbafe/chapterdata.h"
