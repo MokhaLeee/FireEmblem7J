@@ -920,6 +920,9 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C00CC8
 extern EventScr EventScr_Prologue_Beginning[];
 extern EventScr EventScr_080D6FDC4[];
+extern EventScr EventScr_080D6FE50[];
+extern EventScr EventScr_080D6FEA8[];
+extern struct BattleHit const BattleScr_08D6FC90[];
 extern u8 const MoveScr_08D6FC7C[];
 extern struct UnitDefinition const Udef_08D8E0E4[];
 extern struct UnitDefinition const Udef_08D8E104[];

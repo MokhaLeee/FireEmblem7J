@@ -74,3 +74,28 @@ EventScr CONST_DATA EventScr_080D6FDC4[] = {
 	EvtClearSkip
 	EvtEndA
 };
+
+EventScr CONST_DATA EventScr_080D6FE50[] = {
+	EvtTalk(MSG_83F)
+	EvtClearTalk
+	EvtGotoIfnTutorial(0x32)
+	EvtSilentSkip
+	EvtSleep(8)
+	EvtBoxTalk(1, 16, 16, MSG_840)
+	EvtAsmcWait2(sub_8083B80)
+	EvtLabel(0x32)
+	EvtGotoIfyDifficulty(1, 0x63)
+	EvtMenuOverrideHide(0x71)
+	EvtLabel(0x63)
+	EvtClearSkip
+	EvtEndA
+};
+
+EventScr CONST_DATA EventScr_080D6FEA8[] = {
+	EvtGotoIfyDifficulty(1, 0x63)
+	EvtSilentSkip
+	EvtSetFightScriptOverride(BattleScr_08D6FC90)
+	EvtLabel(0x63)
+	EvtClearSkip
+	EvtEndA
+};
