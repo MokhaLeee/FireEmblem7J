@@ -60,7 +60,8 @@ PERL := perl
 # ================
 
 CPPFLAGS := -I $(AGBCC_HOME)/include -iquote include -iquote . -nostdinc -undef
-CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -fhex-asm -ffix-debug-line -O2
+CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -fhex-asm -ffix-debug-line
+CFLAG_OPT := -O2
 # -mno-warn-deprecated: silence "use of r13 is deprecated" notes emitted for
 # Thumb `cmp rN, sp` encodings that are valid (and required) on arm7tdmi.
 ASFLAGS := -mcpu=arm7tdmi -I asm/include -I include -mno-warn-deprecated
@@ -157,7 +158,7 @@ $(BUILD_DIR)/%.d: %.c
 # C object
 $(BUILD_DIR)/%.o: %.c $(BUILD_DIR)/%.d
 	@echo "[ CC]	$<"
-	@$(CPP) $(CPPFLAGS) $< | iconv -f UTF-8 -t CP932 | $(CC1) $(CFLAGS) -o $(BUILD_DIR)/$*.s
+	@$(CPP) $(CPPFLAGS) $< | iconv -f UTF-8 -t CP932 | $(CC1) $(CFLAGS) $(CFLAG_OPT) -o $(BUILD_DIR)/$*.s
 	@printf ".text\n\t.align\t2, 0\n" >> $(BUILD_DIR)/$*.s
 	@$(AS) $(ASFLAGS) $(BUILD_DIR)/$*.s -o $@
 	@$(STRIP) -N .gcc2_compiled. $@
@@ -185,13 +186,14 @@ CLEAN_DIRS += $(BUILD_DIR)
 # supported by StanHash's agbcc
 %/main.o:            CFLAGS += -mtpcs-frame
 
-%/irq.o:             CFLAGS += -O0
-%/random.o:          CFLAGS += -O0
-%/agb-sram.o:        CFLAGS += -O1
-%/hardware.o:        CFLAGS += -O0
-%/move-data.o:       CFLAGS += -O0
-%/oam.o:             CFLAGS += -O0
-%/sound.o:           CFLAGS += -O0
+%/irq.o:             CFLAG_OPT := -O0
+%/random.o:          CFLAG_OPT := -O0
+%/agb-sram.o:        CFLAG_OPT := -O1
+%/hardware.o:        CFLAG_OPT := -O0
+%/scanline.o:        CFLAG_OPT := -O0
+%/move-data.o:       CFLAG_OPT := -O0
+%/oam.o:             CFLAG_OPT := -O0
+%/sound.o:           CFLAG_OPT := -O0
 
 # ===============
 # = Symbol file =

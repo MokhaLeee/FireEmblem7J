@@ -342,7 +342,6 @@ SECTIONS
 		asm/mu.o(.text);
 		asm/mapanim.o(.text);
 		src/scanline.o(.text);
-		asm/scanline.o(.text);
 		asm/eventcall.o(.text);
 		src/eventcall_quakefx.o(.text);
 		src/eventcall_dragongate.o(.text);
@@ -585,5 +584,10 @@ SECTIONS
 		. = ALIGN(4); data/data_op2.o(.data)
 		. = ALIGN(4); src/bmbgfx_data.o(.data)
 		. = ALIGN(4); data/data_08DBAD14.o(.data)
+	}
+
+	/DISCARD/ :
+	{
+		src/scanline.o(.rodata)
 	}
 }

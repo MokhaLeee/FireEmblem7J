@@ -13719,7 +13719,7 @@ sub_80B67B0: @ 0x080B67B0
 	strb r3, [r2, #8]
 	strb r3, [r2, #9]
 	strb r3, [r2, #0xa]
-	bl sub_8077C1C
+	bl Scanline_SetupMonologue
 	ldr r0, _080B68A0 @ =0x02000814
 	ldrb r5, [r0]
 	orrs r4, r5
