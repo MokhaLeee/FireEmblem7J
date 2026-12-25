@@ -1,21 +1,5 @@
 	.section .data
 
-	.global gUnk_08BFFEF8
-gUnk_08BFFEF8:	@ 0x08BFFEF8
-	.incbin "FireEmblem7J.base.gba", 0xBFFEF8, 0xBFFF30 - 0xBFFEF8
-
-	.global gUnk_08BFFF30
-gUnk_08BFFF30:	@ 0x08BFFF30
-	.incbin "FireEmblem7J.base.gba", 0xBFFF30, 0xBFFF58 - 0xBFFF30
-
-	.global gUnk_08BFFF58
-gUnk_08BFFF58:	@ 0x08BFFF58
-	.incbin "FireEmblem7J.base.gba", 0xBFFF58, 0xBFFF78 - 0xBFFF58
-
-	.global ProcScr_Event
-ProcScr_Event:	@ 0x08BFFF78
-	.incbin "FireEmblem7J.base.gba", 0xBFFF78, 0xC00018 - 0xBFFF78
-
 	.global gUnk_08C00018
 gUnk_08C00018:	@ 0x08C00018
 	.incbin "FireEmblem7J.base.gba", 0xC00018, 0xC00038 - 0xC00018

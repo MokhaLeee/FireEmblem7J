@@ -1,5 +1,56 @@
 #include "gbafe.h"
 
+struct ProcCmd CONST_DATA ProcScr_SceneReturnFromBackgroundTalk[] = {
+	PROC_CALL(FadeFromBg_FadeToBlack),
+	PROC_YIELD,
+	PROC_CALL(FadeFromBg_ClearScreen),
+	PROC_SLEEP(1),
+	PROC_CALL(FadeFromBg_FadeFromBlack),
+	PROC_YIELD,
+	PROC_END,
+};
+
+struct ProcCmd CONST_DATA ProcScr_SceneFadeToBlack[] = {
+	PROC_CALL(FadeFromBg_FadeToBlack),
+	PROC_YIELD,
+	PROC_CALL(FadeFromBg_ClearScreen),
+	PROC_SLEEP(1),
+	PROC_END,
+};
+
+struct ProcCmd CONST_DATA ProcScr_SceneEndFade[] = {
+	PROC_YIELD,
+	PROC_CALL(FadeFromSkip_Start),
+	PROC_YIELD,
+	PROC_END,
+};
+
+struct ProcCmd CONST_DATA ProcScr_Event[] = {
+	PROC_MARK(6),
+	PROC_SET_END_CB(Event_OnEnd),
+	PROC_CALL(Event_OnInit),
+	PROC_LABEL(0),
+	PROC_REPEAT(Event_MainLoop),
+	PROC_REPEAT(Event_WaitForFaceEnd),
+	PROC_YIELD,
+	PROC_CALL(Event_ResetText),
+	PROC_YIELD,
+	PROC_CALL(Event_RestartFromQueued),
+	PROC_CALL(Event_MaybeEndMapMain),
+	PROC_END,
+};
+
+struct ProcCmd CONST_DATA ProcScr_Event_Unused[] = {
+	PROC_MARK(6),
+	PROC_LABEL(0),
+	PROC_REPEAT(Event_MainLoop),
+	PROC_REPEAT(Event_WaitForFaceEnd),
+	PROC_SLEEP(1),
+	PROC_SLEEP(1),
+	PROC_CALL(Event_RestartFromQueued),
+	PROC_END,
+};
+
 void DisableEventSkip(void)
 {
 	Proc_ForEach(ProcScr_Event, EventDisableSkip);
@@ -12,17 +63,17 @@ void EventDisableSkip(ProcPtr proc)
 
 void Event_FadeOutOfBackgroundTalk(struct EventProc *proc)
 {
-	Proc_StartBlocking(gUnk_08BFFEF8, proc);
+	Proc_StartBlocking(ProcScr_SceneReturnFromBackgroundTalk, proc);
 }
 
 void Event_FadeOutOfSkip(struct EventProc *proc)
 {
-	Proc_StartBlocking(gUnk_08BFFF58, proc);
+	Proc_StartBlocking(ProcScr_SceneEndFade, proc);
 }
 
-void sub_800ADAC(struct EventProc *proc)
+void Event_SceneFadeToBlack(struct EventProc *proc)
 {
-	Proc_StartBlocking(gUnk_08BFFF30, proc);
+	Proc_StartBlocking(ProcScr_SceneFadeToBlack, proc);
 }
 
 void FadeFromBg_FadeToBlack(ProcPtr proc)

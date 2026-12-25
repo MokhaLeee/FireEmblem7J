@@ -499,6 +499,7 @@ SECTIONS
 		. = ALIGN(4); src/talk-advance.o(.data)
 		. = ALIGN(4); src/event.o(.data)
 		. = ALIGN(4); src/event_popup.o(.data)
+		. = ALIGN(4); src/event-engine.o(.data)
 		. = ALIGN(4); data/data_event.o(.data)
 		. = ALIGN(4); src/eventscr_snowstormfx.o(.data)
 		. = ALIGN(4); src/eventscr_dragonflamebg.o(.data)
