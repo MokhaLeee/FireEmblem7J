@@ -1212,12 +1212,14 @@ void sub_807E934(void)
 
 int sub_807E950(void)
 {
-	s8 positions[10][2];
+	s8 positions[10][2] = {
+		{ 8, 10 }, { 12, 10 },
+		{ 8, 11 }, { 9, 11 }, { 10, 11 }, { 11, 11 }, { 12, 11 },
+		{ 9, 12 }, { 10, 12 }, { 11, 12 },
+	};
 	s8 *it;
 	u8 **map;
 	int i;
-
-	memcpy(positions, gUnk_084033C4, sizeof(positions));
 
 	for (i = 0, map = gBmMapUnit, it = positions[0]; i < 9; it += 2, i++) {
 		int uid = map[it[1]][it[0]];
@@ -1384,12 +1386,11 @@ int sub_807EB9C(void)
 
 void sub_807EBCC(void)
 {
-	struct EventLoadPos positions[7];
-	int count;
+	struct EventLoadPos positions[7] = {
+		{ 8, 12 }, { 7, 13 }, { 4, 11 }, { 9, 13 }, { 10, 10 }, { 4, 9 }, { 10, 12 },
+	};
+	int count = 0;
 	int i;
-
-	__builtin_memcpy(positions, gUnk_084033D8, sizeof(positions));
-	count = 0;
 
 	for (i = 1; i < 0x40; i++) {
 		struct Unit *unit = GetUnit(i);
@@ -1430,10 +1431,12 @@ void sub_807EBCC(void)
 void sub_807EC58(struct EventProc *proc)
 {
 	int pids[3];
-	struct EventLoadPos positions[3];
+	struct EventLoadPos positions[3] = {
+		{ 12, 25, 12, 20 },
+		{ 11, 25, 11, 21 },
+		{ 13, 25, 13, 21 },
+	};
 	int i;
-
-	__builtin_memcpy(positions, gUnk_084033F4, sizeof(positions));
 
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
 		pids[0] = 0x02;
@@ -1454,11 +1457,12 @@ void sub_807EC58(struct EventProc *proc)
 
 void Finial_EventLoadAllies1(struct EventProc *proc)
 {
-	struct EventLoadPos positions[3];
-	u16 skipped;
-
-	__builtin_memcpy(positions, gUnk_08403400, sizeof(positions));
-	skipped = proc->flags & EVENT_FLAG_SKIPPED;
+	struct EventLoadPos positions[3] = {
+		{ 11, 25, 11, 22 },
+		{ 13, 25, 13, 22 },
+		{ 12, 25, 12, 22 },
+	};
+	u16 skipped = proc->flags & EVENT_FLAG_SKIPPED;
 
 	if (skipped != 0)
 		return;
@@ -1474,10 +1478,14 @@ void Finial_EventLoadAllies1(struct EventProc *proc)
 void Finial_EventLoadAllies2(struct EventProc *proc)
 {
 	int count = 0;
-	struct EventLoadPos positions[4];
 	int i;
 
-	__builtin_memcpy(positions, gUnk_0840340C, sizeof(positions));
+	struct EventLoadPos positions[4] = {
+		{ 14, 25, 14, 22 },
+		{ 10, 25, 10, 23 },
+		{ 11, 25, 11, 24 },
+		{ 13, 25, 13, 24 },
+	};
 
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return;
@@ -1521,10 +1529,12 @@ void Finial_EventLoadAllies2(struct EventProc *proc)
 void Finial_EventLoadAllies3(struct EventProc *proc)
 {
 	int count = 0;
-	struct EventLoadPos positions[3];
+	struct EventLoadPos positions[3] = {
+		{ 10, 25, 10, 25 },
+		{ 12, 25, 12, 25 },
+		{ 14, 25, 14, 25 },
+	};
 	int i;
-
-	__builtin_memcpy(positions, gUnk_0840341C, sizeof(positions));
 
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return;
@@ -1569,10 +1579,12 @@ void Finial_EventLoadAllies3(struct EventProc *proc)
 void Finial_EventLoadAllies4(struct EventProc *proc)
 {
 	int pids[3];
-	struct EventLoadPos positions[3];
+	struct EventLoadPos positions[3] = {
+		{ 12, 20, 12, 15 },
+		{ 11, 21, 11, 16 },
+		{ 13, 21, 13, 16 },
+	};
 	int i;
-
-	__builtin_memcpy(positions, gUnk_08403428, sizeof(positions));
 
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return;

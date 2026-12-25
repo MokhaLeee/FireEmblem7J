@@ -185,13 +185,6 @@ struct UnkEventFuncTableEnt
 };
 
 extern char const gUnk_084033A0[];
-extern s8 const gUnk_084033C4[10][2];
-extern struct EventLoadPos const gUnk_084033D8[7];
-extern struct EventLoadPos const gUnk_084033F4[3];
-extern struct EventLoadPos const gUnk_08403400[3];
-extern struct EventLoadPos const gUnk_0840340C[4];
-extern struct EventLoadPos const gUnk_0840341C[3];
-extern struct EventLoadPos const gUnk_08403428[3];
 extern char const gUnk_084033AC[];
 extern char const gUnk_084033B4[];
 extern struct ProcCmd gUnk_08D6FB5C[];

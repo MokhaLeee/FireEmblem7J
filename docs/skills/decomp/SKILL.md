@@ -210,6 +210,50 @@ xxd -s 0xBFFE8C -l 4 FireEmblem7J.base.gba
 u8 CONST_DATA gPopupScriptData[] = { 0, 0, 0, 0 };
 ```
 
+### 编译器生成的常量表
+
+old_agbcc 会把局部初始化数组生成到 `.rodata`，再用 `ldmia`/`stmia`（较大时用
+`memcpy`）从该常量表复制到栈上。反汇编里它看起来像 `data/*.s` 中单独的一个
+`.incbin` 表（例如 `gUnk_0840340C`）。
+
+不要把这个表提取成 `CONST_DATA`，也不要用 `__builtin_memcpy` 从提取出的全局表
+拷回局部数组。应在函数里恢复原来的局部数组初始化器：
+
+```c
+struct EventLoadPos positions[3] = {
+    { 11, 25, 11, 22 },
+    { 13, 25, 13, 22 },
+    { 12, 25, 12, 22 },
+};
+```
+
+而不是：
+
+```c
+extern struct EventLoadPos const gUnk_08403400[3];
+__builtin_memcpy(positions, gUnk_08403400, sizeof(positions));
+```
+
+然后：
+
+- 从数据 `.s` 中删除该表的 `.global` / `.incbin`（或删除 C 中的数据定义）；
+- 在 `FireEmblem7J.lds` 中保留/添加 `src/foo.o(.rodata)`，并紧跟在原地址处剩余的
+  数据对象之后；
+- 保持函数在源码中的顺序与原始表的顺序一致，因为 old_agbcc 按声明顺序输出
+  `.rodata`。
+
+编译器会在原地址重新生成该表。如果 `make compare` 仍失败，检查 `.rodata`
+的放置位置，以及初始化器的类型和元素顺序是否与原始汇编一致。
+
+补充：
+
+- `__builtin_memcpy` 只有在源和目标是同一结构体数组类型时才会被 old_agbcc 展开为
+  `ldmia`/`stmia`；`s8[...]` 等字节数组仍会生成 `memcpy` 调用。因此看到目标汇编是
+  `ldmia`/`stmia` 时，应优先怀疑源级是局部结构体数组初始化器，而不是
+  `__builtin_memcpy`。
+- 反汇编里如果表元素按 4 字节步长访问，类型多半是 `struct EventLoadPos[7]` 这类
+  结构体数组，而不是按 `s8[7][2]` 访问；成员布局必须和步长一致。
+
 ### 数据命名
 
 - 先按 FE6 找对应数据名。
@@ -245,6 +289,40 @@ arm-none-eabi-objdump -d FireEmblem7J.elf --start-address=... --stop-address=...
 如果前一个函数尺寸错了，后面所有引用数据/函数的 literal pool 和 BL 偏移都会变，
 表现成大量小 diff。先修前面的尺寸，很多下游 diff 会自动消失。
 
+### 不要只按尺寸匹配 FE7U 函数
+
+old_agbcc 生成的函数尺寸会重复，FE7J 与 FE7U 中存在大量“尺寸相同但语义不同”的
+函数。只按尺寸把本地函数对到 FE7U 源码，会把错误的函数体带进来，表现为大量
+“尺寸相同但内容不同”的 diff。
+
+应先看目标汇编里的调用、常量、数据引用和返回方式，再确定对应的 FE7U 函数。
+若找不到可靠的 FE7U 对应，就按目标汇编直接翻译。
+
+例子：`sub_807DAA8` 尺寸 28，曾被误配到同尺寸 FE7U `sub_0807CFC8`
+（`UNIT_FACTION(...)` 检查），但它实际是：
+
+```c
+void sub_807DAA8(void)
+{
+	CheckFlag(8);
+	CheckFlag(9);
+	CheckFlag(7);
+	sub_807AA5C();
+}
+```
+
+### 返回类型与符号扩展
+
+如果目标函数只是依次调用 `CheckFlag(...)`，结尾是 `pop {r0}; bx r0`，它很可能
+是 `void` 函数；最后一个 `CheckFlag` 的返回值只是恰好留在 `r0` 中。
+
+若写成 `s8`/`int` 返回并 `return CheckFlag(...)`，编译器会多出
+`lsls r0, r0, #0x18; asrs r0, r0, #0x18`，函数尺寸多 4 字节。
+
+不要靠把 `CheckFlag` 在文件内或全局改成 `int` 来修这类问题：那会让很多依赖
+`bool/s8` 返回值、后续带移位判断的 `if (CheckFlag(...))` 函数不再匹配。应按目标
+epilogue 判断该函数本身是 `void` 还是返回 `s8/int`/`bool`。
+
 ### 常见的 FE7J 与 FE7U 差异
 
 今天遇到的典型情况，供参考：
@@ -260,6 +338,15 @@ arm-none-eabi-objdump -d FireEmblem7J.elf --start-address=... --stop-address=...
   `sub_8010D88` + `sub_8010DC4` 合并为 `EvtBgFadeIn_CopyToBg2`）：
   检查函数结尾是否直接 fallthrough 到下一个标签。
 - FE6/FE7 的 ProcScr 提取有“没有 `PROC_END` 的子脚本”情况，见上文。
+- `GetGold()` 等数据函数：FE7U 源码里可能在文件顶部重新声明为 `int`，而本地头文件是
+  `u32`；目标汇编若做有符号比较，需要显式转有符号类型。
+- FE7J 有一些在 FE7U 中不存在的本地函数（尤其是大量 `CheckFlag` 包装函数）；
+  这些函数不能从 FE7U 硬找对应，应按目标汇编实现。
+- 数据标签名称可能具有误导性（例如本地名为 `gDefeatTalkList` 的符号实际是
+  `gDefeatTalkExtList`）。映射数据时应以目标汇编实际引用的地址/标签为准，不要
+  只看名字。
+- 批量替换函数名/数据名时要**一次性同时替换**（或用占位符），不要串行
+  `A -> B`、`B -> C`，否则刚生成的 `B` 会被二次替换。
 
 ### 实在无法匹配时
 
@@ -337,6 +424,8 @@ FE6 (~/fe6) > FE8U (~/fireemblem8u) > FE7U (~/fireemblem7u) > 本地描述性名
 - 不要在 C 文件和头文件中重复声明同一符号。
 - 移动完声明后清理 C 文件顶部的旧声明。
 - 如果新原型和已有定义类型冲突（例如 `src/gold.c`），以本地定义的实际类型为准。
+- 改了 C 函数的返回类型（例如 `int` 改 `void`）后，要重新生成/同步头文件里的
+  原型，否则会出现 `conflicting types`。
 - 新增 extern 后注意链接脚本是否有对应固定地址符号。
 
 今天把 `src/event.c` 中的声明迁入头文件的例子：

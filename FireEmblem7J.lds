@@ -471,6 +471,7 @@ SECTIONS
 		. = ALIGN(4); data/const_data_082EB740.o(.rodata)
 		. = ALIGN(4); src/eventcall_flamebreath.o(.rodata)
 		. = ALIGN(4); data/const_data_084033A0.o(.rodata)
+		. = ALIGN(4); src/eventcallfx.o(.rodata)
 		. = ALIGN(4); src/eventcall_firedragonsprite.o(.rodata)
 		. = ALIGN(4); src/eventcall_0807F9EC.o(.rodata)
 		. = ALIGN(4); data/const_data_0840343C.o(.rodata)
