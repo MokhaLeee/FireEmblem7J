@@ -39,6 +39,8 @@ void DisplayBmTextShadow(int x, int y);
 void TryLockParentProc(ProcPtr);
 void TryUnlockParentProc(ProcPtr);
 int sub_802D1E8(struct Unit * unit, int slot);
+void sub_802D148(struct Unit * unit, int item);
+struct Trap * sub_802C6DC(struct Trap * trap);
 
 /* sprite-anim.h */
 /* game-ctrl.h */
@@ -64,7 +66,7 @@ void RestartBattleMap(void);
 void ResumeChapterFromSuspend(/* TODO */);
 // RefreshBMapDisplay_FromBattle
 // BMapDispResume_FromBattleDelayed
-// InitMoreBMapGraphics
+void InitMoreBMapGraphics(void);
 void RefreshBMapGraphics(void);
 // StartMapMain
 // EndMapMain
@@ -217,7 +219,7 @@ bool CanCharacterBePrepMoved(int);
 // sub_80318EC
 // sub_803192C
 // sub_8031958
-// sub_8031994
+void sub_8031994(struct Unit * unit);
 // GetChapterInfo
 // GetChapterMapPointer
 // sub_8031AC0
@@ -445,7 +447,7 @@ void ClearHelpBoxText(void);
 // sub_8083AD8
 // sub_8083B28
 // sub_8083B48
-// sub_8083B80
+bool sub_8083B80(void);
 void SetDialogueBoxConfig(int a);
 // GetDialogueBoxConfig
 // sub_8083BB4
@@ -863,9 +865,9 @@ int sub_80B10D4(int, int);
 // sub_80B1148
 // sub_80B1174
 // sub_80B11DC
-// sub_80B11FC
-// sub_80B121C
-// sub_80B123C
+void sub_80B11FC(struct Unit * unit, u16 * shopItems);
+void sub_80B121C(struct Unit * unit, u16 * shopItems);
+void sub_80B123C(struct Unit * unit, u16 * shopItems);
 // sub_80B125C
 // sub_80B127C
 // sub_80B1348
@@ -1213,5 +1215,3 @@ void sub_80BAAB8(/* TODO */);
 // sub_80BAE58
 // sub_80BAE6C
 // sub_80BAEA8
-
-/* titlescreen.h */

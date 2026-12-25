@@ -439,6 +439,7 @@ void InitBgs(u16 const * config);
 u16 * GetBgTilemap(int bg);
 void SoftResetIfKeyCombo(void);
 void sub_8002C24(int unk);
+void NewKeyStSetter(int keys);
 void SetOnHBlankA(Func func);
 void SetOnHBlankB(Func func);
 int GetBgFromPtr(u16 *ptr);

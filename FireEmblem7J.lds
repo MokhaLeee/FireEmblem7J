@@ -194,6 +194,7 @@ SECTIONS
 		. = 0x03E0C0; gBanimUniquePaletteDisabled = .;
 		. = 0x03E0D4; gManimSt = .;
 		. = 0x03E138; src/scanline.o(ewram_data);
+		. = 0x03E644; gSelectTargetCount = .;
 		. = 0x03E648;
 		. = ALIGN(4); src/statscreen.o(ewram_data);
 		. = ALIGN(4); src/statscreen-helpbox.o(ewram_data);
@@ -242,6 +243,8 @@ SECTIONS
 		. = 0x0040F0; sEventLoadUnitBuf = .;
 		. = 0x0045B0; gActiveUnit = .;
 		. = 0x004750; Unk_03004750 = .;
+		. = 0x0049F0; gPermanentFlagBits = .;
+		. = 0x0049F8; gChapterFlagBits = .;
 		. = 0x0059B0; gMPlayInfo_SE4 = .;
 		. = 0x0059F0; gMPlayInfo_SE5 = .;
 		. = 0x005A30; gMPlayInfo_BGM1 = .;
@@ -342,7 +345,7 @@ SECTIONS
 		asm/mu.o(.text);
 		asm/mapanim.o(.text);
 		src/scanline.o(.text);
-		asm/eventcall.o(.text);
+		src/eventcall.o(.text);
 		src/eventcall_quakefx.o(.text);
 		src/eventcall_dragongate.o(.text);
 		src/eventcall_dragonflamefx.o(.text);

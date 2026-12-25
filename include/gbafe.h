@@ -29,6 +29,7 @@
 #include "gbafe/gbasram.h"
 #include "gbafe/m4a.h"
 #include "gbafe/bm.h"
+#include "gbafe/bmtarget.h"
 #include "gbafe/terrain.h"
 #include "gbafe/support.h"
 #include "gbafe/random.h"

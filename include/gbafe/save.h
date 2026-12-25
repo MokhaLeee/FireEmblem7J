@@ -123,7 +123,7 @@ s32 sub_809F40C(void);
 // ??? GetTotalSupportCollection
 // ??? GetGlobalBestSupport
 // ??? GetGlobalSupportListFromSave
-// ??? UpdateBestGlobalSupportValue
+bool UpdateBestGlobalSupportValue(int unitA, int unitB, int supportRank);
 // ??? sub_809F908
 // ??? GGM_IsCharacterKnown
 // ??? GGM_IsAnyCharacterKnown
@@ -200,7 +200,7 @@ void RegisterChapterStats(struct PlaySt *);
 // ??? PidStatsAddBattleAmt
 // ??? sub_80A0768
 // ??? PidStatsRecordLoseData
-// ??? PidStatsRecordDefeatInfo
+void PidStatsRecordDefeatInfo(u8 pid, u8 killerPid, int deathCause);
 void PidStatsAddActAmt(u8 pid);
 void PidStatsAddStatView(u8 pid);
 // ??? sub_80A09B8

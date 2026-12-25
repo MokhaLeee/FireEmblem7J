@@ -4,9 +4,31 @@
 #include "proc.h"
 
 #define EVT_HALF(scr, k) (((u16 const *)(scr))[k])
+#define EVT_CMD_LO(cmd) (((cmd) & 0x0000FFFF))
+#define EVT_CMD_HI(cmd) (((cmd) & 0xFFFF0000) >> 16)
+#define EVT_CMD_B1(cmd) (((cmd) & 0x000000FF))
+#define EVT_CMD_B2(cmd) (((cmd) & 0x0000FF00) >> 8)
+#define EVT_CMD_B3(cmd) (((cmd) & 0x00FF0000) >> 16)
+#define EVT_CMD_B4(cmd) (((cmd) & 0xFF000000) >> 24)
+#define EVENT_NOSCRIPT 1
 #define EVT_ARG_U16(proc, n) EVT_HALF((proc)->script, n)
 
 typedef uintptr_t EventScr;
+typedef uintptr_t EventListScr;
+
+struct EventInfo
+{
+	/* 00 */ EventListScr const *listScript;
+	/* 04 */ EventScr script;
+	/* 08 */ u32 flag;
+	/* 0C */ u32 commandId;
+	/* 10 */ u32 givenMoney;
+	/* 14 */ u32 givenItem;
+	/* 18 */ s8 xPos;
+	/* 19 */ s8 yPos;
+	/* 1A */ u8 pidA;
+	/* 1B */ u8 pidB;
+};
 
 #define NUM_BACKGROUNDS 0x5B
 

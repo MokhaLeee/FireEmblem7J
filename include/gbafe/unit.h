@@ -397,7 +397,7 @@ void UnitClearInventory(struct Unit * unit);
 void UnitRemoveInvalidItems(struct Unit *unit);
 int GetUnitItemCount(struct Unit *unit);
 // UnitHasItem
-// LoadUnits
+int LoadUnits(struct UnitDefinition const * units);
 // sub_8017B44
 struct Unit *LoadUnit(const struct UnitDefinition *uDef);
 void UnitInitFromDefinition(struct Unit *unit, const struct UnitDefinition *uDef);
@@ -420,7 +420,7 @@ bool UnitGive(struct Unit *actor, struct Unit *target);
 void UnitKill(struct Unit *unit);
 void UnitChangeFaction(struct Unit *unit, int faction);
 void UnitSyncMovement(struct Unit *unit);
-// UnitGetDeathDropLocation
+void UnitGetDeathDropLocation(struct Unit * unit, int * x, int * y);
 void UnitBeginAction(struct Unit *unit);
 void UnitBeginCantoAction(struct Unit *unit);
 void MoveActiveUnit(int x, int y);

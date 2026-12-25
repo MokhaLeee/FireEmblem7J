@@ -251,11 +251,11 @@ void UpdateActorFromBattle(void);
 // BattleApplyItemEffect
 // GetOffensiveStaffAccuracy
 // BattleGenerateArena
-// BattleIsTriangleAttack
+bool BattleIsTriangleAttack(void);
 // DidBattleUnitBreakWeapon
 void SetScriptedBattle(struct BattleHit *hits);
 // BattleGenerateHitScriptedDamage
 void BattleUnwindScripted(void);
-// UnitLevelUp
+void UnitLevelUp(struct Unit * unit);
 void BattleHitAdvance(void);
 void BattleHitTerminate(void);

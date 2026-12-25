@@ -2,284 +2,448 @@
 
 #include "global.h"
 #include "proc.h"
+#include "event.h"
+#include "support.h"
 
-// sub_80788D0
-// sub_80788F0
-// sub_80788FC
-// sub_8078950
-// sub_8078980
-// sub_8078984
-// sub_80789AC
-// sub_80789EC
-// sub_8078A8C
-// sub_8078ACC
-// sub_8078BC4
-// sub_8078C48
-// sub_8078C90
-// sub_8078CDC
-// sub_8078CF0
-// sub_8078D3C
-// sub_8078D80
-// sub_8078DC4
-// sub_8078E20
-// sub_8078E84
-// sub_8078EB0
-// sub_8078EDC
-// sub_8078F08
-// sub_8078F30
-// sub_8078F64
-// sub_8078FC4
-// sub_8078FF0
-// sub_8079040
-// sub_8079058
-// sub_8079080
-// sub_80790A8
-// sub_80790D0
-// sub_80790F8
+struct EventListCmdInfo
+{
+    /* 00 */ int (*func)(struct EventInfo *info);
+    /* 04 */ int length;
+};
+
+struct EvCheck01
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventScr script;
+    /* 08 */ EventListScr flag;
+};
+
+struct EvCheck0F
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventListScr unk4;
+    /* 08 */ EventScr script;
+    /* 0C */ EventListScr unkC;
+};
+
+struct EvCheck02
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventScr script;
+    /* 08 */ EventListScr unk8;
+    /* 0C */ EventListScr unkC;
+};
+
+struct EvCheck04
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventScr script;
+    /* 08 */ EventListScr unk8;
+    /* 0C */ s8 (*func)(struct EventInfo *info);
+};
+
+struct EvCheck07
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventListScr itemMoney;
+    /* 08 */ EventListScr unk8;
+};
+
+struct EvCheck0E
+{
+    /* 00 */ EventListScr unk0;
+    /* 04 */ EventScr script;
+    /* 08 */ s8 (*func)(struct EventInfo *info);
+};
+
+struct EvCheck0E_Area
+{
+    /* 00 */ EventListScr cmdFlag;
+    /* 04 */ u8 const *list;
+};
+
+struct TutorialEventEnt
+{
+    /* 00 */ EventListScr const *a;
+    /* 04 */ EventListScr const *b;
+    /* 08 */ EventListScr const *c;
+    /* 0C */ EventListScr const *d;
+};
+
+struct BattleTalkEnt
+{
+    /* 00 */ u8 pid;
+    /* 01 */ u8 chapter;
+    /* 04 */ uintptr_t msg;
+    /* 08 */ u32 flag;
+};
+
+struct BattleTalkExtEnt
+{
+    /* 00 */ u8 pidA;
+    /* 01 */ u8 pidB;
+    /* 02 */ u8 chapter;
+    /* 04 */ u32 msg;
+    /* 08 */ uintptr_t event;
+    /* 0C */ u32 flag;
+};
+
+struct DefeatTalkExtEnt
+{
+    /* 00 */ u8 pid;
+    /* 01 */ u8 chapter;
+    /* 04 */ u32 msg;
+    /* 08 */ uintptr_t event;
+    /* 0C */ u32 flag;
+};
+
+struct HardBonusLevelEnt
+{
+    /* 00 */ u8 pid;
+    /* 04 */ int levels;
+};
+
+struct ProcTutorialCursor
+{
+    PROC_HEADER;
+    STRUCT_PAD(0x29, 0x54);
+
+    /* 54 */ u8 const *list;
+
+    STRUCT_PAD(0x58, 0x64);
+
+    /* 64 */ s16 timer;
+    /* 66 */ s16 fadeDir;
+};
+
+struct ProcEventMapLock
+{
+    PROC_HEADER;
+    STRUCT_PAD(0x29, 0x4C);
+
+    /* 4C */ s8 locked;
+    /* 4D */ u8 unk_4D;
+};
+
+struct UnkEventFuncTableEnt
+{
+    /* 00 */ u32 unk_00;
+    /* 04 */ u32 unk_04;
+    /* 08 */ u32 unk_08;
+    /* 0C */ s8 (*func)(void);
+    /* 10 */ u32 unk_10;
+    /* 14 */ u32 unk_14;
+};
+
+extern struct EventListCmdInfo const gUnk_08D668E4[];
+extern struct TutorialEventEnt const gUnk_08D6696C[];
+extern u8 const gUnk_08D66A2C[];
+extern u8 const gUnk_08D68478[];
+extern struct HardBonusLevelEnt const gUnk_08D6792C[];
+
+struct LynModeTransferEnt
+{
+    /* 00 */ u8 pid_old;
+    /* 01 */ u8 pid_new;
+    /* 04 */ u32 flag;
+};
+
+extern struct LynModeTransferEnt gLynModeTransferList[];
+extern struct BattleTalkEnt const gUnk_08D66A34[];
+extern struct BattleTalkExtEnt const gUnk_08D66CE0[];
+extern struct BattleTalkEnt const gUnk_08D67070[];
+extern struct BattleTalkEnt const gUnk_08D670AC[];
+extern struct BattleTalkEnt const gUnk_08D6716C[];
+extern struct DefeatTalkExtEnt const gDefeatTalkList[];
+extern u8 gChapterFlagBits[];
+extern u8 gPermanentFlagBits[];
+extern EventScr const gUnk_08D6F71C[];
+extern struct ProcCmd gUnk_08D6F770[];
+extern u16 const gUnk_08D6F798[];
+extern struct ProcCmd gUnk_08D6F7B4[];
+extern struct ProcCmd gUnk_08D6F7D4[];
+extern u16 CONST_DATA gUnk_0843F164[];
+extern struct UnkEventFuncTableEnt gUnk_08D68480[];
+extern struct UnkEventFuncTableEnt gUnk_08D68498[];
+extern struct UnkEventFuncTableEnt gUnk_08D684B0[];
+
+void sub_80788D0(struct EventInfo * info);
+void sub_80788F0(struct EventInfo * info);
+struct EventInfo * sub_80788FC(struct EventInfo * info);
+struct EventInfo * sub_8078950(struct EventInfo * info);
+int sub_8078980(struct EventInfo * info);
+int sub_8078984(struct EventInfo * info);
+int sub_80789AC(struct EventInfo * info);
+bool sub_80789EC(struct EventInfo * info);
+int sub_8078A8C(struct EventInfo * info);
+int sub_8078ACC(struct EventInfo * info);
+int sub_8078BC4(struct EventInfo * info);
+int sub_8078C48(struct EventInfo * info);
+int sub_8078C90(struct EventInfo * info);
+int sub_8078CDC(struct EventInfo * info);
+int sub_8078CF0(struct EventInfo * info);
+int sub_8078D3C(struct EventInfo * info);
+int sub_8078D80(struct EventInfo * info);
+int sub_8078DC4(struct EventInfo * info);
+int sub_8078E20(struct EventInfo * info);
+int sub_8078E84(struct EventInfo * info);
+int sub_8078EB0(struct EventInfo * info);
+int sub_8078EDC(struct EventInfo * info);
+bool sub_8078F08(struct EventInfo * info, u8 pidA, u8 pidB);
+bool sub_8078F30(int x1, int y1, int x2, int y2);
+bool sub_8078F64(int x1, int y1, int x2, int y2);
+bool sub_8078FC4(void);
+bool sub_8078FF0(void);
+bool sub_8079040(void);
+bool sub_8079058(void);
+bool sub_8079080(void);
+bool sub_80790A8(void);
+bool sub_80790D0(void);
+bool sub_80790F8(int x1, int y1, int x2, int y2);
 bool CheckAvailableTurnEvent(void);
 void StartAvailableTurnEvents(void);
-// sub_80791CC
-// sub_8079210
-// StartSupportTalk
-// StartSupportViewerTalk
-// GetSupportTalkSong
-// sub_80793A0
-// sub_80793E4
-// sub_80795CC
-// sub_80795E0
-// sub_80795FC
-// sub_8079624
-// sub_8079688
-// sub_80796B0
-// sub_80796CC
-// sub_80796F4
-// sub_8079710
-// sub_8079738
-// sub_8079754
+bool sub_80791CC(u8 pidA, u8 pidB);
+void sub_8079210(u8 pidA, u8 pidB);
+void StartSupportTalk(u8 pidA, u8 pidB, int rank);
+void StartSupportViewerTalk(u8 pidA, u8 pidB, int rank);
+int GetSupportTalkSong(struct SupportTalkEnt const * ent, u8 pidA, u8 pidB, int rank);
+int sub_80793A0(s8 x, s8 y);
+void sub_80793E4(s8 x, s8 y);
+void sub_80795CC(s8 x, s8 y);
+bool sub_80795E0(s8 x, s8 y);
+void sub_80795FC(s8 x, s8 y);
+bool sub_8079624(s8 x, s8 y);
+void sub_8079688(s8 x, s8 y);
+bool sub_80796B0(s8 x, s8 y);
+void sub_80796CC(s8 x, s8 y);
+bool sub_80796F4(s8 x, s8 y);
+void sub_8079710(s8 x, s8 y);
+bool sub_8079738(s8 x, s8 y);
+void sub_8079754(s8 x, s8 y);
 bool ShouldCallEndEvent(void);
 void MaybeCallEndEvent_(void);
 s8 TryCallSelectEvents(void);
 bool StartAfterUnitMovedEvent(void);
 bool StartDestSelectedEvent(void);
-// sub_8079884
-// sub_8079888
-// sub_807988C
+s8 sub_8079884(void);
+s8 sub_8079888(void);
+s8 sub_807988C(void);
 s8 sub_8079890(void);
-void sub_8079894(void);
+s8 sub_8079894(void);
 bool sub_80798D4(void);
 bool CheckForWaitEvents(void);
 void RunWaitEvents(void);
-// sub_8079990
-// sub_80799A0
-// sub_80799C0
-// sub_80799E4
+bool sub_8079990(void);
+void sub_80799A0(void);
+void const * sub_80799C0(void);
+void sub_80799E4(void);
 struct UnitDefinition const *sub_8079A50(void);
-// sub_8079A94
-// sub_8079AF0
-// sub_8079B38
-// sub_8079B80
-// CheckBattleTalk
-// StartBattleTalk
-// CheckBattleDefeatTalk
-// sub_8079D38
-// DisplayDefeatTalkForPid
-// sub_8079ED4
-// sub_8079F04
-// nullsub_61
-// nullsub_62
-// sub_8079F10
-// nullsub_63
-// sub_8079F18
-// sub_8079F1C
-// nullsub_64
-// nullsub_65
-// nullsub_66
-// nullsub_67
-// nullsub_68
-// SetChapterFlag
-// CheckPermanentFlag
-// ClearChapterFlag
+struct BattleTalkExtEnt const * sub_8079A94(u8 pidA, u8 pidB);
+struct BattleTalkEnt const * sub_8079AF0(u8 pid, struct BattleTalkEnt const * it);
+struct DefeatTalkExtEnt const * sub_8079B38(u8 pid, struct DefeatTalkExtEnt const * it);
+struct BattleTalkEnt const * sub_8079B80(u8 pid, struct BattleTalkEnt const * it);
+bool CheckBattleTalk(u8 pidA, u8 pidB);
+void StartBattleTalk(u8 pidA, u8 pidB);
+bool CheckBattleDefeatTalk(u8 pid);
+void sub_8079D38(u16 pid);
+void DisplayDefeatTalkForPid(u8 pid);
+void sub_8079ED4(void);
+s8 sub_8079F04(void);
+void nullsub_61(void);
+void nullsub_62(void);
+s8 sub_8079F10(void);
+void nullsub_63(void);
+s8 sub_8079F18(void);
+s8 sub_8079F1C(void);
+void nullsub_64(void);
+void nullsub_65(void);
+void nullsub_66(void);
+void nullsub_67(void);
+void nullsub_68(void);
+void SetChapterFlag(int flag);
+bool CheckPermanentFlag(int flag);
+void ClearChapterFlag(int flag);
 void ResetChapterFlags(void);
-// SetPermanentFlag
-// CheckChapterFlag
-// ClearPermanentFlag
+void SetPermanentFlag(int flag);
+bool8 CheckChapterFlag(int flag);
+void ClearPermanentFlag(int flag);
 void ResetPermanentFlags(void);
 void SetFlag(int flag);
 bool CheckFlag(int);
 void ClearFlag(int flag);
-// GetPermanentFlagBits
-// sub_807A0FC
-// sub_807A100
-// sub_807A108
-// sub_807A10C
+u8 * GetPermanentFlagBits(void);
+int sub_807A0FC(void);
+u8 * sub_807A100(void);
+int sub_807A108(void);
+u8 sub_807A10C(void);
 bool sub_807A124(struct Unit *unit);
-// sub_807A160
-// sub_807A198
+int sub_807A160(u8 pid);
+void sub_807A198(void);
 bool sub_807A1E4(struct Unit *unit);
-// sub_807A208
-// sub_807A22C
-// sub_807A260
-// sub_807A26C
+void sub_807A208(void);
+s8 sub_807A22C(void);
+void sub_807A260(void);
+bool sub_807A26C(void);
 u8 sub_807A284(void);
 u8 sub_807A2E4(void);
 u8 sub_807A344(void);
 u8 sub_807A3A4(void);
 u8 sub_807A3DC(void);
 u8 sub_807A414(void);
-// sub_807A44C
-// sub_807A494
-// sub_807A4D0
-// sub_807A4D4
-// sub_807A4D8
-// sub_807A4DC
-// sub_807A4E0
-// sub_807A4E4
-// sub_807A4E8
-// sub_807A4EC
-// sub_807A4F0
-// sub_807A4F4
-// sub_807A4F8
-// sub_807A4FC
-// sub_807A500
-// sub_807A504
-// sub_807A508
-// sub_807A50C
-// sub_807A510
-// sub_807A514
-// sub_807A518
-// sub_807A51C
-// sub_807A520
-// sub_807A524
-// sub_807A528
-// sub_807A564
-// sub_807A568
-// sub_807A590
-// sub_807A5D0
-// sub_807A620
-// sub_807A648
-// sub_807A654
-// sub_807A670
-// sub_807A67C
-// sub_807A698
-// sub_807A6A4
-// sub_807A6BC
-// sub_807A6D8
-// sub_807A740
+int sub_807A44C(void);
+int sub_807A494(void);
+int sub_807A4D0(void);
+int sub_807A4D4(void);
+int sub_807A4D8(void);
+int sub_807A4DC(void);
+int sub_807A4E0(void);
+int sub_807A4E4(void);
+int sub_807A4E8(void);
+int sub_807A4EC(void);
+int sub_807A4F0(void);
+int sub_807A4F4(void);
+int sub_807A4F8(void);
+int sub_807A4FC(void);
+int sub_807A500(void);
+int sub_807A504(void);
+int sub_807A508(void);
+int sub_807A50C(void);
+int sub_807A510(void);
+int sub_807A514(void);
+int sub_807A518(void);
+int sub_807A51C(void);
+int sub_807A520(void);
+int sub_807A524(void);
+int sub_807A528(void);
+int sub_807A564(void);
+void sub_807A568(void);
+int sub_807A590(void);
+void sub_807A5D0(void);
+void sub_807A620(void);
+void sub_807A648(void);
+int sub_807A654(void);
+void sub_807A670(void);
+int sub_807A67C(void);
+void sub_807A698(void);
+void sub_807A6A4(void);
+void sub_807A6BC(int amount);
+void sub_807A6D8(struct Unit * unit);
+void sub_807A740(u8 pid);
 s8 sub_807A754(u8 pid);
-// sub_807A794
-// sub_807A7A4
+s8 sub_807A794(void);
+s8 sub_807A7A4(void);
 s8 sub_807A7B4(u8 pid);
-// sub_807A7F0
-// sub_807A800
-// sub_807A810
-// sub_807A820
-// sub_807A830
-// sub_807A840
-// sub_807A850
-// sub_807A860
-// sub_807A870
-// sub_807A880
-// sub_807A890
-// sub_807A8A0
-// sub_807A8B0
-// sub_807A8C0
-// sub_807A8D0
-// sub_807A8E0
-// sub_807A8F0
-// sub_807A900
-// sub_807A910
-// sub_807A920
-// sub_807A930
-// sub_807A940
-// sub_807A950
-// sub_807A960
-// sub_807A970
-// sub_807A980
-// sub_807A990
-// sub_807A9C0
-// sub_807A9D0
-// sub_807A9E0
-// sub_807A9F0
-// sub_807AA24
-void sub_807AA5C(void);
-// sub_807AA74
-// sub_807AAB0
-// sub_807AAEC
-// sub_807AB20
-// sub_807AB30
-// sub_807AB40
-// sub_807AB50
-// sub_807AB60
-// sub_807AB70
-// sub_807AB80
-// sub_807AB90
-// sub_807ABA0
-// sub_807ABB0
-// sub_807ABC0
-// sub_807ABD0
-// sub_807ABE0
-// sub_807ABF0
-// sub_807AC00
-// sub_807AC10
-// sub_807AC20
-// sub_807AC30
-// sub_807AC44
-// sub_807AC58
-// sub_807AC6C
-// sub_807AC80
-// sub_807AC94
-// sub_807ACA8
-// sub_807ACEC
-// sub_807AD28
-// sub_807AD3C
-// sub_807AD50
-// sub_807AD64
-// sub_807AD78
-// sub_807AD8C
-// sub_807ADA8
-// sub_807ADC4
-// sub_807ADE0
-// sub_807ADFC
-// sub_807AE18
-// sub_807AE2C
+s8 sub_807A7F0(void);
+s8 sub_807A800(void);
+s8 sub_807A810(void);
+s8 sub_807A820(void);
+s8 sub_807A830(void);
+s8 sub_807A840(void);
+s8 sub_807A850(void);
+s8 sub_807A860(void);
+s8 sub_807A870(void);
+s8 sub_807A880(void);
+s8 sub_807A890(void);
+s8 sub_807A8A0(void);
+s8 sub_807A8B0(void);
+s8 sub_807A8C0(void);
+s8 sub_807A8D0(void);
+s8 sub_807A8E0(void);
+s8 sub_807A8F0(void);
+s8 sub_807A900(void);
+s8 sub_807A910(void);
+s8 sub_807A920(void);
+s8 sub_807A930(void);
+s8 sub_807A940(void);
+s8 sub_807A950(void);
+s8 sub_807A960(void);
+s8 sub_807A970(void);
+s8 sub_807A980(void);
+s8 sub_807A990(u8 pid);
+s8 sub_807A9C0(void);
+s8 sub_807A9D0(void);
+s8 sub_807A9E0(void);
+s8 sub_807A9F0(void);
+u16 sub_807AA24(void);
+int sub_807AA5C(void);
+s8 sub_807AA74(u8 pid);
+int sub_807AAB0(void);
+int sub_807AAEC(void);
+s8 sub_807AB20(void);
+s8 sub_807AB30(void);
+s8 sub_807AB40(void);
+s8 sub_807AB50(void);
+s8 sub_807AB60(void);
+s8 sub_807AB70(void);
+s8 sub_807AB80(void);
+s8 sub_807AB90(void);
+s8 sub_807ABA0(void);
+s8 sub_807ABB0(void);
+s8 sub_807ABC0(void);
+s8 sub_807ABD0(void);
+s8 sub_807ABE0(void);
+s8 sub_807ABF0(void);
+s8 sub_807AC00(void);
+s8 sub_807AC10(void);
+s8 sub_807AC20(void);
+s8 sub_807AC30(void);
+s8 sub_807AC44(void);
+s8 sub_807AC58(void);
+s8 sub_807AC6C(void);
+s8 sub_807AC80(void);
+s8 sub_807AC94(void);
+int sub_807ACA8(u8 pid, int faction);
+int sub_807ACEC(int faction);
+int sub_807AD28(void);
+int sub_807AD3C(void);
+int sub_807AD50(void);
+int sub_807AD64(void);
+bool sub_807AD78(void);
+int sub_807AD8C(void);
+int sub_807ADA8(void);
+int sub_807ADC4(void);
+int sub_807ADE0(void);
+int sub_807ADFC(void);
+int sub_807AE18(void);
+int sub_807AE2C(void);
 bool sub_807AE3C(void);
-// sub_807AE4C
+s8 sub_807AE4C(void);
 int sub_807AE5C(void);
-// sub_807AE6C
-// sub_807AE7C
-// sub_807AE94
-// sub_807AEA8
-// sub_807AEC4
-// sub_807AEC8
-// sub_807AEF0
-// sub_807AF10
-// sub_807AF24
-// sub_807AF30
-// sub_807AF3C
-// sub_807AF50
-// sub_807AFA0
-// sub_807AFCC
+int sub_807AE6C(void);
+int sub_807AE7C(void);
+int sub_807AE94(void);
+int sub_807AEA8(void);
+int sub_807AEC4(void);
+void sub_807AEC8(void);
+int sub_807AEF0(void);
+int sub_807AF10(void);
+void sub_807AF24(void);
+void sub_807AF30(void);
+void sub_807AF3C(void);
+void sub_807AF50(int lo, int hi, int cur);
+void sub_807AFA0(struct ProcTutorialCursor * proc);
+void sub_807AFCC(struct ProcTutorialCursor * proc);
 void sub_807B158(u8 const *list);
-// sub_807B1D8
-// sub_807B1E0
-// sub_807B228
-// sub_807B24C
+void sub_807B1D8(struct ProcTutorialCursor * proc);
+void sub_807B1E0(struct ProcTutorialCursor * proc);
+bool sub_807B228(void);
+void sub_807B24C(void);
 void sub_807B2A8(void);
-// sub_807B2DC
-// sub_807B304
-// sub_807B32C
-// sub_807B3AC
-// ImmediateDisplayMap
-// sub_807B400
-// TryLockParentProc
-// TryUnlockParentProc
-// sub_807B448
-// sub_807B478
-// sub_807B498
-// sub_807B4C0
-// sub_807B4E8
-// sub_807B534
-// sub_807B558
+void sub_807B2DC(void);
+void sub_807B304(void);
+void sub_807B32C(void);
+void sub_807B3AC(struct ProcEventMapLock * proc);
+void ImmediateDisplayMap(struct ProcEventMapLock * proc);
+void sub_807B400(struct ProcEventMapLock * proc);
+void TryLockParentProc(ProcPtr proc);
+void TryUnlockParentProc(ProcPtr proc);
+void sub_807B448(void);
+void sub_807B478(void);
+void sub_807B498(ProcPtr proc);
+void sub_807B4C0(ProcPtr proc);
+void sub_807B4E8(struct ProcEventMapLock * proc);
+void sub_807B534(void);
+void sub_807B558(void);
 
 struct ProcEventQuakeHandler {
     PROC_HEADER;
@@ -470,7 +634,7 @@ void IceCrystalfx_Paluse(struct ProcIceCrystal * proc);
 // sub_807D94C
 // sub_807D95C
 // sub_807D96C
-// sub_807D97C
+s8 sub_807D97C(void);
 // sub_807D990
 // sub_807D9AC
 // sub_807D9E8
@@ -544,7 +708,7 @@ void IceCrystalfx_Paluse(struct ProcIceCrystal * proc);
 // sub_807E4A4
 // sub_807E4C0
 // sub_807E4E8
-// sub_807E514
+void sub_807E514(void);
 // sub_807E540
 // sub_807E574
 // sub_807E584
