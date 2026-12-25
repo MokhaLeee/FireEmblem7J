@@ -541,6 +541,8 @@ SECTIONS
 		. = ALIGN(4); src/banim-ekrdragonfx.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx-data.o(.data)
 		. = ALIGN(4); data/data_08C486EC.o(.data)
+		. = ALIGN(4); src/chapterdata.o(.data)
+		. = ALIGN(4); data/data_08D64CE4.o(.data)
 		. = ALIGN(4); src/eventcall_quakefx.o(.data)
 		. = ALIGN(4); src/eventcall_dragongate.o(.data)
 		. = ALIGN(4); src/eventcall_dragonflamefx.o(.data)
