@@ -163,7 +163,7 @@ void AtMenu_LockGame(struct ProcAtMenu *proc);
 void AtMenu_UnlockGame(struct ProcAtMenu *proc);
 // StartPrepAtMenu
 // StartPrepAtMenuWithConfig
-bool HasConvoyAccess_(void);
+bool HasConvoyAccess_(int);
 // sub_808F8D0
 // sub_808F938
 // sub_808F970

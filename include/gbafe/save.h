@@ -213,7 +213,7 @@ void PidStatsAddStatView(u8 pid);
 // ??? sub_80A0B44
 // ??? sub_80A0B5C
 // ??? sub_80A0B88
-// ??? sub_80A0BA8
+int sub_80A0BA8(u8 pid);
 // ??? sub_80A0BDC
 // ??? sub_80A0C14
 void PidStatsRecordBattleRes(void);

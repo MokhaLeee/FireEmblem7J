@@ -295,7 +295,7 @@ void sub_8032CF4(ProcPtr proc, const char *str);
 // sub_8033254
 // sub_8033280
 // sub_80332AC
-// StartStatusHealEffect
+void StartStatusHealEffect(struct Unit * unit, ProcPtr proc);
 // TerrainHealDisplay_Init
 // MassEffectDisplay_Check
 // MassEffectDisplay_Watch
@@ -449,6 +449,8 @@ void ClearHelpBoxText(void);
 // sub_8083B48
 bool sub_8083B80(void);
 void SetDialogueBoxConfig(int a);
+u16 GetDialogueBoxConfig(void);
+void InitBoxDialogue(void * vram_dst, int pal);
 // GetDialogueBoxConfig
 // sub_8083BB4
 // InitBoxDialogue

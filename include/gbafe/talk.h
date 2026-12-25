@@ -110,7 +110,7 @@ void InitTalk(int chr, int lines, bool unpack_bubble);
 // ??? InitSpriteTalk
 // ??? sub_8007DE0
 void sub_8007DF4();
-// ??? StartTalkExt
+ProcPtr StartTalkExt(int x, int y, char const * str, ProcPtr parent);
 ProcPtr StartTalkMsg(int x, int y, int id);
 // ??? StartTalkMsgExt
 // ??? StartTalk
@@ -122,7 +122,7 @@ void sub_8007F38(ProcFunc func);
 // ??? sub_8007F44
 // ??? sub_8007F58
 // ??? sub_8007F68
-// ??? sub_8007F84
+void sub_8007F84(u8 color);
 // ??? sub_8007FC0
 // ??? sub_8008074
 // ??? sub_80080A8

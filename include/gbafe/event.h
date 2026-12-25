@@ -16,6 +16,12 @@
 typedef uintptr_t EventScr;
 typedef uintptr_t EventListScr;
 
+struct EventCallLookupEnt
+{
+	/* 00 */ int key;
+	/* 04 */ int value;
+};
+
 struct EventInfo
 {
 	/* 00 */ EventListScr const *listScript;

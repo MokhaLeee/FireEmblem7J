@@ -125,6 +125,55 @@ struct ProcEventMapLock
     /* 4D */ u8 unk_4D;
 };
 
+struct EventLoadPos
+{
+    /* 00 */ s8 x_load, y_load;
+    /* 02 */ s8 x_move, y_move;
+};
+
+struct ProcEvent_08CA7994
+{
+    PROC_HEADER;
+    STRUCT_PAD(0x29, 0x4C);
+
+    /* 4C */ s16 timer;
+};
+
+struct ProcWorldFlush
+{
+    PROC_HEADER;
+
+    /* 2C */ int timer;
+};
+
+struct ProcEventCameraShake
+{
+    PROC_HEADER;
+
+    /* 2C */ int x;
+
+    STRUCT_PAD(0x30, 0x4C);
+
+    /* 4C */ s16 timer;
+};
+
+struct Event_0807DC14Sub
+{
+    /* 00 */ u8 unk_00;
+    /* 01 */ u8 unk_01;
+    /* 02 */ u8 unk_02;
+    /* 04 */ u16 unk_04;
+};
+
+struct ProcEvent_0807DC14
+{
+    PROC_HEADER;
+    STRUCT_PAD(0x29, 0x5E);
+
+    /* 5E */ u16 flags;
+    /* 60 */ struct Event_0807DC14Sub unk_60;
+};
+
 struct UnkEventFuncTableEnt
 {
     /* 00 */ u32 unk_00;
@@ -135,6 +184,40 @@ struct UnkEventFuncTableEnt
     /* 14 */ u32 unk_14;
 };
 
+extern char const gUnk_084033A0[];
+extern s8 const gUnk_084033C4[10][2];
+extern struct EventLoadPos const gUnk_084033D8[7];
+extern struct EventLoadPos const gUnk_084033F4[3];
+extern struct EventLoadPos const gUnk_08403400[3];
+extern struct EventLoadPos const gUnk_0840340C[4];
+extern struct EventLoadPos const gUnk_0840341C[3];
+extern struct EventLoadPos const gUnk_08403428[3];
+extern char const gUnk_084033AC[];
+extern char const gUnk_084033B4[];
+extern struct ProcCmd gUnk_08D6FB5C[];
+extern struct ProcCmd gUnk_08D6FC14[];
+extern struct ProcCmd gUnk_08D6FC44[];
+extern u16 const gUnk_08D80D24[];
+extern u16 const gUnk_08D80D2E[];
+extern struct ProcCmd gUnk_08D837E8[];
+extern struct ProcCmd ProcScr_08D837F8[];
+extern struct EventCallLookupEnt const gUnk_08D87684[];
+extern u16 EWRAM_DATA gUnk_030049FA;
+extern u16 EWRAM_DATA gUnk_030049FC;
+extern struct UnitDefinition const gUnk_08DA4190[];
+extern struct UnitDefinition const gUnk_08DA41B0[];
+extern struct UnitDefinition const gUnk_08DA9A98[];
+extern struct UnitDefinition const gUnk_08DA9AB8[];
+extern struct UnitDefinition const gUnk_08DA9AD8[];
+extern struct UnitDefinition const gUnk_08DA9AF8[];
+extern struct UnitDefinition const gUnk_08DA9B78[];
+extern struct UnitDefinition const gUnk_08DA9B98[];
+extern struct UnitDefinition const gUnk_08DA9BB8[];
+extern struct UnitDefinition const gUnk_08DA9D18[];
+extern struct UnitDefinition const gUnk_08DA9D38[];
+extern u8 const Img_NinianDragonTrembling[];
+extern u16 const SpirteAnim_NinianDragonTrembling[];
+extern s8 EWRAM_DATA gFadeComponentStep[];
 extern struct EventListCmdInfo const gUnk_08D668E4[];
 extern struct TutorialEventEnt const gUnk_08D6696C[];
 extern u8 const gUnk_08D66A2C[];
@@ -613,146 +696,146 @@ void IceCrystalfx_ResetPalette(struct ProcIceCrystal * proc);
 void IceCrystalfx_RefrainPalette(struct ProcIceCrystal * proc);
 void IceCrystalfx_Paluse(struct ProcIceCrystal * proc);
 // StartLoadIceCrystal
-// sub_807D328
-// sub_807D370
-// sub_807D3E0
-// sub_807D424
-// sub_807D478
-// sub_807D4B8
-// sub_807D534
-// sub_807D59C
-// sub_807D5B0
-// sub_807D668
-// sub_807D698
-// sub_807D6BC
-// sub_807D6E0
-// sub_807D7D0
-// sub_807D848
-// sub_807D870
-// sub_807D8E4
-// sub_807D938
-// sub_807D94C
-// sub_807D95C
-// sub_807D96C
+void sub_807D328(ProcPtr proc);
+void sub_807D370(void);
+void sub_807D3E0(ProcPtr proc);
+void sub_807D424(void);
+void sub_807D478(void);
+void sub_807D4B8(ProcPtr proc);
+void sub_807D534(ProcPtr proc);
+void sub_807D59C(ProcPtr proc);
+void sub_807D5B0(struct ProcEvent_08CA7994 * proc);
+void sub_807D668(struct ProcEvent_08CA7994 * proc);
+void sub_807D698(void);
+void sub_807D6BC(ProcPtr proc);
+void sub_807D6E0(struct ProcWorldFlush * proc);
+void sub_807D7D0(struct ProcWorldFlush * proc);
+void sub_807D848(struct ProcWorldFlush * proc);
+void sub_807D870(struct ProcWorldFlush * proc);
+void sub_807D8E4(struct ProcWorldFlush * proc);
+void sub_807D938(ProcPtr proc);
+void sub_807D94C(void);
+void sub_807D95C(void);
+void sub_807D96C(void);
 s8 sub_807D97C(void);
-// sub_807D990
-// sub_807D9AC
-// sub_807D9E8
-// sub_807D9FC
-// sub_807DA28
-// sub_807DA3C
-// sub_807DA48
-// sub_807DA64
-// sub_807DA74
-// sub_807DA84
-// sub_807DA94
-// sub_807DAA8
-// sub_807DAC4
-// sub_807DAD4
-// sub_807DAF4
-// sub_807DB20
-// sub_807DB3C
-// sub_807DB8C
-// sub_807DBB0
-// sub_807DBC8
-// sub_807DC80
-// sub_807DC9C
-// sub_807DCD0
-// sub_807DD0C
-// sub_807DD24
-// sub_807DD3C
-// sub_807DD54
-// sub_807DD84
-// sub_807DDAC
-// sub_807DDBC
-// sub_807DDCC
-// sub_807DDDC
-// nullsub_69
-// sub_807DE0C
-// sub_807DE3C
-// sub_807DE6C
-// sub_807DE80
-// sub_807DEA4
-// sub_807DEC0
-// sub_807DEFC
-// sub_807DF0C
-// sub_807DF44
-// sub_807DF88
-// sub_807DFDC
-// sub_807DFF4
-// sub_807E018
-// sub_807E038
-// sub_807E050
-// sub_807E074
-// sub_807E090
-// sub_807E0A0
-// sub_807E0C4
-// sub_807E0D4
-// sub_807E14C
-// sub_807E178
-// sub_807E188
-// sub_807E1C4
-// sub_807E1E8
-// sub_807E27C
-// sub_807E2A0
-// sub_807E2CC
-// sub_807E2F0
-// sub_807E340
-// sub_807E378
-// sub_807E3BC
-// sub_807E3E8
-// nullsub_70
-// sub_807E414
-// sub_807E428
-// sub_807E444
-// sub_807E4A4
-// sub_807E4C0
-// sub_807E4E8
+int sub_807D990(void);
+int sub_807D9AC(void);
+void sub_807D9E8(void);
+int sub_807D9FC(void);
+int sub_807DA28(void);
+void sub_807DA3C(void);
+int sub_807DA48(void);
+void sub_807DA64(void);
+void sub_807DA74(void);
+void sub_807DA84(void);
+void sub_807DA94(void);
+void sub_807DAA8(void);
+void sub_807DAC4(void);
+void sub_807DAD4(void);
+int sub_807DAF4(void);
+void sub_807DB20(void);
+void sub_807DB3C(void);
+int sub_807DB8C(void);
+void sub_807DBB0(void);
+void sub_807DBC8(void);
+int sub_807DC80(void);
+void sub_807DC9C(void);
+u8 sub_807DCD0(void);
+int sub_807DD0C(void);
+int sub_807DD24(void);
+int sub_807DD3C(void);
+int sub_807DD54(void);
+void sub_807DD84(void);
+void sub_807DDAC(void);
+void sub_807DDBC(void);
+void sub_807DDCC(void);
+int sub_807DDDC(void);
+void nullsub_69(void);
+void sub_807DE0C(void);
+void sub_807DE3C(void);
+void sub_807DE6C(void);
+void sub_807DE80(void);
+void sub_807DEA4(void);
+int sub_807DEC0(void);
+void sub_807DEFC(void);
+void sub_807DF0C(void);
+int sub_807DF44(void);
+int sub_807DF88(void);
+void sub_807DFDC(ProcPtr proc);
+int sub_807DFF4(void);
+void sub_807E018(void);
+void sub_807E038(void);
+void sub_807E050(void);
+int sub_807E074(void);
+void sub_807E090(void);
+int sub_807E0A0(void);
+void sub_807E0C4(void);
+u16 sub_807E0D4(u16 const * list);
+int sub_807E14C(void);
+void sub_807E178(void);
+int sub_807E188(void);
+void sub_807E1C4(void);
+int sub_807E1E8(void);
+void sub_807E27C(void);
+void sub_807E2A0(void);
+void sub_807E2CC(void);
+void sub_807E2F0(struct EventProc * proc);
+void sub_807E340(struct ProcEventCameraShake * proc);
+void sub_807E378(struct EventProc * proc);
+void sub_807E3BC(void);
+void sub_807E3E8(struct ProcEventCameraShake * proc);
+void nullsub_70(void);
+void sub_807E414(struct ProcEventCameraShake * proc);
+void sub_807E428(struct ProcEventCameraShake * proc);
+void sub_807E444(struct EventProc * proc);
+void sub_807E4A4(struct EventProc * proc);
+void sub_807E4C0(struct EventProc * proc);
+void sub_807E4E8(struct EventProc * proc);
 void sub_807E514(void);
-// sub_807E540
-// sub_807E574
-// sub_807E584
-// sub_807E5D4
-// sub_807E5E0
-// sub_807E624
-// EventCall_SwingSwordfx
-// EventCall_NinianReturnToHuman
-// EventCall_HideNinianDragonSMS
-// EventCall_NinianDragonTrembling
-// EventCall_PutFallNinian
-// sub_807E734
-// sub_807E750
-// sub_807E774
-// sub_807E7A4
-// sub_807E7F8
-// sub_807E81C
-// sub_807E838
-// sub_807E854
-// nullsub_20
-// sub_807E908
-// sub_807E934
-// sub_807E950
-// sub_807E9A4
-// sub_807E9C4
-// sub_807E9E0
-// sub_807EA0C
-// sub_807EB44
-// sub_807EB80
-// sub_807EB9C
-// sub_807EBCC
-// sub_807EC58
-// Finial_EventLoadAllies1
-// Finial_EventLoadAllies2
-// Finial_EventLoadAllies3
-// Finial_EventLoadAllies4
-// sub_807EF5C
-// sub_807EF68
-// sub_807EF7C
-// sub_807F104
-// sub_807F16C
-// sub_807F198
-// sub_807F1B8
-// ForceDisplayDragonSprite
+int sub_807E540(void);
+void sub_807E574(void);
+void sub_807E584(struct EventProc * proc);
+void sub_807E5D4(void);
+void sub_807E5E0(struct EventProc * proc);
+void sub_807E624(struct EventProc * proc);
+void EventCall_SwingSwordfx(struct EventProc * proc);
+void EventCall_NinianReturnToHuman(struct EventProc * proc);
+void EventCall_HideNinianDragonSMS(void);
+void EventCall_NinianDragonTrembling(struct EventProc * proc);
+void EventCall_PutFallNinian(void);
+void sub_807E734(void);
+void sub_807E750(void);
+int sub_807E774(void);
+int sub_807E7A4(void);
+int sub_807E7F8(void);
+int sub_807E81C(void);
+int sub_807E838(void);
+void sub_807E854(void);
+void nullsub_20(void);
+int sub_807E908(void);
+void sub_807E934(void);
+int sub_807E950(void);
+void sub_807E9A4(void);
+void sub_807E9C4(struct ProcEvent_0807DC14 * proc);
+int sub_807E9E0(int key);
+int sub_807EA0C(struct ProcEvent_0807DC14 * proc);
+void sub_807EB44(void);
+void sub_807EB80(void);
+int sub_807EB9C(void);
+void sub_807EBCC(void);
+void sub_807EC58(struct EventProc * proc);
+void Finial_EventLoadAllies1(struct EventProc * proc);
+void Finial_EventLoadAllies2(struct EventProc * proc);
+void Finial_EventLoadAllies3(struct EventProc * proc);
+void Finial_EventLoadAllies4(struct EventProc * proc);
+void sub_807EF5C(void);
+void sub_807EF68(void);
+void sub_807EF7C(void);
+void sub_807F104(void);
+void sub_807F16C(struct UnitDefinition const * def, int pid);
+void sub_807F198(void);
+void sub_807F1B8(void);
+void ForceDisplayDragonSprite(void);
 
 struct ProcEventDragonsSpritefx {
     PROC_HEADER;

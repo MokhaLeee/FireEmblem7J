@@ -81,7 +81,7 @@ void sub_801DF38(int vision);
 // StartFireTrapAnim1
 // StartFireTrapAnim2
 // sub_801F174
-// sub_801F208
+void sub_801F208(ProcPtr proc, int, int, int, int);
 // sub_801F260
 // sub_801F2CC
 // sub_801F2E8
@@ -201,19 +201,19 @@ bool sub_8020F20(ProcPtr proc);
 // nullsub_40
 // sub_80210C8
 // sub_8021184
-// sub_80211D8
+void sub_80211D8(ProcPtr parent, int x, int y);
 // sub_80212A0
 // sub_80212D4
 // sub_8021348
 // sub_8021390
 // sub_80214E8
-// sub_8021550
-// sub_80215B8
+void sub_8021550(ProcPtr parent, int x1, int y1, int x2, int y2);
+void sub_80215B8(void);
 // sub_80215D0
 void SwingSwordfx_Init(struct ProcBmFx * proc);
 void SwingSwordfx_Loop(struct ProcBmFx * proc);
 void SwingSwordfx_End(struct ProcBmFx * proc);
-// StartSwingSwordfx
+void StartSwingSwordfx(ProcPtr proc);
 void ProcMineFxFunc();
 void StartMineAnim(ProcPtr proc, int x_target, int y_target);
 void sub_80217EC(u16 * tilemap, int x, int y);

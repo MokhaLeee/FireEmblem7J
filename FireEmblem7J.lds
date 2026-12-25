@@ -245,6 +245,8 @@ SECTIONS
 		. = 0x004750; Unk_03004750 = .;
 		. = 0x0049F0; gPermanentFlagBits = .;
 		. = 0x0049F8; gChapterFlagBits = .;
+		. = 0x0049FA; gUnk_030049FA = .;
+		. = 0x0049FC; gUnk_030049FC = .;
 		. = 0x0059B0; gMPlayInfo_SE4 = .;
 		. = 0x0059F0; gMPlayInfo_SE5 = .;
 		. = 0x005A30; gMPlayInfo_BGM1 = .;
@@ -354,7 +356,7 @@ SECTIONS
 		src/eventcall_unittornout.o(.text);
 		src/eventcall_flamebreath.o(.text);
 		src/eventcall_icecrystal.o(.text);
-		asm/eventcallfx.o(.text);
+		src/eventcallfx.o(.text);
 		src/eventcall_firedragonsprite.o(.text);
 		src/eventcall_0807F9EC.o(.text);
 		src/statscreenfx.o(.text);
