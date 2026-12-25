@@ -280,6 +280,7 @@ SECTIONS
 		src/event-engine.o(.text);
 		src/eventscr.o(.text);
 		src/eventscr_snowstormfx.o(.text);
+		src/eventscr_dragonflamebg.o(.text);
 		src/eventscr_thunderfx.o(.text);
 		src/eventscr_niniandisp.o(.text);
 		src/eventscr_screenflashfx.o(.text);
@@ -494,7 +495,7 @@ SECTIONS
 		. = ALIGN(4); src/event.o(.data)
 		. = ALIGN(4); data/data_event.o(.data)
 		. = ALIGN(4); src/eventscr_snowstormfx.o(.data)
-		. = ALIGN(4); data/data_08C012BC.o(.data)
+		. = ALIGN(4); src/eventscr_dragonflamebg.o(.data)
 		. = ALIGN(4); src/eventscr_thunderfx.o(.data)
 		. = ALIGN(4); src/eventscr_niniandisp.o(.data)
 		. = ALIGN(4); src/eventscr_screenflashfx.o(.data)

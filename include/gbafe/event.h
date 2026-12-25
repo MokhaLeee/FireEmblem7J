@@ -630,12 +630,12 @@ void EventSnowStormfx_Loop3(struct ProcEventSnowStormfx *proc);
 void EventSnowStormfx_End(struct ProcEventSnowStormfx *proc);
 int EventDF_SnowStormfx(struct EventProc *proc);
 
-void sub_80117DC(struct ProcEventSnowStormfx *proc);
-void sub_80118A8(struct ProcEventSnowStormfx *proc);
-void sub_8011900(struct ProcEventSnowStormfx *proc);
-void sub_8011954(struct ProcEventSnowStormfx *proc);
-int sub_80119C4(struct EventProc *proc);
-int EventE1(struct EventProc *proc);
+void DragonFlameBg_Init(struct ProcEventSnowStormfx *proc);
+void DragonFlameBg_FadeIn(struct ProcEventSnowStormfx *proc);
+void DragonFlameBg_FadeOut(struct ProcEventSnowStormfx *proc);
+void DragonFlameBg_End(struct ProcEventSnowStormfx *proc);
+int EventE0_StartDragonFlameBg(struct EventProc *proc);
+int EventE1_EndDragonFlameBg(struct EventProc *proc);
 
 struct ProcEventThunderfx
 {
@@ -865,7 +865,7 @@ extern struct ProcCmd gUnk_08C0117C[];
 extern struct ProcCmd gUnk_08C011CC[];
 extern struct ProcCmd gUnk_08C01224[];
 // ??? ProcScr_EventSnowStormfx
-extern struct ProcCmd ProcScr_08C012BC[];
+extern struct ProcCmd ProcScr_DragonFlameBg[];
 extern struct BmBgxConf CONST_DATA BmBgfxConf_IceCrystal[];
 // ??? gUnk_08DBAD14
 // ??? gUnk_08DC0390

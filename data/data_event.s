@@ -485,9 +485,9 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000002
 	.4byte EventDF_SnowStormfx
 	.4byte 0x00000002
-	.4byte sub_80119C4
+	.4byte EventE0_StartDragonFlameBg
 	.4byte 0x00000001
-	.4byte EventE1
+	.4byte EventE1_EndDragonFlameBg
 	.4byte 0x00000001
 	.4byte EventE2_Thunderfx
 	.4byte 0x00000003
