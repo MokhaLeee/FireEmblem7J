@@ -105,11 +105,11 @@ void Event_FadeOutOfSkip(struct EventProc * proc);
 ProcPtr StartEvent();
 ProcPtr StartEventLocking(EventScr const * script, ProcPtr parent);
 ProcPtr StartEventInternal(EventScr const * script, ProcPtr parent);
-// Event_OnInit
-// Event_OnEnd
-// Event_ResetText
-// Event_RestartFromQueued
-// Event_MaybeEndMapMain
+void Event_OnInit(struct EventProc * proc);
+void Event_OnEnd(void);
+void Event_ResetText(struct EventProc * proc);
+void Event_RestartFromQueued(struct EventProc * proc);
+void Event_MaybeEndMapMain(struct EventProc * proc);
 // sub_800B0D4
 // sub_800B100
 // sub_800B12C

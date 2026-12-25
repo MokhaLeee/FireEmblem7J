@@ -3,6 +3,8 @@
 extern u8 gEventQueueCount;
 extern EventScr const *gEventQueue[];
 
+void EndMapMain(void);
+
 ProcPtr StartEvent(EventScr const *script)
 {
 	return StartEventInternal(script, PROC_TREE_3);
@@ -91,4 +93,45 @@ ProcPtr StartEventInternal(EventScr const *script, ProcPtr parent)
 	}
 
 	return proc;
+}
+
+void Event_OnInit(struct EventProc *proc)
+{
+	LockGame();
+	proc->idle_func = NULL;
+}
+
+void Event_OnEnd(void)
+{
+	UnlockGame();
+}
+
+void Event_ResetText(struct EventProc *proc)
+{
+	if ((proc->flags & EVENT_FLAG_DISABLETEXTSKIP) == 0) {
+		SetTextFont(NULL);
+		InitSystemTextFont();
+		UnpackUiWindowFrameGraphics();
+	}
+}
+
+void Event_RestartFromQueued(struct EventProc *proc)
+{
+	proc->flags &= ~EVENT_FLAG_SKIPPED;
+
+	if (gEventQueueCount != 0) {
+		gEventQueueCount--;
+
+		proc->idle_func = NULL;
+		proc->script_start = gEventQueue[gEventQueueCount];
+		proc->script = gEventQueue[gEventQueueCount];
+
+		Proc_Goto(proc, 0);
+	}
+}
+
+void Event_MaybeEndMapMain(struct EventProc *proc)
+{
+	if ((proc->flags & EVENT_FLAG_DISABLESKIP) != 0)
+		EndMapMain();
 }
