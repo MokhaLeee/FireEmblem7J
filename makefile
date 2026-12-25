@@ -61,7 +61,9 @@ PERL := perl
 
 CPPFLAGS := -I $(AGBCC_HOME)/include -iquote include -iquote . -nostdinc -undef
 CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -fhex-asm -ffix-debug-line -O2
-ASFLAGS := -mcpu=arm7tdmi -I asm/include -I include
+# -mno-warn-deprecated: silence "use of r13 is deprecated" notes emitted for
+# Thumb `cmp rN, sp` encodings that are valid (and required) on arm7tdmi.
+ASFLAGS := -mcpu=arm7tdmi -I asm/include -I include -mno-warn-deprecated
 LDFLAGS := # --no-warn-rwx-segments
 
 LDS := $(BUILD_NAME).lds

@@ -2,22 +2,6 @@
 
 	.syntax unified
 
-	thumb_func_start StartEvent
-StartEvent: @ 0x0800AE98
-	push {lr}
-	movs r1, #3
-	bl StartEventInternal
-	pop {r1}
-	bx r1
-
-	thumb_func_start StartEventLocking
-StartEventLocking: @ 0x0800AEA4
-	push {lr}
-	bl StartEventInternal
-	pop {r1}
-	bx r1
-	.align 2, 0
-
 	thumb_func_start StartEventInternal
 StartEventInternal: @ 0x0800AEB0
 	push {r4, r5, r6, r7, lr}

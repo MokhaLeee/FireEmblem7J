@@ -99,9 +99,9 @@ void Event_FadeOutOfSkip(struct EventProc * proc);
 // sub_800ADDC
 // sub_800ADF8
 // sub_800AE34
-void StartEvent();
-// StartEventLocking
-// StartEventInternal
+ProcPtr StartEvent();
+ProcPtr StartEventLocking(EventScr const * script, ProcPtr parent);
+ProcPtr StartEventInternal(EventScr const * script, ProcPtr parent);
 // Event_OnInit
 // Event_OnEnd
 // Event_ResetText
