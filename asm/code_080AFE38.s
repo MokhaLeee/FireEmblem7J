@@ -12757,10 +12757,10 @@ sub_80B60F0: @ 0x080B60F0
 	cmp r0, #0
 	beq _080B615A
 	bl InitScanlineEffect
-	ldr r0, _080B6160 @ =sub_8078030
+	ldr r0, _080B6160 @ =WorldFlushHBlankBldAlpha
 	bl SetOnHBlankB
 	movs r0, #0
-	bl sub_8077E50
+	bl PrepareScanlineBufBlendAlphaGradient
 	ldr r0, _080B6164 @ =gDispIo
 	mov ip, r0
 	mov r2, ip
@@ -12804,7 +12804,7 @@ _080B615A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B6160: .4byte sub_8078030
+_080B6160: .4byte WorldFlushHBlankBldAlpha
 _080B6164: .4byte gDispIo
 _080B6168: .4byte 0x0000FFE0
 _080B616C: .4byte 0x0000E0FF
@@ -12858,7 +12858,7 @@ _080B61A8:
 	adds r1, r0, #0
 	movs r0, #0x70
 	subs r0, r0, r1
-	bl sub_8077E50
+	bl PrepareScanlineBufBlendAlphaGradient
 _080B61CC:
 	cmp r4, r6
 	bne _080B622C
@@ -13768,7 +13768,7 @@ sub_80B68A4: @ 0x080B68A4
 	ldrsh r2, [r2, r3]
 	subs r1, r1, r2
 	adds r2, r6, #0
-	bl sub_8077E1C
+	bl UpdateMapAnimScanlineInterlaced
 	ldr r3, _080B691C @ =gDispIo
 	adds r2, r3, #0
 	adds r2, #0x3c
@@ -14650,7 +14650,7 @@ WorldFlushOut: @ 0x080B6F9C
 	ldr r0, [r7, #0x30]
 	ldr r1, [r7, #0x34]
 	mov r2, r8
-	bl sub_8077E1C
+	bl UpdateMapAnimScanlineInterlaced
 	ldr r3, _080B7014 @ =gDispIo
 	adds r2, r3, #0
 	adds r2, #0x3c

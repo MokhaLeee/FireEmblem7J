@@ -556,7 +556,7 @@ sub_807D6E0: @ 0x0807D6E0
 	strb r2, [r1, #8]
 	strb r2, [r1, #9]
 	strb r2, [r1, #0xa]
-	ldr r0, _0807D7C4 @ =sub_8077FB4
+	ldr r0, _0807D7C4 @ =WorldFlushHBlank
 	bl SetOnHBlankA
 	ldr r0, _0807D7C8 @ =gPlaySt
 	adds r0, #0x41
@@ -577,7 +577,7 @@ _0807D7AE:
 	.align 2, 0
 _0807D7BC: .4byte 0x030027CC
 _0807D7C0: .4byte 0x0000FFE0
-_0807D7C4: .4byte sub_8077FB4
+_0807D7C4: .4byte WorldFlushHBlank
 _0807D7C8: .4byte gPlaySt
 _0807D7CC: .4byte 0x00000269
 
@@ -609,7 +609,7 @@ sub_807D7D0: @ 0x0807D7D0
 	movs r0, #0x78
 	movs r1, #0x68
 	mov r2, r8
-	bl sub_8077E1C
+	bl UpdateMapAnimScanlineInterlaced
 	ldr r3, _0807D844 @ =gDispIo
 	adds r2, r3, #0
 	adds r2, #0x3c
@@ -686,7 +686,7 @@ sub_807D870: @ 0x0807D870
 	movs r0, #0x78
 	movs r1, #0x30
 	adds r2, r5, #0
-	bl sub_8077E1C
+	bl UpdateMapAnimScanlineInterlaced
 	ldr r3, _0807D8E0 @ =gDispIo
 	adds r2, r3, #0
 	adds r2, #0x3c

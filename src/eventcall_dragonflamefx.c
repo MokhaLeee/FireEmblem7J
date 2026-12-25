@@ -92,9 +92,9 @@ void DragonFlamefx_Init(struct ProcDragonFlamefx * proc)
     SetBlendTargetB(1, 1, 1, 1, 1);
 
     InitScanlineEffect();
-    sub_80780E0(0, 0);
+    PrepareScanlineBufBg2VofsRamp(0, 0);
     SetOnHBlankA(NULL);
-    SetOnHBlankA(HBlank_Scanline_8078098);
+    SetOnHBlankA(HBlank_ScanlineBg2Vofs);
 
     gDispIo.bg0_ct.priority = 0;
     gDispIo.bg1_ct.priority = 1;
@@ -325,10 +325,10 @@ void DeadDragonFlame_Init(struct ProcDeadDragonFlame * proc)
     SetBlendTargetB(1, 1, 1, 1, 1);
 
     InitScanlineEffect();
-    sub_80780E0(0, 0);
+    PrepareScanlineBufBg2VofsRamp(0, 0);
 
     SetOnHBlankA(NULL);
-    SetOnHBlankA(HBlank_Scanline_8078098);
+    SetOnHBlankA(HBlank_ScanlineBg2Vofs);
 
     gDispIo.bg0_ct.priority = 0;
     gDispIo.bg1_ct.priority = 1;

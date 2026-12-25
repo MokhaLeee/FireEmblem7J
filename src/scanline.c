@@ -16,7 +16,7 @@ void InitScanlineEffect(void)
 	gManimActiveScanlineBuf = gManimScanlineBufs[0];
 }
 
-void sub_807706C(void)
+void StartScanlineWindowEffect(void)
 {
 	SetWinEnable(1, 0, 0);
 	SetWin0Box(0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT);
@@ -26,7 +26,7 @@ void sub_807706C(void)
 	SetOnHBlankA(OnHBlank_WinHScanlines);
 }
 
-void sub_807719C(int x, int y, int radius)
+void UpdateMapAnimScanline(int x, int y, int radius)
 {
 	InitScanlineBuf(gManimScanlineBufs[1]);
 	MapAnimScanlineCore(gManimScanlineBufs[1], x, y, radius);
@@ -52,7 +52,7 @@ void OnHBlank_WinHScanlines(void)
 	REG_WIN0H = gManimActiveScanlineBuf[vcount];
 }
 
-void sub_8077248(void)
+void HBlank_ScanlineWin0AndBg2Hofs(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -82,7 +82,7 @@ void OnHBlank_ManimFrameGradient(void)
 	((vu16 *)PLTT)[0x10 * (1 + 1) + 1] = gManimActiveScanlineBuf[DISPLAY_HEIGHT + vcount];
 }
 
-void sub_8077350(void)
+void HBlank_ScanlineBldAlpha(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -96,7 +96,7 @@ void sub_8077350(void)
 	REG_BLDALPHA = gManimActiveScanlineBuf[vcount];
 }
 
-void StartManimFrameGradientScanlineEffect1(void)
+void OnHBlank_ManimFrameGradientBldY(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -110,7 +110,7 @@ void StartManimFrameGradientScanlineEffect1(void)
 	*(vu16 *)(REG_BASE + 0x54) = gManimActiveScanlineBuf[vcount];
 }
 
-void StartManimFrameGradientScanlineEffect2(u16 y_top, u16 y_bottom, u16 color_a, u16 color_b)
+void StartManimFrameGradientScanlineEffect(u16 y_top, u16 y_bottom, u16 color_a, u16 color_b)
 {
 #define RGB_HALVED(color, component_mask) \
 	((((component_mask) & (color)) >> 1) & (component_mask))
@@ -128,7 +128,7 @@ void StartManimFrameGradientScanlineEffect2(u16 y_top, u16 y_bottom, u16 color_a
 #undef RGB_HALVED
 }
 
-void sub_807755C(int x, int y, int a, int b, u8 const *lut)
+void PrepareScanlineBufWinFromLut(int x, int y, int a, int b, u8 const *lut)
 {
 	int var;
 
@@ -161,7 +161,7 @@ void PrepareSineWaveScanlineBuf(u16 *buf, s16 phase, s16 amplitude, s16 frequenc
 		*buf++ = (SIN_Q12(i * frequency + phase) * amplitude) >> 12;
 }
 
-void sub_8077694(u16 *buf, s16 phase, s16 amplitude, s16 frequency, int offset)
+void PrepareSineWaveScanlineBufWithOffset(u16 *buf, s16 phase, s16 amplitude, s16 frequency, int offset)
 {
 	int i;
 
@@ -169,7 +169,7 @@ void sub_8077694(u16 *buf, s16 phase, s16 amplitude, s16 frequency, int offset)
 		*buf++ = ((SIN_Q12(i * frequency + phase) * amplitude) >> 12) + offset;
 }
 
-void sub_8077714(u16 *buf, s16 phase, s16 amplitude, s16 frequency)
+void PrepareSineWaveScanlineBufOdd(u16 *buf, s16 phase, s16 amplitude, s16 frequency)
 {
 	int i;
 
@@ -181,7 +181,7 @@ void sub_8077714(u16 *buf, s16 phase, s16 amplitude, s16 frequency)
 	}
 }
 
-void sub_8077794(u16 *buf, s16 phase, s16 amplitude, s16 frequency, int offset)
+void PrepareSineWaveScanlineBufOddWithOffset(u16 *buf, s16 phase, s16 amplitude, s16 frequency, int offset)
 {
 	int i;
 
@@ -334,7 +334,7 @@ u16 *GetScanlineBuf(int buf_id, int scanline)
 	return &gManimScanlineBufs[buf_id][scanline];
 }
 
-void sub_8077D1C(u16 *buf, int x, int y, int radius)
+void MapAnimScanlineCoreInterlaced(u16 *buf, int x, int y, int radius)
 {
 	int var = radius;
 	int i;
@@ -363,14 +363,14 @@ void sub_8077D1C(u16 *buf, int x, int y, int radius)
 	}
 }
 
-void sub_8077E1C(int x, int y, int radius)
+void UpdateMapAnimScanlineInterlaced(int x, int y, int radius)
 {
 	InitScanlineBuf(gManimScanlineBufs[1]);
-	sub_8077D1C(gManimScanlineBufs[1], x, y, radius);
+	MapAnimScanlineCoreInterlaced(gManimScanlineBufs[1], x, y, radius);
 	SwapScanlineBufs();
 }
 
-void sub_8077E50(int arg)
+void PrepareScanlineBufBlendAlphaGradient(int arg)
 {
 	int i;
 	int lo;
@@ -405,7 +405,7 @@ void sub_8077E50(int arg)
 	SwapScanlineBufs();
 }
 
-void sub_8077FB4(void)
+void WorldFlushHBlank(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -420,7 +420,7 @@ void sub_8077FB4(void)
 		REG_WIN0H = gManimActiveScanlineBuf[vcount];
 }
 
-void sub_8078030(void)
+void WorldFlushHBlankBldAlpha(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -434,7 +434,7 @@ void sub_8078030(void)
 	REG_BLDALPHA = gManimActiveScanlineBuf[vcount];
 }
 
-void HBlank_Scanline_8078098(void)
+void HBlank_ScanlineBg2Vofs(void)
 {
 	u16 vcount = REG_VCOUNT + 1;
 
@@ -444,7 +444,7 @@ void HBlank_Scanline_8078098(void)
 	REG_BG2VOFS = gManimActiveScanlineBuf[vcount];
 }
 
-void sub_80780E0(int a, int b)
+void PrepareScanlineBufBg2VofsRamp(int a, int b)
 {
 	int i;
 
@@ -487,7 +487,7 @@ void ScanlineRotation(u16 *buf, s16 phase, s16 amplitude, s16 frequency, s16 bas
 	}
 }
 
-void HBlank_Scanline_80782AC(void)
+void HBlank_ScanlineBg0Offsets(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -504,7 +504,7 @@ void HBlank_Scanline_80782AC(void)
 	}
 }
 
-void sub_8078344(void)
+void HBlank_ScanlineBg1Offsets(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -538,7 +538,7 @@ void DragonGatefx_LightHBlank(void)
 	}
 }
 
-void sub_8078474(void)
+void HBlank_ScanlineBg3Offsets(void)
 {
 	u16 vcount = REG_VCOUNT;
 
@@ -591,7 +591,7 @@ void DragonGatefx_DragonHBlank(void)
 	}
 }
 
-void sub_8078688(u16 *buf, int x, int y, int rx, int ry)
+void MapAnimScanlineCoreEllipse(u16 *buf, int x, int y, int rx, int ry)
 {
 	int r9, i, sl, r8, err;
 
@@ -646,9 +646,9 @@ void sub_8078688(u16 *buf, int x, int y, int rx, int ry)
 	}
 }
 
-void sub_8078894(int x, int y, int rx, int ry)
+void UpdateMapAnimScanlineEllipse(int x, int y, int rx, int ry)
 {
 	InitScanlineBuf(gManimScanlineBufs[1]);
-	sub_8078688(gManimScanlineBufs[1], x, y, rx, ry);
+	MapAnimScanlineCoreEllipse(gManimScanlineBufs[1], x, y, rx, ry);
 	SwapScanlineBufs();
 }

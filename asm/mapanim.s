@@ -2909,7 +2909,7 @@ _080700B4:
 	adds r3, r4, #0
 	adds r4, #0x42
 	ldrh r3, [r4]
-	bl StartManimFrameGradientScanlineEffect2
+	bl StartManimFrameGradientScanlineEffect
 	add sp, #8
 	pop {r4, r7}
 	pop {r0}
@@ -9045,7 +9045,7 @@ _080730FA:
 	str r4, [sp, #4]
 	bl StartSpriteAnimProc
 	bl InitScanlineEffect
-	bl sub_807706C
+	bl StartScanlineWindowEffect
 	bl sub_807456C
 	ldr r0, _08073200 @ =gDispIo
 	adds r1, r0, #0
@@ -9130,7 +9130,7 @@ sub_8073204: @ 0x08073204
 	adds r1, r2, #0
 	adds r1, #8
 	ldr r2, [r7, #4]
-	bl sub_807719C
+	bl UpdateMapAnimScanline
 	ldr r1, [r7]
 	adds r0, r1, #0
 	adds r1, #0x40
@@ -9253,7 +9253,7 @@ sub_80732FC: @ 0x080732FC
 	adds r1, r2, #0
 	adds r1, #8
 	ldr r2, [r7, #4]
-	bl sub_807719C
+	bl UpdateMapAnimScanline
 	ldr r1, [r7]
 	adds r0, r1, #0
 	adds r1, #0x40
@@ -10284,8 +10284,8 @@ sub_8073B40: @ 0x08073B40
 	movs r0, #0xfd
 	bl PlaySeSpacial
 	bl InitScanlineEffect
-	bl sub_807706C
-	ldr r1, _08073C0C @ =sub_8077248
+	bl StartScanlineWindowEffect
+	ldr r1, _08073C0C @ =HBlank_ScanlineWin0AndBg2Hofs
 	adds r0, r1, #0
 	bl SetOnHBlankA
 	bl sub_807456C
@@ -10369,7 +10369,7 @@ sub_8073B40: @ 0x08073B40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073C0C: .4byte sub_8077248
+_08073C0C: .4byte HBlank_ScanlineWin0AndBg2Hofs
 _08073C10: .4byte gDispIo
 _08073C14: .4byte gBg2Tm
 _08073C18: .4byte gBuf
@@ -10440,7 +10440,7 @@ _08073C66:
 	ldr r3, _08073CAC @ =gUnk_08D65C1C
 	str r3, [sp]
 	movs r3, #0xc
-	bl sub_807755C
+	bl PrepareScanlineBufWinFromLut
 	add sp, #8
 	pop {r4, r5, r7}
 	pop {r0}
@@ -10512,7 +10512,7 @@ _08073CF2:
 	ldr r3, _08073D38 @ =gUnk_08D65C1C
 	str r3, [sp]
 	movs r3, #0xc
-	bl sub_807755C
+	bl PrepareScanlineBufWinFromLut
 	add sp, #8
 	pop {r4, r5, r7}
 	pop {r0}
@@ -11306,7 +11306,7 @@ _0807434C:
 	movs r3, #4
 	bl sub_8014BA4
 	bl InitScanlineEffect
-	bl sub_807706C
+	bl StartScanlineWindowEffect
 	bl sub_807456C
 	ldr r0, _08074438 @ =gDispIo
 	adds r1, r0, #0
@@ -11422,7 +11422,7 @@ sub_807443C: @ 0x0807443C
 	ldr r2, [r7]
 	ldr r1, [r2, #0x34]
 	ldr r2, [r7, #4]
-	bl sub_807719C
+	bl UpdateMapAnimScanline
 	ldr r1, [r7]
 	adds r0, r1, #0
 	adds r1, #0x48
@@ -11513,7 +11513,7 @@ sub_80744F8: @ 0x080744F8
 	ldr r2, [r7]
 	ldr r1, [r2, #0x34]
 	ldr r2, [r7, #4]
-	bl sub_807719C
+	bl UpdateMapAnimScanline
 	ldr r1, [r7]
 	adds r0, r1, #0
 	adds r1, #0x48

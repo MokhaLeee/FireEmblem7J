@@ -46,7 +46,7 @@ void sub_807CE90(struct ProcFlameBreathfx * proc)
     proc->timer = 0;
 
     InitScanlineEffect();
-    SetOnHBlankA(HBlank_Scanline_80782AC);
+    SetOnHBlankA(HBlank_ScanlineBg0Offsets);
     StartParallelWorker(sub_807CE14, proc);
 }
 

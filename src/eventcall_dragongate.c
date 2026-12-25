@@ -25,8 +25,8 @@ void DragonGatefx_DistortionHandler(struct ProcDragonGateFx * proc)
 {
     proc->unk_58++;
 
-    sub_8077714(GetScanlineBuf(1, 0), proc->unk_58, 8, 3);
-    sub_8077794(GetScanlineBuf(1, 160), proc->unk_58, 8, 3, GetBgXOffset(BG_3));
+    PrepareSineWaveScanlineBufOdd(GetScanlineBuf(1, 0), proc->unk_58, 8, 3);
+    PrepareSineWaveScanlineBufOddWithOffset(GetScanlineBuf(1, 160), proc->unk_58, 8, 3, GetBgXOffset(BG_3));
     SwapScanlineBufs();
 
     SetBgOffset(proc->unk_64, GetBgXOffset(BG_3), 0);

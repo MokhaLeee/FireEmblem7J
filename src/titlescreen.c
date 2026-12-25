@@ -347,7 +347,7 @@ void Title_StartTextFlame(struct ProcTitle * proc)
     EnableBgSync(BG0_SYNC_BIT);
 
     InitScanlineEffect();
-    SetOnHBlankA(HBlank_Scanline_80782AC);
+    SetOnHBlankA(HBlank_ScanlineBg0Offsets);
     Proc_Start(ProcScr_TitleFlame, proc);
 }
 
@@ -375,8 +375,8 @@ void TitleFlame_Loop(struct Proc * proc)
         SetBlendAlpha(proc->unk66 >> 1, 0x10 - (proc->unk66 >> 2));
     }
 
-    sub_8077794(GetScanlineBuf(1, 0x00), proc->unk64, gTitleSt.unk_04, gTitleSt.unk_00, 0);
-    sub_8077794(GetScanlineBuf(1, 0xA0), proc->unk64, gTitleSt.unk_0C, gTitleSt.unk_08, 0);
+    PrepareSineWaveScanlineBufOddWithOffset(GetScanlineBuf(1, 0x00), proc->unk64, gTitleSt.unk_04, gTitleSt.unk_00, 0);
+    PrepareSineWaveScanlineBufOddWithOffset(GetScanlineBuf(1, 0xA0), proc->unk64, gTitleSt.unk_0C, gTitleSt.unk_08, 0);
     SwapScanlineBufs();
 
     SetBgOffset(BG_0, 0, gTitleSt.unk_10);
