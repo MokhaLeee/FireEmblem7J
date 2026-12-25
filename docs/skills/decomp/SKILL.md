@@ -260,6 +260,9 @@ __builtin_memcpy(positions, gUnk_08403400, sizeof(positions));
 - 再按 FE8U、FE7U。
 - FE6 没有对应名时，可用描述其用途的名称；不要使用容易和已有名称冲突的名字。
 
+事件脚本的 dump、审核与符号占位流程见
+`docs/skills/events/SKILL.md`。
+
 ## 5. 差异定位与匹配
 
 ### 第一步：先看函数起始地址 delta
