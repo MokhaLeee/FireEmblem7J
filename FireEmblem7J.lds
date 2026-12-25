@@ -552,6 +552,8 @@ SECTIONS
 		. = ALIGN(4); src/eventcall_flamebreath.o(.data)
 		. = ALIGN(4); src/eventcall_icecrystal.o(.data)
 		. = ALIGN(4); data/spriteanimfx.o(.data)
+		. = ALIGN(4); src/events/prologue.o(.data)
+		. = ALIGN(4); data/spriteanimfx_2.o(.data)
 		. = ALIGN(4); data/data_eventcall.o(.data)
 		. = ALIGN(4); src/eventcall_data_08D83828.o(.data)
 		. = ALIGN(4); data/data_eventcall_08D83828.o(.data)

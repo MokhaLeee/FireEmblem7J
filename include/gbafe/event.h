@@ -918,6 +918,7 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C00C60
 // ??? gUnk_08C00C88
 // ??? gUnk_08C00CC8
+extern EventScr EventScr_Prologue_Beginning[];
 extern EventScr gUnk_08C00CE8[];
 extern EventScr gUnk_08C00CF8[];
 extern EventScr gUnk_08C00D20[];
