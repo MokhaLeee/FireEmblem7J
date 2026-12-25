@@ -97,7 +97,7 @@ void EventSnowStormfx_End(struct ProcEventSnowStormfx *proc)
 	SetBlendConfig(BLEND_EFFECT_NONE, 0, 0x10, 0);
 }
 
-int EventDF_SnowStormfx(struct EventProc *proc)
+int EvtCmd_SnowstormFx(struct EventProc *proc)
 {
 	struct ProcEventSnowStormfx *procfx;
 	const u32 *args = proc->script;

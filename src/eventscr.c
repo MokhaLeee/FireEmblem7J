@@ -306,7 +306,7 @@ int EvtCmd_TalkByMode(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int EvtCmd_TalkSetFuncBroken(struct EventProc *proc)
+int EvtCmd_TalkSetFunc(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -352,7 +352,7 @@ int EvtCmd_TalkAuto(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int Event14_TalkContinue(struct EventProc *proc)
+int EvtCmd_TalkContinue(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED) {
 		EndTalk();
@@ -527,7 +527,7 @@ void EventEndTalk(struct EventProc *proc)
 	}
 }
 
-int Event20(struct EventProc *proc)
+int EvtCmd_CameraPosCentered(struct EventProc *proc)
 {
 	s16 x = (proc->script[0] >> 16) & 0xFF;
 	s16 y = (proc->script[0] >> 24) & 0xFF;
@@ -821,7 +821,7 @@ int EvtCmd_MoveLeader(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int EvtCmd_MovePidByFaction_PositionSpeed_Script(struct EventProc *proc)
+int EvtCmd_MovePidByFactionPositionSpeedScript(struct EventProc *proc)
 {
 	bool blue = sub_807A7B4(proc->script[1]);
 	struct Unit *unit = GetUnitFromCharId(SCR_LO16(proc->script[1]));
@@ -861,7 +861,7 @@ int EvtCmd_MovePidByFaction_PositionSpeed_Script(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int EvtCmd_MovePidByFaction_Script_Script(struct EventProc *proc)
+int EvtCmd_MovePidByFactionScriptScript(struct EventProc *proc)
 {
 	int x, y;
 	bool blue = sub_807A7B4(proc->script[1]);
@@ -1508,7 +1508,7 @@ int EvtCmd_UnitCameraOff(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int Event3C_ASMC1(struct EventProc *proc)
+int EvtCmd_Asmc(struct EventProc *proc)
 {
 	EventScr const *next = proc->script + 1;
 
@@ -1520,7 +1520,7 @@ int Event3C_ASMC1(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int Event3D_ASMC2(struct EventProc *proc)
+int EvtCmd_Asmc2(struct EventProc *proc)
 {
 	EventScr const *script = proc->script;
 	EventScr const *next = script + 1;
@@ -1536,7 +1536,7 @@ int Event3D_ASMC2(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int Event3E_ASMC3(struct EventProc *proc)
+int EvtCmd_Asmc3(struct EventProc *proc)
 {
 	EventScr const *script = proc->script;
 	EventScr const *next = script + 1;
@@ -1555,7 +1555,7 @@ int Event3E_ASMC3(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int Event3F_ASMC4(struct EventProc *proc)
+int EvtCmd_AsmcWait(struct EventProc *proc)
 {
 	EventScr const *next = proc->script + 1;
 	u8 result = ((u8(*)(struct EventProc *))proc->script[1])(proc);
@@ -1569,7 +1569,7 @@ int Event3F_ASMC4(struct EventProc *proc)
 	return EVENT_CMDRET_REPEAT;
 }
 
-int Event40_ASMC5(struct EventProc *proc)
+int EvtCmd_AsmcWait2(struct EventProc *proc)
 {
 	EventScr const *next = proc->script + 1;
 	u8 result = ((u8(*)(struct EventProc *))proc->script[1])(proc);
@@ -1609,7 +1609,7 @@ int EventGotoLabel(struct EventProc *proc, int label)
 	return EVENT_CMDRET_YIELD;
 }
 
-int Event43_Goto(struct EventProc *proc)
+int EvtCmd_Goto(struct EventProc *proc)
 {
 	return EventGotoLabel(proc, proc->script[1]);
 }
@@ -2639,7 +2639,7 @@ int EvtCmd_NextChapter(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int Event80_CompleteGame(struct EventProc *proc)
+int EvtCmd_CompleteGame(struct EventProc *proc)
 {
 	SetNextGameAction(2);
 	EventEndBattleMap(proc);
@@ -2829,7 +2829,7 @@ int EvtCmd_EnterMap(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int Event93(struct EventProc *proc)
+int EvtCmd_ColorFadeOut(struct EventProc *proc)
 {
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
@@ -2838,7 +2838,7 @@ int Event93(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800E7D8(struct EventProc *proc)
+int EvtCmd_ColorFadeIn(struct EventProc *proc)
 {
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
@@ -3047,7 +3047,7 @@ int EvtCmd_EnqueueEvent(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int Event00_(struct EventProc *proc)
+int EvtCmd_EndA(struct EventProc *proc)
 {
 	bool jumped = FALSE;
 
@@ -3074,9 +3074,9 @@ int Event00_(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int Event01(struct EventProc *proc)
+int EvtCmd_EndB(struct EventProc *proc)
 {
-	return Event00_(proc);
+	return EvtCmd_EndA(proc);
 }
 
 void EventClearTalkDisplayed(struct EventProc *proc)
@@ -3470,7 +3470,7 @@ void sub_800F264(void)
 	m4aMPlayFadeInContinue(&gMPlayInfo_BGM1, 2);
 }
 
-int sub_800F278(struct EventProc *proc)
+int EvtCmd_WmStart(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int x = SCR_LO16_SIGN(proc->script[2]);
@@ -3485,7 +3485,7 @@ int sub_800F278(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F2E0(struct EventProc *proc)
+int EvtCmd_WmFadeToBlack(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED) {
 		SetDispEnable(0, 0, 0, 0, 0);
@@ -3496,13 +3496,13 @@ int sub_800F2E0(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F324(struct EventProc *proc)
+int EvtCmd_WmEnd(struct EventProc *proc)
 {
 	sub_80B63AC();
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F330(struct EventProc *proc)
+int EvtCmd_WmNop1(struct EventProc *proc)
 {
 	int a = SCR_LO16_SIGN(proc->script[1]);
 	u16 b_raw = EVT_ARG_U16(proc, 3);
@@ -3515,7 +3515,7 @@ int sub_800F330(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F384(struct EventProc *proc)
+int EvtCmd_WmNop2(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3524,7 +3524,7 @@ int sub_800F384(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F3A0(struct EventProc *proc)
+int EvtCmd_WmFadeCamera(struct EventProc *proc)
 {
 	int a = SCR_LO16_SIGN(proc->script[1]);
 	u16 b_raw = EVT_ARG_U16(proc, 3);
@@ -3539,7 +3539,7 @@ int sub_800F3A0(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F3F8(struct EventProc *proc)
+int EvtCmd_WmStartSpotlight(struct EventProc *proc)
 {
 	int a = SCR_LO16_SIGN(proc->script[1]);
 	u16 b_raw = EVT_ARG_U16(proc, 3);
@@ -3552,7 +3552,7 @@ int sub_800F3F8(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F44C(struct EventProc *proc)
+int EvtCmd_WmEndSpotlight(struct EventProc *proc)
 {
 	sub_80B698C();
 
@@ -3562,7 +3562,7 @@ int sub_800F44C(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F46C(struct EventProc *proc)
+int EvtCmd_WmPutFace(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3588,7 +3588,7 @@ void nullsub_14(void)
 {
 }
 
-int sub_800F4C0(struct EventProc *proc)
+int EvtCmd_WmRemoveFace(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3618,7 +3618,7 @@ void EventFaceDeamonDelete(struct EventFaceDeamonProc *proc)
 	EndFaceById(proc->face_slot);
 }
 
-int sub_800F528(struct EventProc *proc)
+int EvtCmd_WmTalk(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3632,7 +3632,7 @@ int sub_800F528(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F568(struct EventProc *proc)
+int EvtCmd_WmTalkboxBottom(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3641,7 +3641,7 @@ int sub_800F568(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F588(struct EventProc *proc)
+int EvtCmd_WmTalkboxTop(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3650,7 +3650,7 @@ int sub_800F588(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F5A8(struct EventProc *proc)
+int EvtCmd_WmTalkboxRemove(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3659,7 +3659,7 @@ int sub_800F5A8(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F5C4(struct EventProc *proc)
+int EvtCmd_WmStartUnitMove(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = SCR_LO16_SIGN(proc->script[2]);
@@ -3678,7 +3678,7 @@ int sub_800F5C4(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F63C(struct EventProc *proc)
+int EvtCmd_WmEndUnit(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3694,7 +3694,7 @@ int sub_800F63C(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F67C(struct EventProc *proc)
+int EvtCmd_WmStartSpriteAnim(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3711,7 +3711,7 @@ int sub_800F67C(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F6C4(struct EventProc *proc)
+int EvtCmd_WmEndSpriteAnim(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3733,7 +3733,7 @@ void sub_800F708(struct EventProc *proc)
 	proc->idle_func = NULL;
 }
 
-int sub_800F710(struct EventProc *proc)
+int EvtCmd_WmEndAllSpriteAnims(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3747,7 +3747,7 @@ void sub_800F72C(struct EventProc *proc)
 	proc->idle_func = NULL;
 }
 
-int sub_800F734(struct EventProc *proc)
+int EvtCmd_WmMergeMonsters(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -3756,7 +3756,7 @@ int sub_800F734(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800F750(struct EventProc *proc)
+int EvtCmd_WmPaletteFadeOut(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3772,7 +3772,7 @@ int sub_800F750(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F790(struct EventProc *proc)
+int EvtCmd_WmPaletteFadeIn(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3788,7 +3788,7 @@ int sub_800F790(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F7D0(struct EventProc *proc)
+int EvtCmd_WmEndFlash(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3804,7 +3804,7 @@ int sub_800F7D0(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F810(struct EventProc *proc)
+int EvtCmd_WmStartFlash(struct EventProc *proc)
 {
 	int a = proc->script[1];
 	int b = proc->script[2];
@@ -3820,7 +3820,7 @@ int sub_800F810(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F850(struct EventProc *proc)
+int EvtCmd_WmNop3(struct EventProc *proc)
 {
 	int a = SCR_LO16_SIGN(proc->script[1]);
 	u16 b_raw = EVT_ARG_U16(proc, 3);
@@ -3833,7 +3833,7 @@ int sub_800F850(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F8A4(struct EventProc *proc)
+int EvtCmd_WmNop4(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED))
 		nullsub_6();
@@ -3841,7 +3841,7 @@ int sub_800F8A4(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F8BC(struct EventProc *proc)
+int EvtCmd_WmStartIcon2(struct EventProc *proc)
 {
 #if NONMATCHING
 	int y_raw;
@@ -3879,7 +3879,7 @@ int sub_800F8BC(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F93C(struct EventProc *proc)
+int EvtCmd_WmEndIcon2(struct EventProc *proc)
 {
 	int a = proc->script[1];
 
@@ -3889,7 +3889,7 @@ int sub_800F93C(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F95C(struct EventProc *proc)
+int EvtCmd_WmStartIcon(struct EventProc *proc)
 {
 #if NONMATCHING
 	int y_raw;
@@ -3927,7 +3927,7 @@ int sub_800F95C(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F9DC(struct EventProc *proc)
+int EvtCmd_WmEndIcon(struct EventProc *proc)
 {
 	int a = proc->script[1];
 
@@ -3937,7 +3937,7 @@ int sub_800F9DC(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800F9FC(struct EventProc *proc)
+int EvtCmd_WmScrollCamera(struct EventProc *proc)
 {
 #if NONMATCHING
 	EventScr const *script;
@@ -4048,7 +4048,7 @@ int EvtCmd_BoxTalkByTactGender(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800FC40(struct EventProc *proc)
+int EvtCmd_NoBoxTalk(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED))
 		sub_80850A8(NULL);
@@ -4082,7 +4082,7 @@ void sub_800FC88(void)
 	gUnk_0202A5A0[5] = sub_807A414();
 }
 
-int sub_800FCBC(struct EventProc *proc)
+int EvtCmd_TutorialLoadUnits(struct EventProc *proc)
 {
 	u32 index = proc->script[1];
 	u8 *p = gUnk_0202A5A0 + index;
@@ -4098,7 +4098,7 @@ int sub_800FCBC(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800FD04(struct EventProc *proc)
+int EvtCmd_TutorialTalk(struct EventProc *proc)
 {
 	u32 base = proc->script[1];
 	u8 *table = gUnk_0202A5A0;
@@ -4126,7 +4126,7 @@ int sub_800FD04(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800FD78(struct EventProc *proc)
+int EvtCmd_TutorialUnselectUnits(struct EventProc *proc)
 {
 	u32 base = proc->script[1];
 	u8 *table = gUnk_0202A5A0;
@@ -4145,7 +4145,7 @@ int sub_800FD78(struct EventProc *proc)
 	return EVENT_CMDRET_CONTINUE;
 }
 
-int sub_800FDC4(struct EventProc *proc)
+int EvtCmd_Call(struct EventProc *proc)
 {
 	EventScr const *script = (EventScr const *)proc->script[1];
 
@@ -4157,7 +4157,7 @@ int sub_800FDC4(struct EventProc *proc)
 	return EVENT_CMDRET_JUMPED;
 }
 
-int EventCD_Warp(struct EventProc *proc)
+int EvtCmd_WarpPos(struct EventProc *proc)
 {
 	int x = SCR_LO16_SIGN(proc->script[1]);
 	u16 y_raw = EVT_ARG_U16(proc, 3);
@@ -4176,7 +4176,7 @@ int EventCD_Warp(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800FE60(struct EventProc *proc)
+int EvtCmd_Warp(struct EventProc *proc)
 {
 	int kind = proc->script[2];
 	struct Unit *unit = GetUnitFromCharId(proc->script[1]);
@@ -4197,7 +4197,7 @@ int sub_800FE60(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_800FEC8(struct EventProc *proc)
+int EvtCmd_WarpOutPos(struct EventProc *proc)
 {
 	int x = SCR_LO16_SIGN(proc->script[1]);
 	u16 y_raw = EVT_ARG_U16(proc, 3);
@@ -4366,7 +4366,7 @@ void sub_801006C(int x, int y, ProcPtr parent)
 	proc->y = y * 16 - gBmSt.camera.y;
 }
 
-int sub_801009C(struct EventProc *proc)
+int EvtCmd_DragonFlameFx(struct EventProc *proc)
 {
 	int x = SCR_LO16_SIGN(proc->script[1]);
 	int y = SCR_HI16_SIGN(proc->script[1]);
@@ -4590,7 +4590,7 @@ void sub_80102DC(int x, int y, ProcPtr parent)
 	proc->y = y * 16 - gBmSt.camera.y + 0x10;
 }
 
-int sub_8010310(struct EventProc *proc)
+int EvtCmd_DragonFlameSmallFx(struct EventProc *proc)
 {
 	int x = SCR_LO16_SIGN(proc->script[1]);
 	int y = SCR_HI16_SIGN(proc->script[1]);
@@ -4642,7 +4642,7 @@ int EvtCmd_CgTalk(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_8010440(struct EventProc *proc)
+int EvtCmd_CgTalkExt(struct EventProc *proc)
 {
 	int msg = proc->script[1];
 	int kind = proc->script[2];
@@ -4657,7 +4657,7 @@ int sub_8010440(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_8010480(struct EventProc *proc)
+int EvtCmd_CgTalkMore(struct EventProc *proc)
 {
 	int flags = 0x400;
 	int msg = proc->script[1];
@@ -4673,7 +4673,7 @@ int sub_8010480(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_80104B8(struct EventProc *proc)
+int EvtCmd_CgTalkEnd(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -4703,7 +4703,7 @@ int EvtCmd_CgBackground(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int sub_8010540(struct EventProc *proc)
+int EvtCmd_CgNop(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;

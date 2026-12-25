@@ -71,7 +71,7 @@ struct ProcCmd CONST_DATA ProcScr_DragonFlameBg[] = {
 	PROC_END,
 };
 
-int EventE0_StartDragonFlameBg(struct EventProc *proc)
+int EvtCmd_StartDragonFlameBg(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
@@ -80,7 +80,7 @@ int EventE0_StartDragonFlameBg(struct EventProc *proc)
 	return EVENT_CMDRET_YIELD;
 }
 
-int EventE1_EndDragonFlameBg(struct EventProc *proc)
+int EvtCmd_EndDragonFlameBg(struct EventProc *proc)
 {
 	if (proc->flags & EVENT_FLAG_SKIPPED) {
 		Proc_End(Proc_Find(ProcScr_DragonFlameBg));

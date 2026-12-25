@@ -2,9 +2,9 @@
 
 	.global gEventCmdTable
 gEventCmdTable:	@ 0x08C00038
-	.4byte Event00_
+	.4byte EvtCmd_EndA
 	.4byte 0x00000001
-	.4byte Event01
+	.4byte EvtCmd_EndB
 	.4byte 0x00000001
 	.4byte EvtCmd_Sleep
 	.4byte 0x00000001
@@ -34,7 +34,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000002
 	.4byte EvtCmd_TalkByMode
 	.4byte 0x00000003
-	.4byte EvtCmd_TalkSetFuncBroken
+	.4byte EvtCmd_TalkSetFunc
 	.4byte 0x00000002
 	.4byte EvtCmd_TalkMore
 	.4byte 0x00000002
@@ -42,7 +42,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000003
 	.4byte EvtCmd_TalkAuto
 	.4byte 0x00000001
-	.4byte Event14_TalkContinue
+	.4byte EvtCmd_TalkContinue
 	.4byte 0x00000001
 	.4byte EvtCmd_TalkGeneric
 	.4byte 0x00000002
@@ -66,7 +66,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000001
 	.4byte EvtCmd_CameraLeader
 	.4byte 0x00000001
-	.4byte Event20
+	.4byte EvtCmd_CameraPosCentered
 	.4byte 0x00000001
 	.4byte EvtCmd_MovePosition
 	.4byte 0x00000003
@@ -84,9 +84,9 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000003
 	.4byte EvtCmd_MoveLeader
 	.4byte 0x00000002
-	.4byte EvtCmd_MovePidByFaction_PositionSpeed_Script
+	.4byte EvtCmd_MovePidByFactionPositionSpeedScript
 	.4byte 0x00000004
-	.4byte EvtCmd_MovePidByFaction_Script_Script
+	.4byte EvtCmd_MovePidByFactionScriptScript
 	.4byte 0x00000004
 	.4byte EvtCmd_MovePidOneStepSpeed
 	.4byte 0x00000003
@@ -114,7 +114,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000005
 	.4byte EvtCmd_LoadUnit
 	.4byte 0x00000003
-	.4byte sub_80125EC
+	.4byte EvtCmd_WarpLoadUnits
 	.4byte 0x00000002
 	.4byte EvtCmd_WaitForMovement
 	.4byte 0x00000001
@@ -122,24 +122,21 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000001
 	.4byte EvtCmd_UnitCameraOff
 	.4byte 0x00000001
-	.4byte Event3C_ASMC1
+	.4byte EvtCmd_Asmc
 	.4byte 0x00000002
-	.4byte Event3D_ASMC2
+	.4byte EvtCmd_Asmc2
 	.4byte 0x00000002
-	.4byte Event3E_ASMC3
+	.4byte EvtCmd_Asmc3
 	.4byte 0x00000002
-	.4byte Event3F_ASMC4
+	.4byte EvtCmd_AsmcWait
 	.4byte 0x00000002
-	.4byte Event40_ASMC5
+	.4byte EvtCmd_AsmcWait2
 	.4byte 0x00000002
 	.4byte EvtCmd_Stop
 	.4byte 0x00000001
 	.4byte EvtCmd_Label
-
-	.global gUnk_08C0024C
-gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000002
-	.4byte Event43_Goto
+	.4byte EvtCmd_Goto
 	.4byte 0x00000002
 	.4byte EvtCmd_GotoIfnAlive
 	.4byte 0x00000003
@@ -261,7 +258,7 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000002
 	.4byte EvtCmd_NextChapter
 	.4byte 0x00000001
-	.4byte Event80_CompleteGame
+	.4byte EvtCmd_CompleteGame
 	.4byte 0x00000001
 	.4byte EvtCmd_EndLynCampaign
 	.4byte 0x00000001
@@ -299,9 +296,9 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000001
 	.4byte EvtCmd_LynModeDeathFadeToBlack
 	.4byte 0x00000001
-	.4byte Event93
+	.4byte EvtCmd_ColorFadeOut
 	.4byte 0x00000004
-	.4byte sub_800E7D8
+	.4byte EvtCmd_ColorFadeIn
 	.4byte 0x00000004
 	.4byte EvtCmd_FightScript
 	.4byte 0x00000005
@@ -339,103 +336,103 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000003
 	.4byte EvtCmd_BoxTalkByTactGender
 	.4byte 0x00000004
-	.4byte sub_800FC40
+	.4byte EvtCmd_NoBoxTalk
 	.4byte 0x00000001
 	.4byte EvtCmd_TutorialCursorsTargetMove
 	.4byte 0x00000001
 	.4byte EvtCmd_TutorialCursors
 	.4byte 0x00000002
-	.4byte sub_800FCBC
+	.4byte EvtCmd_TutorialLoadUnits
 	.4byte 0x00000003
-	.4byte sub_800FD04
+	.4byte EvtCmd_TutorialTalk
 	.4byte 0x00000003
-	.4byte sub_800FD78
+	.4byte EvtCmd_TutorialUnselectUnits
 	.4byte 0x00000003
-	.4byte sub_800F278
+	.4byte EvtCmd_WmStart
 	.4byte 0x00000004
-	.4byte sub_800F2E0
+	.4byte EvtCmd_WmFadeToBlack
 	.4byte 0x00000001
-	.4byte sub_800F324
+	.4byte EvtCmd_WmEnd
 	.4byte 0x00000001
-	.4byte sub_800F330
+	.4byte EvtCmd_WmNop1
 	.4byte 0x00000002
-	.4byte sub_800F384
+	.4byte EvtCmd_WmNop2
 	.4byte 0x00000001
-	.4byte sub_800F46C
+	.4byte EvtCmd_WmPutFace
 	.4byte 0x00000005
-	.4byte sub_800F4C0
+	.4byte EvtCmd_WmRemoveFace
 	.4byte 0x00000004
-	.4byte sub_800F528
+	.4byte EvtCmd_WmTalk
 	.4byte 0x00000002
-	.4byte sub_800F568
+	.4byte EvtCmd_WmTalkboxBottom
 	.4byte 0x00000001
-	.4byte sub_800F588
+	.4byte EvtCmd_WmTalkboxTop
 	.4byte 0x00000001
-	.4byte sub_800F5A8
+	.4byte EvtCmd_WmTalkboxRemove
 	.4byte 0x00000001
-	.4byte sub_800F5C4
+	.4byte EvtCmd_WmStartUnitMove
 	.4byte 0x00000005
-	.4byte sub_800F63C
+	.4byte EvtCmd_WmEndUnit
 	.4byte 0x00000003
-	.4byte sub_800F67C
+	.4byte EvtCmd_WmStartSpriteAnim
 	.4byte 0x00000004
-	.4byte sub_800F6C4
+	.4byte EvtCmd_WmEndSpriteAnim
 	.4byte 0x00000003
-	.4byte sub_800F710
+	.4byte EvtCmd_WmEndAllSpriteAnims
 	.4byte 0x00000001
-	.4byte sub_800F734
+	.4byte EvtCmd_WmMergeMonsters
 	.4byte 0x00000002
-	.4byte sub_800F8BC
+	.4byte EvtCmd_WmStartIcon2
 	.4byte 0x00000005
-	.4byte sub_800F93C
+	.4byte EvtCmd_WmEndIcon2
 	.4byte 0x00000002
-	.4byte sub_800F95C
+	.4byte EvtCmd_WmStartIcon
 	.4byte 0x00000005
-	.4byte sub_800F9DC
+	.4byte EvtCmd_WmEndIcon
 	.4byte 0x00000002
-	.4byte sub_800F9FC
+	.4byte EvtCmd_WmScrollCamera
 	.4byte 0x00000004
-	.4byte sub_800F750
+	.4byte EvtCmd_WmPaletteFadeOut
 	.4byte 0x00000003
-	.4byte sub_800F790
+	.4byte EvtCmd_WmPaletteFadeIn
 	.4byte 0x00000003
-	.4byte sub_800F7D0
+	.4byte EvtCmd_WmEndFlash
 	.4byte 0x00000003
-	.4byte sub_800F810
+	.4byte EvtCmd_WmStartFlash
 	.4byte 0x00000003
-	.4byte sub_800F850
+	.4byte EvtCmd_WmNop3
 	.4byte 0x00000004
-	.4byte sub_800F8A4
+	.4byte EvtCmd_WmNop4
 	.4byte 0x00000001
-	.4byte sub_800F3A0
+	.4byte EvtCmd_WmFadeCamera
 	.4byte 0x00000004
-	.4byte sub_800F3F8
+	.4byte EvtCmd_WmStartSpotlight
 	.4byte 0x00000002
-	.4byte sub_800F44C
+	.4byte EvtCmd_WmEndSpotlight
 	.4byte 0x00000001
-	.4byte sub_800FDC4
+	.4byte EvtCmd_Call
 	.4byte 0x00000002
-	.4byte EventCD_Warp
+	.4byte EvtCmd_WarpPos
 	.4byte 0x00000003
-	.4byte sub_800FE60
+	.4byte EvtCmd_Warp
 	.4byte 0x00000003
-	.4byte sub_800FEC8
+	.4byte EvtCmd_WarpOutPos
 	.4byte 0x00000003
-	.4byte sub_801009C
+	.4byte EvtCmd_DragonFlameFx
 	.4byte 0x00000002
-	.4byte sub_8010310
+	.4byte EvtCmd_DragonFlameSmallFx
 	.4byte 0x00000002
 	.4byte EvtCmd_CgTalk
 	.4byte 0x00000003
-	.4byte sub_8010440
+	.4byte EvtCmd_CgTalkExt
 	.4byte 0x00000004
-	.4byte sub_8010480
+	.4byte EvtCmd_CgTalkMore
 	.4byte 0x00000003
-	.4byte sub_80104B8
+	.4byte EvtCmd_CgTalkEnd
 	.4byte 0x00000001
 	.4byte EvtCmd_CgBackground
 	.4byte 0x00000001
-	.4byte sub_8010540
+	.4byte EvtCmd_CgNop
 	.4byte 0x00000001
 	.4byte EvtCmd_PaletteFadeFromBlack
 	.4byte 0x00000001
@@ -451,31 +448,31 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000003
 	.4byte EvtCmd_BgFadeToMap
 	.4byte 0x00000002
-	.4byte EventDF_SnowStormfx
+	.4byte EvtCmd_SnowstormFx
 	.4byte 0x00000002
-	.4byte EventE0_StartDragonFlameBg
+	.4byte EvtCmd_StartDragonFlameBg
 	.4byte 0x00000001
-	.4byte EventE1_EndDragonFlameBg
+	.4byte EvtCmd_EndDragonFlameBg
 	.4byte 0x00000001
-	.4byte EventE2_Thunderfx
+	.4byte EvtCmd_ThunderFx
 	.4byte 0x00000003
-	.4byte EventE3_ScreenFlashing
+	.4byte EvtCmd_ScreenFlashFx
 	.4byte 0x00000005
-	.4byte EventE4_NinianDisplay
+	.4byte EvtCmd_NinianAppearFx
 	.4byte 0x00000003
-	.4byte EventE5_FadeSteps
+	.4byte EvtCmd_FadeSteps
 	.4byte 0x00000004
-	.4byte EventE6_StartFade
+	.4byte EvtCmd_FadeStart
 	.4byte 0x00000001
-	.4byte EventE7_EndFade
+	.4byte EvtCmd_FadeEnd
 	.4byte 0x00000001
-	.4byte EventE8_StartSpriteAnim
+	.4byte EvtCmd_SpriteAnim
 	.4byte 0x00000003
-	.4byte EventE9_EndEventSpriteAnim
+	.4byte EvtCmd_SpriteAnimEnd
 	.4byte 0x00000001
-	.4byte EventEA_StartMixPalette
+	.4byte EvtCmd_MixPalette
 	.4byte 0x00000004
-	.4byte EventEB_EndMixPalette
+	.4byte EvtCmd_MixPaletteEnd
 	.4byte 0x00000001
 
 	.global gBackgroundTable
