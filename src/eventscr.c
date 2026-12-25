@@ -1295,7 +1295,7 @@ void EventUnitLoadWait(struct EventProc *proc)
 	while (def->pid != 0) {
 		if ((proc->flags & EVENT_FLAG_SKIPPED) || proc->unk_4D) {
 			for (; def->pid != 0; def++)
-				LoadUnitCore(def, NULL);
+				LoadUnitWrapper(def, NULL);
 
 			proc->idle_func = NULL;
 			return;
@@ -1305,7 +1305,7 @@ void EventUnitLoadWait(struct EventProc *proc)
 			if (!CanDisplayUnitMovement(proc, def->x_load, def->y_load))
 				goto end;
 
-			LoadUnitCore(def, proc);
+			LoadUnitWrapper(def, proc);
 		}
 
 		def++;
@@ -1334,7 +1334,7 @@ loop:
 		goto inner_test;
 	inner_loop:
 		if (!(GetUnitFromCharId(def->pid)->state & US_DEAD))
-			LoadUnitCore(def, NULL);
+			LoadUnitWrapper(def, NULL);
 		def++;
 		new_var = NULL;
 	inner_test:
@@ -1349,7 +1349,7 @@ loop:
 		if (!CanDisplayUnitMovement(proc, def->x_load, def->y_load))
 			goto end;
 
-		LoadUnitCore(def, proc);
+		LoadUnitWrapper(def, proc);
 	}
 
 	def++;
@@ -1468,7 +1468,7 @@ int EvtCmd_LoadUnit(struct EventProc *proc)
 	sEventLoadUnitBuf.x_move = x;
 	sEventLoadUnitBuf.y_move = y;
 
-	LoadUnitCore(&sEventLoadUnitBuf, NULL);
+	LoadUnitWrapper(&sEventLoadUnitBuf, NULL);
 
 	return EVENT_CMDRET_YIELD;
 }
@@ -3167,19 +3167,19 @@ ProcPtr CallSupportViewerEvent(int msg)
 void sub_800ECEC(u16 item, ProcPtr parent)
 {
 	SetPopupItem(item);
-	NewPopup_Simple(gUnk_08C00D44, 0x60, 0, parent);
+	StartPopup(gUnk_08C00D44, 0x60, 0, parent);
 }
 
 void sub_800ED10(u16 item, ProcPtr parent)
 {
 	SetPopupItem(item);
-	NewPopup_Simple(gUnk_08C00D84, 0x60, 0, parent);
+	StartPopup(gUnk_08C00D84, 0x60, 0, parent);
 }
 
 void sub_800ED34(u16 item, ProcPtr parent)
 {
 	SetPopupItem(item);
-	NewPopup_Simple(gUnk_08C00DC4, 0x60, 0, parent);
+	StartPopup(gUnk_08C00DC4, 0x60, 0, parent);
 }
 
 void StartPopup_800EE4C(int num, ProcPtr parent)
@@ -3187,15 +3187,15 @@ void StartPopup_800EE4C(int num, ProcPtr parent)
 	SetPopupNumber(num);
 
 	if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
-		NewPopup_Simple(gUnk_08C00DEC, 0x60, 0, parent);
+		StartPopup(gUnk_08C00DEC, 0x60, 0, parent);
 	else
-		NewPopup_Simple(gUnk_08C00E24, 0x60, 0, parent);
+		StartPopup(gUnk_08C00E24, 0x60, 0, parent);
 }
 
 void StartPopup_800EE90(int num, ProcPtr parent)
 {
 	SetPopupNumber(num);
-	NewPopup_Simple(gUnk_08C00DEC, 0x60, 0, parent);
+	StartPopup(gUnk_08C00DEC, 0x60, 0, parent);
 }
 
 void StartPopup_800EEB0(struct Unit *unit, u16 item, ProcPtr parent)
@@ -3203,9 +3203,9 @@ void StartPopup_800EEB0(struct Unit *unit, u16 item, ProcPtr parent)
 	SetPopupItem(item);
 
 	if (UNIT_FACTION(unit) == FACTION_BLUE)
-		NewPopup_Simple(gUnk_08C00E5C, 0x60, 0, parent);
+		StartPopup(gUnk_08C00E5C, 0x60, 0, parent);
 	else
-		NewPopup_Simple(gUnk_08C00E9C, 0x60, 0, parent);
+		StartPopup(gUnk_08C00E9C, 0x60, 0, parent);
 }
 
 void StartStoleItemPopup(u16 item, ProcPtr parent)
@@ -3213,14 +3213,14 @@ void StartStoleItemPopup(u16 item, ProcPtr parent)
 	SetPopupItem(item);
 
 	if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
-		NewPopup_Simple(gUnk_08C00EDC, 0x60, 0, parent);
+		StartPopup(gUnk_08C00EDC, 0x60, 0, parent);
 	else
-		NewPopup_Simple(gUnk_08C00F1C, 0x60, 0, parent);
+		StartPopup(gUnk_08C00F1C, 0x60, 0, parent);
 }
 
 void sub_800EE48(ProcPtr parent)
 {
-	NewPopup_Simple(gUnk_08C00F5C, 0x60, 0, parent);
+	StartPopup(gUnk_08C00F5C, 0x60, 0, parent);
 }
 
 void StartGiveItem(struct Unit *unit, u16 item, ProcPtr parent)

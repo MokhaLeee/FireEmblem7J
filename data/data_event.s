@@ -1,9 +1,5 @@
 	.section .data
 
-	.global gUnk_08BFFEF0
-gUnk_08BFFEF0:	@ 0x08BFFEF0
-	.incbin "FireEmblem7J.base.gba", 0xBFFEF0, 0xBFFEF8 - 0xBFFEF0
-
 	.global gUnk_08BFFEF8
 gUnk_08BFFEF8:	@ 0x08BFFEF8
 	.incbin "FireEmblem7J.base.gba", 0xBFFEF8, 0xBFFF30 - 0xBFFEF8

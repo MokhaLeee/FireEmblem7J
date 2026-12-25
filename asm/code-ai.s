@@ -1435,7 +1435,7 @@ _080358DC:
 	movs r1, #0x60
 	movs r2, #0
 	adds r3, r5, #0
-	bl NewPopup_Simple
+	bl StartPopup
 _080358E8:
 	movs r0, #1
 	pop {r4, r5}

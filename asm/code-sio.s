@@ -20509,7 +20509,7 @@ _08046B3C:
 	movs r1, #0x60
 	movs r2, #0
 	movs r3, #0
-	bl NewPopup_Simple
+	bl StartPopup
 	adds r0, r5, #0
 	movs r1, #3
 	bl Proc_Goto
@@ -20524,7 +20524,7 @@ _08046B74:
 	movs r1, #0x60
 	movs r2, #0
 	movs r3, #0
-	bl NewPopup_Simple
+	bl StartPopup
 	adds r0, r5, #0
 	movs r1, #4
 	bl Proc_Goto

@@ -1,6 +1,6 @@
 #include "gbafe.h"
 
-void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc)
+void LoadUnitWrapper(struct UnitDefinition const *def, struct EventProc *proc)
 {
 	struct Unit *unit;
 
@@ -54,17 +54,17 @@ void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc)
 	if ((gPlaySt.chapterStateBits & PLAY_FLAG_HARD) && gPlaySt.chapterModeIndex == 3 && def->faction_id == FACTION_ID_RED)
 		UnitApplyBonusLevels(unit, GetChapterInfo(gPlaySt.chapterIndex)->hard_bonus_levels);
 
-	LoadUnit_ApplyMovement(def, unit, proc, TRUE);
+	MoveUnitFromInfo(def, unit, proc, TRUE);
 	RefreshEntityMaps();
 }
 
 void FakeLoadUnit(struct UnitDefinition const *def, struct Unit *unit)
 {
-	LoadUnit_ApplyMovement(def, unit, NULL, FALSE);
+	MoveUnitFromInfo(def, unit, NULL, FALSE);
 	RefreshEntityMaps();
 }
 
-void LoadUnit_ApplyMovement(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move)
+void MoveUnitFromInfo(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move)
 {
 	if (unit == NULL)
 		return;

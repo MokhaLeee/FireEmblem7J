@@ -21,7 +21,7 @@ int Popup_ReadScriptByte(void)
 	return gPopupScriptData[gPopupScriptIndex++];
 }
 
-int ParsePopupInstAndGetLen(struct PopupProc *proc)
+int PreparePopup(struct PopupProc *proc)
 {
 	char str[0x10];
 	int len = 0;
@@ -80,7 +80,7 @@ int ParsePopupInstAndGetLen(struct PopupProc *proc)
 	return len;
 }
 
-void GeneratePopupText(struct PopupInstruction const *inst, struct Text text)
+void PutPopup(struct PopupInstruction const *inst, struct Text text)
 {
 	char str[0x10];
 
@@ -127,7 +127,7 @@ void GeneratePopupText(struct PopupInstruction const *inst, struct Text text)
 	EnableBgSync(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
 
-void PopupProc_Init(struct PopupProc *proc)
+void Popup_OnInit(struct PopupProc *proc)
 {
 	proc->x_tile_param = -1;
 	proc->y_tile_param = -1;
@@ -137,7 +137,7 @@ void PopupProc_Init(struct PopupProc *proc)
 	proc->song = 0;
 }
 
-void PopupProc_PrepareGfx(struct PopupProc *proc)
+void Popup_Prepare(struct PopupProc *proc)
 {
 	InitTextFont(NULL, (void *)BG_VRAM + 0x2000 + GetBgChrOffset(0), 0x100, 0);
 	ClearIcons();
@@ -146,33 +146,33 @@ void PopupProc_PrepareGfx(struct PopupProc *proc)
 	SetBlendNone();
 	SetWinEnable(0, 0, 0);
 
-	proc->x_gfx_size = ParsePopupInstAndGetLen(proc);
+	proc->x_gfx_size = PreparePopup(proc);
 }
 
-void PopupProc_MaybeSetVolume(struct PopupProc *proc)
+void Popup_FadeBgmOut(struct PopupProc *proc)
 {
 	if (proc->song != 0)
 		StartBgmVolumeChange(0x100, 0x80, 0x10, proc);
 }
 
-void PopupProc_PlaySound(struct PopupProc *proc)
+void Popup_PlaySe(struct PopupProc *proc)
 {
 	if (proc->song != 0)
 		PlaySoundEffect(proc->song);
 }
 
-void PopupProc_MaybeResetVolume(struct PopupProc *proc)
+void Popup_FadeBgmIn(struct PopupProc *proc)
 {
 	if (proc->song != 0)
 		StartBgmVolumeChange(0x80, 0x100, 0x10, proc);
 }
 
-void PopupIconUpdateProc_Loop(struct PopupIconUpdateProc *proc)
+void PopupIconSprite_OnIdle(struct PopupIconUpdateProc *proc)
 {
 	PutOamHiRam(proc->x, proc->y, Sprite_16x16, proc->oam2);
 }
 
-void PopupProc_GfxDraw(struct PopupProc *proc)
+void Popup_Display(struct PopupProc *proc)
 {
 	struct Text text;
 	int icon_pos;
@@ -182,7 +182,7 @@ void PopupProc_GfxDraw(struct PopupProc *proc)
 
 	u32 len;
 
-	len = ParsePopupInstAndGetLen(proc);
+	len = PreparePopup(proc);
 	proc->x_gfx_size = len;
 	tile_len = (len << 0x10) >> 0x13;
 
@@ -213,7 +213,7 @@ void PopupProc_GfxDraw(struct PopupProc *proc)
 	InitText(&text, tile_len);
 	Text_SetColor(&text, proc->text_color);
 	Text_SetCursor(&text, icon_pos);
-	GeneratePopupText(proc->inst, text);
+	PutPopup(proc->inst, text);
 
 	if (proc->icon != 0xFFFF)
 		PutIconObjImg(proc->icon, proc->icon_chr);
@@ -222,7 +222,7 @@ void PopupProc_GfxDraw(struct PopupProc *proc)
 	ResetText();
 
 	if (proc->icon != 0xFFFF) {
-		struct PopupIconUpdateProc *child = Proc_Start(gUnk_08BFFEF0, proc);
+		struct PopupIconUpdateProc *child = Proc_Start(ProcScr_PopupIconSprite, proc);
 
 		child->x = (proc->x_tile + 1) * 8 + proc->icon_x;
 		child->y = (proc->y_tile + 1) * 8;
@@ -230,7 +230,7 @@ void PopupProc_GfxDraw(struct PopupProc *proc)
 	}
 }
 
-void PopupProc_WaitForPress(struct PopupProc *proc)
+void Popup_WaitForEnd(struct PopupProc *proc)
 {
 	if (proc->clock < 0) {
 		if (gpKeySt->pressed != 0) {
@@ -245,7 +245,7 @@ void PopupProc_WaitForPress(struct PopupProc *proc)
 	}
 }
 
-void PopupProc_GfxClear(struct PopupProc *proc)
+void Popup_Clear(struct PopupProc *proc)
 {
 	TmFillRect_thm(gBg0Tm + TM_OFFSET(proc->x_tile, proc->y_tile), proc->x_tile_size, proc->y_tile_size, 0);
 	TmFillRect_thm(gBg1Tm + TM_OFFSET(proc->x_tile, proc->y_tile), proc->x_tile_size, proc->y_tile_size, 0);
@@ -267,27 +267,31 @@ void SetPopupNumber(u32 num)
 	gPopupNumber = num;
 }
 
-ProcPtr NewPopup_Simple(struct PopupInstruction const *inst, int clock, int window_kind, ProcPtr parent)
+ProcPtr StartPopup(struct PopupInstruction const *inst, int clock, int window_kind, ProcPtr parent)
 {
-	return NewPopupCore(inst, clock, window_kind, 0x240, 4, parent);
+	return StartPopupExt(inst, clock, window_kind, 0x240, 4, parent);
 }
 
 struct ProcCmd CONST_DATA ProcScr_Popup[] = {
-	PROC_SET_END_CB(PopupProc_GfxClear),
-	PROC_CALL(PopupProc_Init),
+	PROC_SET_END_CB(Popup_Clear),
+	PROC_CALL(Popup_OnInit),
 	PROC_SLEEP(10),
-	PROC_CALL(PopupProc_PrepareGfx),
-	PROC_CALL(PopupProc_MaybeSetVolume),
+	PROC_CALL(Popup_Prepare),
+	PROC_CALL(Popup_FadeBgmOut),
 	PROC_YIELD,
-	PROC_CALL(PopupProc_PlaySound),
-	PROC_CALL(PopupProc_GfxDraw),
-	PROC_REPEAT(PopupProc_WaitForPress),
-	PROC_CALL(PopupProc_MaybeResetVolume),
+	PROC_CALL(Popup_PlaySe),
+	PROC_CALL(Popup_Display),
+	PROC_REPEAT(Popup_WaitForEnd),
+	PROC_CALL(Popup_FadeBgmIn),
 	PROC_YIELD,
 	PROC_END,
 };
 
-ProcPtr NewPopupCore(struct PopupInstruction const *inst, int clock, int window_kind, int icon_chr, int icon_pal, ProcPtr parent)
+struct ProcCmd CONST_DATA ProcScr_PopupIconSprite[] = {
+	PROC_REPEAT(PopupIconSprite_OnIdle),
+};
+
+ProcPtr StartPopupExt(struct PopupInstruction const *inst, int clock, int window_kind, int icon_chr, int icon_pal, ProcPtr parent)
 {
 	struct PopupProc *proc;
 
@@ -305,7 +309,7 @@ ProcPtr NewPopupCore(struct PopupInstruction const *inst, int clock, int window_
 	return proc;
 }
 
-void EndPopups(void)
+void EndPopup(void)
 {
 	Proc_EndEach(ProcScr_Popup);
 }

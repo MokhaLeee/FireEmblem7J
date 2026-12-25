@@ -1,11 +1,11 @@
 #include "gbafe.h"
 
-void sub_800AD60(void)
+void DisableEventSkip(void)
 {
-	Proc_ForEach(ProcScr_Event, sub_800AD78);
+	Proc_ForEach(ProcScr_Event, EventDisableSkip);
 }
 
-void sub_800AD78(ProcPtr proc)
+void EventDisableSkip(ProcPtr proc)
 {
 	EvtCmd_NoSkip(proc);
 }
@@ -25,7 +25,7 @@ void sub_800ADAC(struct EventProc *proc)
 	Proc_StartBlocking(gUnk_08BFFF30, proc);
 }
 
-void sub_800ADC0(ProcPtr proc)
+void FadeFromBg_FadeToBlack(ProcPtr proc)
 {
 	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
 
@@ -33,7 +33,7 @@ void sub_800ADC0(ProcPtr proc)
 		StartMidLockingFadeFromBlack(proc);
 }
 
-void sub_800ADDC(ProcPtr proc)
+void FadeFromBg_FadeFromBlack(ProcPtr proc)
 {
 	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
 
@@ -41,7 +41,7 @@ void sub_800ADDC(ProcPtr proc)
 		sub_8014530(proc);
 }
 
-void sub_800ADF8(void)
+void FadeFromBg_ClearScreen(void)
 {
 	RefreshBMapGraphics();
 	UnlockBmDisplay();
@@ -55,7 +55,7 @@ void sub_800ADF8(void)
 	ClearTalk();
 }
 
-void sub_800AE34(ProcPtr proc)
+void FadeFromSkip_Start(ProcPtr proc)
 {
 	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
 

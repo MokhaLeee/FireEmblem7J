@@ -1420,7 +1420,7 @@ _08079298:
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl CallMapSupportEvent
-	bl sub_800AD60
+	bl DisableEventSkip
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
@@ -1479,7 +1479,7 @@ _08079308:
 	beq _08079316
 	adds r0, r5, #0
 	bl CallSupportViewerEvent
-	bl sub_800AD60
+	bl DisableEventSkip
 _08079316:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -1683,7 +1683,7 @@ _080794B6:
 	lsrs r0, r0, #0x18
 	bl sub_800EF34
 _080794D2:
-	bl sub_800AD60
+	bl DisableEventSkip
 	b _080795C2
 _080794D8:
 	ldr r0, [sp, #4]
@@ -1764,7 +1764,7 @@ _0807955E:
 	adds r0, r4, #0
 	bl sub_800EF78
 _08079580:
-	bl sub_800AD60
+	bl DisableEventSkip
 	ldr r0, [sp, #8]
 	bl SetFlag
 	b _080795C2
@@ -2745,7 +2745,7 @@ _08079C66:
 	ldr r0, [r5, #8]
 	bl StartEvent
 _08079C6C:
-	bl sub_800AD60
+	bl DisableEventSkip
 	ldr r0, [r5, #0xc]
 	bl SetFlag
 	b _08079CD8
@@ -2768,7 +2768,7 @@ _08079C96:
 	cmp r0, #0
 	beq _08079CA4
 	bl sub_800EC84
-	bl sub_800AD60
+	bl DisableEventSkip
 _08079CA4:
 	ldr r0, [r4, #8]
 	bl SetFlag
@@ -2788,7 +2788,7 @@ _08079CB0:
 	beq _08079CD8
 	ldr r0, [r4, #4]
 	bl sub_800EC84
-	bl sub_800AD60
+	bl DisableEventSkip
 	ldr r0, [r4, #8]
 	bl SetFlag
 _08079CD8:
@@ -2955,7 +2955,7 @@ _08079E06:
 	beq _08079E1C
 	bl StartEvent
 _08079E1C:
-	bl sub_800AD60
+	bl DisableEventSkip
 	ldr r0, [r4, #8]
 	bl SetFlag
 	ldr r0, [r4, #8]
@@ -3007,7 +3007,7 @@ _08079E88:
 	beq _08079E92
 	bl StartEvent
 _08079E92:
-	bl sub_800AD60
+	bl DisableEventSkip
 	ldr r0, [r4, #0xc]
 	bl SetFlag
 	adds r0, r5, #0

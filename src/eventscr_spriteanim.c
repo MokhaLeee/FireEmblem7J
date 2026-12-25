@@ -176,7 +176,7 @@ void EventLoadUnit(int pid, int jid, int x_load, int y_load, int x_move, int y_m
     sEventLoadUnitBuf.x_move = x_move;
     sEventLoadUnitBuf.y_move = y_move;
 
-    LoadUnitCore(&sEventLoadUnitBuf, unk);
+    LoadUnitWrapper(&sEventLoadUnitBuf, unk);
 }
 
 void sub_8012440(struct UnitDefinition const * def, int flag)
@@ -203,7 +203,7 @@ void sub_8012440(struct UnitDefinition const * def, int flag)
     sEventLoadUnitBuf.x_move = def->x_move;
     sEventLoadUnitBuf.y_move = def->y_move;
 
-    LoadUnitCore(&sEventLoadUnitBuf, (void *) flag);
+    LoadUnitWrapper(&sEventLoadUnitBuf, (void *) flag);
 }
 
 void sub_80124BC(ProcPtr p)

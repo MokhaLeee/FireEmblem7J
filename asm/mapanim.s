@@ -569,7 +569,7 @@ _0806EEE4:
 	lsrs r1, r2, #0x18
 	adds r0, r1, #0
 	bl DisplayDefeatTalkForPid
-	bl sub_800AD60
+	bl DisableEventSkip
 _0806EF2E:
 	add sp, #0xc
 	pop {r7}
@@ -1052,7 +1052,7 @@ _0806F2B4: .4byte gManimSt
 _0806F2B8:
 	b _0806F2BA
 _0806F2BA:
-	bl sub_800AD60
+	bl DisableEventSkip
 	add sp, #4
 	pop {r7}
 	pop {r0}
