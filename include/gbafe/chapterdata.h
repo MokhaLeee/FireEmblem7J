@@ -137,8 +137,15 @@ struct ChapterEventGroup
 };
 
 const struct ChapterInfo * GetChapterInfo(u32 chIndex);
+const void * GetChapterMapPointer(u32 chIndex);
+const void * GetChapterMapChanges(u32 chIndex);
+const char * GetChapterTitleName(u32 chIndex);
 
 bool8 IsChapterSakaba(void);
+u8 IsDifficultMode(void);
+
+extern CONST_DATA struct ChapterInfo gChapterInfo[];
+extern const void * gChapterDataAssetTable[];
 
 struct ChapterMerchantPos
 {

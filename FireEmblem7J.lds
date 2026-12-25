@@ -327,6 +327,8 @@ SECTIONS
 		asm/bmio.o(.text);
 
 		asm/code1.o(.text);
+		src/chapterdata.o(.text);
+		asm/code1_08031B6C.o(.text);
 		asm/code-ai.o(.text);
 		asm/code-sio.o(.text);
 		src/ui.o(.text);

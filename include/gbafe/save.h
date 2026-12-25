@@ -73,6 +73,15 @@ struct SaveBlockInfo {
     /* 0C */ u32 checksum32;
 };
 
+struct ExtraMapInfo {
+    /* 00 */ const struct ChapterInfo * chapter_info;
+    /* 04 */ const void * map_change_info;
+    /* 08 */ const struct ChapterEventGroup * event_info;
+    /* 0C */ const char * chapter_title;
+};
+
+extern CONST_DATA struct ExtraMapInfo * gExtraMapInfo;
+
 struct SramMain {
     struct GlobalSaveInfo head;
     struct SaveBlockInfo block_info[SAVE_COUNT];
@@ -279,8 +288,8 @@ void PopulateSaveBlockChecksum(struct SaveBlockInfo * block_info);
 // ??? sub_80A294C
 // ??? LoadAndVerfySuspendSave
 // ??? ReadExtraMapSaveHead
-// ??? GetExtraMapMapReadAddr
-// ??? GetExtraMapMapSize
+void const * GetExtraMapMapReadAddr(void);
+u32 GetExtraMapMapSize(void);
 // ??? GetExtraMapInfoReadAddr
 // ??? GetExtraMapInfoSize
 // ??? ExtraMapChecksum

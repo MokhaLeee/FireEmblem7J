@@ -7425,7 +7425,7 @@ sub_80A2BE0: @ 0x080A2BE0
 	thumb_func_start sub_80A2BE8
 sub_80A2BE8: @ 0x080A2BE8
 	push {lr}
-	bl sub_8031B1C
+	bl GetChapterTitleName
 	pop {r1}
 	bx r1
 	.align 2, 0

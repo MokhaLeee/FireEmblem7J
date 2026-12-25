@@ -222,11 +222,11 @@ bool CanCharacterBePrepMoved(int);
 void sub_8031994(struct Unit * unit);
 // GetChapterInfo
 // GetChapterMapPointer
-// sub_8031AC0
+// GetChapterMapChanges
 struct ChapterEventGroup * GetChapterEventInfo(u32);
-// sub_8031B1C
+// GetChapterTitleName
 // IsChapterSakaba
-// sub_8031B54
+// IsDifficultMode
 // sub_8031B6C
 // sub_8031BF8
 // sub_8031C24

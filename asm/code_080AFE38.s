@@ -14849,7 +14849,7 @@ _080B7134:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B71C8
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, [r4]
@@ -14864,7 +14864,7 @@ _080B7134:
 	ldrb r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, [r4]
@@ -14879,7 +14879,7 @@ _080B7134:
 	ldrb r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp, #4]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, [r4]
@@ -14894,7 +14894,7 @@ _080B7134:
 	ldrb r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp, #8]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, [r4]
@@ -15004,7 +15004,7 @@ _080B7264:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B72F8
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r4]
@@ -15019,7 +15019,7 @@ _080B7264:
 	ldrh r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r4]
@@ -15034,7 +15034,7 @@ _080B7264:
 	ldrh r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp, #4]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r4]
@@ -15049,7 +15049,7 @@ _080B7264:
 	ldrh r0, [r0]
 	adds r1, r0, r1
 	str r1, [sp, #8]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r4]
@@ -15146,7 +15146,7 @@ _080B737C:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080B73AE
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x16
 	ldr r1, [r4]
@@ -15320,7 +15320,7 @@ sub_80B74C0: @ 0x080B74C0
 	muls r1, r0, r1
 	ldr r0, _080B753C @ =gChapterInfo
 	adds r4, r1, r0
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
@@ -15328,7 +15328,7 @@ sub_80B74C0: @ 0x080B74C0
 	adds r1, r1, r0
 	ldrb r0, [r1]
 	str r0, [sp]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
@@ -15336,7 +15336,7 @@ sub_80B74C0: @ 0x080B74C0
 	adds r1, r1, r0
 	ldrb r0, [r1]
 	str r0, [sp, #4]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
@@ -15344,7 +15344,7 @@ sub_80B74C0: @ 0x080B74C0
 	adds r1, r1, r0
 	ldrb r0, [r1]
 	str r0, [sp, #8]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	adds r1, r4, #0
@@ -15537,7 +15537,7 @@ sub_80B7654: @ 0x080B7654
 	bl GetChapterStats
 	adds r6, r0, #0
 	ldr r4, _080B76A0 @ =gChapterInfo
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x16
 	ldr r1, [r6]
@@ -15731,7 +15731,7 @@ _080B77BE:
 	subs r0, #1
 	bl GetChapterStats
 	adds r5, r0, #0
-	bl sub_8031B54
+	bl IsDifficultMode
 	ldr r6, _080B787C @ =gChapterInfo
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
@@ -15746,7 +15746,7 @@ _080B77BE:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	str r0, [sp]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r5]
@@ -15759,7 +15759,7 @@ _080B77BE:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	str r0, [sp, #4]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r5]
@@ -15772,7 +15772,7 @@ _080B77BE:
 	adds r0, r0, r1
 	ldrh r0, [r0]
 	str r0, [sp, #8]
-	bl sub_8031B54
+	bl IsDifficultMode
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	ldr r1, [r5]

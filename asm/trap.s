@@ -393,7 +393,7 @@ sub_802C190: @ 0x0802C190
 	ldrb r0, [r0, #0xe]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_8031AC0
+	bl GetChapterMapChanges
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0802C1BA
@@ -433,7 +433,7 @@ GetMapChangeIdAt: @ 0x0802C1CC
 	ldrb r0, [r0, #0xe]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
-	bl sub_8031AC0
+	bl GetChapterMapChanges
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0802C21E
