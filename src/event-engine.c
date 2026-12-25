@@ -51,6 +51,13 @@ struct ProcCmd CONST_DATA ProcScr_Event_Unused[] = {
 	PROC_END,
 };
 
+struct ProcCmd CONST_DATA ProcScr_EventDarkenThenFunc[] = {
+	PROC_CALL(EventDarkenThenFunc_OnInit),
+	PROC_YIELD,
+	PROC_REPEAT(EventDarkenThenFunc_OnLoop),
+	PROC_END,
+};
+
 void DisableEventSkip(void)
 {
 	Proc_ForEach(ProcScr_Event, EventDisableSkip);
@@ -282,7 +289,7 @@ bool Event_IsSkipAllowed(struct EventProc *proc)
 
 void Event_DarkenThenFunc(void (*func)(ProcPtr arg), ProcPtr arg)
 {
-	struct EventDarkenThenFuncProc *proc = Proc_StartBlocking(gUnk_08C00018, arg);
+	struct EventDarkenThenFuncProc *proc = Proc_StartBlocking(ProcScr_EventDarkenThenFunc, arg);
 
 	proc->func = func;
 	proc->arg = arg;

@@ -1,9 +1,5 @@
 	.section .data
 
-	.global gUnk_08C00018
-gUnk_08C00018:	@ 0x08C00018
-	.incbin "FireEmblem7J.base.gba", 0xC00018, 0xC00038 - 0xC00018
-
 	.global gEventCmdTable
 gEventCmdTable:	@ 0x08C00038
 	.4byte Event00_

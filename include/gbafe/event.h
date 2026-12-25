@@ -838,7 +838,7 @@ extern struct ProcCmd ProcScr_SceneFadeToBlack[];
 extern struct ProcCmd ProcScr_SceneEndFade[];
 extern struct ProcCmd ProcScr_Event[];
 extern struct ProcCmd ProcScr_Event_Unused[];
-extern struct ProcCmd gUnk_08C00018[];
+extern struct ProcCmd ProcScr_EventDarkenThenFunc[];
 extern struct ProcCmd gUnk_08C05CA0[];
 extern struct ProcCmd gUnk_08C00C18[];
 extern struct UnitDefinition const gUnk_08C00C28;
