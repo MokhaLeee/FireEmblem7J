@@ -1,10 +1,5 @@
 #include "gbafe.h"
 
-extern u8 gEventQueueCount;
-extern EventScr const *gEventQueue[];
-
-void EndMapMain(void);
-
 ProcPtr StartEvent(EventScr const *script)
 {
 	return StartEventInternal(script, PROC_TREE_3);
@@ -134,4 +129,181 @@ void Event_MaybeEndMapMain(struct EventProc *proc)
 {
 	if ((proc->flags & EVENT_FLAG_DISABLESKIP) != 0)
 		EndMapMain();
+}
+
+void sub_800B0D4(struct EventProc *proc)
+{
+	sub_8014900();
+	Proc_EndEach(gUnk_08BFFD4C);
+
+	if (proc->background == -1)
+		sub_806E930();
+}
+
+bool Event_IsSkipAllowed(struct EventProc *proc)
+{
+	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
+		return FALSE;
+
+	if ((proc->flags & EVENT_FLAG_NOAUTOCLEAR) != 0)
+		return FALSE;
+
+	if (IsBattleDeamonActive())
+		return FALSE;
+
+	return TRUE;
+}
+
+void Event_DarkenThenFunc(void (*func)(ProcPtr arg), ProcPtr arg)
+{
+	struct EventDarkenThenFuncProc *proc = Proc_StartBlocking(gUnk_08C00018, arg);
+
+	proc->func = func;
+	proc->arg = arg;
+}
+
+void EventDarkenThenFunc_OnInit(struct EventDarkenThenFuncProc *proc)
+{
+	EventDarkenThenFunc_StartDarken(proc);
+	proc->speed = 0x40;
+}
+
+void EventDarkenThenFunc_OnLoop(struct EventDarkenThenFuncProc *proc)
+{
+	void (*func)(ProcPtr arg) = proc->func;
+
+	EventDarkenThenFunc_StepDarken(proc);
+
+	if (gDispIo.blend_y == 0x10) {
+		func(proc->arg);
+		Proc_Break(proc);
+	}
+}
+
+void EventDarkenThenFunc_StartDarken(struct EventDarkenThenFuncProc *proc)
+{
+	gDispIo.win_ct.win0_enable_blend = 1;
+	gDispIo.win_ct.win1_enable_blend = 1;
+	gDispIo.win_ct.wobj_enable_blend = 1;
+	gDispIo.win_ct.wout_enable_blend = 1;
+
+	SetBlendDarken(0);
+	SetBlendTargetA(1, 1, 1, 1, 1);
+	SetBlendBackdropA(1);
+
+	proc->speed = 0x10;
+	proc->counter = 0;
+}
+
+void EventDarkenThenFunc_StepDarken(struct EventDarkenThenFuncProc *proc)
+{
+	if (gDispIo.blend_y == 0x10) {
+		Proc_End(proc);
+		return;
+	}
+
+	proc->counter += proc->speed;
+
+	if (proc->counter > 0xFF)
+		proc->counter = 0x100;
+
+	gDispIo.blend_y = (u16)proc->counter >> 4;
+}
+
+void Event_BeginSkip(struct EventProc *proc)
+{
+	proc->sleep_duration = 0;
+
+	if (proc->skip_func != NULL)
+		proc->skip_func();
+
+	proc->flags |= EVENT_FLAG_SKIPPED;
+
+	if (!sub_800A378()) {
+		if (sub_80B6464()) {
+			sub_800B0D4(proc);
+		} else if ((proc->flags & EVENT_FLAG_ENDMAPMAIN) == 0) {
+			if (proc->unk_4D)
+				sub_800B0D4(proc);
+			else
+				Event_DarkenThenFunc((void (*)(ProcPtr))sub_800B0D4, proc);
+		}
+
+		proc->unk_4D = TRUE;
+	}
+
+	Proc_BlockEachMarked(5);
+
+	if (proc->idle_func != NULL)
+		proc->idle_func(proc);
+}
+
+void Event_MainLoop(struct EventProc *proc)
+{
+	if (Proc_Find(gUnk_08C05CA0))
+		return;
+
+	if (sub_8032CDC())
+		return;
+
+	if (DoesBMXFADEExist())
+		return;
+
+	if (Event_IsSkipAllowed(proc) && (gpKeySt->pressed & START_BUTTON)) {
+		Event_BeginSkip(proc);
+		return;
+	}
+
+	if (proc->sleep_duration != 0) {
+		proc->sleep_duration--;
+
+		if (proc->unk_4E && (gPlaySt.cfgGameSpeed || (gpKeySt->held & A_BUTTON))) {
+			if (proc->sleep_duration != 0) {
+				proc->sleep_duration--;
+
+				if (proc->sleep_duration != 0) {
+					proc->sleep_duration--;
+
+					if (proc->sleep_duration != 0)
+						proc->sleep_duration--;
+				}
+			}
+		}
+
+		return;
+	}
+
+	if (proc->idle_func != NULL) {
+		proc->idle_func(proc);
+		return;
+	}
+
+	while (TRUE) {
+		u16 cmd = *(u16 const *)proc->script;
+		int ret;
+
+		if (proc->ignore_count != 0) {
+			proc->ignore_count--;
+			ret = EVENT_CMDRET_CONTINUE;
+		} else {
+			ret = gEventCmdTable[cmd].func(proc);
+		}
+
+		if (ret == EVENT_CMDRET_JUMPED)
+			continue;
+
+		if (ret == EVENT_CMDRET_REPEAT)
+			return;
+
+		proc->script += gEventCmdTable[cmd].length;
+
+		if (ret == EVENT_CMDRET_YIELD)
+			return;
+	}
+}
+
+void Event_WaitForFaceEnd(struct EventProc *proc)
+{
+	if ((proc->flags & EVENT_FLAG_DISABLETEXTSKIP) != 0 || !FaceExists())
+		Proc_Break(proc);
 }

@@ -274,7 +274,6 @@ SECTIONS
 		src/event.o(.text);
 		asm/event-engine.o(.text);
 		src/event-engine.o(.text);
-		asm/event-engine2.o(.text);
 		src/eventscr.o(.text);
 		asm/eventscr.o(.text);
 		asm/event-08010630.o(.text);

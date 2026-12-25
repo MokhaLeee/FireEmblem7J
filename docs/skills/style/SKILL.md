@@ -189,6 +189,11 @@ clang-format 按 C++ 语法解析，`a < b >> c` 里的 `<` 和 `>>` 会命中�
 convert.py 修好（再跑一次还会被改回去）：保持手写形式，在转换记录里注明该行
 不幂等即可（`include/banim.h` 的 `ANIM_REF_OFFSET` 就是这种情况）。
 
+同一个误判还会吃掉 `&` 前的空格：`((script_word) & 0x0000FFFF)` 会变成
+`((script_word)&0x0000FFFF)`，跑完 `grep -nP '\)&'` 能看出来。
+`include/gbafe/event.h` 的 `SCR_LO16` / `SCR_HI16` / `LO8` / `HI8` 就是这种，
+手工恢复 `&` 两侧空格即可；这几行同样不幂等。
+
 ### 3.7 换目录风格一定走 convert.py
 
 2026-12-08 有一次直接 `clang-format -i --style=...` 扫 `src/Common/prepscreen/`，
@@ -252,12 +257,14 @@ if (proc->direct > 0)
 
 ### 3.11 只改新增函数时
 
-- 只给新增或改过的 `.c` 跑 `convert.py`，不要顺手重排同目录其它文件。
-- 新增函数所在的头文件如果还是旧排版（如 `include/gbafe/event.h` 里 `* name`），
-  新增原型的指针写法跟随这个文件；别为一个原型把整份头文件过 clang-format，等
-  整目录迁移时再和源文件一起转。
-- 本仓库首个样例是 2026-12-25 的 `src/event-engine.c`（`StartEvent` /
-  `StartEventLocking`）：只有这个文件跑了 convert.py，其余未动。
+- 只给新增或改过的文件跑 `convert.py`，不要顺手重排同目录其它文件。
+- **头文件也要符合同一套 style**：本次动到、且新增或改过声明的头文件要一起转
+  （`struct EventProc * proc` 也要变成 `struct EventProc *proc`，Tab 缩进、大括号
+  另起行等），不能沿用旧排版。只转本次动到的头文件，别顺手转无关头文件。
+- `include/gbafe/event.h` 转换后 `SCR_LO16` / `SCR_HI16` / `LO8` / `HI8` 会被吃掉
+  `&` 前的空格（§3.6），手工补回 `(script_word) & 0x...` 形式。
+- 本仓库首个样例是 2026-12-25 的 `src/event-engine.c` 及其头文件
+  `include/gbafe/event.h`。
 
 ---
 
@@ -420,8 +427,8 @@ banim 头文件，含 `include/banim.h`）。那次额外做了三件事，后�
 ### FireEmblem7J
 
 截至 2026-12-25，本仓库还没有按本 skill 做过整目录迁移。首个样例是
-`src/event-engine.c` 的 `StartEvent` / `StartEventLocking`（2026-12-25）：
-只对这个文件跑了 `convert.py`，从 4 空格缩进改成 Tab、`* script` 改成 `*script`；
-token 序列未变，`make clean && make compare -j` 后 `FireEmblem7J.gba: OK`。
-后续只改新增或改动过的代码，不要顺手重排 `src/` 其它文件；头文件里新增声明的
-指针写法跟随该头文件现状，等整目录迁移时再一起转。
+`src/event-engine.c` 的 `StartEvent` / `StartEventLocking` 以及同批的
+`include/gbafe/event.h`（2026-12-25）：`.c` 和本次动到的 `.h` 都跑了 `convert.py`，
+从 4 空格缩进改成 Tab、`* script` 改成 `*script`；头文件里四个位移宏的 `&` 前
+空格按 §3.6 手工保留。token 序列未变，`make clean && make compare -j` 后
+`FireEmblem7J.gba: OK`。后续只改新增或改动过的文件，不要顺手重排其它文件。

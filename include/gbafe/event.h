@@ -7,55 +7,69 @@ typedef uintptr_t EventScr;
 
 #define NUM_BACKGROUNDS 0x5B
 
-enum event_evbit_idx {
-    EVENT_FLAG_UNITCAM = 1 << 0,
-    EVENT_FLAG_TEXTSKIPPED = 1 << 1,
-    EVENT_FLAG_SKIPPED = 1 << 2,
-    EVENT_FLAG_DISABLESKIP = 1 << 3,
-    EVENT_FLAG_DISABLETEXTSKIP = 1 << 4,
-    EVENT_FLAG_ENDMAPMAIN = 1 << 5,
-    EVENT_FLAG_NOAUTOCLEAR = 1 << 6,
-    EVENT_FLAG_NOSKIPTALK = 1 << 7,
-    EVENT_FLAG_SLOWTALK = 1 << 8,
+enum event_evbit_idx
+{
+	EVENT_FLAG_UNITCAM = 1 << 0,
+	EVENT_FLAG_TEXTSKIPPED = 1 << 1,
+	EVENT_FLAG_SKIPPED = 1 << 2,
+	EVENT_FLAG_DISABLESKIP = 1 << 3,
+	EVENT_FLAG_DISABLETEXTSKIP = 1 << 4,
+	EVENT_FLAG_ENDMAPMAIN = 1 << 5,
+	EVENT_FLAG_NOAUTOCLEAR = 1 << 6,
+	EVENT_FLAG_NOSKIPTALK = 1 << 7,
+	EVENT_FLAG_SLOWTALK = 1 << 8,
 };
 
-struct EventProc {
-    /* 00 */ PROC_HEADER;
+struct EventProc
+{
+	/* 00 */ PROC_HEADER;
 
-    /* 2C */ EventScr const * script_start;
-    /* 30 */ EventScr const * script;
-    /* 34 */ EventScr const * script_return;
-    /* 38 */ EventScr const * script_return_pc;
+	/* 2C */ EventScr const *script_start;
+	/* 30 */ EventScr const *script;
+	/* 34 */ EventScr const *script_return;
+	/* 38 */ EventScr const *script_return_pc;
 
-    /* 3C */ void (* skip_func)(void);
-    /* 40 */ void (* idle_func)(struct EventProc * proc);
-    /* 44 */ struct UnitDefinition const * unit_info;
-    /* 48 */ int talk_auto_msg;
-    /* 4C */ s8 background;
-    /* 4D */ bool unk_4D;
-    /* 4E */ u8 unk_4E;
-    /* 4F */ u8 map_change_param;
-    /* 50 */ u16 sleep_duration;
-    /* 52 */ s16 unk_52;
+	/* 3C */ void (*skip_func)(void);
+	/* 40 */ void (*idle_func)(struct EventProc *proc);
+	/* 44 */ struct UnitDefinition const *unit_info;
+	/* 48 */ int talk_auto_msg;
+	/* 4C */ s8 background;
+	/* 4D */ bool unk_4D;
+	/* 4E */ u8 unk_4E;
+	/* 4F */ u8 map_change_param;
+	/* 50 */ u16 sleep_duration;
+	/* 52 */ s16 unk_52;
 
-    STRUCT_PAD(0x54, 0x55);
+	STRUCT_PAD(0x54, 0x55);
 
-    /* 55 */ u8 pid_param; // TODO: what is this exactly?
-    /* 56 */ u16 ignore_count;
-    /* 58 */ int unk_58;
-    /* 5C */ u16 iid_param;
-    /* 5E */ u16 flags;
+	/* 55 */ u8 pid_param; // TODO: what is this exactly?
+	/* 56 */ u16 ignore_count;
+	/* 58 */ int unk_58;
+	/* 5C */ u16 iid_param;
+	/* 5E */ u16 flags;
 
-    STRUCT_PAD(0x60, 0x68);
+	STRUCT_PAD(0x60, 0x68);
 
-    /* 68 */ s8 text_speed;
+	/* 68 */ s8 text_speed;
 };
 
-enum event_func_ret_idx {
-    EVENT_CMDRET_CONTINUE,
-    EVENT_CMDRET_JUMPED,
-    EVENT_CMDRET_YIELD,
-    EVENT_CMDRET_REPEAT,
+struct EventDarkenThenFuncProc
+{
+	/* 00 */ PROC_HEADER;
+	/* 2C */ STRUCT_PAD(0x2C, 0x4C);
+	/* 4C */ ProcPtr arg;
+	/* 50 */ void (*func)(ProcPtr arg);
+	/* 54 */ STRUCT_PAD(0x54, 0x64);
+	/* 64 */ u16 speed;
+	/* 66 */ s16 counter;
+};
+
+enum event_func_ret_idx
+{
+	EVENT_CMDRET_CONTINUE,
+	EVENT_CMDRET_JUMPED,
+	EVENT_CMDRET_YIELD,
+	EVENT_CMDRET_REPEAT,
 };
 
 #define EVT_CMD_ARGV(scr) ((const s16 *)(scr) + 1)
@@ -70,7 +84,7 @@ enum event_func_ret_idx {
 #define HI8(half) (((half) & 0xFF00) >> 8)
 
 // sub_800A604
-void LoadUnitCore(struct UnitDefinition const * def, struct EventProc * proc);
+void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc);
 // sub_800A70C
 // sub_800A720
 // sub_800A7A4
@@ -95,31 +109,37 @@ void LoadUnitCore(struct UnitDefinition const * def, struct EventProc * proc);
 // sub_800AD50
 // sub_800AD60
 // sub_800AD78
-void Event_FadeOutOfBackgroundTalk(struct EventProc * proc);
-void Event_FadeOutOfSkip(struct EventProc * proc);
+void Event_FadeOutOfBackgroundTalk(struct EventProc *proc);
+void Event_FadeOutOfSkip(struct EventProc *proc);
 // sub_800ADAC
 // sub_800ADC0
 // sub_800ADDC
 // sub_800ADF8
 // sub_800AE34
 ProcPtr StartEvent();
-ProcPtr StartEventLocking(EventScr const * script, ProcPtr parent);
-ProcPtr StartEventInternal(EventScr const * script, ProcPtr parent);
-void Event_OnInit(struct EventProc * proc);
+ProcPtr StartEventLocking(EventScr const *script, ProcPtr parent);
+ProcPtr StartEventInternal(EventScr const *script, ProcPtr parent);
+void Event_OnInit(struct EventProc *proc);
 void Event_OnEnd(void);
-void Event_ResetText(struct EventProc * proc);
-void Event_RestartFromQueued(struct EventProc * proc);
-void Event_MaybeEndMapMain(struct EventProc * proc);
-// sub_800B0D4
-// sub_800B100
-// sub_800B12C
-// sub_800B148
-// sub_800B15C
-// sub_800B188
-// sub_800B200
-// sub_800B244
-// sub_800B2CC
-// sub_800B3DC
+void Event_ResetText(struct EventProc *proc);
+void Event_RestartFromQueued(struct EventProc *proc);
+void Event_MaybeEndMapMain(struct EventProc *proc);
+void sub_800B0D4(struct EventProc *proc);
+bool Event_IsSkipAllowed(struct EventProc *proc);
+void Event_DarkenThenFunc(void (*func)(ProcPtr arg), ProcPtr arg);
+void EventDarkenThenFunc_OnInit(struct EventDarkenThenFuncProc *proc);
+void EventDarkenThenFunc_OnLoop(struct EventDarkenThenFuncProc *proc);
+void EventDarkenThenFunc_StartDarken(struct EventDarkenThenFuncProc *proc);
+void EventDarkenThenFunc_StepDarken(struct EventDarkenThenFuncProc *proc);
+void Event_BeginSkip(struct EventProc *proc);
+void Event_MainLoop(struct EventProc *proc);
+void Event_WaitForFaceEnd(struct EventProc *proc);
+void EndMapMain(void);
+bool FaceExists(void);
+void sub_8014900(void);
+void sub_806E930(void);
+bool sub_800A378(void);
+bool sub_80B6464(void);
 // EvtCmd_Sleep
 // EvtCmd_SleepFast
 // EvtCmd_SleepText
@@ -279,14 +299,14 @@ void DisplayBackgroundNoClear(int background);
 // sub_800E4C0
 // sub_800E510
 // sub_800E520
-int sub_800E570(struct EventProc * proc);
-int sub_800E598(struct EventProc * proc);
-int sub_800E5C0(struct EventProc * proc);
+int sub_800E570(struct EventProc *proc);
+int sub_800E598(struct EventProc *proc);
+int sub_800E5C0(struct EventProc *proc);
 // sub_800E5EC
-int sub_800E60C(struct EventProc * proc);
-int sub_800E628(struct EventProc * proc);
-int sub_800E65C(struct EventProc * proc);
-int sub_800E698(struct EventProc * proc);
+int sub_800E60C(struct EventProc *proc);
+int sub_800E628(struct EventProc *proc);
+int sub_800E65C(struct EventProc *proc);
+int sub_800E698(struct EventProc *proc);
 // sub_800E6D4
 // sub_800E6F8
 // sub_800E71C
@@ -312,7 +332,7 @@ int sub_800E698(struct EventProc * proc);
 // sub_800EB3C
 // Event00_
 // Event01
-void EventClearTalkDisplayed(struct EventProc * proc);
+void EventClearTalkDisplayed(struct EventProc *proc);
 void ClearTalk(void);
 // nullsub_27
 // nullsub_28
@@ -470,24 +490,25 @@ int GetChapterAllyUnitCount(void);
 // sub_80114EC
 // sub_8011508
 
-struct ProcEventSnowStormfx {
-    PROC_HEADER;
+struct ProcEventSnowStormfx
+{
+	PROC_HEADER;
 
-    /* 2C */ int paluse_duration;
-    /* 30 */ int timer;
-    /* 34 */ int bg_offset;
+	/* 2C */ int paluse_duration;
+	/* 30 */ int timer;
+	/* 34 */ int bg_offset;
 
-    STRUCT_PAD(0x38, 0x3C);
+	STRUCT_PAD(0x38, 0x3C);
 
-    /* 3C */ int x, y;
+	/* 3C */ int x, y;
 };
 
-void EventSnowStormfx_Init(struct ProcEventSnowStormfx * proc);
-void EventSnowStormfx_Loop1(struct ProcEventSnowStormfx * proc);
-void EventSnowStormfx_Loop2(struct ProcEventSnowStormfx * proc);
-void EventSnowStormfx_Loop3(struct ProcEventSnowStormfx * proc);
-void EventSnowStormfx_End(struct ProcEventSnowStormfx * proc);
-int EventDF_SnowStormfx(struct EventProc * proc);
+void EventSnowStormfx_Init(struct ProcEventSnowStormfx *proc);
+void EventSnowStormfx_Loop1(struct ProcEventSnowStormfx *proc);
+void EventSnowStormfx_Loop2(struct ProcEventSnowStormfx *proc);
+void EventSnowStormfx_Loop3(struct ProcEventSnowStormfx *proc);
+void EventSnowStormfx_End(struct ProcEventSnowStormfx *proc);
+int EventDF_SnowStormfx(struct EventProc *proc);
 
 // sub_80117DC
 // sub_80118A8
@@ -496,134 +517,141 @@ int EventDF_SnowStormfx(struct EventProc * proc);
 // sub_80119C4
 // EventE1
 
-struct ProcEventThunderfx {
-    PROC_HEADER;
+struct ProcEventThunderfx
+{
+	PROC_HEADER;
 
-    STRUCT_PAD(0x29, 0x30);
+	STRUCT_PAD(0x29, 0x30);
 
-    /* 30 */ int unk30;
+	/* 30 */ int unk30;
 
-    STRUCT_PAD(0x34, 0x3C);
+	STRUCT_PAD(0x34, 0x3C);
 
-    /* 3C */ int x, y;
+	/* 3C */ int x, y;
 };
 
-void EventThunderfx_Init(struct ProcEventThunderfx * proc);
-void EventThunderfx_End(struct ProcEventThunderfx * proc);
-int EventE2_Thunderfx(struct EventProc * proc);
+void EventThunderfx_Init(struct ProcEventThunderfx *proc);
+void EventThunderfx_End(struct ProcEventThunderfx *proc);
+int EventE2_Thunderfx(struct EventProc *proc);
 bool EventThunderfxExists(void);
 
 enum
 {
-    BGPAL_NINIANDISP = 0x0F,
-    OBPAL_NINIANDISP = 0x05,
-    OBCHR_NINIANDISP = 0x40,
+	BGPAL_NINIANDISP = 0x0F,
+	OBPAL_NINIANDISP = 0x05,
+	OBCHR_NINIANDISP = 0x40,
 };
 
-struct ProcNinianAppear {
-    PROC_HEADER;
+struct ProcNinianAppear
+{
+	PROC_HEADER;
 
-    /* 2C */ int unk2C;
-    /* 30 */ int timer;
+	/* 2C */ int unk2C;
+	/* 30 */ int timer;
 
-    STRUCT_PAD(0x34, 0x3C);
+	STRUCT_PAD(0x34, 0x3C);
 
-    /* 3C */ int x, y;
-    /* 44 */ ProcPtr approc[8];
+	/* 3C */ int x, y;
+	/* 44 */ ProcPtr approc[8];
 };
 
-void NinianAppear_Init(struct ProcNinianAppear * proc);
-void NinianDisp_FadeIn_Unused(struct ProcNinianAppear * proc);
-void NinianDisp_FadeOut_Unused(struct ProcNinianAppear * proc);
-void NinianDisp_AnimLoopEnd_Unused(struct ProcNinianAppear * proc);
-void NinianAppear_Anim1(struct ProcNinianAppear * proc);
-void NinianAppear_LoopAnim1(struct ProcNinianAppear * proc);
-void NinianAppear_EndAnim1(struct ProcNinianAppear * proc);
-void NinianAppear_Anim2(struct ProcNinianAppear * proc);
-void NinianAppear_LoadUnit(struct ProcNinianAppear * proc);
-void NinianAppear_End(struct ProcNinianAppear * proc);
-int EventE4_NinianDisplay(struct EventProc * proc);
+void NinianAppear_Init(struct ProcNinianAppear *proc);
+void NinianDisp_FadeIn_Unused(struct ProcNinianAppear *proc);
+void NinianDisp_FadeOut_Unused(struct ProcNinianAppear *proc);
+void NinianDisp_AnimLoopEnd_Unused(struct ProcNinianAppear *proc);
+void NinianAppear_Anim1(struct ProcNinianAppear *proc);
+void NinianAppear_LoopAnim1(struct ProcNinianAppear *proc);
+void NinianAppear_EndAnim1(struct ProcNinianAppear *proc);
+void NinianAppear_Anim2(struct ProcNinianAppear *proc);
+void NinianAppear_LoadUnit(struct ProcNinianAppear *proc);
+void NinianAppear_End(struct ProcNinianAppear *proc);
+int EventE4_NinianDisplay(struct EventProc *proc);
 
-struct ProcScreenFlashing {
-    PROC_HEADER;
-    int duration;
-    int mask;
-    int speed_fadein;
-    int speed_fadeout;
-    int timer;
-    int r, b, g;
+struct ProcScreenFlashing
+{
+	PROC_HEADER;
+	int duration;
+	int mask;
+	int speed_fadein;
+	int speed_fadeout;
+	int timer;
+	int r, b, g;
 };
 
-void ScreenFlash_Init(struct ProcScreenFlashing * proc);
-void ScreenFlash_FadeIn(struct ProcScreenFlashing * proc);
-void ScreenFlash_FadeOut(struct ProcScreenFlashing * proc);
+void ScreenFlash_Init(struct ProcScreenFlashing *proc);
+void ScreenFlash_FadeIn(struct ProcScreenFlashing *proc);
+void ScreenFlash_FadeOut(struct ProcScreenFlashing *proc);
 void StartScreenFlashing(int mask, int duration, int speed_fadein, int speed_fadeout, int r, int g, int b, ProcPtr parent);
-int EventE3_ScreenFlashing(struct EventProc * proc);
+int EventE3_ScreenFlashing(struct EventProc *proc);
 
-struct ProcEventFade {
-    PROC_HEADER;
-    STRUCT_PAD(0x29, 0x30);
+struct ProcEventFade
+{
+	PROC_HEADER;
+	STRUCT_PAD(0x29, 0x30);
 
-    /* 30 */ u32 mask;
-    /* 34 */ int speed, timer;
-    /* 3C */ int r0, g0, b0;
-    /* 48 */ int r1, g1, b1;
+	/* 30 */ u32 mask;
+	/* 34 */ int speed, timer;
+	/* 3C */ int r0, g0, b0;
+	/* 48 */ int r1, g1, b1;
 };
 
-void EventFadefx_Init(struct ProcEventFade * proc);
-void EventFadefx_Loop(struct ProcEventFade * proc);
+void EventFadefx_Init(struct ProcEventFade *proc);
+void EventFadefx_Loop(struct ProcEventFade *proc);
 void NewEventFadefx(u32 mask, int speed, int r, int g, int b, ProcPtr parent);
-int EventE5_FadeSteps(struct EventProc * proc);
-int EventE6_StartFade(struct EventProc * proc);
-int EventE7_EndFade(struct EventProc * proc);
+int EventE5_FadeSteps(struct EventProc *proc);
+int EventE6_StartFade(struct EventProc *proc);
+int EventE7_EndFade(struct EventProc *proc);
 
-struct EventSpriteAnimConf {
-    /* 00 */ const u16 * pal;
-    /* 04 */ const u8  * img;
-    /* 08 */ const u8  * ap_conf;
-    /* 0C */ u16 oam0, oam2;
-    /* 10 */ u8 pal_bank, pal_size;
+struct EventSpriteAnimConf
+{
+	/* 00 */ const u16 *pal;
+	/* 04 */ const u8 *img;
+	/* 08 */ const u8 *ap_conf;
+	/* 0C */ u16 oam0, oam2;
+	/* 10 */ u8 pal_bank, pal_size;
 
-    /* 12 */ u8 _pad_[2];
+	/* 12 */ u8 _pad_[2];
 };
 
-struct ProcEventSpriteAnim {
-    PROC_HEADER;
+struct ProcEventSpriteAnim
+{
+	PROC_HEADER;
 
-    /* 2C */ int x, y;
-    /* 34 */ ProcPtr approc;
-    /* 38 */ const struct EventSpriteAnimConf * priv;
+	/* 2C */ int x, y;
+	/* 34 */ ProcPtr approc;
+	/* 38 */ const struct EventSpriteAnimConf *priv;
 };
 
-void EventSpriteAnim_Init(struct ProcEventSpriteAnim * proc);
-void EventSpriteAnim_Loop(struct ProcEventSpriteAnim * proc);
-void EventSpriteAnim_End(struct ProcEventSpriteAnim * proc);
-int EventE8_StartSpriteAnim(struct EventProc * proc);
+void EventSpriteAnim_Init(struct ProcEventSpriteAnim *proc);
+void EventSpriteAnim_Loop(struct ProcEventSpriteAnim *proc);
+void EventSpriteAnim_End(struct ProcEventSpriteAnim *proc);
+int EventE8_StartSpriteAnim(struct EventProc *proc);
 int EventE9_EndEventSpriteAnim(void);
 bool EventSpriteAnimExists(void);
 
-struct ProcEventWarpLoad {
-    /* 00 */ PROC_HEADER;
+struct ProcEventWarpLoad
+{
+	/* 00 */ PROC_HEADER;
 
-    /* 2C */ int x;
-    /* 30 */ int y;
+	/* 2C */ int x;
+	/* 30 */ int y;
 
-    STRUCT_PAD(0x34, 0x54);
+	STRUCT_PAD(0x34, 0x54);
 
-    /* 54 */ struct UnitDefinition const * def;
+	/* 54 */ struct UnitDefinition const *def;
 
-    STRUCT_PAD(0x58, 0x64);
+	STRUCT_PAD(0x58, 0x64);
 
-    /* 64 */ s16 skip;
+	/* 64 */ s16 skip;
 };
 
-int EventEA_StartMixPalette(struct EventProc * proc);
-int EventEB_EndMixPalette(struct EventProc * proc);
-void EventLoadUnit(int pid, int jid, int x_load, int y_load, int x_move, int y_move, int faction_id, void * unk);
-void sub_8012440(struct UnitDefinition const * def, int flag);
+int EventEA_StartMixPalette(struct EventProc *proc);
+int EventEB_EndMixPalette(struct EventProc *proc);
+void EventLoadUnit(int pid, int jid, int x_load, int y_load, int x_move, int y_move, int faction_id, void *unk);
+void sub_8012440(struct UnitDefinition const *def, int flag);
 void sub_80124BC(ProcPtr proc);
 void sub_80125A4(ProcPtr proc);
-int sub_80125EC(struct EventProc * proc);
+int sub_80125EC(struct EventProc *proc);
 
 extern struct UnitDefinition sEventLoadUnitBuf;
 
@@ -635,16 +663,25 @@ extern u32 CONST_DATA gUnk_08BFFE88;
 // ??? gUnk_08BFFF30
 // ??? gUnk_08BFFF58
 extern struct ProcCmd ProcScr_Event[];
-// ??? gUnk_08C00018
-// ??? gEventCmdTable
+extern struct ProcCmd gUnk_08C00018[];
+extern struct ProcCmd gUnk_08C05CA0[];
+extern u8 gEventQueueCount;
+extern EventScr const *gEventQueue[];
+struct EventCmdInfo
+{
+	int (*func)(struct EventProc *proc);
+	int length; // in words
+};
+
+extern struct EventCmdInfo CONST_DATA gEventCmdTable[];
 // ??? gUnk_08C0003C
 // ??? gUnk_08C0024C
 
 struct BackgroundInfo
 {
-    u8 const * img;
-    u8 const * tsa;
-    u16 const * pal;
+	u8 const *img;
+	u8 const *tsa;
+	u16 const *pal;
 };
 
 extern struct BackgroundInfo gBackgroundTable[];
@@ -686,7 +723,7 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C01224
 // ??? ProcScr_EventSnowStormfx
 // ??? ProcScr_08C012BC
-extern struct BmBgxConf CONST_DATA  BmBgfxConf_IceCrystal[];
+extern struct BmBgxConf CONST_DATA BmBgfxConf_IceCrystal[];
 // ??? gUnk_08DBAD14
 // ??? gUnk_08DC0390
 
