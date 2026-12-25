@@ -18,6 +18,8 @@ SECTIONS
 		. = 0x001F70;
 		. = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
 
+		. = 0x002FDC; gaBattleForecastTextStructs = .;
+		. = 0x00300C; gBkselPals = .;
 		. = 0x00310C; gStatScreenSt = .;
 		. = 0x00323C; gUiTmScratchA = .;
 		. = 0x00373C; gUiTmScratchB = .;
@@ -168,6 +170,7 @@ SECTIONS
 		. = 0x02E3EC; gBmMapHidden = .;
 		. = 0x02E3F0; gBmMapOther = .;
 		. = 0x033DFC; gWorkingMoveScr = .;
+		. = 0x033E3C; gSubjectUnit = .;
 		. = 0x033E40; gUnitSpriteSlots = .;
 		. = 0x039F10; gUnitSpriteSmallAllocCount = .;
 		. = 0x039F14; gUnitSpriteLargeAllocCount = .;
@@ -178,8 +181,13 @@ SECTIONS
 		. = ALIGN(4); src/battle.o(ewram_data);
 
 		. = 0x03A71C; gConvoyItemArray = .;
+		. = 0x03A7E4; sUnitStackBase = .;
+		. = 0x03A7E8; sUnitStackTop = .;
+		. = 0x03A7EC; sUnitStackSize = .;
 		. = 0x03A7F0; gArenaSt = .;
+		. = 0x03A810; gArenaOpponent = .;
 		. = 0x03A858; gActionSt = .;
+		. = 0x03A8E0; sRescueUnitInfoWindows = .;
 		. = 0x03A978; gAiDecision = .;
 		. = 0x03DCC4; sPrevHandPosition = .;
 		. = 0x03DCC8; sPrevHandClock = .;
@@ -212,6 +220,10 @@ SECTIONS
 		. = ALIGN(4); src/statscreen.o(ewram_data);
 		. = ALIGN(4); src/statscreen-helpbox.o(ewram_data);
 		. = ALIGN(4); src/chapter-title.o(ewram_data);
+		. = 0x03E678; gHelpBoxSt = .;
+		. = 0x03E6AC; gTmpHelpBoxInfo = .;
+		. = 0x03E6C8; gpHelpBoxCurrentInfo = .;
+		. = 0x03E6CC; gBoxDialogueConf = .;
 		. = 0x03E760;
 		. = ALIGN(4); src/prepscreen.o(ewram_data);
 		. = 0x03E768; gUnk_0203E768 = .;
@@ -255,6 +267,7 @@ SECTIONS
 		. = 0x0040B0; gSpriteAllocIt = .;
 		. = 0x0040E0; gFaces = .;
 		. = 0x0040F0; sEventLoadUnitBuf = .;
+		. = 0x004100; gWorkingBmMap = .;
 		. = 0x0045B0; gActiveUnit = .;
 		. = 0x004750; Unk_03004750 = .;
 		. = 0x0049F0; gPermanentFlagBits = .;
@@ -340,9 +353,22 @@ SECTIONS
 		asm/item-action.o(.text);
 		asm/bmio.o(.text);
 
-		asm/code1.o(.text);
+		src/bmio.o(.text);
+		src/bmcontainer.o(.text);
+		src/bmusort.o(.text);
+		src/bmarena.o(.text);
+		src/bmmind.o(.text);
+		src/bmpatharrowdisp.o(.text);
+		src/prep_sallycursor.o(.text);
+		src/bmcommanddbg.o(.text);
 		src/chapterdata.o(.text);
-		asm/code1_08031B6C.o(.text);
+		src/unitinfowindow.o(.text);
+		src/bb.o(.text);
+		src/bmusailment.o(.text);
+		src/bksel.o(.text);
+		src/bmtrap.o(.text);
+		src/bmarch.o(.text);
+		src/bmdifficulty.o(.text);
 		asm/code-ai.o(.text);
 		asm/code-sio.o(.text);
 		src/ui.o(.text);
@@ -380,7 +406,7 @@ SECTIONS
 		src/statscreen.o(.text);
 		src/statscreen-helpbox.o(.text);
 		src/chapter-title.o(.text);
-		asm/helpbox.o(.text);
+		src/helpbox.o(.text);
 		asm/mapui.o(.text);
 		src/sioerror.o(.text);
 		asm/sioerror.o(.text);
