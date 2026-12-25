@@ -153,47 +153,47 @@ bool sub_80B6464(void);
 // EvtCmd_FadeFromOpening
 void DisplayBackground(int background);
 void DisplayBackgroundNoClear(int background);
-// EventStartTalk
-// sub_800B8CC
-// sub_800B900
-// sub_800B93C
-// sub_800B994
-// sub_800B9B8
-// sub_800B9E8
-// sub_800BA34
-// Event14_TalkContinue
-// sub_800BA8C
-// sub_800BAD4
-// sub_800BB64
-// sub_800BBB0
-// sub_800BBF8
-// sub_800BC48
-// sub_800BC98
-// sub_800BCE4
-// EventEndTalk
-// Event20
-// sub_800BDFC
-// sub_800BE6C
-// sub_800BEEC
-// CanDisplayUnitMovement
-// sub_800BF68
-// sub_800C06C
-// sub_800C16C
-// sub_800C214
-// sub_800C2C4
-// sub_800C374
-// sub_800C3FC
-// sub_800C4C0
+void EventStartTalk(struct EventProc *proc, int msg, bool init);
+int EvtCmd_Talk(struct EventProc *proc);
+int EvtCmd_TalkOpaque(struct EventProc *proc);
+int EvtCmd_TalkByMode(struct EventProc *proc);
+int EvtCmd_TalkSetFuncBroken(struct EventProc *proc);
+int EvtCmd_TalkMore(struct EventProc *proc);
+int EvtCmd_TalkMoreByMode(struct EventProc *proc);
+int EvtCmd_TalkAuto(struct EventProc *proc);
+int Event14_TalkContinue(struct EventProc *proc);
+int EvtCmd_TalkGeneric(struct EventProc *proc);
+int EvtCmd_TalkByTactRank(struct EventProc *proc);
+int EvtCmd_TalkByTactGender(struct EventProc *proc);
+int EvtCmd_TalkMoreByTactGender(struct EventProc *proc);
+int EvtCmd_TalkByFlag(struct EventProc *proc);
+int EvtCmd_TalkByFunc(struct EventProc *proc);
+int EvtCmd_TalkMoreByFunc(struct EventProc *proc);
+int EvtCmd_ClearTalkBubble(struct EventProc *proc);
+void EventEndTalk(struct EventProc *proc);
+int Event20(struct EventProc *proc);
+int EvtCmd_CameraPosition(struct EventProc *proc);
+int EvtCmd_CameraPid(struct EventProc *proc);
+int EvtCmd_CameraLeader(struct EventProc *proc);
+bool CanDisplayUnitMovement(struct EventProc *proc, int x, int y);
+int EvtCmd_MovePosition(struct EventProc *proc);
+int EvtCmd_MovePositionSpeed(struct EventProc *proc);
+int EvtCmd_MovePid(struct EventProc *proc);
+int EvtCmd_MovePidSpeed(struct EventProc *proc);
+int EvtCmd_MovePidOneStepSpeed(struct EventProc *proc);
+int EvtCmd_MovePidScript(struct EventProc *proc);
+int EvtCmd_MovePositionScript(struct EventProc *proc);
+int EvtCmd_MovePidNextTo(struct EventProc *proc);
 // sub_800C54C
 // sub_800C5F4
 // sub_800C70C
 // sub_800C7CC
 // sub_800C868
 // sub_800C8BC
-// EvtCmd_MovePidNextTo
-// TryMoveUnit
-// TryMoveUnitDisplayed
-// DisplayMovement
+// EvtCmd_MovePidToSavedPosition
+void TryMoveUnit(struct Unit *unit, int x, int y, u8 move_closest);
+bool TryMoveUnitDisplayed(struct EventProc *proc, struct Unit *unit, int x, int y, u16 speed);
+bool DisplayMovement(struct EventProc *proc, struct Unit *unit, u8 const *move_script, u16 speed);
 // nullsub_26
 // WaitForMu_OnLoop
 // Event30_LoadUnit

@@ -60,59 +60,59 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000001
 	.4byte EvtCmd_FadeFromOpening
 	.4byte 0x00000001
-	.4byte sub_800B8CC
+	.4byte EvtCmd_Talk
 	.4byte 0x00000002
-	.4byte sub_800B900
+	.4byte EvtCmd_TalkOpaque
 	.4byte 0x00000002
-	.4byte sub_800B93C
+	.4byte EvtCmd_TalkByMode
 	.4byte 0x00000003
-	.4byte sub_800B994
+	.4byte EvtCmd_TalkSetFuncBroken
 	.4byte 0x00000002
-	.4byte sub_800B9B8
+	.4byte EvtCmd_TalkMore
 	.4byte 0x00000002
-	.4byte sub_800B9E8
+	.4byte EvtCmd_TalkMoreByMode
 	.4byte 0x00000003
-	.4byte sub_800BA34
+	.4byte EvtCmd_TalkAuto
 	.4byte 0x00000001
 	.4byte Event14_TalkContinue
 	.4byte 0x00000001
-	.4byte sub_800BA8C
+	.4byte EvtCmd_TalkGeneric
 	.4byte 0x00000002
-	.4byte sub_800BAD4
+	.4byte EvtCmd_TalkByTactRank
 	.4byte 0x00000002
-	.4byte sub_800BB64
+	.4byte EvtCmd_TalkByTactGender
 	.4byte 0x00000003
-	.4byte sub_800BBB0
+	.4byte EvtCmd_TalkMoreByTactGender
 	.4byte 0x00000003
-	.4byte sub_800BBF8
+	.4byte EvtCmd_TalkByFlag
 	.4byte 0x00000004
-	.4byte sub_800BC48
+	.4byte EvtCmd_TalkByFunc
 	.4byte 0x00000004
-	.4byte sub_800BC98
+	.4byte EvtCmd_TalkMoreByFunc
 	.4byte 0x00000004
-	.4byte sub_800BCE4
+	.4byte EvtCmd_ClearTalkBubble
 	.4byte 0x00000001
-	.4byte sub_800BDFC
+	.4byte EvtCmd_CameraPosition
 	.4byte 0x00000001
-	.4byte sub_800BE6C
+	.4byte EvtCmd_CameraPid
 	.4byte 0x00000001
-	.4byte sub_800BEEC
+	.4byte EvtCmd_CameraLeader
 	.4byte 0x00000001
 	.4byte Event20
 	.4byte 0x00000001
-	.4byte sub_800BF68
+	.4byte EvtCmd_MovePosition
 	.4byte 0x00000003
-	.4byte sub_800C06C
+	.4byte EvtCmd_MovePositionSpeed
 	.4byte 0x00000004
-	.4byte sub_800C3FC
+	.4byte EvtCmd_MovePositionScript
 	.4byte 0x00000003
-	.4byte sub_800C16C
+	.4byte EvtCmd_MovePid
 	.4byte 0x00000003
-	.4byte sub_800C214
+	.4byte EvtCmd_MovePidSpeed
 	.4byte 0x00000004
-	.4byte sub_800C374
+	.4byte EvtCmd_MovePidScript
 	.4byte 0x00000003
-	.4byte sub_800C4C0
+	.4byte EvtCmd_MovePidNextTo
 	.4byte 0x00000003
 	.4byte sub_800C54C
 	.4byte 0x00000002
@@ -120,7 +120,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000004
 	.4byte sub_800C70C
 	.4byte 0x00000004
-	.4byte sub_800C2C4
+	.4byte EvtCmd_MovePidOneStepSpeed
 	.4byte 0x00000003
 	.4byte sub_800C7CC
 	.4byte 0x00000003
@@ -128,7 +128,7 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000003
 	.4byte sub_800C8BC
 	.4byte 0x00000003
-	.4byte EvtCmd_MovePidNextTo
+	.4byte EvtCmd_MovePidToSavedPosition
 	.4byte 0x00000003
 	.4byte Event30_LoadUnit
 	.4byte 0x00000002
