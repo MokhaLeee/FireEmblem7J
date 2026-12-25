@@ -174,8 +174,8 @@ extern u8 const MoveScr_08D6FC7C[];
 ## 4. 验证
 
 ```bash
-python3 docs/skills/style/convert.py src/events/<file>.c
-python3 docs/skills/style/check-decl-blank.py src/events/<file>.c
+python3 skills/style/convert.py src/events/<file>.c
+python3 skills/style/check-decl-blank.py src/events/<file>.c
 make clean && make compare -j$(nproc)
 ```
 

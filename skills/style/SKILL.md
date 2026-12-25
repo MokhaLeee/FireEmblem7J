@@ -7,7 +7,7 @@ description: 把 FireEmblem7J 的 C 源码批量切成 Linux kernel 编码风格
 
 > 结论先说，三条：
 >
-> 1. **用 `docs/skills/style/convert.py`，别凭空手改。** 它把 clang-format 干不了的部分
+> 1. **用 `skills/style/convert.py`，别凭空手改。** 它把 clang-format 干不了的部分
 >    （初始化表、事件脚本、手写多行调用）也一起处理了，跑完再人工抽查。
 > 2. **数据表和手写换行原样保留。** clang-format 会把 `OAM0_x, OAM1_y, OAM2_z`
 >    这种一行多个元素的表拆成一行一个，把人工分组的调用拉平；这两类是本仓库
@@ -43,25 +43,25 @@ kernel style 条目（本仓库沿用）。最后一条「声明与代码」是�
 
 ```bash
 # 依赖 clang-format（本机为 10.0.0）
-python3 docs/skills/style/convert.py src/event-engine.c
-# 或按目录批量：python3 docs/skills/style/convert.py src/*.c
+python3 skills/style/convert.py src/event-engine.c
+# 或按目录批量：python3 skills/style/convert.py src/*.c
 ```
 
 本仓库的 C 源码都平铺在 `src/`（没有 fe6-rebuild 的 `src/Common/`）；只对新增或
 改动过的文件跑，不要顺手把整个目录重排。
 
-- 配置在 `docs/skills/style/.clang-format`，脚本会把它复制到临时目录再调 clang-format，
+- 配置在 `skills/style/.clang-format`，脚本会把它复制到临时目录再调 clang-format，
   不会往目标目录写 `.clang-format`。
 - **幂等**：对已经转换过的文件再跑一次，内容不变。
 - 只改格式，不改标识符、不转注释风格、不重排 include。
 - **不处理「声明块后空行」**：clang-format 只会删空行、不会加空行，这条约定用
-  `docs/skills/style/check-decl-blank.py` 单独查（见 §4.4）。
+  `skills/style/check-decl-blank.py` 单独查（见 §4.4）。
 
 ---
 
 ## 2. 脚本做了什么
 
-实际顺序（`docs/skills/style/convert.py`）：
+实际顺序（`skills/style/convert.py`）：
 
 1. **行首 4 空格 → Tab**。按 4:1 折算，余数留空格；已经以 Tab 开头的行不动。
 2. **`=` 和独占行的 `{` 合并**成 `= {`。
@@ -155,7 +155,7 @@ attribute 宏时正则记得用 `[^)]+` 而不是 `\d+`，粘回时也别把行�
 			DecodeMsg(Msgs[i]));
 ```
 
-`docs/skills/style/convert.py` 默认还原成原分组。一次转换里可能几十处，漏了就要被
+`skills/style/convert.py` 默认还原成原分组。一次转换里可能几十处，漏了就要被
 拎出来说。想保留 clang-format 的展开，删掉 `restore_call_grouping()` 调用即可。
 
 ### 3.5 块注释续行对不齐
@@ -366,7 +366,7 @@ grep -nP '\b(struct|const|void|int|u8|u16|u32|char) \* [A-Za-z_]' "$f"
 `convert.py` 管不了它（clang-format 只删不加空行），单独用脚本查：
 
 ```bash
-python3 docs/skills/style/check-decl-blank.py 'src/*.c'
+python3 skills/style/check-decl-blank.py 'src/*.c'
 # 有候选项时退出码 1，输出 decl / next 两行供人眼判断
 ```
 
@@ -389,7 +389,7 @@ python3 docs/skills/style/check-decl-blank.py 'src/*.c'
 
 ## 5. 已知限制
 
-- **clang-format 版本敏感**：`docs/skills/style/.clang-format` 按 10.x 的选项集写，
+- **clang-format 版本敏感**：`skills/style/.clang-format` 按 10.x 的选项集写，
   新版多出 `AllowShortEnumsOnASingleLine`、`RemoveBracesLLVM` 之类，选项名
   不兼容会直接报 `Invalid value`。换版本先 `clang-format --version` 对一下。
 - **不处理命名**：`CamelCase` 一律保留，kernel 的 `lower_snake_case` 只约束新符号。

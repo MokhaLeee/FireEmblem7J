@@ -8,7 +8,7 @@ description: 把 FireEmblem7J 的 asm 逆向成字节匹配的 C：参考 FE7U �
 ## 0. 硬性约定
 
 1. 代码风格遵循 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 和
-   `docs/skills/style/SKILL.md`（kernel style）。
+   `skills/style/SKILL.md`（kernel style）。
 2. 参考 C 代码主要来自 `~/fireemblem7u`。
 3. 符号命名优先级：
    1. `~/fe6`
@@ -261,7 +261,7 @@ __builtin_memcpy(positions, gUnk_08403400, sizeof(positions));
 - FE6 没有对应名时，可用描述其用途的名称；不要使用容易和已有名称冲突的名字。
 
 事件脚本的 dump、审核与符号占位流程见
-`docs/skills/events/SKILL.md`。
+`skills/events/SKILL.md`。
 
 ## 5. 差异定位与匹配
 
@@ -444,8 +444,8 @@ FE6 (~/fe6) > FE8U (~/fireemblem8u) > FE7U (~/fireemblem7u) > 本地描述性名
 每次改完 C 文件：
 
 ```bash
-python3 docs/skills/style/convert.py src/foo.c
-python3 docs/skills/style/check-decl-blank.py src/foo.c
+python3 skills/style/convert.py src/foo.c
+python3 skills/style/check-decl-blank.py src/foo.c
 ```
 
 注意事项：

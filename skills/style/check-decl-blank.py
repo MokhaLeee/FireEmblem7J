@@ -2,8 +2,8 @@
 """列出「块首声明与紧跟其后的代码之间缺空行」的位置。
 
 用法（FireEmblem7J 的源码在 src/ 平铺）:
-    python3 docs/skills/style/check-decl-blank.py 'src/event-engine.c'
-    python3 docs/skills/style/check-decl-blank.py 'src/*.c'
+    python3 skills/style/check-decl-blank.py 'src/event-engine.c'
+    python3 skills/style/check-decl-blank.py 'src/*.c'
 
 规则（项目约定，见 SKILL.md §4.4）：一个块（函数体、if/for 体、case 体）
 开头的声明块结束后，要与下面的代码隔一个空行；下一条还是声明、或者是 `{`/`}`/

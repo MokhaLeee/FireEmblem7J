@@ -2,15 +2,15 @@
 """把 C 源码转成 Linux kernel 风格。
 
 用法:
-    python3 docs/skills/style/convert.py src/event-engine.c
-    python3 docs/skills/style/convert.py -q src/*.c
+    python3 skills/style/convert.py src/event-engine.c
+    python3 skills/style/convert.py -q src/*.c
 
 FireEmblem7J 的 C 源码平铺在 src/ 下；只对新增或改动过的文件跑。
 
 做四件事:
 
   1. 行首 4 空格缩进 -> Tab, 续行按 4:1 折算;
-  2. 交给 clang-format (docs/skills/style/.clang-format) 处理大括号、case、指针、
+  2. 交给 clang-format (skills/style/.clang-format) 处理大括号、case、指针、
      运算符空格;
   3. 修 clang-format 处理不了的地方: 初始化表/事件脚本保持原有行分组,
      属性宏不被拆行, 单语句块的多余大括号删掉;
