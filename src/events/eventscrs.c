@@ -2,7 +2,7 @@
 
 EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(0x08D8E104)
+	EvtLoadUnits(Udef_08D8E104)
 	EvtWaitForMovement
 	EvtAsmc(sub_807B3AC)
 	EvtAsmc(sub_807B448)
@@ -30,7 +30,7 @@ EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtFadeBgmOut(4)
 	EvtClearTalk
 	EvtSleep(0x20)
-	EvtLoadUnits(0x08D8E0E4)
+	EvtLoadUnits(Udef_08D8E0E4)
 	EvtWaitForMovement
 	EvtSleep(0x40)
 	EvtMovePid(CHARACTER_LYN_TUTORIAL, 14, 9)
@@ -44,9 +44,33 @@ EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtPlayBgm(SONG_32)
 	EvtTalk(MSG_836)
 	EvtClearTalk
-	EvtLoadUnits(0x08D8E0E4)
+	EvtLoadUnits(Udef_08D8E0E4)
 	EvtWaitForMovement
 	EvtLoadUnit(CHARACTER_TACTICIAN, CLASS_PRINCE_51, 14, 9)
+	EvtClearSkip
+	EvtEndA
+};
+
+EventScr CONST_DATA EventScr_080D6FDC4[] = {
+	EvtEnterMap
+	EvtMovePid(CHARACTER_TACTICIAN, 14, 7)
+	EvtWaitForMovement
+	EvtTalk(MSG_837)
+	EvtClearTalk
+	EvtGotoIfnTutorial(0x32)
+	EvtSilentSkip
+	EvtSleep(8)
+	EvtBoxTalk(1, 44, 32, MSG_838)
+	EvtAsmcWait2(sub_8083B80)
+	EvtLabel(0x32)
+	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_08D6FC7C)
+	EvtWaitForMovement
+	EvtRemovePid(CHARACTER_TACTICIAN)
+	EvtGotoIfyDifficulty(1, 0x63)
+	EvtSetFlag(6)
+	EvtClearMenuOverrides
+	EvtMenuOverrideHide(0x71)
+	EvtLabel(0x63)
 	EvtClearSkip
 	EvtEndA
 };

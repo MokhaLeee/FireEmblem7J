@@ -266,7 +266,15 @@ gUnk_08D8E040:	@ 0x08D8E040
 
 	.global gUnk_08D8E084
 gUnk_08D8E084:	@ 0x08D8E084
-	.incbin "FireEmblem7J.base.gba", 0xD8E084, 0xDA4190 - 0xD8E084
+	.incbin "FireEmblem7J.base.gba", 0xD8E084, 0xD8E0E4 - 0xD8E084
+
+	.global Udef_08D8E0E4
+Udef_08D8E0E4:	@ 0x08D8E0E4
+	.incbin "FireEmblem7J.base.gba", 0xD8E0E4, 0xD8E104 - 0xD8E0E4
+
+	.global Udef_08D8E104
+Udef_08D8E104:	@ 0x08D8E104
+	.incbin "FireEmblem7J.base.gba", 0xD8E104, 0xDA4190 - 0xD8E104
 
 	.global gUnk_08DA4190
 gUnk_08DA4190:	@ 0x08DA4190

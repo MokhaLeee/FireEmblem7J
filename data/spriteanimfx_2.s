@@ -1,8 +1,8 @@
 	.section .data
 
-	.global gUnk_08D6FDC4
-gUnk_08D6FDC4:	@ 0x08D6FDC4
-	.incbin "FireEmblem7J.base.gba", 0xD6FDC4, 0xD7690C - 0xD6FDC4
+	.global gUnk_08D6FE50
+gUnk_08D6FE50:	@ 0x08D6FE50
+	.incbin "FireEmblem7J.base.gba", 0xD6FE50, 0xD7690C - 0xD6FE50
 
 	.global EventSpriteAnimConf_SpawnThief
 EventSpriteAnimConf_SpawnThief:		@ 08D7690C
