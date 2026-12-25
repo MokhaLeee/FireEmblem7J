@@ -4,7 +4,7 @@
 
 // ??? sub_8025114
 void ApplyUnitSpritePalettes(void);
-// ??? sub_802516C
+void sub_802516C(void);
 void ResetUnitSprites(void);
 void ResetUnitSpritesB(void);
 int UseUnitSprite(u32 id);

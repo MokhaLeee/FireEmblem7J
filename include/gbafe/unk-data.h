@@ -348,8 +348,8 @@ extern u16 Pal_MuralBackground[];
 // ??? gUnk_0844F1E8
 // ??? gUnk_0844F5CC
 // ??? gUnk_0844F64C
-// ??? gUnk_08452AD4
-// ??? gUnk_08452C74
+extern u8 gUnk_08452AD4[];
+extern u16 gUnk_08452C74[];
 extern u8 Img_CandleFlame[]; // img
 extern u16 Pal_CandleFlame[]; // pal
 extern u8 Tsa_CandleFlame[]; // tsa

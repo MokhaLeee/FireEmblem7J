@@ -4780,3 +4780,553 @@ void Event_CgTalkOnSkip(struct EventProc *proc)
 		proc->idle_func = NULL;
 	}
 }
+
+void BrownTextBox_Loop(struct BrownTextBoxProc *proc)
+{
+	int i;
+
+	int oam2A = (((proc->chr + 0x400) & 0x0001FFFF) / CHR_SIZE) | OAM2_PAL((proc->pal + 1));
+	int oam2B = ((proc->chr & 0x0001FFFF) / CHR_SIZE) | OAM2_PAL(proc->pal);
+
+	PutSpriteExt(4, proc->x, proc->y + proc->oam0Attr, Sprite_16x8, oam2B);
+	PutSpriteExt(4, proc->x + (proc->width - 2) * 8, proc->y + proc->oam0Attr, Sprite_16x8, oam2B + 4);
+	PutSpriteExt(4, proc->x, proc->y + 24 + proc->oam0Attr, Sprite_16x8, oam2B + 0xd);
+	PutSpriteExt(4, proc->x + (proc->width - 2) * 8, proc->y + 24 + proc->oam0Attr, Sprite_16x8, oam2B + 0x11);
+
+	PutSpriteExt(4, proc->x, proc->y + 8 + proc->oam0Attr, Sprite_8x8, oam2B + 6);
+	PutSpriteExt(4, proc->x, proc->y + 16 + proc->oam0Attr, Sprite_8x8, oam2B + 11);
+	PutSpriteExt(4, proc->x + (proc->width - 1) * 8, proc->y + 8 + proc->oam0Attr, Sprite_8x8, oam2B + 10);
+	PutSpriteExt(4, proc->x + (proc->width - 1) * 8, proc->y + 16 + proc->oam0Attr, Sprite_8x8, oam2B + 12);
+
+	for (i = 2; i < proc->width - 2; i += 2)
+		PutSpriteExt(4, proc->x + i * 8, proc->y + proc->oam0Attr, Sprite_16x8, oam2B + 2);
+
+	for (; i < proc->width - 1; i++)
+		PutSpriteExt(4, proc->x + i * 8, proc->y + proc->oam0Attr, Sprite_8x8, oam2B + 2);
+
+	for (i = 2; i < proc->width - 2; i += 2)
+		PutSpriteExt(4, proc->x + i * 8, proc->y + 24 + proc->oam0Attr, Sprite_16x8, oam2B + 15);
+
+	for (i = 1; i < proc->width - 2; i += 2) {
+		PutSpriteExt(4, proc->x + i * 8, proc->y + 8 + proc->oam0Attr, Sprite_16x8, oam2B + 8);
+		PutSpriteExt(4, proc->x + i * 8, proc->y + 16 + proc->oam0Attr, Sprite_16x8, oam2B + 8);
+	}
+
+	for (; i < proc->width - 1; i++) {
+		PutSpriteExt(4, proc->x + i * 8, proc->y + 8 + proc->oam0Attr, Sprite_8x8, oam2B + 8);
+		PutSpriteExt(4, proc->x + i * 8, proc->y + 16 + proc->oam0Attr, Sprite_8x8, oam2B + 8);
+	}
+
+	for (i = 0; i < 3; i++)
+		PutSpriteExt(0, proc->x + 8 + (i * 32), proc->y + 8 + proc->oam0Attr, Sprite_32x16, oam2A + i * 4);
+}
+
+void BrownTextBox_OnEnd(void)
+{
+	return;
+}
+
+void BrownTextBox_SetBlend(struct BrownTextBoxProc *proc, s8 doBlend)
+{
+	if (!proc)
+		return;
+
+	if (doBlend)
+		proc->oam0Attr = OAM0_BLEND;
+	else
+		proc->oam0Attr = 0;
+}
+
+void BrownTextBoxFadeIn_Init(struct BrownTextBoxProc *proc)
+{
+	proc->blendVal = 0;
+
+	SetBlendAlpha(0, 0x10);
+
+	SetBlendTargetA(0, 0, 0, 0, 0);
+	SetBlendTargetB(1, 1, 1, 1, 1);
+
+	SetBlendBackdropA(1);
+	SetBlendBackdropB(1);
+
+	BrownTextBox_SetBlend(Proc_Find(gUnk_08C01124), 1);
+}
+
+void BrownTextBoxFadeIn_Loop(struct BrownTextBoxProc *proc)
+{
+	int blendVal;
+
+	proc->blendVal++;
+	blendVal = proc->blendVal;
+
+	SetBlendAlpha(blendVal, 0x10 - blendVal);
+
+	if (blendVal == 0x10) {
+		Proc_Break(proc);
+		SetBlendNone();
+
+		BrownTextBox_SetBlend(Proc_Find(gUnk_08C01124), 0);
+	}
+}
+
+void BrownTextBoxFadeOut_Init(struct BrownTextBoxProc *proc)
+{
+	proc->blendVal = 0;
+
+	SetBlendAlpha(0x10, 0);
+
+	SetBlendTargetA(0, 0, 0, 0, 0);
+	SetBlendTargetB(1, 1, 1, 1, 1);
+
+	SetBlendBackdropA(1);
+	SetBlendBackdropB(1);
+
+	BrownTextBox_SetBlend(Proc_Find(gUnk_08C01124), 1);
+}
+
+void BrownTextBoxFadeOut_Loop(struct BrownTextBoxProc *proc)
+{
+	int blendVal;
+
+	proc->blendVal++;
+	blendVal = proc->blendVal;
+
+	SetBlendAlpha(0x10 - blendVal, blendVal);
+
+	if (blendVal == 0x10) {
+		Proc_End(Proc_Find(gUnk_08C01124));
+		Proc_Break(proc);
+	}
+}
+
+void BrownTextBoxFadeOut_End(void)
+{
+	SetBlendNone();
+}
+
+void StartBrownTextBoxCore(int x, int y, int textId, int chr, int pal, ProcPtr parent)
+{
+	struct Font font;
+	struct Text text;
+
+	int r6 = 0;
+	int r4;
+
+	struct BrownTextBoxProc *proc = Proc_Start(gUnk_08C01124, parent);
+	char const *str = DecodeMsg(textId);
+
+	proc->x = x;
+	proc->y = y;
+	proc->chr = chr;
+	proc->pal = pal;
+	proc->textId = textId;
+	proc->oam0Attr = r6;
+
+	Proc_StartBlocking(gUnk_08C01144, parent);
+
+	ApplyPalette(gUnk_08452C74, proc->pal + 0x10);
+	ApplyPalette(Pal_Text, proc->pal + 0x11);
+	Decompress(gUnk_08452AD4, (void *)((VRAM + 0x10000) + proc->chr));
+
+	r6 = GetStringTextLen(str);
+
+	r4 = r6 / 8;
+	r6 = r4 + 5;
+
+	proc->width = r6;
+
+	InitSpriteTextFont(&font, (void *)(proc->chr + (VRAM + 0x10400)), proc->pal + 0x12);
+	SetTextFont(&font);
+	InitSpriteText(&text);
+	SpriteText_DrawBackgroundExt(&text, 0);
+	SetTextFontGlyphs(0);
+
+	Text_InsertDrawString(&text, GetStringTextCenteredPos((r4 + 3) * 8, str), 0, str);
+
+	SetTextFont(NULL);
+}
+
+int EvtCmd_BrownTextBox(struct EventProc *proc)
+{
+	int msg = proc->script[1];
+	int x = SCR_LO16_SIGN(proc->script[2]);
+	u16 y_raw = EVT_ARG_U16(proc, 5);
+	int y = y_raw & 0x8000 ? -1 : y_raw;
+
+	if (proc->flags & EVENT_FLAG_SKIPPED)
+		return EVENT_CMDRET_CONTINUE;
+
+	StartBrownTextBoxCore(x, y, msg, 0x5000, 9, proc);
+	return EVENT_CMDRET_YIELD;
+}
+
+int EvtCmd_EndBrownTextBox(struct EventProc *proc)
+{
+	if (proc->flags & EVENT_FLAG_SKIPPED) {
+		Proc_End(Proc_Find(gUnk_08C01124));
+		return EVENT_CMDRET_CONTINUE;
+	}
+
+	if (proc->unk_4D)
+		Proc_End(Proc_Find(gUnk_08C01124));
+	else
+		Proc_StartBlocking(gUnk_08C0115C, proc);
+
+	return EVENT_CMDRET_YIELD;
+}
+
+void EvtBgFadeIn_Init(struct EvtBgTransitionProc *proc)
+{
+	SetDispEnable(1, 1, 0, 1, 1);
+
+	SetBlendAlpha(0x10, 0);
+	SetBlendTargetA(0, 0, 1, 0, 0);
+	SetBlendTargetB(0, 0, 0, 1, 0);
+	SetBlendBackdropA(1);
+	SetBlendBackdropB(1);
+
+	SetBgOffset(2, 0, 0);
+
+	if (!(proc->flags & BGTRANS_FLAG_KEEP_LAYERS)) {
+		gDispIo.bg0_ct.priority = 0;
+		gDispIo.bg1_ct.priority = 1;
+		gDispIo.bg2_ct.priority = 2;
+		gDispIo.bg3_ct.priority = 3;
+
+		proc->pal_count = 8;
+	} else {
+		proc->pal_count = 6;
+	}
+
+	proc->clock = 0;
+	proc->evproc = Proc_Find(ProcScr_Event);
+}
+
+void EvtBgFadeIn_CopyToBg2(struct EvtBgTransitionProc *proc)
+{
+	int i;
+
+	CpuFastCopy((void *)BG_VRAM + 0x8000, (void *)BG_VRAM + 0x1000, 0x5000);
+	CpuFastCopy(gPal + 0x80, gPal, proc->pal_count * 0x20);
+
+	for (i = 0; i < 0x400; i++)
+		gBg2Tm[i] = gBg3Tm[i] + 0x8080;
+
+	EnableBgSync(BG2_SYNC_BIT);
+	EnablePalSync();
+
+	SetDispEnable(1, 1, 1, 1, 1);
+}
+
+void EvtBgFadeIn_PutBackground(struct EvtBgTransitionProc *proc)
+{
+	if (proc->use_tsa) {
+		Decompress(gBackgroundTable[proc->background].img, (void *)BG_VRAM + 0x8000);
+		TmApplyTsa(gBg3Tm, gBackgroundTable[proc->background].tsa, 0x8000);
+		ApplyPaletteExt(gBackgroundTable[proc->background].pal, 0x100, proc->pal_count * 0x20);
+	} else {
+		sub_80B7980(gBg3Tm, 0x8000, 8, proc->pal_count, proc->background);
+	}
+
+	EnableBgSync(BG3_SYNC_BIT);
+}
+
+void EvtBgFadeIn_Loop(struct EvtBgTransitionProc *proc)
+{
+	int blend;
+
+	proc->clock += proc->speed;
+	blend = proc->clock >> 4;
+
+	SetBlendAlpha(0x10 - blend, blend);
+
+	if (blend == 0x10)
+		Proc_Break(proc);
+}
+
+void EvtBgFadeIn_End(struct EvtBgTransitionProc *proc)
+{
+	SetBgOffset(3, 0, 0);
+	TmFill(gBg2Tm, 0);
+	EnableBgSync(BG2_SYNC_BIT);
+
+	SetBlendNone();
+
+	if (!(proc->flags & BGTRANS_FLAG_KEEP_LAYERS))
+		InitBmBgLayers();
+}
+
+void StartEvtBgFadeIn(int flags, u8 use_tsa, int background, ProcPtr parent)
+{
+	struct EvtBgTransitionProc *proc = Proc_StartBlocking(gUnk_08C0117C, parent);
+
+	proc->background = background;
+	proc->flags = flags;
+	proc->speed = flags & 0xFF;
+	proc->use_tsa = use_tsa;
+}
+
+void EvtBgFadeOut_Init(struct EvtBgTransitionProc *proc)
+{
+	SetDispEnable(1, 1, 0, 1, 1);
+
+	SetBlendAlpha(0, 0x10);
+	SetBlendTargetA(0, 0, 1, 0, 0);
+	SetBlendTargetB(0, 0, 0, 1, 1);
+	SetBlendBackdropA(1);
+	SetBlendBackdropB(1);
+
+	SetBgOffset(2, 0, 0);
+
+	gDispIo.bg0_ct.priority = 0;
+	gDispIo.bg1_ct.priority = 1;
+	gDispIo.bg2_ct.priority = 0;
+	gDispIo.bg3_ct.priority = 3;
+
+	proc->pal_count = 6;
+	proc->clock = 0;
+	proc->evproc = Proc_Find(ProcScr_Event);
+}
+
+void EvtBgFadeOut_PutBackground(struct EvtBgTransitionProc *proc)
+{
+	if (proc->use_tsa) {
+		Decompress(gBackgroundTable[proc->background].img, (void *)BG_VRAM + 0x1000);
+		TmApplyTsa(gBg2Tm, gBackgroundTable[proc->background].tsa, 0x80);
+		ApplyPaletteExt(gBackgroundTable[proc->background].pal, 0, proc->pal_count * 0x20);
+	} else {
+		sub_80B7980(gBg2Tm, 0x1000, 0, proc->pal_count, proc->background);
+	}
+
+	EnableBgSync(BG2_SYNC_BIT);
+	EnablePalSync();
+
+	SetDispEnable(1, 1, 1, 1, 1);
+}
+
+void EvtBgFadeOut_Loop(struct EvtBgTransitionProc *proc)
+{
+	int blend;
+
+	proc->clock += proc->speed;
+	blend = proc->clock >> 4;
+
+	SetBlendAlpha(blend, 0x10 - blend);
+
+	if (blend == 0x10)
+		Proc_Break(proc);
+}
+
+void EvtBgFadeOut_CopyToBg3(struct EvtBgTransitionProc *proc)
+{
+	int i;
+
+	LockBmDisplay();
+	LockMus();
+
+	SetBgOffset(3, 0, 0);
+
+	CpuFastCopy((void *)BG_VRAM + 0x1000, (void *)BG_VRAM + 0x8000, 0x5000);
+	CpuFastCopy(gPal, gPal + 0x80, proc->pal_count * 0x20);
+
+	for (i = 0; i < 0x400; i++)
+		gBg3Tm[i] = gBg2Tm[i] + 0x7F80;
+
+	EnableBgSync(BG3_SYNC_BIT);
+}
+
+void EvtBgFadeOut_End(struct EvtBgTransitionProc *proc)
+{
+	TmFill(gBg2Tm, 0);
+	EnableBgSync(BG2_SYNC_BIT);
+
+	SetBlendNone();
+
+	InitBmBgLayers();
+}
+
+void StartEvtBgFadeOut(int flags, u8 use_tsa, int background, ProcPtr parent)
+{
+	struct EvtBgTransitionProc *proc = Proc_StartBlocking(gUnk_08C011CC, parent);
+
+	proc->background = background;
+	proc->flags = flags;
+	proc->speed = flags & 0xFF;
+	proc->use_tsa = use_tsa;
+}
+
+int EvtCmd_BgFadeIn(struct EventProc *proc)
+{
+	int background = proc->script[1];
+	int flags = proc->script[2];
+
+	if (proc->flags & EVENT_FLAG_SKIPPED)
+		return EVENT_CMDRET_CONTINUE;
+
+	proc->background = background;
+	StartEvtBgFadeIn(flags, 1, background, proc);
+
+	return EVENT_CMDRET_YIELD;
+}
+
+int EvtCmd_BgFade(struct EventProc *proc)
+{
+	int background = proc->script[1];
+	int flags = proc->script[2];
+
+	if (proc->flags & EVENT_FLAG_SKIPPED)
+		return EVENT_CMDRET_CONTINUE;
+
+	if (proc->background == -1)
+		StartEvtBgFadeOut(flags, 0, background, proc);
+	else
+		StartEvtBgFadeIn(flags, 0, background, proc);
+
+	proc->background = 0x61;
+
+	return EVENT_CMDRET_YIELD;
+}
+
+void EvtBgFadeToMap_Init(struct EvtBgTransitionProc *proc)
+{
+	SetDispEnable(1, 1, 0, 1, 1);
+
+	SetBlendAlpha(0, 0x10);
+	SetBlendTargetA(0, 0, 1, 0, 0);
+	SetBlendTargetB(0, 0, 0, 1, 1);
+	SetBlendBackdropA(1);
+	SetBlendBackdropB(1);
+
+	SetBgOffset(2, 0, 0);
+
+	gDispIo.bg0_ct.priority = 0;
+	gDispIo.bg1_ct.priority = 1;
+	gDispIo.bg2_ct.priority = 0;
+	gDispIo.bg3_ct.priority = 3;
+
+	proc->pal_count = 6;
+	proc->clock = 0;
+	proc->evproc = Proc_Find(ProcScr_Event);
+}
+
+void EvtBgFadeToMap_CopyToBg2(struct EvtBgTransitionProc *proc)
+{
+	int i;
+
+	CpuFastCopy((void *)BG_VRAM + 0x8000, (void *)BG_VRAM + 0x1000, 0x5000);
+	CpuFastCopy(gPal + 0x80, gPal, proc->pal_count * 0x20);
+
+	for (i = 0; i < 0x400; i++)
+		gBg2Tm[i] = gBg3Tm[i] + 0x8080;
+
+	EnableBgSync(BG2_SYNC_BIT);
+	EnablePalSync();
+
+	SetDispEnable(1, 1, 1, 1, 1);
+
+	SetBlendAlpha(0x10, 0);
+}
+
+void EvtBgFadeToMap_RestoreMap(struct EvtBgTransitionProc *proc)
+{
+	UnpackChapterMapGraphics(gPlaySt.chapterIndex);
+	AllocWeatherParticles(gPlaySt.chapterWeatherId);
+	RenderMap();
+	RefreshUnitSprites();
+	ApplyUnitSpritePalettes();
+
+	if (proc->flags & BGTRANS_FLAG_UNK_200)
+		sub_802516C();
+
+	ForceSyncUnitSpriteSheet();
+	UnlockBmDisplay();
+	ReleaseMus();
+
+	EnableBgSync(BG3_SYNC_BIT);
+}
+
+void EvtBgFadeToMap_Loop(struct EvtBgTransitionProc *proc)
+{
+	int blend;
+
+	proc->clock += proc->speed;
+	blend = proc->clock >> 4;
+
+	SetBlendAlpha(0x10 - blend, blend);
+
+	if (blend == 0x10)
+		Proc_Break(proc);
+}
+
+void EvtBgFadeToMap_End(struct EvtBgTransitionProc *proc)
+{
+	TmFill(gBg2Tm, 0);
+	EnableBgSync(BG2_SYNC_BIT);
+
+	SetBlendNone();
+
+	InitBmBgLayers();
+	ApplySystemGraphics();
+	InitSystemTextFont();
+}
+
+void StartEvtBgFadeToMap(int flags, ProcPtr parent)
+{
+	struct EvtBgTransitionProc *proc = Proc_StartBlocking(gUnk_08C01224, parent);
+
+	proc->flags = flags;
+	proc->speed = flags & 0xFF;
+}
+
+// FAKEMATCH (found by Astra): the volatile read into an unused register
+// variable reproduces a dead "ldrb r2, [r4]" in the original.
+int EvtCmd_BgFadeToMap(struct EventProc *proc)
+{
+	int flags = proc->script[1];
+	u16 skipped = proc->flags & EVENT_FLAG_SKIPPED;
+
+#if NONMATCHING
+	if (skipped) {
+		if (proc->background != -1) {
+			proc->background = -1;
+
+			RefreshBMapGraphics();
+			UnlockBmDisplay();
+			ReleaseMus();
+		}
+
+		return EVENT_CMDRET_CONTINUE;
+	} else {
+		StartEvtBgFadeToMap(flags, proc);
+
+		proc->background = -1;
+		proc->unk_4D = FALSE;
+
+		return EVENT_CMDRET_YIELD;
+	}
+#else
+	if (skipped) {
+		u8 *bg = (u8 *)&proc->background;
+		register u8 old asm("r2") = *(volatile u8 *)bg;
+
+		if ((s8)*bg != -1) {
+			*bg = 0xFF;
+
+			RefreshBMapGraphics();
+			UnlockBmDisplay();
+			ReleaseMus();
+		}
+
+		return EVENT_CMDRET_CONTINUE;
+	} else {
+		u8 *bg = (u8 *)&proc->background;
+
+		StartEvtBgFadeToMap(flags, proc);
+
+		*bg = 0xFF;
+		proc->unk_4D = skipped;
+
+		return EVENT_CMDRET_YIELD;
+	}
+#endif
+}

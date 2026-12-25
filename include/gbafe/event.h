@@ -157,6 +157,38 @@ struct ProcEventDragonFlameC
 	/* 3C */ int unk3c;
 };
 
+struct BrownTextBoxProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x30);
+	/* 30 */ int x;
+	/* 34 */ int y;
+	/* 38 */ u32 chr;
+	/* 3C */ int pal;
+	/* 40 */ int textId;
+	/* 44 */ int width;
+	/* 48 */ u16 oam0Attr;
+	STRUCT_PAD(0x4A, 0x4C);
+	/* 4C */ s16 blendVal;
+};
+
+struct EvtBgTransitionProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ int background;
+	/* 30 */ int clock;
+	/* 34 */ int flags;
+	/* 38 */ int speed;
+	/* 3C */ s8 use_tsa;
+	STRUCT_PAD(0x3D, 0x40);
+	/* 40 */ ProcPtr evproc;
+	/* 44 */ int pal_count;
+};
+
+#define BGTRANS_FLAG_KEEP_LAYERS 0x100
+#define BGTRANS_FLAG_UNK_200 0x200
+
 enum event_func_ret_idx
 {
 	EVENT_CMDRET_CONTINUE,
@@ -545,39 +577,38 @@ int sub_8010540(struct EventProc *proc);
 int EvtCmd_PaletteFadeFromBlack(struct EventProc *proc);
 int EvtCmd_PaletteFadeToBlack(struct EventProc *proc);
 void Event_CgTalkOnSkip(struct EventProc *proc);
-// sub_8010630
-// nullsub_32
-// sub_80108C8
-// sub_80108F0
-// sub_801096C
-// sub_80109F4
-// sub_8010A70
-// sub_8010ACC
-// sub_8010AF4
-// sub_8010BF4
-// sub_8010C5C
-// sub_8010CB0
-// sub_8010D88
-// sub_8010DC4
-// sub_8010E14
-// sub_8010EA0
-// sub_8010EEC
-// sub_8010F48
-// sub_8010F74
-// sub_8011038
-// sub_80110E4
-// sub_8011130
-// sub_80111A8
-// sub_80111E8
-// sub_8011214
-// sub_8011248
-// sub_8011298
-// sub_801135C
-// sub_801140C
-// sub_8011458
-// sub_80114A4
-// sub_80114EC
-// sub_8011508
+void BrownTextBox_Loop(struct BrownTextBoxProc *proc);
+void BrownTextBox_OnEnd(void);
+void BrownTextBox_SetBlend(struct BrownTextBoxProc *proc, s8 doBlend);
+void BrownTextBoxFadeIn_Init(struct BrownTextBoxProc *proc);
+void BrownTextBoxFadeIn_Loop(struct BrownTextBoxProc *proc);
+void BrownTextBoxFadeOut_Init(struct BrownTextBoxProc *proc);
+void BrownTextBoxFadeOut_Loop(struct BrownTextBoxProc *proc);
+void BrownTextBoxFadeOut_End(void);
+void StartBrownTextBoxCore(int x, int y, int textId, int chr, int pal, ProcPtr parent);
+int EvtCmd_BrownTextBox(struct EventProc *proc);
+int EvtCmd_EndBrownTextBox(struct EventProc *proc);
+void EvtBgFadeIn_Init(struct EvtBgTransitionProc *proc);
+void EvtBgFadeIn_CopyToBg2(struct EvtBgTransitionProc *proc);
+void EvtBgFadeIn_PutBackground(struct EvtBgTransitionProc *proc);
+void EvtBgFadeIn_Loop(struct EvtBgTransitionProc *proc);
+void EvtBgFadeIn_End(struct EvtBgTransitionProc *proc);
+void StartEvtBgFadeIn(int flags, u8 use_tsa, int background, ProcPtr parent);
+void EvtBgFadeOut_Init(struct EvtBgTransitionProc *proc);
+void EvtBgFadeOut_PutBackground(struct EvtBgTransitionProc *proc);
+void EvtBgFadeOut_Loop(struct EvtBgTransitionProc *proc);
+void EvtBgFadeOut_CopyToBg3(struct EvtBgTransitionProc *proc);
+void EvtBgFadeOut_End(struct EvtBgTransitionProc *proc);
+void StartEvtBgFadeOut(int flags, u8 use_tsa, int background, ProcPtr parent);
+int EvtCmd_BgFadeIn(struct EventProc *proc);
+int EvtCmd_BgFade(struct EventProc *proc);
+void EvtBgFadeToMap_Init(struct EvtBgTransitionProc *proc);
+void EvtBgFadeToMap_CopyToBg2(struct EvtBgTransitionProc *proc);
+void EvtBgFadeToMap_RestoreMap(struct EvtBgTransitionProc *proc);
+void EvtBgFadeToMap_Loop(struct EvtBgTransitionProc *proc);
+void EvtBgFadeToMap_End(struct EvtBgTransitionProc *proc);
+void StartEvtBgFadeToMap(int flags, ProcPtr parent);
+int EvtCmd_BgFadeToMap(struct EventProc *proc);
 
 struct ProcEventSnowStormfx
 {
@@ -827,12 +858,12 @@ extern EventScr gUnk_08C01020[];
 // ??? gUnk_08C01094
 // ??? gUnk_08C010BC
 // ??? gUnk_08C010EC
-// ??? gUnk_08C01124
-// ??? gUnk_08C01144
-// ??? gUnk_08C0115C
-// ??? gUnk_08C0117C
-// ??? gUnk_08C011CC
-// ??? gUnk_08C01224
+extern struct ProcCmd gUnk_08C01124[];
+extern struct ProcCmd gUnk_08C01144[];
+extern struct ProcCmd gUnk_08C0115C[];
+extern struct ProcCmd gUnk_08C0117C[];
+extern struct ProcCmd gUnk_08C011CC[];
+extern struct ProcCmd gUnk_08C01224[];
 // ??? ProcScr_EventSnowStormfx
 // ??? ProcScr_08C012BC
 extern struct BmBgxConf CONST_DATA BmBgfxConf_IceCrystal[];

@@ -473,15 +473,15 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000001
 	.4byte EvtCmd_PaletteFadeToBlack
 	.4byte 0x00000001
-	.4byte sub_8010BF4
+	.4byte EvtCmd_BrownTextBox
 	.4byte 0x00000003
-	.4byte sub_8010C5C
+	.4byte EvtCmd_EndBrownTextBox
 	.4byte 0x00000001
-	.4byte sub_8011214
+	.4byte EvtCmd_BgFadeIn
 	.4byte 0x00000003
-	.4byte sub_8011248
+	.4byte EvtCmd_BgFade
 	.4byte 0x00000003
-	.4byte sub_8011508
+	.4byte EvtCmd_BgFadeToMap
 	.4byte 0x00000002
 	.4byte EventDF_SnowStormfx
 	.4byte 0x00000002
