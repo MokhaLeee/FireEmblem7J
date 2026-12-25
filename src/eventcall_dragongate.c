@@ -191,7 +191,7 @@ void DragonSpriteBlinking_Init(struct DragonSpriteBlinkingProc * proc)
 
 void DragonSpriteBlinking_Loop(struct DragonSpriteBlinkingProc * proc)
 {
-    struct Unit * unit = GetUnitFromCharId(0x86);
+    struct Unit * unit = GetUnitFromCharId(CHARACTER_FIREDRAGON);
 
     proc->timer++;
 

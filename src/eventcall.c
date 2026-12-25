@@ -135,25 +135,25 @@ int sub_8078ACC(struct EventInfo *info)
 
 	switch (ls->unkC) {
 	case 1:
-		if (gPlaySt.chapterModeIndex == 2 && !(gPlaySt.chapterStateBits & 0x40))
+		if (gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD && !(gPlaySt.chapterStateBits & 0x40))
 			break;
 
 		return 0;
 
 	case 2:
-		if (gPlaySt.chapterModeIndex == 3 && !(gPlaySt.chapterStateBits & 0x40))
+		if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && !(gPlaySt.chapterStateBits & 0x40))
 			break;
 
 		return 0;
 
 	case 3:
-		if ((gPlaySt.chapterStateBits & 0x40) && gPlaySt.chapterModeIndex == 2)
+		if ((gPlaySt.chapterStateBits & 0x40) && gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD)
 			break;
 
 		return 0;
 
 	case 4:
-		if ((gPlaySt.chapterStateBits & 0x40) && gPlaySt.chapterModeIndex == 3)
+		if ((gPlaySt.chapterStateBits & 0x40) && gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR)
 			break;
 
 		return 0;
@@ -209,13 +209,13 @@ int sub_8078BC4(struct EventInfo *info)
 
 	switch (EVT_CMD_B1(ls->unkC)) {
 	case 1:
-		if (gPlaySt.chapterModeIndex != 2)
+		if (gPlaySt.chapterModeIndex != CHAPTER_MODE_ELIWOOD)
 			return 0;
 
 		break;
 
 	case 2:
-		if (gPlaySt.chapterModeIndex != 3)
+		if (gPlaySt.chapterModeIndex != CHAPTER_MODE_HECTOR)
 			return 0;
 
 		break;
@@ -364,7 +364,7 @@ int sub_8078DC4(struct EventInfo *info)
 	int cmdId = EVT_CMD_B3(ls->unk8);
 
 	if ((x == info->xPos) && (y == info->yPos)) {
-		if (cmdId != 0x15 || GetUnitItemSlot(gActiveUnit, 0x71) != -1) {
+		if (cmdId != 0x15 || GetUnitItemSlot(gActiveUnit, ITEM_MEMBERCARD) != -1) {
 			info->script = ((struct EvCheck02 const *)info->listScript)->script;
 			info->flag = EVT_CMD_HI(((struct EvCheck02 const *)info->listScript)->unk0);
 			info->commandId = cmdId;
@@ -396,7 +396,7 @@ int sub_8078E20(struct EventInfo *info)
 
 int sub_8078E84(struct EventInfo *info)
 {
-	if (gPlaySt.chapterModeIndex == 2 && !CheckFlag(2))
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD && !CheckFlag(2))
 		return sub_8078E20(info);
 
 	return 0;
@@ -404,7 +404,7 @@ int sub_8078E84(struct EventInfo *info)
 
 int sub_8078EB0(struct EventInfo *info)
 {
-	if (gPlaySt.chapterModeIndex == 3 && !CheckFlag(2))
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && !CheckFlag(2))
 		return sub_8078E20(info);
 
 	return 0;
@@ -737,7 +737,7 @@ void sub_80793E4(s8 x, s8 y)
 		if (info.givenItem == 0) {
 			sub_800EF34(GetMapChangeIdAt(info.xPos, info.yPos));
 			sub_80788D0(&info);
-		} else if (info.givenItem != 0x76) {
+		} else if (info.givenItem != ITEM_GOLD) {
 			sub_800EF50(info.givenItem, GetMapChangeIdAt(info.xPos, info.yPos));
 		} else {
 			sub_800EF78(info.givenMoney, GetMapChangeIdAt(info.xPos, info.yPos));
@@ -801,7 +801,7 @@ bool sub_8079624(s8 x, s8 y)
 		return TRUE;
 
 	if (sub_80793A0(x, y) == 0x15)
-		if (GetUnitItemSlot(gActiveUnit, 0x71) != -1)
+		if (GetUnitItemSlot(gActiveUnit, ITEM_MEMBERCARD) != -1)
 			return TRUE;
 
 	if (sub_80793A0(x, y) == 0x16)
@@ -876,7 +876,7 @@ s8 TryCallSelectEvents(void)
 
 	info.listScript = gUnk_08D6696C[chapter].a;
 
-	if (chapter < 12 && sub_80788FC(&info))
+	if (chapter < CHAPTER_0C && sub_80788FC(&info))
 		sub_80788D0(&info);
 
 	return 0;
@@ -889,10 +889,10 @@ s8 StartAfterUnitMovedEvent(void)
 
 	info.listScript = gUnk_08D6696C[chapter].c;
 
-	if (chapter < 12 && sub_80788FC(&info)) {
+	if (chapter < CHAPTER_0C && sub_80788FC(&info)) {
 		sub_80788D0(&info);
 
-		if (chapter == 1 && sub_807D97C())
+		if (chapter == CHAPTER_01 && sub_807D97C())
 			return 1;
 	}
 
@@ -906,7 +906,7 @@ s8 StartDestSelectedEvent(void)
 
 	info.listScript = gUnk_08D6696C[chapter].b;
 
-	if (chapter < 12 && sub_80788FC(&info)) {
+	if (chapter < CHAPTER_0C && sub_80788FC(&info)) {
 		if (sub_80789EC(&info) != 1) {
 			sub_80788D0(&info);
 			return 1;
@@ -945,7 +945,7 @@ s8 sub_8079894(void)
 
 	info.listScript = gUnk_08D6696C[chapter].d;
 
-	if (chapter < 12 && sub_80788FC(&info))
+	if (chapter < CHAPTER_0C && sub_80788FC(&info))
 		sub_80788D0(&info);
 
 	return 0;
@@ -958,7 +958,7 @@ bool sub_80798D4(void)
 
 	info.listScript = gUnk_08D6696C[chapter].d;
 
-	if (chapter < 12 && sub_80788FC(&info))
+	if (chapter < CHAPTER_0C && sub_80788FC(&info))
 		return TRUE;
 
 	return FALSE;
@@ -1010,7 +1010,7 @@ void const *sub_80799C0(void)
 {
 	struct ChapterEventGroup const *group = GetChapterEventInfo(gPlaySt.chapterIndex);
 
-	if (gPlaySt.chapterModeIndex == 3)
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR)
 		return group->trapsHector;
 
 	return group->traps;
@@ -1022,10 +1022,10 @@ void sub_80799E4(void)
 
 	info.flag = 0;
 
-	if (gPlaySt.chapterIndex == 0x27)
+	if (gPlaySt.chapterIndex == CHAPTER_27)
 		sub_807E514();
 
-	if (gPlaySt.chapterModeIndex == 3) {
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
 		if (gPlaySt.chapterStateBits & 0x40) {
 			info.script = (EventScr)group->initialUnits[3];
 			LoadUnits((struct UnitDefinition const *)info.script);
@@ -1052,7 +1052,7 @@ struct UnitDefinition const *sub_8079A50(void)
 {
 	struct ChapterEventGroup const *group = GetChapterEventInfo(gPlaySt.chapterIndex);
 
-	if (gPlaySt.chapterModeIndex == 3) {
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
 		if (gPlaySt.chapterStateBits & 0x40)
 			return (struct UnitDefinition const *)group->playerUnits[3];
 
@@ -1221,12 +1221,12 @@ bool CheckBattleDefeatTalk(u8 pid)
 	if (sub_8079B38(pid, gDefeatTalkList) != NULL)
 		return TRUE;
 
-	list = gPlaySt.chapterModeIndex == 1 ? gUnk_08D670AC : gUnk_08D6716C;
+	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gUnk_08D670AC : gUnk_08D6716C;
 
 	if (sub_8079B80(pid, list) != NULL)
 		return TRUE;
 
-	if (gPlaySt.chapterModeIndex != 1 && (pid == 0x0F || pid == 0x15))
+	if (gPlaySt.chapterModeIndex != CHAPTER_MODE_LYN && (pid == CHARACTER_LOUISE || pid == CHARACTER_PENT))
 		return TRUE;
 
 	return FALSE;
@@ -1280,7 +1280,7 @@ void DisplayDefeatTalkForPid(u8 pid)
 	struct BattleTalkEnt const *ent;
 	struct DefeatTalkExtEnt const *ext;
 
-	list = gPlaySt.chapterModeIndex == 1 ? gUnk_08D670AC : gUnk_08D6716C;
+	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gUnk_08D670AC : gUnk_08D6716C;
 
 	ent = sub_8079B80(pid, list);
 
@@ -1317,12 +1317,12 @@ void DisplayDefeatTalkForPid(u8 pid)
 	}
 
 	switch (pid) {
-	case 0x0F:
-		sub_8079D38(0x15);
+	case CHARACTER_LOUISE:
+		sub_8079D38(CHARACTER_PENT);
 		break;
 
-	case 0x15:
-		sub_8079D38(0x0F);
+	case CHARACTER_PENT:
+		sub_8079D38(CHARACTER_LOUISE);
 		break;
 	}
 }
@@ -1565,7 +1565,7 @@ void sub_807A198(void)
 	if (!(gPlaySt.chapterStateBits & 0x40))
 		return;
 
-	if (gPlaySt.chapterModeIndex != 3)
+	if (gPlaySt.chapterModeIndex != CHAPTER_MODE_HECTOR)
 		return;
 
 	for (i = FACTION_RED + 1; i < FACTION_PURPLE; i++) {
@@ -1719,10 +1719,10 @@ int sub_807A44C(void)
 		if (unit->state & (US_DEAD | US_BIT16))
 			continue;
 
-		if (unit->pCharacterData->number == 0x14)
+		if (unit->pCharacterData->number == CHARACTER_NINO)
 			count++;
 
-		if (unit->pCharacterData->number == 0x24)
+		if (unit->pCharacterData->number == CHARACTER_JAFFAR)
 			count++;
 	}
 
@@ -1745,7 +1745,7 @@ int sub_807A494(void)
 		if (unit->state & (US_DEAD | US_BIT16))
 			continue;
 
-		if (unit->pCharacterData->number == 5)
+		if (unit->pCharacterData->number == CHARACTER_GEITZ)
 			return 1;
 	}
 
@@ -1914,7 +1914,7 @@ int sub_807A590(void)
 		if (unit->state & US_DEAD)
 			continue;
 
-		if (unit->pCharacterData->number != 0x28)
+		if (unit->pCharacterData->number != CHARACTER_MERLINUS)
 			continue;
 
 		if (unit->level >= 20)
@@ -1946,7 +1946,7 @@ void sub_807A5D0(void)
 		if (unit->state & US_UNAVAILABLE)
 			continue;
 
-		if (unit->pCharacterData->number != 0x28)
+		if (unit->pCharacterData->number != CHARACTER_MERLINUS)
 			continue;
 
 		UnitLevelUp(unit);
@@ -2060,12 +2060,12 @@ s8 sub_807A754(u8 pid)
 
 s8 sub_807A794(void)
 {
-	return sub_807A754(0x09);
+	return sub_807A754(CHARACTER_BARTRE);
 }
 
 s8 sub_807A7A4(void)
 {
-	return sub_807A754(0x28);
+	return sub_807A754(CHARACTER_MERLINUS);
 }
 
 s8 sub_807A7B4(u8 pid)
@@ -2090,107 +2090,107 @@ s8 sub_807A7B4(u8 pid)
 
 s8 sub_807A7F0(void)
 {
-	return sub_807A7B4(0x1A);
+	return sub_807A7B4(CHARACTER_MARCUS);
 }
 s8 sub_807A800(void)
 {
-	return sub_807A7B4(0x0E);
+	return sub_807A7B4(CHARACTER_REBECCA);
 }
 s8 sub_807A810(void)
 {
-	return sub_807A7B4(0x28);
+	return sub_807A7B4(CHARACTER_MERLINUS);
 }
 s8 sub_807A820(void)
 {
-	return sub_807A7B4(0x25);
+	return sub_807A7B4(CHARACTER_NINIAN);
 }
 s8 sub_807A830(void)
 {
-	return sub_807A7B4(0x23);
+	return sub_807A7B4(CHARACTER_MATTHEW);
 }
 s8 sub_807A840(void)
 {
-	return sub_807A7B4(0x14);
+	return sub_807A7B4(CHARACTER_NINO);
 }
 s8 sub_807A850(void)
 {
-	return sub_807A7B4(0x24);
+	return sub_807A7B4(CHARACTER_JAFFAR);
 }
 s8 sub_807A860(void)
 {
-	return sub_807A7B4(0x1B);
+	return sub_807A7B4(CHARACTER_PRISCILLA);
 }
 s8 sub_807A870(void)
 {
-	return sub_807A7B4(0x08);
+	return sub_807A7B4(CHARACTER_DORCAS);
 }
 s8 sub_807A880(void)
 {
-	return sub_807A7B4(0x11);
+	return sub_807A7B4(CHARACTER_SERRA);
 }
 s8 sub_807A890(void)
 {
-	return sub_807A7B4(0x13);
+	return sub_807A7B4(CHARACTER_ERK);
 }
 s8 sub_807A8A0(void)
 {
-	return sub_807A7B4(0x1C);
+	return sub_807A7B4(CHARACTER_RATH_TUTORIAL);
 }
 s8 sub_807A8B0(void)
 {
-	return sub_807A7B4(0x17);
+	return sub_807A7B4(CHARACTER_KENT_TUTORIAL);
 }
 s8 sub_807A8C0(void)
 {
-	return sub_807A7B4(0x2F);
+	return sub_807A7B4(CHARACTER_KENT);
 }
 s8 sub_807A8D0(void)
 {
-	return sub_807A7B4(0x18);
+	return sub_807A7B4(CHARACTER_SAIN_TUTORIAL);
 }
 s8 sub_807A8E0(void)
 {
-	return sub_807A7B4(0x30);
+	return sub_807A7B4(CHARACTER_SAIN);
 }
 s8 sub_807A8F0(void)
 {
-	return sub_807A7B4(0x0D);
+	return sub_807A7B4(CHARACTER_WIL_TUTORIAL);
 }
 s8 sub_807A900(void)
 {
-	return sub_807A7B4(0x2E);
+	return sub_807A7B4(CHARACTER_WIL);
 }
 s8 sub_807A910(void)
 {
-	return sub_807A7B4(0x1D);
+	return sub_807A7B4(CHARACTER_FLORINA_TUTORIAL);
 }
 s8 sub_807A920(void)
 {
-	return sub_807A7B4(0x31);
+	return sub_807A7B4(CHARACTER_FLORINA);
 }
 s8 sub_807A930(void)
 {
-	return sub_807A7B4(0x33);
+	return sub_807A7B4(CHARACTER_DART);
 }
 s8 sub_807A940(void)
 {
-	return sub_807A7B4(0x15);
+	return sub_807A7B4(CHARACTER_PENT);
 }
 s8 sub_807A950(void)
 {
-	return sub_807A7B4(0x0F);
+	return sub_807A7B4(CHARACTER_LOUISE);
 }
 s8 sub_807A960(void)
 {
-	return sub_807A7B4(0x36);
+	return sub_807A7B4(CHARACTER_LEGAULT);
 }
 s8 sub_807A970(void)
 {
-	return sub_807A7B4(0x22);
+	return sub_807A7B4(CHARACTER_HAWKEYE);
 }
 s8 sub_807A980(void)
 {
-	return sub_807A7B4(0x27);
+	return sub_807A7B4(CHARACTER_ATHOS);
 }
 
 s8 sub_807A990(u8 pid)
@@ -2212,15 +2212,15 @@ s8 sub_807A990(u8 pid)
 
 s8 sub_807A9C0(void)
 {
-	return sub_807A990(0x11);
+	return sub_807A990(CHARACTER_SERRA);
 }
 s8 sub_807A9D0(void)
 {
-	return sub_807A990(0x13);
+	return sub_807A990(CHARACTER_ERK);
 }
 s8 sub_807A9E0(void)
 {
-	return sub_807A990(0x1B);
+	return sub_807A990(CHARACTER_PRISCILLA);
 }
 
 s8 sub_807A9F0(void)
@@ -2331,96 +2331,96 @@ int sub_807AAEC(void)
 
 s8 sub_807AB20(void)
 {
-	return sub_807AA74(0x45);
+	return sub_807AA74(CHARACTER_ERIK);
 }
 s8 sub_807AB30(void)
 {
-	return sub_807AA74(0x3B);
+	return sub_807AA74(CHARACTER_KISHUNA);
 }
 s8 sub_807AB40(void)
 {
-	return sub_807AA74(0x7F);
+	return sub_807AA74(CHARACTER_MORPH_7F);
 }
 s8 sub_807AB50(void)
 {
-	return sub_807AA74(0x80);
+	return sub_807AA74(CHARACTER_MORPH_80);
 }
 s8 sub_807AB60(void)
 {
-	return sub_807AA74(0x81);
+	return sub_807AA74(CHARACTER_MORPH_81);
 }
 s8 sub_807AB70(void)
 {
-	return sub_807AA74(0x82);
+	return sub_807AA74(CHARACTER_MORPH_82);
 }
 s8 sub_807AB80(void)
 {
-	return sub_807AA74(0x24);
+	return sub_807AA74(CHARACTER_JAFFAR);
 }
 s8 sub_807AB90(void)
 {
-	return sub_807AA74(0x20);
+	return sub_807AA74(CHARACTER_HEATH);
 }
 s8 sub_807ABA0(void)
 {
-	return sub_807AA74(0x2B);
+	return sub_807AA74(CHARACTER_VAIDA_2B);
 }
 s8 sub_807ABB0(void)
 {
-	return sub_807AA74(0x37);
+	return sub_807AA74(CHARACTER_KARLA);
 }
 s8 sub_807ABC0(void)
 {
-	return sub_807AA74(0x11);
+	return sub_807AA74(CHARACTER_SERRA);
 }
 s8 sub_807ABD0(void)
 {
-	return sub_807AA74(0x13);
+	return sub_807AA74(CHARACTER_ERK);
 }
 s8 sub_807ABE0(void)
 {
-	return sub_807AA74(0x08);
+	return sub_807AA74(CHARACTER_DORCAS);
 }
 s8 sub_807ABF0(void)
 {
-	return sub_807AA74(0x4C);
+	return sub_807AA74(CHARACTER_AION);
 }
 s8 sub_807AC00(void)
 {
-	return sub_807AA74(0x65);
+	return sub_807AA74(CHARACTER_LLOYD_65);
 }
 s8 sub_807AC10(void)
 {
-	return sub_807AA74(0x66);
+	return sub_807AA74(CHARACTER_LINUS_66);
 }
 s8 sub_807AC20(void)
 {
-	return sub_807AA74(0xA3);
+	return sub_807AA74(CHARACTER_BANDIT_A3);
 }
 
 s8 sub_807AC30(void)
 {
-	return ArePidsAtMaxSupport(0x01, 0x2D);
+	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_LYN);
 }
 s8 sub_807AC44(void)
 {
-	return ArePidsAtMaxSupport(0x01, 0x25);
+	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_NINIAN);
 }
 s8 sub_807AC58(void)
 {
-	return ArePidsAtMaxSupport(0x01, 0x1E);
+	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_FIORA);
 }
 s8 sub_807AC6C(void)
 {
-	return ArePidsAtMaxSupport(0x02, 0x2D);
+	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_LYN);
 }
 s8 sub_807AC80(void)
 {
-	return ArePidsAtMaxSupport(0x02, 0x31);
+	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_FLORINA);
 }
 s8 sub_807AC94(void)
 {
-	return ArePidsAtMaxSupport(0x02, 0x1F);
+	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_FARINA);
 }
 
 int sub_807ACA8(u8 pid, int faction)
@@ -2913,7 +2913,7 @@ void sub_807B448(void)
 
 void sub_807B478(void)
 {
-	SwapUnitStats(GetUnitFromCharId(0x26), GetUnitFromCharId(0x25));
+	SwapUnitStats(GetUnitFromCharId(CHARACTER_NILS), GetUnitFromCharId(CHARACTER_NINIAN));
 }
 
 void sub_807B498(ProcPtr proc)

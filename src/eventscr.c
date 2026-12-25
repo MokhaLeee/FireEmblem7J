@@ -1756,7 +1756,7 @@ int EvtCmd_GotoIfyActive(struct EventProc *proc)
 
 int EvtCmd_GotoIfyEliwoodMode(struct EventProc *proc)
 {
-	if (gPlaySt.chapterModeIndex == 2)
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD)
 		return EventGotoLabel(proc, proc->script[1]);
 
 	return EVENT_CMDRET_CONTINUE;
@@ -1764,7 +1764,7 @@ int EvtCmd_GotoIfyEliwoodMode(struct EventProc *proc)
 
 int EvtCmd_GotoIfyHectorMode(struct EventProc *proc)
 {
-	if (gPlaySt.chapterModeIndex == 3)
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR)
 		return EventGotoLabel(proc, proc->script[1]);
 
 	return EVENT_CMDRET_CONTINUE;
@@ -2633,7 +2633,7 @@ int EvtCmd_NextChapter(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) == 0)
 		StartSlowLockingFadeFromBlack(proc);
 
-	if (chapter != 0x2F)
+	if (chapter != CHAPTER_2F)
 		FadeBgmOut(4);
 
 	return EVENT_CMDRET_YIELD;
@@ -2907,10 +2907,10 @@ int EvtCmd_FightScript(struct EventProc *proc)
 		gBattleActor.weaponBefore = item + 0x100;
 
 		switch (item) {
-		case 0x7C:
-		case 0x7D:
-		case 0x7E:
-		case 0x7F:
+		case ITEM_FILLAS_MIGHT:
+		case ITEM_NINISS_GRACE:
+		case ITEM_THORS_IRE:
+		case ITEM_SETS_LITANY:
 			gBattleStats.config = 0x200;
 			break;
 		}

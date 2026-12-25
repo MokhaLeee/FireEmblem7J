@@ -51,7 +51,7 @@ void LoadUnitWrapper(struct UnitDefinition const *def, struct EventProc *proc)
 	unit->xPos = def->x_load;
 	unit->yPos = def->y_load;
 
-	if ((gPlaySt.chapterStateBits & PLAY_FLAG_HARD) && gPlaySt.chapterModeIndex == 3 && def->faction_id == FACTION_ID_RED)
+	if ((gPlaySt.chapterStateBits & PLAY_FLAG_HARD) && gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && def->faction_id == FACTION_ID_RED)
 		UnitApplyBonusLevels(unit, GetChapterInfo(gPlaySt.chapterIndex)->hard_bonus_levels);
 
 	MoveUnitFromInfo(def, unit, proc, TRUE);

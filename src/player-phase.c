@@ -170,7 +170,7 @@ void HandlePlayerCursorMovement(void)
 
 bool CanShowUnitStatScreen(struct Unit * unit)
 {
-    if (UNIT_CLASS_ID(unit) == CLASS_CHILD)
+    if (UNIT_CLASS_ID(unit) == CLASS_CHILD_49)
         return false;
 
     if (UNIT_CHAR_ID(unit) == CHARACTER_NATALIE)

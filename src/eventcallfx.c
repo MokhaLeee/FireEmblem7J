@@ -28,13 +28,13 @@ void sub_807D370(void)
 void sub_807D3E0(ProcPtr proc)
 {
 	switch (gPlaySt.chapterIndex) {
-	case 0x11:
+	case CHAPTER_11:
 		if (CheckFlag(0x6A))
 			return;
 
 		break;
 
-	case 0x14:
+	case CHAPTER_14:
 		if (!CheckFlag(0x6A))
 			return;
 
@@ -101,7 +101,7 @@ void sub_807D59C(ProcPtr proc)
 
 void sub_807D5B0(struct ProcEvent_08CA7994 *proc)
 {
-	struct Unit *unit = GetUnitFromCharId(0x28);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_MERLINUS);
 	u16 *tm;
 	int i = 0;
 
@@ -265,7 +265,7 @@ s8 sub_807D97C(void)
 
 int sub_807D990(void)
 {
-	return GetUnitItemSlot(GetUnitFromCharId(0x18), 0x6B) != -1;
+	return GetUnitItemSlot(GetUnitFromCharId(CHARACTER_SAIN_TUTORIAL), ITEM_VULNERARY) != -1;
 }
 
 int sub_807D9AC(void)
@@ -273,7 +273,7 @@ int sub_807D9AC(void)
 	if (gActionSt.id == 0x17) {
 		struct Unit *unit = GetUnit(gActionSt.instigator);
 
-		if (GetItemIndex(unit->items[gActionSt.item_slot]) == GetItemIndex(0x6B))
+		if (GetItemIndex(unit->items[gActionSt.item_slot]) == GetItemIndex(ITEM_VULNERARY))
 			return TRUE;
 	}
 
@@ -289,7 +289,7 @@ void sub_807D9E8(void)
 
 int sub_807D9FC(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x08);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_DORCAS);
 
 	if (UNIT_FACTION(unit) == FACTION_BLUE && *((u16 *)&unit->xPos) == 0x0407)
 		return TRUE;
@@ -309,7 +309,7 @@ void sub_807DA3C(void)
 
 int sub_807DA48(void)
 {
-	struct Unit *unit = GetUnitFromCharId(8);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_DORCAS);
 	int result = 0;
 
 	if ((unit->index & 0xC0) == 0)
@@ -366,7 +366,7 @@ void sub_807DAD4(void)
 int sub_807DAF4(void)
 {
 	if (!CheckFlag(0x08))
-		return gBmMapTerrain[14][6] != 0x25;
+		return gBmMapTerrain[14][6] != TERRAIN_RUINS;
 
 	return FALSE;
 }
@@ -385,31 +385,31 @@ void sub_807DB3C(void)
 
 	if (CheckFlag(0x85)) {
 		if (CheckFlag(0x84))
-			item = 0x73;
+			item = ITEM_WHITEGEM;
 		else
-			item = 0x74;
+			item = ITEM_BLUEGEM;
 	} else if (CheckFlag(0x84)) {
-		item = 0x75;
+		item = ITEM_REDGEM;
 	}
 
 	if (item != 0)
-		UnitAddItem(GetUnitFromCharId(0x2D), MakeNewItem(item));
+		UnitAddItem(GetUnitFromCharId(CHARACTER_LYN), MakeNewItem(item));
 }
 
 int sub_807DB8C(void)
 {
 	int pid = gActiveUnit->pCharacterData->number;
 
-	if (pid == 0x2F)
+	if (pid == CHARACTER_KENT)
 		return TRUE;
 
-	if (pid == 0x30)
+	if (pid == CHARACTER_SAIN)
 		return TRUE;
 
-	if (pid == 0x31)
+	if (pid == CHARACTER_FLORINA)
 		return TRUE;
 
-	if (pid == 0x2E)
+	if (pid == CHARACTER_WIL)
 		return TRUE;
 
 	return FALSE;
@@ -424,19 +424,19 @@ void sub_807DBB0(void)
 
 void sub_807DBC8(void)
 {
-	UnitAddItem(GetUnitFromCharId(0x10), MakeNewItem(0x3E));
-	UnitAddItem(GetUnitFromCharId(0x10), MakeNewItem(0x6B));
-	UnitAddItem(GetUnitFromCharId(0x75), MakeNewItem(0x16));
-	UnitAddItem(GetUnitFromCharId(0x75), MakeNewItem(0x6B));
-	UnitAddItem(GetUnitFromCharId(0x76), MakeNewItem(0x16));
-	UnitAddItem(GetUnitFromCharId(0x76), MakeNewItem(0x6B));
-	UnitAddItem(GetUnitFromCharId(0x77), MakeNewItem(0x1C));
-	UnitAddItem(GetUnitFromCharId(0x77), MakeNewItem(0x6B));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_LUCIUS), MakeNewItem(ITEM_LIGHT_LIGHTNING));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_LUCIUS), MakeNewItem(ITEM_VULNERARY));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_75), MakeNewItem(ITEM_LANCE_STEEL));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_75), MakeNewItem(ITEM_VULNERARY));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_76), MakeNewItem(ITEM_LANCE_STEEL));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_76), MakeNewItem(ITEM_VULNERARY));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_77), MakeNewItem(ITEM_LANCE_JAVELIN));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_77), MakeNewItem(ITEM_VULNERARY));
 }
 
 int sub_807DC80(void)
 {
-	return UNIT_FACTION(GetUnitFromCharId(0x10)) == FACTION_BLUE;
+	return UNIT_FACTION(GetUnitFromCharId(CHARACTER_LUCIUS)) == FACTION_BLUE;
 }
 
 void sub_807DC9C(void)
@@ -519,7 +519,7 @@ void sub_807DDCC(void)
 
 int sub_807DDDC(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x26);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_NILS);
 
 	if (unit != NULL && unit->level > 6 && CheckFlag(0x0A))
 		return TRUE;
@@ -552,7 +552,7 @@ void sub_807DE3C(void)
 
 void sub_807DE6C(void)
 {
-	SetUnitStatusExt(GetUnitFromCharId(0x01), UNIT_STATUS_DEFENSE, 2);
+	SetUnitStatusExt(GetUnitFromCharId(CHARACTER_ELIWOOD), UNIT_STATUS_DEFENSE, 2);
 }
 
 void sub_807DE80(void)
@@ -577,10 +577,10 @@ int sub_807DEC0(void)
 	if (gPlaySt.faction == FACTION_BLUE) {
 		int jid = gActiveUnit->pClassData->number;
 
-		if (jid == 0x3C)
+		if (jid == CLASS_THIEF)
 			goto ret_true;
 
-		if (jid == 0x3D)
+		if (jid == CLASS_THIEF_F)
 			goto ret_true;
 
 		if (DivRem(RandNextB(), 11) == 0)
@@ -655,7 +655,7 @@ int sub_807DF88(void)
 
 		pid = unit->pCharacterData->number;
 
-		if ((u8)(pid - 1) <= 1 || pid == 0x2D)
+		if ((u8)(pid - 1) <= 1 || pid == CHARACTER_LYN)
 			sum += unit->level;
 	}
 
@@ -672,7 +672,7 @@ void sub_807DFDC(ProcPtr proc)
 
 int sub_807DFF4(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x25);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_NINIAN);
 	u8 y = unit->yPos;
 
 	if ((u8)(unit->xPos - 0x10) <= 2 && y <= 2)
@@ -858,7 +858,7 @@ void sub_807E2CC(void)
 void sub_807E2F0(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0x5B);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_SONIA);
 		int x, y, cx, cy;
 
 		x = unit->xPos * 16;
@@ -931,7 +931,7 @@ void sub_807E428(struct ProcEventCameraShake *proc)
 void sub_807E444(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0x85);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_LIMSTELLA);
 
 		unit->index += 0x40;
 		RefreshUnitSprites();
@@ -957,9 +957,9 @@ void sub_807E4A4(struct EventProc *proc)
 void sub_807E4C0(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0x84);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_BRENDAN_84);
 
-		unit->pClassData = GetClassData(0x56);
+		unit->pClassData = GetClassData(CLASS_WARRIOR_56);
 		RefreshUnitSprites();
 	}
 }
@@ -967,7 +967,7 @@ void sub_807E4C0(struct EventProc *proc)
 void sub_807E4E8(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0x84);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_BRENDAN_84);
 
 		HideUnitSprite(unit);
 		sub_806DD98(StartMu(unit));
@@ -1002,7 +1002,7 @@ void sub_807E574(void)
 void sub_807E584(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0x44);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_NERGAL);
 		int x, y, cx, cy;
 
 		x = unit->xPos * 16;
@@ -1048,7 +1048,7 @@ void EventCall_SwingSwordfx(struct EventProc *proc)
 void EventCall_NinianReturnToHuman(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct Unit *unit = GetUnitFromCharId(0xDA);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_DA);
 
 		NinianStartTransformToHunman((struct Proc *)proc, unit->xPos, unit->yPos);
 
@@ -1060,7 +1060,7 @@ void EventCall_NinianReturnToHuman(struct EventProc *proc)
 
 void EventCall_HideNinianDragonSMS(void)
 {
-	HideUnitSprite(GetUnitFromCharId(0xDA));
+	HideUnitSprite(GetUnitFromCharId(CHARACTER_DA));
 }
 
 void EventCall_NinianDragonTrembling(struct EventProc *proc)
@@ -1068,7 +1068,7 @@ void EventCall_NinianDragonTrembling(struct EventProc *proc)
 	u16 skipped = proc->flags & EVENT_FLAG_SKIPPED;
 
 	if (skipped == 0) {
-		struct Unit *unit = GetUnitFromCharId(0xDA);
+		struct Unit *unit = GetUnitFromCharId(CHARACTER_DA);
 
 		int x = unit->xPos * 16 - gBmSt.camera.x + 8;
 		int y = unit->yPos * 16 - gBmSt.camera.y;
@@ -1082,7 +1082,7 @@ void EventCall_NinianDragonTrembling(struct EventProc *proc)
 
 void EventCall_PutFallNinian(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0xDA);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_DA);
 
 	if (unit != NULL) {
 		ShowUnitSprite(unit);
@@ -1109,9 +1109,9 @@ void sub_807E750(void)
 
 int sub_807E774(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x09);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_BARTRE);
 
-	if (sub_807A794() && unit->pClassData->number == 0x13 && unit->level > 4)
+	if (sub_807A794() && unit->pClassData->number == CLASS_WARRIOR && unit->level > 4)
 		return TRUE;
 
 	return FALSE;
@@ -1119,7 +1119,7 @@ int sub_807E774(void)
 
 int sub_807E7A4(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x09);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_BARTRE);
 	u8 i;
 	int item;
 
@@ -1133,7 +1133,7 @@ int sub_807E7A4(void)
 
 int sub_807E7F8(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x37);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_KARLA);
 
 	if (unit->xPos <= 1 && unit->yPos <= 1)
 		return TRUE;
@@ -1143,17 +1143,17 @@ int sub_807E7F8(void)
 
 int sub_807E81C(void)
 {
-	return GetUnitCurrentHp(GetUnitFromCharId(0x09)) == 0;
+	return GetUnitCurrentHp(GetUnitFromCharId(CHARACTER_BARTRE)) == 0;
 }
 
 int sub_807E838(void)
 {
-	return GetUnitCurrentHp(GetUnitFromCharId(0x37)) == 0;
+	return GetUnitCurrentHp(GetUnitFromCharId(CHARACTER_KARLA)) == 0;
 }
 
 void sub_807E854(void)
 {
-	int pid = 0x09;
+	int pid = CHARACTER_BARTRE;
 	int i;
 
 	for (i = 1; i < 0x40; i++) {
@@ -1197,7 +1197,7 @@ void nullsub_20(void)
 int sub_807E908(void)
 {
 	if (sub_807AD78())
-		return gBmMapTerrain[2][5] == 0x25;
+		return gBmMapTerrain[2][5] == TERRAIN_RUINS;
 
 	return FALSE;
 }
@@ -1233,7 +1233,7 @@ int sub_807E950(void)
 
 void sub_807E9A4(void)
 {
-	UnitAddItem(GetUnitFromCharId(0x27), MakeNewItem(0x8C));
+	UnitAddItem(GetUnitFromCharId(CHARACTER_ATHOS), MakeNewItem(ITEM_SWORD_SOL_KATTI));
 }
 
 void sub_807E9C4(struct ProcEvent_0807DC14 *proc)
@@ -1295,16 +1295,16 @@ int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
 
 			sub->unk_02 = unit->pCharacterData->number;
 
-			if (sub->unk_02 == 0x01)
+			if (sub->unk_02 == CHARACTER_ELIWOOD)
 				continue;
 
-			if (sub->unk_02 == 0x02)
+			if (sub->unk_02 == CHARACTER_HECTOR)
 				continue;
 
-			if (sub->unk_02 == 0x2D)
+			if (sub->unk_02 == CHARACTER_LYN)
 				continue;
 
-			if (sub->unk_02 == 0x26)
+			if (sub->unk_02 == CHARACTER_NILS)
 				continue;
 
 			sub->unk_04 = sub_807E9E0(sub->unk_02);
@@ -1401,19 +1401,19 @@ void sub_807EBCC(void)
 
 		pid = unit->pCharacterData->number;
 
-		if (pid == 0x01)
+		if (pid == CHARACTER_ELIWOOD)
 			continue;
 
-		if (pid == 0x02)
+		if (pid == CHARACTER_HECTOR)
 			continue;
 
-		if (pid == 0x2D)
+		if (pid == CHARACTER_LYN)
 			continue;
 
-		if (pid == 0x26)
+		if (pid == CHARACTER_NILS)
 			continue;
 
-		if (pid == 0x27)
+		if (pid == CHARACTER_ATHOS)
 			continue;
 
 		if (unit->state & US_UNAVAILABLE)
@@ -1439,13 +1439,13 @@ void sub_807EC58(struct EventProc *proc)
 	int i;
 
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
-		pids[0] = 0x02;
-		pids[1] = 0x2D;
-		pids[2] = 0x01;
+		pids[0] = CHARACTER_HECTOR;
+		pids[1] = CHARACTER_LYN;
+		pids[2] = CHARACTER_ELIWOOD;
 	} else {
-		pids[0] = 0x01;
-		pids[1] = 0x2D;
-		pids[2] = 0x02;
+		pids[0] = CHARACTER_ELIWOOD;
+		pids[1] = CHARACTER_LYN;
+		pids[2] = CHARACTER_HECTOR;
 	}
 
 	if (proc->flags & EVENT_FLAG_SKIPPED)
@@ -1499,19 +1499,19 @@ void Finial_EventLoadAllies2(struct EventProc *proc)
 
 		pid = unit->pCharacterData->number;
 
-		if (pid == 0x01)
+		if (pid == CHARACTER_ELIWOOD)
 			continue;
 
-		if (pid == 0x02)
+		if (pid == CHARACTER_HECTOR)
 			continue;
 
-		if (pid == 0x2D)
+		if (pid == CHARACTER_LYN)
 			continue;
 
-		if (pid == 0x26)
+		if (pid == CHARACTER_NILS)
 			continue;
 
-		if (pid == 0x27)
+		if (pid == CHARACTER_ATHOS)
 			continue;
 
 		if (unit->state & US_UNAVAILABLE)
@@ -1548,19 +1548,19 @@ void Finial_EventLoadAllies3(struct EventProc *proc)
 
 		pid = unit->pCharacterData->number;
 
-		if (pid == 0x01)
+		if (pid == CHARACTER_ELIWOOD)
 			continue;
 
-		if (pid == 0x02)
+		if (pid == CHARACTER_HECTOR)
 			continue;
 
-		if (pid == 0x2D)
+		if (pid == CHARACTER_LYN)
 			continue;
 
-		if (pid == 0x26)
+		if (pid == CHARACTER_NILS)
 			continue;
 
-		if (pid == 0x27)
+		if (pid == CHARACTER_ATHOS)
 			continue;
 
 		if (unit->state & US_UNAVAILABLE)
@@ -1590,13 +1590,13 @@ void Finial_EventLoadAllies4(struct EventProc *proc)
 		return;
 
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
-		pids[0] = 0x02;
-		pids[1] = 0x2D;
-		pids[2] = 0x01;
+		pids[0] = CHARACTER_HECTOR;
+		pids[1] = CHARACTER_LYN;
+		pids[2] = CHARACTER_ELIWOOD;
 	} else {
-		pids[0] = 0x01;
-		pids[1] = 0x2D;
-		pids[2] = 0x02;
+		pids[0] = CHARACTER_ELIWOOD;
+		pids[1] = CHARACTER_LYN;
+		pids[2] = CHARACTER_HECTOR;
 	}
 
 	for (i = 0; i < 3; i++)
@@ -1612,7 +1612,7 @@ void sub_807EF5C(void)
 
 void sub_807EF68(void)
 {
-	StartStatusHealEffect(GetUnitFromCharId(0x27), NULL);
+	StartStatusHealEffect(GetUnitFromCharId(CHARACTER_ATHOS), NULL);
 }
 
 void sub_807EF7C(void)
@@ -1623,19 +1623,19 @@ void sub_807EF7C(void)
 
 	BmMapFill(gBmMapOther, 0);
 
-	leader = GetUnitFromCharId(0x27);
+	leader = GetUnitFromCharId(CHARACTER_ATHOS);
 	FakeLoadUnit(gUnk_08DA9B78, leader);
 
-	leader = GetUnitFromCharId(0x01);
+	leader = GetUnitFromCharId(CHARACTER_ELIWOOD);
 	FakeLoadUnit(gUnk_08DA9B98, leader);
 
-	leader = GetUnitFromCharId(0x01);
+	leader = GetUnitFromCharId(CHARACTER_ELIWOOD);
 	FakeLoadUnit(gUnk_08DA9A98, leader);
 
-	leader = GetUnitFromCharId(0x02);
+	leader = GetUnitFromCharId(CHARACTER_HECTOR);
 	FakeLoadUnit(gUnk_08DA9AB8, leader);
 
-	leader = GetUnitFromCharId(0x2D);
+	leader = GetUnitFromCharId(CHARACTER_LYN);
 	FakeLoadUnit(gUnk_08DA9AD8, leader);
 
 	for (i = 1; i < 0x40; i++) {
@@ -1645,11 +1645,11 @@ void sub_807EF7C(void)
 			continue;
 
 		switch (unit->pCharacterData->number) {
-		case 0x01:
-		case 0x02:
-		case 0x26:
-		case 0x27:
-		case 0x2D:
+		case CHARACTER_ELIWOOD:
+		case CHARACTER_HECTOR:
+		case CHARACTER_NILS:
+		case CHARACTER_ATHOS:
+		case CHARACTER_LYN:
 			continue;
 		}
 
@@ -1680,10 +1680,10 @@ void sub_807F104(void)
 		if (!UNIT_IS_VALID(unit))
 			continue;
 
-		if (unit->pCharacterData->number == 0x26)
+		if (unit->pCharacterData->number == CHARACTER_NILS)
 			continue;
 
-		if (unit->pCharacterData->number == 0x27)
+		if (unit->pCharacterData->number == CHARACTER_ATHOS)
 			continue;
 
 		if (unit->state & US_UNAVAILABLE)
@@ -1723,7 +1723,7 @@ void sub_807F1B8(void)
 
 void ForceDisplayDragonSprite(void)
 {
-	struct Unit *unit = GetUnitFromCharId(0x25);
+	struct Unit *unit = GetUnitFromCharId(CHARACTER_NINIAN);
 
 	if (unit != NULL)
 		unit->state &= ~US_BIT16;
