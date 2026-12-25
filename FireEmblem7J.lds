@@ -280,7 +280,6 @@ SECTIONS
 		src/event-engine.o(.text);
 		src/eventscr.o(.text);
 		src/eventscr_snowstormfx.o(.text);
-		asm/eventscr_snowstorm.o(.text);
 		src/eventscr_thunderfx.o(.text);
 		src/eventscr_niniandisp.o(.text);
 		src/eventscr_screenflashfx.o(.text);
