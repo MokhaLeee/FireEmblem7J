@@ -402,7 +402,127 @@ gUnk_08D68498:	@ 0x08D68498
 
 	.global gUnk_08D684B0
 gUnk_08D684B0:	@ 0x08D684B0
-	.incbin "FireEmblem7J.base.gba", 0xD684B0, 0xD6F71C - 0xD684B0
+	.incbin "FireEmblem7J.base.gba", 0xD684B0, 0xD685EC - 0xD684B0
+
+	.global gUnk_08D685EC
+gUnk_08D685EC:	@ 0x08D685EC
+	.incbin "FireEmblem7J.base.gba", 0xD685EC, 0xD685F4 - 0xD685EC
+
+	.global gUnk_08D685F4
+gUnk_08D685F4:	@ 0x08D685F4
+	.incbin "FireEmblem7J.base.gba", 0xD685F4, 0xD68608 - 0xD685F4
+
+	.global gUnk_08D68608
+gUnk_08D68608:	@ 0x08D68608
+	.incbin "FireEmblem7J.base.gba", 0xD68608, 0xD68610 - 0xD68608
+
+	.global gUnk_08D68610
+gUnk_08D68610:	@ 0x08D68610
+	.incbin "FireEmblem7J.base.gba", 0xD68610, 0xD68620 - 0xD68610
+
+	.global gUnk_08D68620
+gUnk_08D68620:	@ 0x08D68620
+	.incbin "FireEmblem7J.base.gba", 0xD68620, 0xD687D8 - 0xD68620
+
+	.global gUnk_08D687D8
+gUnk_08D687D8:	@ 0x08D687D8
+	.incbin "FireEmblem7J.base.gba", 0xD687D8, 0xD687E0 - 0xD687D8
+
+	.global gUnk_08D687E0
+gUnk_08D687E0:	@ 0x08D687E0
+	.incbin "FireEmblem7J.base.gba", 0xD687E0, 0xD687E8 - 0xD687E0
+
+	.global gUnk_08D687E8
+gUnk_08D687E8:	@ 0x08D687E8
+	.incbin "FireEmblem7J.base.gba", 0xD687E8, 0xD687F0 - 0xD687E8
+
+	.global gUnk_08D687F0
+gUnk_08D687F0:	@ 0x08D687F0
+	.incbin "FireEmblem7J.base.gba", 0xD687F0, 0xD687F8 - 0xD687F0
+
+	.global gUnk_08D687F8
+gUnk_08D687F8:	@ 0x08D687F8
+	.incbin "FireEmblem7J.base.gba", 0xD687F8, 0xD68800 - 0xD687F8
+
+	.global gUnk_08D68800
+gUnk_08D68800:	@ 0x08D68800
+	.incbin "FireEmblem7J.base.gba", 0xD68800, 0xD68808 - 0xD68800
+
+	.global gUnk_08D68808
+gUnk_08D68808:	@ 0x08D68808
+	.incbin "FireEmblem7J.base.gba", 0xD68808, 0xD68A2C - 0xD68808
+
+	.global gUnk_08D68A2C
+gUnk_08D68A2C:	@ 0x08D68A2C
+	.incbin "FireEmblem7J.base.gba", 0xD68A2C, 0xD68A34 - 0xD68A2C
+
+	.global gUnk_08D68A34
+gUnk_08D68A34:	@ 0x08D68A34
+	.incbin "FireEmblem7J.base.gba", 0xD68A34, 0xD68A3C - 0xD68A34
+
+	.global gUnk_08D68A3C
+gUnk_08D68A3C:	@ 0x08D68A3C
+	.incbin "FireEmblem7J.base.gba", 0xD68A3C, 0xD68BCC - 0xD68A3C
+
+	.global gUnk_08D68BCC
+gUnk_08D68BCC:	@ 0x08D68BCC
+	.incbin "FireEmblem7J.base.gba", 0xD68BCC, 0xD68BD4 - 0xD68BCC
+
+	.global gUnk_08D68BD4
+gUnk_08D68BD4:	@ 0x08D68BD4
+	.incbin "FireEmblem7J.base.gba", 0xD68BD4, 0xD68BDC - 0xD68BD4
+
+	.global gUnk_08D68BDC
+gUnk_08D68BDC:	@ 0x08D68BDC
+	.incbin "FireEmblem7J.base.gba", 0xD68BDC, 0xD68DA8 - 0xD68BDC
+
+	.global gUnk_08D68DA8
+gUnk_08D68DA8:	@ 0x08D68DA8
+	.incbin "FireEmblem7J.base.gba", 0xD68DA8, 0xD68DB8 - 0xD68DA8
+
+	.global gUnk_08D68DB8
+gUnk_08D68DB8:	@ 0x08D68DB8
+	.incbin "FireEmblem7J.base.gba", 0xD68DB8, 0xD68DC0 - 0xD68DB8
+
+	.global gUnk_08D68DC0
+gUnk_08D68DC0:	@ 0x08D68DC0
+	.incbin "FireEmblem7J.base.gba", 0xD68DC0, 0xD68F60 - 0xD68DC0
+
+	.global gUnk_08D68F60
+gUnk_08D68F60:	@ 0x08D68F60
+	.incbin "FireEmblem7J.base.gba", 0xD68F60, 0xD68F68 - 0xD68F60
+
+	.global gUnk_08D68F68
+gUnk_08D68F68:	@ 0x08D68F68
+	.incbin "FireEmblem7J.base.gba", 0xD68F68, 0xD69174 - 0xD68F68
+
+	.global gUnk_08D69174
+gUnk_08D69174:	@ 0x08D69174
+	.incbin "FireEmblem7J.base.gba", 0xD69174, 0xD6917C - 0xD69174
+
+	.global gUnk_08D6917C
+gUnk_08D6917C:	@ 0x08D6917C
+	.incbin "FireEmblem7J.base.gba", 0xD6917C, 0xD69184 - 0xD6917C
+
+	.global gUnk_08D69184
+gUnk_08D69184:	@ 0x08D69184
+	.incbin "FireEmblem7J.base.gba", 0xD69184, 0xD6918C - 0xD69184
+
+	.global gUnk_08D6918C
+gUnk_08D6918C:	@ 0x08D6918C
+	.incbin "FireEmblem7J.base.gba", 0xD6918C, 0xD69304 - 0xD6918C
+
+	.global gUnk_08D69304
+gUnk_08D69304:	@ 0x08D69304
+	.incbin "FireEmblem7J.base.gba", 0xD69304, 0xD6930C - 0xD69304
+
+	.global gUnk_08D6930C
+gUnk_08D6930C:	@ 0x08D6930C
+	.incbin "FireEmblem7J.base.gba", 0xD6930C, 0xD69618 - 0xD6930C
+
+	.global gUnk_08D69618
+gUnk_08D69618:	@ 0x08D69618
+	.incbin "FireEmblem7J.base.gba", 0xD69618, 0xD6F71C - 0xD69618
 
 	.global gUnk_08D6F71C
 gUnk_08D6F71C:	@ 0x08D6F71C

@@ -1,10 +1,18 @@
 	.section .data
 
-	.incbin "FireEmblem7J.base.gba", 0xD87F80, 0xD891C8 - 0xD87F80
+	.incbin "FireEmblem7J.base.gba", 0xD87F80, 0xD88EDC - 0xD87F80
+
+	.global EventScr_080D88EDC
+EventScr_080D88EDC:	@ 0x08D88EDC
+	.incbin "FireEmblem7J.base.gba", 0xD88EDC, 0xD891C8 - 0xD88EDC
 
 	.global EventScr_DeathQuoteOnEnd
 EventScr_DeathQuoteOnEnd:	@ 0x08D891C8
-	.incbin "FireEmblem7J.base.gba", 0xD891C8, 0xD8977C - 0xD891C8
+	.incbin "FireEmblem7J.base.gba", 0xD891C8, 0xD894E4 - 0xD891C8
+
+	.global EventScr_080D894E4
+EventScr_080D894E4:	@ 0x08D894E4
+	.incbin "FireEmblem7J.base.gba", 0xD894E4, 0xD8977C - 0xD894E4
 
 	.global ProcScr_NilsEpilogueIntro
 ProcScr_NilsEpilogueIntro:	@ 0x08D8977C

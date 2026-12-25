@@ -48,8 +48,8 @@ u8 sub_804B0DC(void);
 // sub_804B210
 // sub_804B244
 // sub_804B28C
-// sub_804B29C
-// sub_804B2BC
+void sub_804B29C(void);
+void sub_804B2BC(void);
 struct MenuProc * StartSemiCenteredOrphanMenu(const struct MenuDef * def, int xSubject, int xTileLeft, int xTileRight);
 // sub_804B334
 void sub_804B378(void);

@@ -274,7 +274,343 @@ Udef_08D8E0E4:	@ 0x08D8E0E4
 
 	.global Udef_08D8E104
 Udef_08D8E104:	@ 0x08D8E104
-	.incbin "FireEmblem7J.base.gba", 0xD8E104, 0xDA4190 - 0xD8E104
+	.incbin "FireEmblem7J.base.gba", 0xD8E104, 0xD8E164 - 0xD8E104
+
+	.global Udef_08D8E164
+Udef_08D8E164:	@ 0x08D8E164
+	.incbin "FireEmblem7J.base.gba", 0xD8E164, 0xD8E184 - 0xD8E164
+
+	.global Udef_08D8E184
+Udef_08D8E184:	@ 0x08D8E184
+	.incbin "FireEmblem7J.base.gba", 0xD8E184, 0xD8E1A4 - 0xD8E184
+
+	.global Udef_08D8E1A4
+Udef_08D8E1A4:	@ 0x08D8E1A4
+	.incbin "FireEmblem7J.base.gba", 0xD8E1A4, 0xD8E1F4 - 0xD8E1A4
+
+	.global Udef_08D8E1F4
+Udef_08D8E1F4:	@ 0x08D8E1F4
+	.incbin "FireEmblem7J.base.gba", 0xD8E1F4, 0xD8E27C - 0xD8E1F4
+
+	.global Udef_08D8E27C
+Udef_08D8E27C:	@ 0x08D8E27C
+	.incbin "FireEmblem7J.base.gba", 0xD8E27C, 0xD8E2BC - 0xD8E27C
+
+	.global Udef_08D8E2BC
+Udef_08D8E2BC:	@ 0x08D8E2BC
+	.incbin "FireEmblem7J.base.gba", 0xD8E2BC, 0xD8E2EC - 0xD8E2BC
+
+	.global Udef_08D8E2EC
+Udef_08D8E2EC:	@ 0x08D8E2EC
+	.incbin "FireEmblem7J.base.gba", 0xD8E2EC, 0xD8E35C - 0xD8E2EC
+
+	.global Udef_08D8E35C
+Udef_08D8E35C:	@ 0x08D8E35C
+	.incbin "FireEmblem7J.base.gba", 0xD8E35C, 0xD8E37C - 0xD8E35C
+
+	.global Udef_08D8E37C
+Udef_08D8E37C:	@ 0x08D8E37C
+	.incbin "FireEmblem7J.base.gba", 0xD8E37C, 0xD8E41C - 0xD8E37C
+
+	.global Udef_08D8E41C
+Udef_08D8E41C:	@ 0x08D8E41C
+	.incbin "FireEmblem7J.base.gba", 0xD8E41C, 0xD8E44C - 0xD8E41C
+
+	.global Udef_08D8E44C
+Udef_08D8E44C:	@ 0x08D8E44C
+	.incbin "FireEmblem7J.base.gba", 0xD8E44C, 0xD8E48C - 0xD8E44C
+
+	.global Udef_08D8E48C
+Udef_08D8E48C:	@ 0x08D8E48C
+	.incbin "FireEmblem7J.base.gba", 0xD8E48C, 0xD8E4CC - 0xD8E48C
+
+	.global Udef_08D8E4CC
+Udef_08D8E4CC:	@ 0x08D8E4CC
+	.incbin "FireEmblem7J.base.gba", 0xD8E4CC, 0xD8E54C - 0xD8E4CC
+
+	.global Udef_08D8E54C
+Udef_08D8E54C:	@ 0x08D8E54C
+	.incbin "FireEmblem7J.base.gba", 0xD8E54C, 0xD8E5EC - 0xD8E54C
+
+	.global Udef_08D8E5EC
+Udef_08D8E5EC:	@ 0x08D8E5EC
+	.incbin "FireEmblem7J.base.gba", 0xD8E5EC, 0xD8E62C - 0xD8E5EC
+
+	.global Udef_08D8E62C
+Udef_08D8E62C:	@ 0x08D8E62C
+	.incbin "FireEmblem7J.base.gba", 0xD8E62C, 0xD8E66C - 0xD8E62C
+
+	.global Udef_08D8E66C
+Udef_08D8E66C:	@ 0x08D8E66C
+	.incbin "FireEmblem7J.base.gba", 0xD8E66C, 0xD8E69C - 0xD8E66C
+
+	.global Udef_08D8E69C
+Udef_08D8E69C:	@ 0x08D8E69C
+	.incbin "FireEmblem7J.base.gba", 0xD8E69C, 0xD8E75C - 0xD8E69C
+
+	.global Udef_08D8E75C
+Udef_08D8E75C:	@ 0x08D8E75C
+	.incbin "FireEmblem7J.base.gba", 0xD8E75C, 0xD8E77C - 0xD8E75C
+
+	.global Udef_08D8E77C
+Udef_08D8E77C:	@ 0x08D8E77C
+	.incbin "FireEmblem7J.base.gba", 0xD8E77C, 0xD8E7AC - 0xD8E77C
+
+	.global Udef_08D8E7AC
+Udef_08D8E7AC:	@ 0x08D8E7AC
+	.incbin "FireEmblem7J.base.gba", 0xD8E7AC, 0xD8E7CC - 0xD8E7AC
+
+	.global Udef_08D8E7CC
+Udef_08D8E7CC:	@ 0x08D8E7CC
+	.incbin "FireEmblem7J.base.gba", 0xD8E7CC, 0xD8E894 - 0xD8E7CC
+
+	.global Udef_08D8E894
+Udef_08D8E894:	@ 0x08D8E894
+	.incbin "FireEmblem7J.base.gba", 0xD8E894, 0xD8E904 - 0xD8E894
+
+	.global Udef_08D8E904
+Udef_08D8E904:	@ 0x08D8E904
+	.incbin "FireEmblem7J.base.gba", 0xD8E904, 0xD8E924 - 0xD8E904
+
+	.global Udef_08D8E924
+Udef_08D8E924:	@ 0x08D8E924
+	.incbin "FireEmblem7J.base.gba", 0xD8E924, 0xD8E964 - 0xD8E924
+
+	.global Udef_08D8E964
+Udef_08D8E964:	@ 0x08D8E964
+	.incbin "FireEmblem7J.base.gba", 0xD8E964, 0xD8E994 - 0xD8E964
+
+	.global Udef_08D8E994
+Udef_08D8E994:	@ 0x08D8E994
+	.incbin "FireEmblem7J.base.gba", 0xD8E994, 0xD8E9C4 - 0xD8E994
+
+	.global Udef_08D8E9C4
+Udef_08D8E9C4:	@ 0x08D8E9C4
+	.incbin "FireEmblem7J.base.gba", 0xD8E9C4, 0xD8EA74 - 0xD8E9C4
+
+	.global Udef_08D8EA74
+Udef_08D8EA74:	@ 0x08D8EA74
+	.incbin "FireEmblem7J.base.gba", 0xD8EA74, 0xD8EAF4 - 0xD8EA74
+
+	.global Udef_08D8EAF4
+Udef_08D8EAF4:	@ 0x08D8EAF4
+	.incbin "FireEmblem7J.base.gba", 0xD8EAF4, 0xD8EB34 - 0xD8EAF4
+
+	.global Udef_08D8EB34
+Udef_08D8EB34:	@ 0x08D8EB34
+	.incbin "FireEmblem7J.base.gba", 0xD8EB34, 0xD8EB94 - 0xD8EB34
+
+	.global Udef_08D8EB94
+Udef_08D8EB94:	@ 0x08D8EB94
+	.incbin "FireEmblem7J.base.gba", 0xD8EB94, 0xD8EC44 - 0xD8EB94
+
+	.global Udef_08D8EC44
+Udef_08D8EC44:	@ 0x08D8EC44
+	.incbin "FireEmblem7J.base.gba", 0xD8EC44, 0xD8ED44 - 0xD8EC44
+
+	.global Udef_08D8ED44
+Udef_08D8ED44:	@ 0x08D8ED44
+	.incbin "FireEmblem7J.base.gba", 0xD8ED44, 0xD8ED64 - 0xD8ED44
+
+	.global Udef_08D8ED64
+Udef_08D8ED64:	@ 0x08D8ED64
+	.incbin "FireEmblem7J.base.gba", 0xD8ED64, 0xD8ED84 - 0xD8ED64
+
+	.global Udef_08D8ED84
+Udef_08D8ED84:	@ 0x08D8ED84
+	.incbin "FireEmblem7J.base.gba", 0xD8ED84, 0xD8EED4 - 0xD8ED84
+
+	.global Udef_08D8EED4
+Udef_08D8EED4:	@ 0x08D8EED4
+	.incbin "FireEmblem7J.base.gba", 0xD8EED4, 0xD8EF54 - 0xD8EED4
+
+	.global Udef_08D8EF54
+Udef_08D8EF54:	@ 0x08D8EF54
+	.incbin "FireEmblem7J.base.gba", 0xD8EF54, 0xD8EF74 - 0xD8EF54
+
+	.global Udef_08D8EF74
+Udef_08D8EF74:	@ 0x08D8EF74
+	.incbin "FireEmblem7J.base.gba", 0xD8EF74, 0xD8EFA4 - 0xD8EF74
+
+	.global Udef_08D8EFA4
+Udef_08D8EFA4:	@ 0x08D8EFA4
+	.incbin "FireEmblem7J.base.gba", 0xD8EFA4, 0xD8F184 - 0xD8EFA4
+
+	.global Udef_08D8F184
+Udef_08D8F184:	@ 0x08D8F184
+	.incbin "FireEmblem7J.base.gba", 0xD8F184, 0xD8F1A4 - 0xD8F184
+
+	.global Udef_08D8F1A4
+Udef_08D8F1A4:	@ 0x08D8F1A4
+	.incbin "FireEmblem7J.base.gba", 0xD8F1A4, 0xD8F26C - 0xD8F1A4
+
+	.global Udef_08D8F26C
+Udef_08D8F26C:	@ 0x08D8F26C
+	.incbin "FireEmblem7J.base.gba", 0xD8F26C, 0xD8F2AC - 0xD8F26C
+
+	.global Udef_08D8F2AC
+Udef_08D8F2AC:	@ 0x08D8F2AC
+	.incbin "FireEmblem7J.base.gba", 0xD8F2AC, 0xD8F2EC - 0xD8F2AC
+
+	.global Udef_08D8F2EC
+Udef_08D8F2EC:	@ 0x08D8F2EC
+	.incbin "FireEmblem7J.base.gba", 0xD8F2EC, 0xD8F32C - 0xD8F2EC
+
+	.global Udef_08D8F32C
+Udef_08D8F32C:	@ 0x08D8F32C
+	.incbin "FireEmblem7J.base.gba", 0xD8F32C, 0xD8F34C - 0xD8F32C
+
+	.global Udef_08D8F34C
+Udef_08D8F34C:	@ 0x08D8F34C
+	.incbin "FireEmblem7J.base.gba", 0xD8F34C, 0xD8F4AC - 0xD8F34C
+
+	.global Udef_08D8F4AC
+Udef_08D8F4AC:	@ 0x08D8F4AC
+	.incbin "FireEmblem7J.base.gba", 0xD8F4AC, 0xD8F57C - 0xD8F4AC
+
+	.global Udef_08D8F57C
+Udef_08D8F57C:	@ 0x08D8F57C
+	.incbin "FireEmblem7J.base.gba", 0xD8F57C, 0xD8F6BC - 0xD8F57C
+
+	.global Udef_08D8F6BC
+Udef_08D8F6BC:	@ 0x08D8F6BC
+	.incbin "FireEmblem7J.base.gba", 0xD8F6BC, 0xD8F74C - 0xD8F6BC
+
+	.global Udef_08D8F74C
+Udef_08D8F74C:	@ 0x08D8F74C
+	.incbin "FireEmblem7J.base.gba", 0xD8F74C, 0xD8F76C - 0xD8F74C
+
+	.global Udef_08D8F76C
+Udef_08D8F76C:	@ 0x08D8F76C
+	.incbin "FireEmblem7J.base.gba", 0xD8F76C, 0xD8F99C - 0xD8F76C
+
+	.global Udef_08D8F99C
+Udef_08D8F99C:	@ 0x08D8F99C
+	.incbin "FireEmblem7J.base.gba", 0xD8F99C, 0xD8FA4C - 0xD8F99C
+
+	.global Udef_08D8FA4C
+Udef_08D8FA4C:	@ 0x08D8FA4C
+	.incbin "FireEmblem7J.base.gba", 0xD8FA4C, 0xD8FBAC - 0xD8FA4C
+
+	.global Udef_08D8FBAC
+Udef_08D8FBAC:	@ 0x08D8FBAC
+	.incbin "FireEmblem7J.base.gba", 0xD8FBAC, 0xD8FBCC - 0xD8FBAC
+
+	.global Udef_08D8FBCC
+Udef_08D8FBCC:	@ 0x08D8FBCC
+	.incbin "FireEmblem7J.base.gba", 0xD8FBCC, 0xD8FC9C - 0xD8FBCC
+
+	.global Udef_08D8FC9C
+Udef_08D8FC9C:	@ 0x08D8FC9C
+	.incbin "FireEmblem7J.base.gba", 0xD8FC9C, 0xD8FCBC - 0xD8FC9C
+
+	.global Udef_08D8FCBC
+Udef_08D8FCBC:	@ 0x08D8FCBC
+	.incbin "FireEmblem7J.base.gba", 0xD8FCBC, 0xD8FCDC - 0xD8FCBC
+
+	.global Udef_08D8FCDC
+Udef_08D8FCDC:	@ 0x08D8FCDC
+	.incbin "FireEmblem7J.base.gba", 0xD8FCDC, 0xD8FCFC - 0xD8FCDC
+
+	.global Udef_08D8FCFC
+Udef_08D8FCFC:	@ 0x08D8FCFC
+	.incbin "FireEmblem7J.base.gba", 0xD8FCFC, 0xD8FD1C - 0xD8FCFC
+
+	.global Udef_08D8FD1C
+Udef_08D8FD1C:	@ 0x08D8FD1C
+	.incbin "FireEmblem7J.base.gba", 0xD8FD1C, 0xD8FD3C - 0xD8FD1C
+
+	.global Udef_08D8FD3C
+Udef_08D8FD3C:	@ 0x08D8FD3C
+	.incbin "FireEmblem7J.base.gba", 0xD8FD3C, 0xD8FD5C - 0xD8FD3C
+
+	.global Udef_08D8FD5C
+Udef_08D8FD5C:	@ 0x08D8FD5C
+	.incbin "FireEmblem7J.base.gba", 0xD8FD5C, 0xD8FE74 - 0xD8FD5C
+
+	.global Udef_08D8FE74
+Udef_08D8FE74:	@ 0x08D8FE74
+	.incbin "FireEmblem7J.base.gba", 0xD8FE74, 0xD8FF04 - 0xD8FE74
+
+	.global Udef_08D8FF04
+Udef_08D8FF04:	@ 0x08D8FF04
+	.incbin "FireEmblem7J.base.gba", 0xD8FF04, 0xD900C4 - 0xD8FF04
+
+	.global Udef_08D900C4
+Udef_08D900C4:	@ 0x08D900C4
+	.incbin "FireEmblem7J.base.gba", 0xD900C4, 0xD90254 - 0xD900C4
+
+	.global Udef_08D90254
+Udef_08D90254:	@ 0x08D90254
+	.incbin "FireEmblem7J.base.gba", 0xD90254, 0xD90274 - 0xD90254
+
+	.global Udef_08D90274
+Udef_08D90274:	@ 0x08D90274
+	.incbin "FireEmblem7J.base.gba", 0xD90274, 0xD90294 - 0xD90274
+
+	.global Udef_08D90294
+Udef_08D90294:	@ 0x08D90294
+	.incbin "FireEmblem7J.base.gba", 0xD90294, 0xD902B4 - 0xD90294
+
+	.global Udef_08D902B4
+Udef_08D902B4:	@ 0x08D902B4
+	.incbin "FireEmblem7J.base.gba", 0xD902B4, 0xD902D4 - 0xD902B4
+
+	.global Udef_08D902D4
+Udef_08D902D4:	@ 0x08D902D4
+	.incbin "FireEmblem7J.base.gba", 0xD902D4, 0xD90334 - 0xD902D4
+
+	.global Udef_08D90334
+Udef_08D90334:	@ 0x08D90334
+	.incbin "FireEmblem7J.base.gba", 0xD90334, 0xD90354 - 0xD90334
+
+	.global Udef_08D90354
+Udef_08D90354:	@ 0x08D90354
+	.incbin "FireEmblem7J.base.gba", 0xD90354, 0xD90364 - 0xD90354
+
+	.global Udef_08D90364
+Udef_08D90364:	@ 0x08D90364
+	.incbin "FireEmblem7J.base.gba", 0xD90364, 0xD903B4 - 0xD90364
+
+	.global Udef_08D903B4
+Udef_08D903B4:	@ 0x08D903B4
+	.incbin "FireEmblem7J.base.gba", 0xD903B4, 0xD903F4 - 0xD903B4
+
+	.global Udef_08D903F4
+Udef_08D903F4:	@ 0x08D903F4
+	.incbin "FireEmblem7J.base.gba", 0xD903F4, 0xD90414 - 0xD903F4
+
+	.global Udef_08D90414
+Udef_08D90414:	@ 0x08D90414
+	.incbin "FireEmblem7J.base.gba", 0xD90414, 0xD90444 - 0xD90414
+
+	.global Udef_08D90444
+Udef_08D90444:	@ 0x08D90444
+	.incbin "FireEmblem7J.base.gba", 0xD90444, 0xD90484 - 0xD90444
+
+	.global Udef_08D90484
+Udef_08D90484:	@ 0x08D90484
+	.incbin "FireEmblem7J.base.gba", 0xD90484, 0xD904C4 - 0xD90484
+
+	.global Udef_08D904C4
+Udef_08D904C4:	@ 0x08D904C4
+	.incbin "FireEmblem7J.base.gba", 0xD904C4, 0xD904E4 - 0xD904C4
+
+	.global Udef_08D904E4
+Udef_08D904E4:	@ 0x08D904E4
+	.incbin "FireEmblem7J.base.gba", 0xD904E4, 0xD90514 - 0xD904E4
+
+	.global Udef_08D90514
+Udef_08D90514:	@ 0x08D90514
+	.incbin "FireEmblem7J.base.gba", 0xD90514, 0xD90534 - 0xD90514
+
+	.global Udef_08D90534
+Udef_08D90534:	@ 0x08D90534
+	.incbin "FireEmblem7J.base.gba", 0xD90534, 0xD90554 - 0xD90534
+
+	.global Udef_08D90554
+Udef_08D90554:	@ 0x08D90554
+	.incbin "FireEmblem7J.base.gba", 0xD90554, 0xDA4190 - 0xD90554
 
 	.global gUnk_08DA4190
 gUnk_08DA4190:	@ 0x08DA4190
