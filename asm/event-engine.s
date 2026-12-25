@@ -7,7 +7,7 @@ LoadUnitCore: @ 0x0800A614
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
-	bl sub_800CEF4
+	bl UnitInfoRequiresNoMovement
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0800A6FE
@@ -970,7 +970,7 @@ _0800AD74: .4byte sub_800AD78
 	thumb_func_start sub_800AD78
 sub_800AD78: @ 0x0800AD78
 	push {lr}
-	bl sub_800E570
+	bl EvtCmd_NoSkip
 	pop {r0}
 	bx r0
 	.align 2, 0

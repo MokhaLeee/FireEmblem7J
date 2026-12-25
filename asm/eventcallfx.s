@@ -3212,8 +3212,8 @@ _0807EB7C: .4byte gBg1Tm
 	thumb_func_start sub_807EB80
 sub_807EB80: @ 0x0807EB80
 	push {lr}
-	bl sub_800EFD4
-	bl sub_800F070
+	bl InitPlayerUnitPositionsForPrepScreen
+	bl SyncUnitDeploymentState
 	bl RefreshEntityMaps
 	bl RefreshUnitSprites
 	bl RenderMap

@@ -36,9 +36,9 @@ struct MenuProc * StartAdjustedMenu(const struct MenuDef * def, int xSubject, in
 // sub_804AF18
 // sub_804AFFC
 // sub_804B08C
-// sub_804B0D4
-// sub_804B0D8
-// sub_804B0DC
+u8 sub_804B0D4();
+u8 sub_804B0D8();
+u8 sub_804B0DC(void);
 // sub_804B0E0
 // sub_804B0E4
 // sub_804B100
@@ -52,10 +52,11 @@ struct MenuProc * StartAdjustedMenu(const struct MenuDef * def, int xSubject, in
 // sub_804B2BC
 struct MenuProc * StartSemiCenteredOrphanMenu(const struct MenuDef * def, int xSubject, int xTileLeft, int xTileRight);
 // sub_804B334
-// sub_804B378
+void sub_804B378(void);
 // sub_804B390
 // sub_804B3D0
-// sub_804B3F8
+void sub_804B3F8(int a, int b, void *func);
 // sub_804B428
 // sub_804B464
 // sub_804B4A8
+u8 sub_801B624();

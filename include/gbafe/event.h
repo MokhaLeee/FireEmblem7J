@@ -3,6 +3,9 @@
 #include "global.h"
 #include "proc.h"
 
+#define EVT_HALF(scr, k) (((u16 const *)(scr))[k])
+#define EVT_ARG_U16(proc, n) EVT_HALF((proc)->script, n)
+
 typedef uintptr_t EventScr;
 
 #define NUM_BACKGROUNDS 0x5B
@@ -64,6 +67,96 @@ struct EventDarkenThenFuncProc
 	/* 66 */ s16 counter;
 };
 
+struct EventMuWaitProc
+{
+	/* 00 */ PROC_HEADER;
+	/* 2C */ int x;
+	/* 30 */ int y;
+	STRUCT_PAD(0x34, 0x54);
+	/* 54 */ struct MuProc *mu;
+};
+
+struct EventCursorProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x58);
+	/* 58 */ int timer;
+	STRUCT_PAD(0x5C, 0x64);
+	/* 64 */ s16 x;
+	/* 66 */ s16 y;
+};
+
+struct EventWeatherChangeProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x64);
+	/* 64 */ s16 weather;
+};
+
+struct GiveItemProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x54);
+	/* 54 */ struct Unit *unit;
+	/* 58 */ int item;
+};
+
+struct EventFaceDeamonProc
+{
+	/* 00 */ PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2A);
+	/* 2A */ s16 face_slot;
+};
+
+struct PopupInstruction
+{
+	u8 opcode;
+	u32 data;
+};
+
+struct ProcEventDragonFlameA
+{
+	PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ ProcPtr sprite;
+	/* 30 */ int x;
+	/* 34 */ int y;
+	/* 38 */ int x_acc;
+	/* 3C */ int y_acc;
+	/* 40 */ int x_vel;
+	/* 44 */ int y_vel;
+	/* 48 */ u16 angle;
+	/* 4A */ u16 oam2;
+};
+
+struct ProcEventDragonFlameB
+{
+	PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2A);
+	/* 2A */ s16 x;
+	/* 2C */ s16 y;
+	STRUCT_PAD(0x2E, 0x34);
+	/* 34 */ u16 oam2;
+	/* 36 */ u8 timer;
+	STRUCT_PAD(0x37, 0x38);
+	/* 38 */ int phase;
+};
+
+struct ProcEventDragonFlameC
+{
+	PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2A);
+	/* 2A */ s16 x;
+	/* 2C */ s16 y;
+	STRUCT_PAD(0x2E, 0x30);
+	/* 30 */ ProcPtr sprite;
+	STRUCT_PAD(0x34, 0x38);
+	/* 38 */ u16 oam2;
+	/* 3A */ u8 timer;
+	STRUCT_PAD(0x3B, 0x3C);
+	/* 3C */ int unk3c;
+};
+
 enum event_func_ret_idx
 {
 	EVENT_CMDRET_CONTINUE,
@@ -85,7 +178,7 @@ enum event_func_ret_idx
 
 // sub_800A604
 void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc);
-// sub_800A70C
+void sub_800A70C(struct UnitDefinition const *def, struct Unit *unit);
 // sub_800A720
 // sub_800A7A4
 // sub_800A7C0
@@ -102,9 +195,9 @@ void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc);
 // sub_800AC34
 // sub_800AC6C
 // sub_800ACC4
-// sub_800ACD0
-// sub_800ACDC
-// sub_800ACE8
+void sub_800ACD0(u16 item);
+void sub_800ACDC(int value);
+void sub_800ACE8(void *script, int x, int y, ProcPtr parent);
 // sub_800AD04
 // sub_800AD50
 // sub_800AD60
@@ -184,278 +277,274 @@ int EvtCmd_MovePidOneStepSpeed(struct EventProc *proc);
 int EvtCmd_MovePidScript(struct EventProc *proc);
 int EvtCmd_MovePositionScript(struct EventProc *proc);
 int EvtCmd_MovePidNextTo(struct EventProc *proc);
-// sub_800C54C
-// sub_800C5F4
-// sub_800C70C
-// sub_800C7CC
-// sub_800C868
-// sub_800C8BC
-// EvtCmd_MovePidToSavedPosition
+int EvtCmd_MoveLeader(struct EventProc *proc);
+int EvtCmd_MovePidByFaction_PositionSpeed_Script(struct EventProc *proc);
+int EvtCmd_MovePidByFaction_Script_Script(struct EventProc *proc);
+int EvtCmd_MovePositionInstant(struct EventProc *proc);
+int EvtCmd_MovePidInstant(struct EventProc *proc);
+int EvtCmd_SavePositionPid(struct EventProc *proc);
+int EvtCmd_MovePidToSavedPosition(struct EventProc *proc);
 void TryMoveUnit(struct Unit *unit, int x, int y, u8 move_closest);
 bool TryMoveUnitDisplayed(struct EventProc *proc, struct Unit *unit, int x, int y, u16 speed);
 bool DisplayMovement(struct EventProc *proc, struct Unit *unit, u8 const *move_script, u16 speed);
-// nullsub_26
-// WaitForMu_OnLoop
-// Event30_LoadUnit
-// Event31_LoadUnit
-// sub_800CCFC
-// sub_800CD68
-// sub_800CD90
-// sub_800CDCC
-// sub_800CE54
-// sub_800CEBC
-// sub_800CEF4
-// sub_800CF2C
-// sub_800CFA8
-// sub_800D044
-// sub_800D168
-// sub_800D204
-// sub_800D22C
-// sub_800D268
-// sub_800D278
-// Event3C_ASMC1
-// Event3D_ASMC2
-// Event3E_ASMC3
-// Event3F_ASMC4
-// Event40_ASMC5
-// Event41_Halt
-// Event42_Nop
-// sub_800D384
-// Event43_Goto
-// sub_800D3F0
-// sub_800D434
-// sub_800D478
-// sub_800D484
-// sub_800D4A0
-// sub_800D4AC
-// sub_800D4C8
-// sub_800D4EC
-// sub_800D510
-// sub_800D57C
-// sub_800D5E8
-// sub_800D678
-// sub_800D69C
-// sub_800D6C0
-// sub_800D704
-// sub_800D724
-// sub_800D744
-// sub_800D774
-// sub_800D7CC
-// sub_800D7F0
-// sub_800D828
-// sub_800D834
-// sub_800D840
-// sub_800D858
-// sub_800D864
-// sub_800D87C
-// sub_800D894
-// sub_800D8BC
-// sub_800D8DC
-// sub_800D8FC
-// sub_800D994
-// sub_800DA64
-// sub_800DA9C
-// sub_800DAF4
-// sub_800DB18
-// sub_800DB8C
-// sub_800DBD4
-// sub_800DC44
-// sub_800DC94
-// sub_800DCCC
-// sub_800DCD4
-// sub_800DD08
-// sub_800DD70
-// sub_800DD90
-// sub_800DDA4
-// sub_800DDD4
-// sub_800DE5C
-// sub_800DE98
-// sub_800DF64
-// sub_800DFE0
-// sub_800E00C
-// sub_800E078
-// sub_800E098
-// sub_800E0B4
-// sub_800E0D0
-// sub_800E0F8
-// sub_800E120
-// sub_800E160
-// sub_800E1C4
-// sub_800E23C
-// sub_800E24C
-// sub_800E25C
-// sub_800E284
-// sub_800E32C
-// sub_800E35C
-// sub_800E36C
-// sub_800E390
-// sub_800E3B4
-// sub_800E3DC
-// sub_800E40C
-// sub_800E43C
-// sub_800E44C
-// Event80_CompleteGame
-// Event81_800E4A8
-// sub_800E4C0
-// sub_800E510
-// sub_800E520
-int sub_800E570(struct EventProc *proc);
-int sub_800E598(struct EventProc *proc);
-int sub_800E5C0(struct EventProc *proc);
-// sub_800E5EC
-int sub_800E60C(struct EventProc *proc);
-int sub_800E628(struct EventProc *proc);
-int sub_800E65C(struct EventProc *proc);
-int sub_800E698(struct EventProc *proc);
-// sub_800E6D4
-// sub_800E6F8
-// sub_800E71C
-// sub_800E750
-// sub_800E774
-// Event90_800E798
-// sub_800E7A4
-// Event93
-// sub_800E7D8
-// sub_800E800
-// sub_800E854
-// sub_800EA10
-// sub_800EA44
-// sub_800EA58
-// sub_800EA68
-// Event98_800EA74
-// sub_800EA7C
-// sub_800EA9C
-// sub_800EAD4
-// sub_800EAE4
-// sub_800EB0C
-// sub_800EB1C
-// sub_800EB3C
-// Event00_
-// Event01
+void nullsub_26(void);
+void WaitForMu_OnLoop(struct EventMuWaitProc *proc);
+int EvtCmd_LoadUnits(struct EventProc *proc);
+int EvtCmd_LoadUnitsAlive(struct EventProc *proc);
+int EvtCmd_LoadUnitsFiltered(struct EventProc *proc);
+int EvtCmd_LoadUnitsParty(struct EventProc *proc);
+int EvtCmd_LoadUnitsPartyIfScenario(struct EventProc *proc);
+int EvtCmd_LoadUnitsByMode(struct EventProc *proc);
+int EvtCmd_LoadUnitsPartyByMode(struct EventProc *proc);
+int GetNextAvailableBlueUnitId(int uid);
+bool UnitInfoRequiresNoMovement(struct UnitDefinition const *def);
+void EventUnitLoadWait(struct EventProc *proc);
+void EventUnitLoadAliveWait(struct EventProc *proc);
+void EventLoadUnitsAsParty(struct EventProc *proc);
+int EvtCmd_LoadUnit(struct EventProc *proc);
+void EventMovementWait(struct EventProc *proc);
+int EvtCmd_WaitForMovement(struct EventProc *proc);
+int EvtCmd_UnitCameraOn(struct EventProc *proc);
+int EvtCmd_UnitCameraOff(struct EventProc *proc);
+int Event3C_ASMC1(struct EventProc *proc);
+int Event3D_ASMC2(struct EventProc *proc);
+int Event3E_ASMC3(struct EventProc *proc);
+int Event3F_ASMC4(struct EventProc *proc);
+int Event40_ASMC5(struct EventProc *proc);
+int EvtCmd_Stop(struct EventProc *proc);
+int EvtCmd_Label(struct EventProc *proc);
+int EventGotoLabel(struct EventProc *proc, int label);
+int Event43_Goto(struct EventProc *proc);
+int EvtCmd_GotoIfnAlive(struct EventProc *proc);
+int EvtCmd_GotoIfnInTeam(struct EventProc *proc);
+int EvtCmd_GotoIfyFunc(struct EventProc *proc);
+int EvtCmd_GotoIfnFunc(struct EventProc *proc);
+int EvtCmd_GotoIfySkip(struct EventProc *proc);
+int EvtCmd_GotoIfySkipText(struct EventProc *proc);
+int EvtCmd_GotoIfyFlag(struct EventProc *proc);
+int EvtCmd_GotoIfnFlag(struct EventProc *proc);
+int EvtCmd_GotoIfyActive(struct EventProc *proc);
+int EvtCmd_GotoIfyEliwoodMode(struct EventProc *proc);
+int EvtCmd_GotoIfyHectorMode(struct EventProc *proc);
+int EvtCmd_GotoIfyDifficulty(struct EventProc *proc);
+int EvtCmd_GotoIfnTalkYes(struct EventProc *proc);
+int EvtCmd_GotoIfnTalkYes2(struct EventProc *proc);
+int EvtCmd_GotoIfnTutorial(struct EventProc *proc);
+int EvtCmd_GotoIfnDeadAndFlagOnce(struct EventProc *proc);
+int EvtCmd_GotoIfyTurnCountReached(struct EventProc *proc);
+int EvtCmd_GotoIfxDeployed(struct EventProc *proc);
+int EvtCmd_Jump(struct EventProc *proc);
+int EvtCmd_SkipNIfyFunc(struct EventProc *proc);
+int EvtCmd_SkipNIfnFunc(struct EventProc *proc);
+int EvtCmd_GiveItem(struct EventProc *proc);
+int EvtCmd_GiveItemToPid(struct EventProc *proc);
+int EvtCmd_GiveItemToLeader(struct EventProc *proc);
+int EventGiveItem(struct Unit *unit, u16 iid, struct EventProc *proc);
+int EvtCmd_MapChange(struct EventProc *proc);
+int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc);
+int EvtCmd_MapChangeInstant(struct EventProc *proc);
+int EvtCmd_MapChangeInstantNoRender(struct EventProc *proc);
+int EvtCmd_ReRenderMap(struct EventProc *proc);
+int EvtCmd_MapChangePosition(struct EventProc *proc);
+int EvtCmd_SetFaction(struct EventProc *proc);
+int EvtCmd_FlashCursorPosition(struct EventProc *proc);
+int EvtCmd_FlashCursorPid(struct EventProc *proc);
+void EventFlashCursorWait(struct EventProc *proc);
+void EventFlashCursor_OnInit(struct EventCursorProc *proc);
+void EventFlashCursor_OnLoop(struct EventCursorProc *proc);
+int EvtCmd_PutCursor(struct EventProc *proc);
+void EventCursor_Loop(struct EventCursorProc *proc);
+int EvtCmd_ClearCursors(struct EventProc *proc);
+bool EventIsPidBlueForDisable(u8 pid);
+int EvtCmd_RemovePosition(struct EventProc *proc);
+int EvtCmd_RemovePid(struct EventProc *proc);
+int EvtCmd_RemovePositionDisplayed(struct EventProc *proc);
+int EvtCmd_RemovePidDisplayed(struct EventProc *proc);
+void EventRemoveDisplayedWait(struct EventProc *proc);
+int EvtCmd_HidePosition(struct EventProc *proc);
+int EvtCmd_HidePid(struct EventProc *proc);
+int EvtCmd_DisablePid(struct EventProc *proc);
+int EvtCmd_EnablePid(struct EventProc *proc);
+int EvtCmd_SetState(struct EventProc *proc);
+int EvtCmd_ClearState(struct EventProc *proc);
+void EventSetUnitAi(struct Unit *unit, u8 ai1, u8 ai2, int unused);
+int EvtCmd_SetAiPid(struct EventProc *proc);
+int EvtCmd_SetAiPosition(struct EventProc *proc);
+int EvtCmd_SetFlag(struct EventProc *proc);
+int EvtCmd_ClearFlag(struct EventProc *proc);
+int EvtCmd_PlayBgm(struct EventProc *proc);
+int EvtCmd_PlaySongExt(struct EventProc *proc);
+int EvtCmd_OverrideBgm(struct EventProc *proc);
+int EvtCmd_RestoreBgm(struct EventProc *proc);
+int EvtCmd_FadeBgmIn(struct EventProc *proc);
+int EvtCmd_FadeBgmOut(struct EventProc *proc);
+int EvtCmd_LowerBgmVolume(struct EventProc *proc);
+int EvtCmd_RestoreBgmVolume(struct EventProc *proc);
+int EvtCmd_PlaySe(struct EventProc *proc);
+int EventEndBattleMap(struct EventProc *proc);
+int EvtCmd_NextChapter(struct EventProc *proc);
+int Event80_CompleteGame(struct EventProc *proc);
+int EvtCmd_EndLynCampaign(struct EventProc *proc);
+int EvtCmd_SetMap(struct EventProc *proc);
+int EvtCmd_SetMapId(struct EventProc *proc);
+void Event_EndSkip(struct EventProc *proc);
+int EvtCmd_NoSkip(struct EventProc *proc);
+int EvtCmd_NoSkipTalk(struct EventProc *proc);
+int EvtCmd_NoSkipTalkSlow(struct EventProc *proc);
+int EvtCmd_YesSkip(struct EventProc *proc);
+int EvtCmd_SilentSkip(struct EventProc *proc);
+int EvtCmd_NoSkipUnlessNewGamePlus(struct EventProc *proc);
+int EvtCmd_NoSkipTalkSlowUnlessNewGamePlus(struct EventProc *proc);
+int EvtCmd_NoSkipSlowUnlessNewGamePlus(struct EventProc *proc);
+int EvtCmd_FadeToBlack(struct EventProc *proc);
+int EvtCmd_FadeFromBlack(struct EventProc *proc);
+int EvtCmd_LynModeDeathFadeToBlack(struct EventProc *proc);
+int EvtCmd_FadeToWhite(struct EventProc *proc);
+int EvtCmd_FadeFromWhite(struct EventProc *proc);
+int EvtCmd_ExitMap(struct EventProc *proc);
+int EvtCmd_EnterMap(struct EventProc *proc);
+int Event93(struct EventProc *proc);
+int sub_800E7D8(struct EventProc *proc);
+int EvtCmd_GiveGold(struct EventProc *proc);
+int EvtCmd_FightScript(struct EventProc *proc);
+void EventScriptedBattleWait(struct EventProc *proc);
+void EventScriptedBattleWaitB(struct EventProc *proc);
+int EvtCmd_SetNoReloadGfx(struct EventProc *proc);
+int EvtCmd_OnSkipFunc(struct EventProc *proc);
+int EvtCmd_ClearOnSkipFunc(struct EventProc *proc);
+int EvtCmd_SetWeatherWithFade(struct EventProc *proc);
+int EvtCmd_SetWeather(struct EventProc *proc);
+void EventWeatherChangeWithFade_SetWeather(struct EventWeatherChangeProc *proc);
+int EvtCmd_SetVision(struct EventProc *proc);
+int EvtCmd_SetVisionInstant(struct EventProc *proc);
+int EvtCmd_BreakItemSeal(struct EventProc *proc);
+int EvtCmd_EnqueueEvent(struct EventProc *proc);
+int Event00_(struct EventProc *proc);
+int Event01(struct EventProc *proc);
 void EventClearTalkDisplayed(struct EventProc *proc);
 void ClearTalk(void);
-// nullsub_27
-// nullsub_28
+void nullsub_27(void);
+void nullsub_28(void);
 bool IsEventRunning();
-// sub_800EC40
-// sub_800EC58
+bool sub_800EC40(void);
+void sub_800EC58(void);
 void sub_800EC74();
-void sub_800EC84(int);
-// CallMapSupportEvent
-// sub_800ECB8
-// CallSupportViewerEvent
-// sub_800ECEC
-// sub_800ED10
-// sub_800ED34
-// sub_800ED58
-// sub_800ED9C
-// sub_800EDBC
-// StartStoleItemPopup
-// sub_800EE48
-// sub_800EE60
-// sub_800EEA8
-// sub_800EEBC
-// sub_800EED8
-// sub_800EEF4
-// sub_800EF1C
-// sub_800EF34
-// sub_800EF50
-// sub_800EF78
+ProcPtr sub_800EC84(int);
+ProcPtr CallMapSupportEvent(int msg, int song);
+void sub_800ECB8(struct EventProc *proc);
+ProcPtr CallSupportViewerEvent(int msg);
+void sub_800ECEC(u16 item, ProcPtr parent);
+void sub_800ED10(u16 item, ProcPtr parent);
+void sub_800ED34(u16 item, ProcPtr parent);
+void StartPopup_800EE4C(int num, ProcPtr parent);
+void StartPopup_800EE90(int num, ProcPtr parent);
+void StartPopup_800EEB0(struct Unit *unit, u16 item, ProcPtr parent);
+void StartStoleItemPopup(u16 item, ProcPtr parent);
+void sub_800EE48(ProcPtr parent);
+void StartGiveItem(struct Unit *unit, u16 item, ProcPtr parent);
+void GiveItem_DoPopup(struct GiveItemProc *proc);
+void GiveItem_DoGiveItem(struct GiveItemProc *proc);
+void sub_800EED8(u16 iid);
+void sub_800EEF4(u16 pid, u16 iid);
+void sub_800EF1C(int gold);
+void sub_800EF34(u8 param);
+void sub_800EF50(u16 iid, u8 param);
+void sub_800EF78(int gold, u8 param);
 void sub_800EF98();
 int GetChapterAllyUnitCount(void);
-// sub_800EFD4
-// sub_800F070
-// sub_800F0CC
-// nullsub_29
-// sub_800F188
-// sub_800F200
-// sub_800F208
-// sub_800F224
-// sub_800F230
-// sub_800F23C
-// sub_800F250
-// sub_800F264
-// sub_800F278
-// sub_800F2E0
-// sub_800F324
-// sub_800F330
-// sub_800F384
-// sub_800F3A0
-// sub_800F3F8
-// sub_800F44C
-// sub_800F46C
-// nullsub_13
-// nullsub_14
-// sub_800F4C0
-// nullsub_15
-// nullsub_16
-// sub_800F518
-// sub_800F528
-// sub_800F568
-// sub_800F588
-// sub_800F5A8
-// sub_800F5C4
-// sub_800F63C
-// sub_800F67C
-// sub_800F6C4
-// sub_800F708
-// sub_800F710
-// sub_800F72C
-// sub_800F734
-// sub_800F750
-// sub_800F790
-// sub_800F7D0
-// sub_800F810
-// sub_800F850
-// sub_800F8A4
-// sub_800F8BC
-// sub_800F93C
-// sub_800F95C
-// sub_800F9DC
-// sub_800F9FC
-// sub_800FA74
-// sub_800FA84
-// sub_800FA94
-// sub_800FAA0
-// sub_800FAB8
-// sub_800FAE4
-// sub_800FAFC
-// sub_800FBA4
-// sub_800FC40
-// sub_800FC5C
-// sub_800FC6C
-// sub_800FC88
-// sub_800FCBC
-// sub_800FD04
-// sub_800FD78
-// sub_800FDC4
-// EventCD_Warp
-// sub_800FE60
-// sub_800FEC8
-// sub_800FF38
-// sub_800FF74
-// sub_801001C
-// sub_8010028
-// sub_801006C
-// sub_801009C
-// sub_80100F0
-// sub_801012C
-// nullsub_30
-// sub_80101C8
-// sub_8010230
-// nullsub_31
-// sub_80102DC
-// sub_8010310
-// sub_8010364
-// sub_8010404
-// sub_8010440
-// sub_8010480
-// sub_80104B8
-// sub_80104D4
-// sub_8010540
-// sub_8010550
-// sub_80105A8
-// sub_8010600
+void InitPlayerUnitPositionsForPrepScreen(void);
+void SyncUnitDeploymentState(void);
+void AssignUnitToFreeDeploySlot(struct Unit *unit);
+void nullsub_29(void);
+void sub_800F188(void);
+void Event_SetExitMap(struct EventProc *proc);
+void Event_SetEnterMap(struct EventProc *proc);
+void sub_800F224(void);
+void sub_800F230(void);
+void sub_800F23C(void);
+void sub_800F250(void);
+void sub_800F264(void);
+int sub_800F278(struct EventProc *proc);
+int sub_800F2E0(struct EventProc *proc);
+int sub_800F324(struct EventProc *proc);
+int sub_800F330(struct EventProc *proc);
+int sub_800F384(struct EventProc *proc);
+int sub_800F3A0(struct EventProc *proc);
+int sub_800F3F8(struct EventProc *proc);
+int sub_800F44C(struct EventProc *proc);
+int sub_800F46C(struct EventProc *proc);
+void nullsub_13(void);
+void nullsub_14(void);
+int sub_800F4C0(struct EventProc *proc);
+void nullsub_15(void);
+void nullsub_16(void);
+void EventFaceDeamonDelete(struct EventFaceDeamonProc *proc);
+int sub_800F528(struct EventProc *proc);
+int sub_800F568(struct EventProc *proc);
+int sub_800F588(struct EventProc *proc);
+int sub_800F5A8(struct EventProc *proc);
+int sub_800F5C4(struct EventProc *proc);
+int sub_800F63C(struct EventProc *proc);
+int sub_800F67C(struct EventProc *proc);
+int sub_800F6C4(struct EventProc *proc);
+void sub_800F708(struct EventProc *proc);
+int sub_800F710(struct EventProc *proc);
+void sub_800F72C(struct EventProc *proc);
+int sub_800F734(struct EventProc *proc);
+int sub_800F750(struct EventProc *proc);
+int sub_800F790(struct EventProc *proc);
+int sub_800F7D0(struct EventProc *proc);
+int sub_800F810(struct EventProc *proc);
+int sub_800F850(struct EventProc *proc);
+int sub_800F8A4(struct EventProc *proc);
+int sub_800F8BC(struct EventProc *proc);
+int sub_800F93C(struct EventProc *proc);
+int sub_800F95C(struct EventProc *proc);
+int sub_800F9DC(struct EventProc *proc);
+int sub_800F9FC(struct EventProc *proc);
+int EvtCmd_SetKeyIgnore(struct EventProc *proc);
+int EvtCmd_SetFightScriptOverride(struct EventProc *proc);
+int EvtCmd_ClearMenuOverrides(struct EventProc *proc);
+int EvtCmd_MenuOverrideHide(struct EventProc *proc);
+int EvtCmd_MenuOverrideDisable(struct EventProc *proc);
+int EvtCmd_MenuOverrideEnable(struct EventProc *proc);
+int EvtCmd_BoxTalk(struct EventProc *proc);
+int EvtCmd_BoxTalkByTactGender(struct EventProc *proc);
+int sub_800FC40(struct EventProc *proc);
+int EvtCmd_TutorialCursorsTargetMove(struct EventProc *proc);
+int EvtCmd_TutorialCursors(struct EventProc *proc);
+void sub_800FC88(void);
+int sub_800FCBC(struct EventProc *proc);
+int sub_800FD04(struct EventProc *proc);
+int sub_800FD78(struct EventProc *proc);
+int sub_800FDC4(struct EventProc *proc);
+int EventCD_Warp(struct EventProc *proc);
+int sub_800FE60(struct EventProc *proc);
+int sub_800FEC8(struct EventProc *proc);
+void sub_800FF38(struct ProcEventDragonFlameA *proc);
+void sub_800FF74(struct ProcEventDragonFlameA *proc);
+void sub_801001C(struct ProcEventDragonFlameA *proc);
+void sub_8010028(int a, int b, int c, int d, u16 e, ProcPtr parent);
+void sub_801006C(int x, int y, ProcPtr parent);
+int sub_801009C(struct EventProc *proc);
+void sub_80100F0(struct ProcEventDragonFlameB *proc);
+void sub_801012C(struct ProcEventDragonFlameB *proc);
+void nullsub_30(void);
+void sub_80101C8(struct ProcEventDragonFlameC *proc);
+void sub_8010230(struct ProcEventDragonFlameC *proc);
+void nullsub_31(void);
+void sub_80102DC(int x, int y, ProcPtr parent);
+int sub_8010310(struct EventProc *proc);
+void EventStartCgTalk(int msg, int kind, int flags, struct EventProc *proc);
+int EvtCmd_CgTalk(struct EventProc *proc);
+int sub_8010440(struct EventProc *proc);
+int sub_8010480(struct EventProc *proc);
+int sub_80104B8(struct EventProc *proc);
+int EvtCmd_CgBackground(struct EventProc *proc);
+int sub_8010540(struct EventProc *proc);
+int EvtCmd_PaletteFadeFromBlack(struct EventProc *proc);
+int EvtCmd_PaletteFadeToBlack(struct EventProc *proc);
+void Event_CgTalkOnSkip(struct EventProc *proc);
 // sub_8010630
 // nullsub_32
 // sub_80108C8
@@ -665,6 +754,29 @@ extern u32 CONST_DATA gUnk_08BFFE88;
 extern struct ProcCmd ProcScr_Event[];
 extern struct ProcCmd gUnk_08C00018[];
 extern struct ProcCmd gUnk_08C05CA0[];
+extern struct ProcCmd gUnk_08C00C18[];
+extern struct UnitDefinition const gUnk_08C00C28;
+extern struct ProcCmd gUnk_08C00C48[];
+extern struct ProcCmd gUnk_08C00C60[];
+extern struct ProcCmd gUnk_08C00C88[];
+extern struct FaceVramEnt gUnk_08C00CC8[];
+extern struct PopupInstruction gUnk_08C00D44[];
+extern struct PopupInstruction gUnk_08C00D84[];
+extern struct PopupInstruction gUnk_08C00DC4[];
+extern struct PopupInstruction gUnk_08C00DEC[];
+extern struct PopupInstruction gUnk_08C00E24[];
+extern struct PopupInstruction gUnk_08C00E5C[];
+extern struct PopupInstruction gUnk_08C00E9C[];
+extern struct PopupInstruction gUnk_08C00EDC[];
+extern struct PopupInstruction gUnk_08C00F1C[];
+extern struct PopupInstruction gUnk_08C00F5C[];
+extern struct ProcCmd gUnk_08C00F7C[];
+extern struct ProcCmd gUnk_08C01094[];
+extern struct ProcCmd gUnk_08C010BC[];
+extern struct ProcCmd gUnk_08C010EC[];
+extern u8 gUnk_0202A5A0[];
+extern u8 gEventSavedPosX[];
+extern u8 gEventSavedPosY[];
 extern u8 gEventQueueCount;
 extern EventScr const *gEventQueue[];
 struct EventCmdInfo
@@ -692,9 +804,9 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C00C60
 // ??? gUnk_08C00C88
 // ??? gUnk_08C00CC8
-// ??? gUnk_08C00CE8
-// ??? gUnk_08C00CF8
-// ??? gUnk_08C00D20
+extern EventScr gUnk_08C00CE8[];
+extern EventScr gUnk_08C00CF8[];
+extern EventScr gUnk_08C00D20[];
 // ??? gUnk_08C00D44
 // ??? gUnk_08C00D84
 // ??? gUnk_08C00DC4
@@ -706,12 +818,12 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C00F1C
 // ??? gUnk_08C00F5C
 // ??? gUnk_08C00F7C
-// ??? gUnk_08C00FAC
-// ??? gUnk_08C00FC4
-// ??? gUnk_08C00FE0
-// ??? gUnk_08C00FF8
-// ??? gUnk_08C01004
-// ??? gUnk_08C01020
+extern EventScr gUnk_08C00FAC[];
+extern EventScr gUnk_08C00FC4[];
+extern EventScr gUnk_08C00FE0[];
+extern EventScr gUnk_08C00FF8[];
+extern EventScr gUnk_08C01004[];
+extern EventScr gUnk_08C01020[];
 // ??? gUnk_08C01094
 // ??? gUnk_08C010BC
 // ??? gUnk_08C010EC
@@ -735,3 +847,16 @@ extern struct ProcCmd CONST_DATA ProcScr_ScreenFlashing[];
 extern struct ProcCmd CONST_DATA ProcScr_EventFadefx[];
 extern struct ProcCmd CONST_DATA ProcScr_EventSpriteAnim[];
 extern struct ProcCmd CONST_DATA ProcScr_Event_08C0169C[];
+
+struct OffsetPair
+{
+	int x;
+	int y;
+};
+
+struct Offset4
+{
+	struct OffsetPair p[4];
+};
+
+extern struct Offset4 gUnk_0818F960;

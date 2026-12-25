@@ -105,20 +105,20 @@ struct ProcTalkAdvance {
 
 // ??? sub_8007C10
 // ??? sub_8007C48
-// ??? sub_8007C64
+void sub_8007C64(void);
 void InitTalk(int chr, int lines, bool unpack_bubble);
 // ??? InitSpriteTalk
 // ??? sub_8007DE0
 void sub_8007DF4();
 // ??? StartTalkExt
-// ??? StartTalkMsg
+ProcPtr StartTalkMsg(int x, int y, int id);
 // ??? StartTalkMsgExt
 // ??? StartTalk
-// ??? EndTalk
+void EndTalk(void);
 // ??? SetTalkLines
 // ??? ClearAllTalkFlags
-// ??? SetTalkFlag
-// ??? sub_8007F38
+void SetTalkFlag(int talk_flags);
+void sub_8007F38(ProcFunc func);
 // ??? sub_8007F44
 // ??? sub_8007F58
 // ??? sub_8007F68
@@ -129,8 +129,8 @@ void sub_8007DF4();
 bool sub_800821C(ProcPtr proc);
 bool sub_8008308(ProcPtr proc);
 // ??? LockTalk
-// ??? IsTalkLocked
-// ??? ResumeTalk
+bool IsTalkLocked(void);
+void ResumeTalk(void);
 // ??? sub_800837C
 // ??? TalkToggleInvertedPalette
 int TalkInterpret(ProcPtr proc);
@@ -179,7 +179,7 @@ int sub_8009D94(int talk_face);
 // ??? SetTalkFaceDisp
 void SetTalkFaceMouthMove(int face);
 void SetTalkFaceNoMouthMove(int face);
-// ??? IsTalkActive
+bool IsTalkActive(void);
 // ??? FaceExists
 int GetTalkChoiceResult(void);
 void SetTalkChoiceResult(int res);

@@ -29,3 +29,5 @@ void GenerateExtendedMovementMap(int x, int y, const s8 mct[]);
 void UnpackChapterMapGraphics(int chapterId);
 void BmMapFill(u8 ** map, int value);
 void DisplayMovementViewTile(u16 * out, int xMap, int yMap, int xOut, int yOut);
+void sub_8019428(void);
+void UnpackChapterMapPalette(void);

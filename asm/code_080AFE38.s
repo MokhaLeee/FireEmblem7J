@@ -8128,7 +8128,7 @@ sub_80B3DB8: @ 0x080B3DB8
 	movs r0, #0
 	bl SetNextGameAction
 	ldr r0, [r7]
-	bl sub_800E43C
+	bl EventEndBattleMap
 	add sp, #4
 	pop {r7}
 	pop {r0}

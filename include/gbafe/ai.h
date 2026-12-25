@@ -3,6 +3,23 @@
 #include "global.h"
 #include "proc.h"
 
+struct AiDecision
+{
+	u8 actionId;
+	u8 unitId;
+	u8 xMove;
+	u8 yMove;
+	u8 unk04;
+	u8 unk05;
+	u8 targetId;
+	u8 itemSlot;
+	u8 xTarget;
+	u8 yTarget;
+	s8 actionPerformed;
+};
+
+extern struct AiDecision gAiDecision;
+
 // AiPhase_Begin
 // sub_8034E24
 // sub_8034E84
@@ -29,7 +46,7 @@
 // sub_80355E4
 // sub_80355FC
 // sub_803569C
-// sub_8035714
+void sub_8035714(void);
 // sub_803576C
 // sub_80357E4
 // sub_8035824
@@ -79,7 +96,7 @@
 // sub_8036F64
 void AiTryMoveTowards(short x, short y, u8 action, u8 maxDanger, u8 arg_4);
 // sub_80371C4
-// AiGetUnitClosestValidPosition
+void AiGetUnitClosestValidPosition(struct Unit *unit, s16 x, s16 y, struct Vec2 *out);
 // sub_80374F8
 // sub_8037530
 // sub_803757C

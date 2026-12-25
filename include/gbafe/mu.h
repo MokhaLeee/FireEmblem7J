@@ -106,7 +106,7 @@ void MU_Init(void);
 struct MuProc * StartMu(struct Unit * unit);
 // sub_806C398
 // EnableMuCamera
-// DisableMuCamera
+void DisableMuCamera(struct MuProc *mu);
 struct MuProc * StartUiMu(struct Unit * unit, int x, int y);
 // sub_806C474
 // StartMuInternal
@@ -116,8 +116,8 @@ void MU_SetDefaultFacing_Auto(void);
 void SetAutoMuMoveScript(const u8 commands[MOVE_SCRIPT_MAX_LENGTH]);
 bool MuExists(void);
 bool MuExistsActive(void);
-// IsMuActive
-// SetMuMoveScript
+bool IsMuActive(struct MuProc *mu);
+void SetMuMoveScript(struct MuProc *mu, u8 const *move_script);
 // StartMuScripted
 // MuStepSe_Init
 // MuStepSe_PlaySeA
@@ -141,7 +141,7 @@ bool MuExistsActive(void);
 // sub_806D3F8
 // sub_806D47C
 void EndAllMus(void);
-// EndMu
+void EndMu(struct MuProc *mu);
 // sub_806D4D4
 // HaltMu
 void LockMus(void);
@@ -155,11 +155,11 @@ bool CanStartMu(void);
 // sub_806D934
 // sub_806DA3C
 // sub_806DB6C
-// sub_806DCB8
+void sub_806DCB8(struct MuProc *mu, u16 config);
 // sub_806DD10
 // sub_806DD40
 // GetMuAnimForJid
-// sub_806DD98
+void sub_806DD98(struct MuProc *mu);
 // sub_806DEC4
 // sub_806DF58
 // sub_806DFF0

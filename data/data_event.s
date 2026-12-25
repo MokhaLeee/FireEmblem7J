@@ -114,45 +114,45 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000003
 	.4byte EvtCmd_MovePidNextTo
 	.4byte 0x00000003
-	.4byte sub_800C54C
+	.4byte EvtCmd_MoveLeader
 	.4byte 0x00000002
-	.4byte sub_800C5F4
+	.4byte EvtCmd_MovePidByFaction_PositionSpeed_Script
 	.4byte 0x00000004
-	.4byte sub_800C70C
+	.4byte EvtCmd_MovePidByFaction_Script_Script
 	.4byte 0x00000004
 	.4byte EvtCmd_MovePidOneStepSpeed
 	.4byte 0x00000003
-	.4byte sub_800C7CC
+	.4byte EvtCmd_MovePositionInstant
 	.4byte 0x00000003
-	.4byte sub_800C868
+	.4byte EvtCmd_MovePidInstant
 	.4byte 0x00000003
-	.4byte sub_800C8BC
+	.4byte EvtCmd_SavePositionPid
 	.4byte 0x00000003
 	.4byte EvtCmd_MovePidToSavedPosition
 	.4byte 0x00000003
-	.4byte Event30_LoadUnit
+	.4byte EvtCmd_LoadUnits
 	.4byte 0x00000002
-	.4byte Event31_LoadUnit
+	.4byte EvtCmd_LoadUnitsAlive
 	.4byte 0x00000002
-	.4byte sub_800CCFC
+	.4byte EvtCmd_LoadUnitsFiltered
 	.4byte 0x00000003
-	.4byte sub_800CDCC
+	.4byte EvtCmd_LoadUnitsByMode
 	.4byte 0x00000005
-	.4byte sub_800CD68
+	.4byte EvtCmd_LoadUnitsParty
 	.4byte 0x00000002
-	.4byte sub_800CD90
+	.4byte EvtCmd_LoadUnitsPartyIfScenario
 	.4byte 0x00000003
-	.4byte sub_800CE54
+	.4byte EvtCmd_LoadUnitsPartyByMode
 	.4byte 0x00000005
-	.4byte sub_800D168
+	.4byte EvtCmd_LoadUnit
 	.4byte 0x00000003
 	.4byte sub_80125EC
 	.4byte 0x00000002
-	.4byte sub_800D22C
+	.4byte EvtCmd_WaitForMovement
 	.4byte 0x00000001
-	.4byte sub_800D268
+	.4byte EvtCmd_UnitCameraOn
 	.4byte 0x00000001
-	.4byte sub_800D278
+	.4byte EvtCmd_UnitCameraOff
 	.4byte 0x00000001
 	.4byte Event3C_ASMC1
 	.4byte 0x00000002
@@ -164,218 +164,218 @@ gEventCmdTable:	@ 0x08C00038
 	.4byte 0x00000002
 	.4byte Event40_ASMC5
 	.4byte 0x00000002
-	.4byte Event41_Halt
+	.4byte EvtCmd_Stop
 	.4byte 0x00000001
-	.4byte Event42_Nop
+	.4byte EvtCmd_Label
 
 	.global gUnk_08C0024C
 gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000002
 	.4byte Event43_Goto
 	.4byte 0x00000002
-	.4byte sub_800D3F0
+	.4byte EvtCmd_GotoIfnAlive
 	.4byte 0x00000003
-	.4byte sub_800D434
+	.4byte EvtCmd_GotoIfnInTeam
 	.4byte 0x00000003
-	.4byte sub_800D478
+	.4byte EvtCmd_GotoIfyFunc
 	.4byte 0x00000003
-	.4byte sub_800D4A0
+	.4byte EvtCmd_GotoIfnFunc
 	.4byte 0x00000003
-	.4byte sub_800D4C8
+	.4byte EvtCmd_GotoIfySkip
 	.4byte 0x00000002
-	.4byte sub_800D4EC
+	.4byte EvtCmd_GotoIfySkipText
 	.4byte 0x00000002
-	.4byte sub_800D510
+	.4byte EvtCmd_GotoIfyFlag
 	.4byte 0x00000003
-	.4byte sub_800D57C
+	.4byte EvtCmd_GotoIfnFlag
 	.4byte 0x00000003
-	.4byte sub_800D5E8
+	.4byte EvtCmd_GotoIfyActive
 	.4byte 0x00000003
-	.4byte sub_800D678
+	.4byte EvtCmd_GotoIfyEliwoodMode
 	.4byte 0x00000002
-	.4byte sub_800D69C
+	.4byte EvtCmd_GotoIfyHectorMode
 	.4byte 0x00000002
-	.4byte sub_800D6C0
+	.4byte EvtCmd_GotoIfyDifficulty
 	.4byte 0x00000002
-	.4byte sub_800D704
+	.4byte EvtCmd_GotoIfnTalkYes
 	.4byte 0x00000002
-	.4byte sub_800D724
+	.4byte EvtCmd_GotoIfnTalkYes2
 	.4byte 0x00000002
-	.4byte sub_800D744
+	.4byte EvtCmd_GotoIfnTutorial
 	.4byte 0x00000002
-	.4byte sub_800D774
+	.4byte EvtCmd_GotoIfnDeadAndFlagOnce
 	.4byte 0x00000004
-	.4byte sub_800D7CC
+	.4byte EvtCmd_GotoIfyTurnCountReached
 	.4byte 0x00000002
-	.4byte sub_800D7F0
+	.4byte EvtCmd_GotoIfxDeployed
 	.4byte 0x00000003
-	.4byte sub_800D828
+	.4byte EvtCmd_Jump
 	.4byte 0x00000002
-	.4byte sub_800D834
+	.4byte EvtCmd_SkipNIfyFunc
 	.4byte 0x00000002
-	.4byte sub_800D858
+	.4byte EvtCmd_SkipNIfnFunc
 	.4byte 0x00000002
-	.4byte sub_800D87C
+	.4byte EvtCmd_GiveItem
 	.4byte 0x00000002
-	.4byte sub_800D894
+	.4byte EvtCmd_GiveItemToPid
 	.4byte 0x00000003
-	.4byte sub_800D8BC
+	.4byte EvtCmd_GiveItemToLeader
 	.4byte 0x00000002
-	.4byte sub_800E800
+	.4byte EvtCmd_GiveGold
 	.4byte 0x00000002
-	.4byte sub_800D8FC
+	.4byte EvtCmd_MapChange
 	.4byte 0x00000001
-	.4byte sub_800DB18
+	.4byte EvtCmd_MapChangePosition
 	.4byte 0x00000001
-	.4byte sub_800DA64
+	.4byte EvtCmd_MapChangeInstant
 	.4byte 0x00000001
-	.4byte sub_800DA9C
+	.4byte EvtCmd_MapChangeInstantNoRender
 	.4byte 0x00000001
-	.4byte sub_800DAF4
+	.4byte EvtCmd_ReRenderMap
 	.4byte 0x00000001
-	.4byte sub_800D994
+	.4byte EvtCmd_MapChangeWithAutoWaterShadows
 	.4byte 0x00000001
-	.4byte sub_800DB8C
+	.4byte EvtCmd_SetFaction
 	.4byte 0x00000003
-	.4byte sub_800DBD4
+	.4byte EvtCmd_FlashCursorPosition
 	.4byte 0x00000002
-	.4byte sub_800DC44
+	.4byte EvtCmd_FlashCursorPid
 	.4byte 0x00000002
-	.4byte sub_800DD08
+	.4byte EvtCmd_PutCursor
 	.4byte 0x00000002
-	.4byte sub_800DD90
+	.4byte EvtCmd_ClearCursors
 	.4byte 0x00000001
-	.4byte sub_800DDD4
+	.4byte EvtCmd_RemovePosition
 	.4byte 0x00000002
-	.4byte sub_800DE5C
+	.4byte EvtCmd_RemovePid
 	.4byte 0x00000002
-	.4byte sub_800DE98
+	.4byte EvtCmd_RemovePositionDisplayed
 	.4byte 0x00000002
-	.4byte sub_800DF64
+	.4byte EvtCmd_RemovePidDisplayed
 	.4byte 0x00000002
-	.4byte sub_800E00C
+	.4byte EvtCmd_HidePosition
 	.4byte 0x00000002
-	.4byte sub_800E078
+	.4byte EvtCmd_HidePid
 	.4byte 0x00000002
-	.4byte sub_800E098
+	.4byte EvtCmd_DisablePid
 	.4byte 0x00000002
-	.4byte sub_800E0B4
+	.4byte EvtCmd_EnablePid
 	.4byte 0x00000002
-	.4byte sub_800E0D0
+	.4byte EvtCmd_SetState
 	.4byte 0x00000003
-	.4byte sub_800E0F8
+	.4byte EvtCmd_ClearState
 	.4byte 0x00000003
-	.4byte sub_800E160
+	.4byte EvtCmd_SetAiPid
 	.4byte 0x00000003
-	.4byte sub_800E1C4
+	.4byte EvtCmd_SetAiPosition
 	.4byte 0x00000003
-	.4byte sub_800E23C
+	.4byte EvtCmd_SetFlag
 	.4byte 0x00000001
-	.4byte sub_800E24C
+	.4byte EvtCmd_ClearFlag
 	.4byte 0x00000001
-	.4byte sub_800E25C
+	.4byte EvtCmd_PlayBgm
 	.4byte 0x00000001
-	.4byte sub_800E32C
+	.4byte EvtCmd_OverrideBgm
 	.4byte 0x00000001
-	.4byte sub_800E35C
+	.4byte EvtCmd_RestoreBgm
 	.4byte 0x00000001
-	.4byte sub_800E36C
+	.4byte EvtCmd_FadeBgmIn
 	.4byte 0x00000002
-	.4byte sub_800E390
+	.4byte EvtCmd_FadeBgmOut
 	.4byte 0x00000001
-	.4byte sub_800E3B4
+	.4byte EvtCmd_LowerBgmVolume
 	.4byte 0x00000001
-	.4byte sub_800E3DC
+	.4byte EvtCmd_RestoreBgmVolume
 	.4byte 0x00000001
-	.4byte sub_800E40C
+	.4byte EvtCmd_PlaySe
 	.4byte 0x00000001
-	.4byte sub_800E284
+	.4byte EvtCmd_PlaySongExt
 	.4byte 0x00000002
-	.4byte sub_800E44C
+	.4byte EvtCmd_NextChapter
 	.4byte 0x00000001
 	.4byte Event80_CompleteGame
 	.4byte 0x00000001
-	.4byte Event81_800E4A8
+	.4byte EvtCmd_EndLynCampaign
 	.4byte 0x00000001
-	.4byte sub_800E4C0
+	.4byte EvtCmd_SetMap
 	.4byte 0x00000004
-	.4byte sub_800E510
+	.4byte EvtCmd_SetMapId
 	.4byte 0x00000001
-	.4byte sub_800E570
+	.4byte EvtCmd_NoSkip
 	.4byte 0x00000001
-	.4byte sub_800E598
+	.4byte EvtCmd_NoSkipTalk
 	.4byte 0x00000001
-	.4byte sub_800E5C0
+	.4byte EvtCmd_NoSkipTalkSlow
 	.4byte 0x00000001
-	.4byte sub_800E5EC
+	.4byte EvtCmd_YesSkip
 	.4byte 0x00000001
-	.4byte sub_800E60C
+	.4byte EvtCmd_SilentSkip
 	.4byte 0x00000001
-	.4byte sub_800E628
+	.4byte EvtCmd_NoSkipUnlessNewGamePlus
 	.4byte 0x00000001
-	.4byte sub_800E65C
+	.4byte EvtCmd_NoSkipTalkSlowUnlessNewGamePlus
 	.4byte 0x00000001
-	.4byte sub_800E698
+	.4byte EvtCmd_NoSkipSlowUnlessNewGamePlus
 	.4byte 0x00000001
-	.4byte sub_800E6D4
+	.4byte EvtCmd_FadeToBlack
 	.4byte 0x00000001
-	.4byte sub_800E6F8
+	.4byte EvtCmd_FadeFromBlack
 	.4byte 0x00000001
-	.4byte sub_800E750
+	.4byte EvtCmd_FadeToWhite
 	.4byte 0x00000001
-	.4byte sub_800E774
+	.4byte EvtCmd_FadeFromWhite
 	.4byte 0x00000001
-	.4byte Event90_800E798
+	.4byte EvtCmd_ExitMap
 	.4byte 0x00000001
-	.4byte sub_800E7A4
+	.4byte EvtCmd_EnterMap
 	.4byte 0x00000001
-	.4byte sub_800E71C
+	.4byte EvtCmd_LynModeDeathFadeToBlack
 	.4byte 0x00000001
 	.4byte Event93
 	.4byte 0x00000004
 	.4byte sub_800E7D8
 	.4byte 0x00000004
-	.4byte sub_800E854
+	.4byte EvtCmd_FightScript
 	.4byte 0x00000005
-	.4byte sub_800EA58
+	.4byte EvtCmd_SetNoReloadGfx
 	.4byte 0x00000001
-	.4byte sub_800EA68
+	.4byte EvtCmd_OnSkipFunc
 	.4byte 0x00000002
-	.4byte Event98_800EA74
+	.4byte EvtCmd_ClearOnSkipFunc
 	.4byte 0x00000001
-	.4byte sub_800EA7C
+	.4byte EvtCmd_SetWeatherWithFade
 	.4byte 0x00000001
-	.4byte sub_800EA9C
+	.4byte EvtCmd_SetWeather
 	.4byte 0x00000001
-	.4byte sub_800EAE4
+	.4byte EvtCmd_SetVision
 	.4byte 0x00000001
-	.4byte sub_800EB0C
+	.4byte EvtCmd_SetVisionInstant
 	.4byte 0x00000001
-	.4byte sub_800EB1C
+	.4byte EvtCmd_BreakItemSeal
 	.4byte 0x00000004
-	.4byte sub_800EB3C
+	.4byte EvtCmd_EnqueueEvent
 	.4byte 0x00000002
-	.4byte sub_800FA74
+	.4byte EvtCmd_SetKeyIgnore
 	.4byte 0x00000002
-	.4byte sub_800FA84
+	.4byte EvtCmd_SetFightScriptOverride
 	.4byte 0x00000002
-	.4byte sub_800FA94
+	.4byte EvtCmd_ClearMenuOverrides
 	.4byte 0x00000001
-	.4byte sub_800FAA0
+	.4byte EvtCmd_MenuOverrideHide
 	.4byte 0x00000002
-	.4byte sub_800FAB8
+	.4byte EvtCmd_MenuOverrideDisable
 	.4byte 0x00000002
-	.4byte sub_800FAE4
+	.4byte EvtCmd_MenuOverrideEnable
 	.4byte 0x00000002
-	.4byte sub_800FAFC
+	.4byte EvtCmd_BoxTalk
 	.4byte 0x00000003
-	.4byte sub_800FBA4
+	.4byte EvtCmd_BoxTalkByTactGender
 	.4byte 0x00000004
 	.4byte sub_800FC40
 	.4byte 0x00000001
-	.4byte sub_800FC5C
+	.4byte EvtCmd_TutorialCursorsTargetMove
 	.4byte 0x00000001
-	.4byte sub_800FC6C
+	.4byte EvtCmd_TutorialCursors
 	.4byte 0x00000002
 	.4byte sub_800FCBC
 	.4byte 0x00000003
@@ -457,7 +457,7 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000002
 	.4byte sub_8010310
 	.4byte 0x00000002
-	.4byte sub_8010404
+	.4byte EvtCmd_CgTalk
 	.4byte 0x00000003
 	.4byte sub_8010440
 	.4byte 0x00000004
@@ -465,13 +465,13 @@ gUnk_08C0024C:	@ 0x08C0024C
 	.4byte 0x00000003
 	.4byte sub_80104B8
 	.4byte 0x00000001
-	.4byte sub_80104D4
+	.4byte EvtCmd_CgBackground
 	.4byte 0x00000001
 	.4byte sub_8010540
 	.4byte 0x00000001
-	.4byte sub_8010550
+	.4byte EvtCmd_PaletteFadeFromBlack
 	.4byte 0x00000001
-	.4byte sub_80105A8
+	.4byte EvtCmd_PaletteFadeToBlack
 	.4byte 0x00000001
 	.4byte sub_8010BF4
 	.4byte 0x00000003

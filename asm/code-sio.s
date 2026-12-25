@@ -13748,7 +13748,7 @@ _0804341C:
 	adds r0, r5, #0
 	movs r1, #3
 _08043458:
-	bl sub_800D384
+	bl EventGotoLabel
 _0804345C:
 	movs r0, #0
 	b _0804349E
@@ -13777,7 +13777,7 @@ _08043464:
 	beq _0804345C
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_800D384
+	bl EventGotoLabel
 	b _0804345C
 	.align 2, 0
 _08043498: .4byte gSioSt
@@ -13801,7 +13801,7 @@ sub_80434A8: @ 0x080434A8
 	bls _080434BE
 	adds r0, r1, #0
 	movs r1, #0
-	bl sub_800D384
+	bl EventGotoLabel
 _080434BE:
 	pop {r0}
 	bx r0
@@ -13837,7 +13837,7 @@ _080434E4:
 	beq _08043502
 	adds r0, r5, #0
 	movs r1, #5
-	bl sub_800D384
+	bl EventGotoLabel
 _08043502:
 	add sp, #4
 	pop {r4, r5}
@@ -13881,7 +13881,7 @@ _0804352C:
 _0804354A:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_800D384
+	bl EventGotoLabel
 _08043552:
 	movs r0, #0
 	b _08043580
@@ -13901,7 +13901,7 @@ _0804355C:
 	beq _08043552
 	adds r0, r5, #0
 	movs r1, #5
-	bl sub_800D384
+	bl EventGotoLabel
 	b _08043552
 _0804357E:
 	movs r0, #1
@@ -14337,7 +14337,7 @@ sub_80438FC: @ 0x080438FC
 	beq _08043910
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_800D384
+	bl EventGotoLabel
 _08043910:
 	pop {r4}
 	pop {r0}
@@ -14360,7 +14360,7 @@ sub_8043918: @ 0x08043918
 _0804393A:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_800D384
+	bl EventGotoLabel
 _08043942:
 	pop {r4}
 	pop {r0}

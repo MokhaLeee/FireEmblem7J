@@ -120,7 +120,7 @@ int GetUnitItemSlot(struct Unit *unit, int itemIndex);
 // sub_80174A0
 // sub_80174F4
 s32 GetPartyTotalGoldValue(void);
-// sub_801759C
+void sub_801759C(int pid, u8 item);
 // sub_80175CC
 int GetItemIndex(int item);
 char *GetItemName(int item);
@@ -148,3 +148,5 @@ int GetItemCostPerUse(int item);
 // sub_8017874
 int GetItemAwardedExp(int item);
 // GetItemData
+u32 GetGold(void);
+void SetGold(s32 amount);

@@ -53,37 +53,37 @@ ProcPtr StartEventInternal(EventScr const *script, ProcPtr parent)
 	switch (proc->script[0]) {
 	case 0x88:
 		proc->script++;
-		sub_800E60C(proc);
+		EvtCmd_SilentSkip(proc);
 		break;
 
 	case 0x84:
 		proc->script++;
-		sub_800E570(proc);
+		EvtCmd_NoSkip(proc);
 		break;
 
 	case 0x85:
 		proc->script++;
-		sub_800E598(proc);
+		EvtCmd_NoSkipTalk(proc);
 		break;
 
 	case 0x86:
 		proc->script++;
-		sub_800E5C0(proc);
+		EvtCmd_NoSkipTalkSlow(proc);
 		break;
 
 	case 0x89:
 		proc->script++;
-		sub_800E628(proc);
+		EvtCmd_NoSkipUnlessNewGamePlus(proc);
 		break;
 
 	case 0x8A:
 		proc->script++;
-		sub_800E65C(proc);
+		EvtCmd_NoSkipTalkSlowUnlessNewGamePlus(proc);
 		break;
 
 	case 0x8B:
 		proc->script++;
-		sub_800E698(proc);
+		EvtCmd_NoSkipSlowUnlessNewGamePlus(proc);
 		break;
 	}
 

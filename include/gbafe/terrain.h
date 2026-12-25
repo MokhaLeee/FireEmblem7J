@@ -37,3 +37,5 @@ struct Trap *GetTrapAt(int x, int y);
 void ApplyMapChange(int index);
 void AddMapChangeTrap(int id);
 void RefreshTerrainMap(void);
+void sub_802C2A8(int id);
+void sub_802C300(void);

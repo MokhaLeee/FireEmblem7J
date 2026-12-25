@@ -15,9 +15,9 @@ extern struct unk_type_0203A50C gUnk_0203A50C;
 // ??? gUnk_080C0C50
 // ??? gUnk_080C0C6C
 
-// ??? gUnk_080C8174
-// ??? gUnk_080C86D4
-// ??? gUnk_080C86F4
+extern u8 gUnk_080C8174[];
+extern u16 gUnk_080C86D4[];
+extern u16 gUnk_080C86F4[];
 extern u8 Img_DragonsGate[]; // img
 extern u8 Tsa_DragonsGate[]; // tsa
 extern u16 Pal_DragonsGate[]; // pal
@@ -81,7 +81,7 @@ extern const u8 Tsa_Unk_0819128C[];
 // ??? gUnk_08193260
 extern u8 Img_DragonFlameSmallFire[];
 extern u16 Pal_DragonFlameSmallFire[];
-// ??? gUnk_08193CD8
+extern u16 gUnk_08193CD8[];
 // ??? gUnk_0819436C
 extern u16 SpriteConf_DragonFlameSmallFire[];
 // ??? gUnk_08194AF8

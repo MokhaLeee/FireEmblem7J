@@ -479,7 +479,7 @@ _0808F686:
 	beq _0808F694
 	bl sub_803DED4
 _0808F694:
-	bl sub_800F070
+	bl SyncUnitDeploymentState
 	bl ResetUnitSprites
 	bl RefreshEntityMaps
 	bl RefreshUnitSprites
@@ -545,7 +545,7 @@ _0808F71C:
 	movs r2, #0x20
 	movs r3, #0
 	bl StartBgmVolumeChange
-	bl sub_800F070
+	bl SyncUnitDeploymentState
 	adds r0, r4, #0
 	bl sub_80A5AF8
 _0808F734:

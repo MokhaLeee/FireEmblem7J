@@ -133,6 +133,9 @@ SECTIONS
 		. = ALIGN(4); src/anime.o(ewram_data);
 		. = ALIGN(4); src/sprite.o(ewram_data);
 		. = 0x02A580; gFaceConfig = .;
+		. = 0x02A5A0; gUnk_0202A5A0 = .;
+		. = 0x02A5A6; gEventSavedPosX = .;
+		. = 0x02A5AA; gEventSavedPosY = .;
 		. = 0x02A5B0;
 		. = ALIGN(4); src/msg.o(ewram_data);
 		. = 0x02BBB4;
@@ -164,6 +167,7 @@ SECTIONS
 		. = 0x03A71C; gConvoyItemArray = .;
 		. = 0x03A7F0; gArenaSt = .;
 		. = 0x03A858; gActionSt = .;
+		. = 0x03A978; gAiDecision = .;
 		. = 0x03DCC4; sPrevHandPosition = .;
 		. = 0x03DCC8; sPrevHandClock = .;
 		. = 0x03DFE0; gEkrDebugModeMaybe = .;
@@ -275,7 +279,6 @@ SECTIONS
 		asm/event-engine.o(.text);
 		src/event-engine.o(.text);
 		src/eventscr.o(.text);
-		asm/eventscr.o(.text);
 		asm/event-08010630.o(.text);
 		src/eventscr_snowstormfx.o(.text);
 		asm/eventscr_snowstorm.o(.text);

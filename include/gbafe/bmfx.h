@@ -36,7 +36,7 @@ bool8 DoesBMXFADEExist(void);
 // sub_801DC34
 // sub_801DC48
 // sub_801DC64
-// sub_801DCB4
+void sub_801DCB4(struct Unit *unit, int item, ProcPtr parent);
 // sub_801DD54
 // sub_801DD60
 // sub_801DDA4
@@ -44,8 +44,8 @@ bool8 DoesBMXFADEExist(void);
 // sub_801DE18
 // sub_801DE6C
 // sub_801DEB0
-// sub_801DEFC
-// sub_801DF38
+void sub_801DEFC(int vision);
+void sub_801DF38(int vision);
 // sub_801DF68
 // sub_801E110
 // sub_801E2A0
@@ -192,7 +192,7 @@ void ChapterIntro_SetFasten(struct ProcChapterIntrofx * proc);
 // ProcEventWrapAnim_Loop
 // ProcEventWrapAnim_End
 void StartEventWarpAnim(ProcPtr parent, int x, int y, s8 kind, s8 flag);
-// sub_8020ECC
+void sub_8020ECC(ProcPtr parent, int x, int y, s8 kind);
 bool sub_8020F20(ProcPtr proc);
 // sub_8020F38
 // sub_8020FEC
@@ -226,3 +226,4 @@ extern struct BmBgxConf CONST_DATA BmBgfxConf_GameTitle[];
 extern struct BmBgxConf CONST_DATA BmBgfxConf_OpAnim[];
 extern struct BmBgxConf CONST_DATA BmBgfxConf_DeadDragonFlame[];
 extern struct BmBgxConf CONST_DATA BmBgfxConf_DragonFlame[];
+void HandleGiveUnitItem(struct Unit *unit, int item, ProcPtr parent);

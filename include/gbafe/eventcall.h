@@ -73,7 +73,7 @@ void RunWaitEvents(void);
 // sub_80799A0
 // sub_80799C0
 // sub_80799E4
-// sub_8079A50
+struct UnitDefinition const *sub_8079A50(void);
 // sub_8079A94
 // sub_8079AF0
 // sub_8079B38
@@ -120,12 +120,12 @@ void ClearFlag(int flag);
 // sub_807A22C
 // sub_807A260
 // sub_807A26C
-// sub_807A284
-// sub_807A2E4
-// sub_807A344
-// sub_807A3A4
-// sub_807A3DC
-// sub_807A414
+u8 sub_807A284(void);
+u8 sub_807A2E4(void);
+u8 sub_807A344(void);
+u8 sub_807A3A4(void);
+u8 sub_807A3DC(void);
+u8 sub_807A414(void);
 // sub_807A44C
 // sub_807A494
 // sub_807A4D0
@@ -165,10 +165,10 @@ void ClearFlag(int flag);
 // sub_807A6BC
 // sub_807A6D8
 // sub_807A740
-// sub_807A754
+s8 sub_807A754(u8 pid);
 // sub_807A794
 // sub_807A7A4
-// sub_807A7B4
+s8 sub_807A7B4(u8 pid);
 // sub_807A7F0
 // sub_807A800
 // sub_807A810
@@ -242,9 +242,9 @@ void sub_807AA5C(void);
 // sub_807ADFC
 // sub_807AE18
 // sub_807AE2C
-// sub_807AE3C
+bool sub_807AE3C(void);
 // sub_807AE4C
-// sub_807AE5C
+int sub_807AE5C(void);
 // sub_807AE6C
 // sub_807AE7C
 // sub_807AE94
@@ -259,7 +259,7 @@ void sub_807AA5C(void);
 // sub_807AF50
 // sub_807AFA0
 // sub_807AFCC
-// sub_807B158
+void sub_807B158(u8 const *list);
 // sub_807B1D8
 // sub_807B1E0
 // sub_807B228

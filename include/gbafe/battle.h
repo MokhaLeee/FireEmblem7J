@@ -158,9 +158,9 @@ extern struct WeaponTriangleRule WeaponTriangleRules[];
 // BattleGenerateRealInternal
 // BattleApplyGameStateUpdates
 // BattleGenerateSimulation
-// BattleGenerateReal
+void BattleGenerateReal(struct Unit *actor, struct Unit *target);
 // BattleGenerateBallistaSimulation
-// BattleGenerateBallistaReal
+void BattleGenerateBallistaReal(struct Unit *actor, struct Unit *target);
 void BattleGenerate(struct Unit * actor, struct Unit * target);
 void BattleGenerateUiStats(struct Unit * unit, s8 itemSlot);
 bool BattleRoll1RN(u16 threshold, bool simulationResult);
@@ -239,13 +239,13 @@ void BattleInitTargetCanCounter(void);
 // InitObstacleBattleUnit
 void ComputeBattleObstacleStats(void);
 void UpdateObstacleFromBattle(struct BattleUnit *bu);
-// BeginBattleAnimations
+void BeginBattleAnimations(void);
 // GetUnitSoloBattleAnimType
 // GetBattleAnimType
 void BattlePrintDebugUnitInfo(struct BattleUnit *actor, struct BattleUnit *target);
 void BattlePrintDebugHitInfo(void);
-// BattleInitItemEffect
-// BattleInitItemEffectTarget
+void BattleInitItemEffect(struct Unit *actor, int item_slot);
+void BattleInitItemEffectTarget(struct Unit *unit);
 void UpdateActorFromBattle(void);
 // BattleApplyMiscAction
 // BattleApplyItemEffect
@@ -253,7 +253,7 @@ void UpdateActorFromBattle(void);
 // BattleGenerateArena
 // BattleIsTriangleAttack
 // DidBattleUnitBreakWeapon
-// SetScriptedBattle
+void SetScriptedBattle(struct BattleHit *hits);
 // BattleGenerateHitScriptedDamage
 void BattleUnwindScripted(void);
 // UnitLevelUp

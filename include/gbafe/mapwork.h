@@ -5,13 +5,13 @@
 
 void GenerateUnitMovementMapExt(struct Unit * unit, s8 movement);
 // ??? sub_8019FFC
-// ??? MapFloodRange_Unitless
+void MapFloodRange_Unitless(int x, int y, s8 const *mov_table);
 // ??? GenerateExtendedMovementMap
 // ??? sub_801A090
 // ??? sub_801A0C0
 // ??? sub_801A0E0
 // ??? sub_801A164
-// ??? BuildBestMoveScript
+void BuildBestMoveScript(int x, int y, u8 *out);
 // ??? sub_801A3F0
 void UnitApplyWorkingMovementScript(struct Unit * unit, int x, int y);
 // ??? sub_801A4DC

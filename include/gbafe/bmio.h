@@ -39,4 +39,4 @@ void ApplyFlamesWeatherGradient(void);
 // sub_802E2F8
 void DisableTilesetPalAnim(void);
 void EnableTilesetPalAnim(void);
-// sub_802E368
+void sub_802E368(int weather);

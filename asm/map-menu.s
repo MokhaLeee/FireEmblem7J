@@ -135,7 +135,7 @@ sub_8021A8C: @ 0x08021A8C
 	beq _08021AA0
 	adds r0, r4, #0
 	movs r1, #0x63
-	bl sub_800D384
+	bl EventGotoLabel
 _08021AA0:
 	pop {r4}
 	pop {r0}

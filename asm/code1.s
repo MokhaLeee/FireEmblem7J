@@ -3455,7 +3455,7 @@ _0802FEE8:
 	lsrs r1, r1, #0x10
 	adds r0, r5, #0
 	mov r2, r8
-	bl sub_800EE60
+	bl StartGiveItem
 	movs r0, #0
 	b _0802FF2A
 	.align 2, 0
@@ -5356,7 +5356,7 @@ _08030DA8:
 	cmp r0, #0
 	bne _08030DC6
 	bl SortPlayerUnitsForPrepScreen
-	bl sub_800EFD4
+	bl InitPlayerUnitPositionsForPrepScreen
 	ldrb r0, [r5, #0x14]
 	orrs r0, r6
 	strb r0, [r5, #0x14]
@@ -6372,7 +6372,7 @@ sub_8031610: @ 0x08031610
 	movs r2, #0x20
 	movs r3, #0
 	bl StartBgmVolumeChange
-	bl sub_800F070
+	bl SyncUnitDeploymentState
 	adds r0, r4, #0
 	bl sub_80A5AF8
 	pop {r4}

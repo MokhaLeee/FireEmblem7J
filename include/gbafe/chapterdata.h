@@ -148,3 +148,13 @@ struct ChapterEventGroup
 const struct ChapterInfo * GetChapterInfo(u32 chIndex);
 
 bool8 IsChapterSakaba(void);
+
+struct ChapterMerchantPos
+{
+	STRUCT_PAD(0x00, 0x82);
+	/* 82 */ u8 x[2];
+	/* 84 */ u8 y[2];
+};
+
+#define MERCHANT_X(info) (((struct ChapterMerchantPos const *)(info))->x[gPlaySt.chapterModeIndex == 3 ? 1 : 0])
+#define MERCHANT_Y(info) (((struct ChapterMerchantPos const *)(info))->y[gPlaySt.chapterModeIndex == 3 ? 1 : 0])

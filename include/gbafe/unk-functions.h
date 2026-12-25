@@ -60,7 +60,7 @@ int IsFirstPlaythrough(void);
 void InitPlayConfig(int);
 // ResetBmSt
 void StartBattleMap(/* TODO */);
-// RestartBattleMap
+void RestartBattleMap(void);
 void ResumeChapterFromSuspend(/* TODO */);
 // RefreshBMapDisplay_FromBattle
 // BMapDispResume_FromBattleDelayed
@@ -460,7 +460,7 @@ void SetDialogueBoxConfig(int a);
 // sub_8083F98
 // sub_8083FBC
 // EndMergeBoxDialogue
-// StartBoxDialogueSimple
+void StartBoxDialogueSimple(int x, int y, int msg, ProcPtr parent);
 void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr parent);
 // GetBoxDialogueSize
 // DialogBoxGetGlyphLen
@@ -480,7 +480,7 @@ void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr p
 // sub_8084E8C
 // sub_8084FC4
 // sub_8085008
-// sub_80850A8
+void sub_80850A8(void *);
 // sub_80850BC
 // sub_80850D8
 // sub_8085110
@@ -514,7 +514,7 @@ void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr p
 // sub_8087B80
 // sub_8087B98
 // sub_8087C6C
-// SetCgTextFlags
+void SetCgTextFlags(int flags);
 // SetCgTextFlag
 // ClearCgTextFlag
 // GetCgTextFlags
@@ -533,8 +533,8 @@ void StartBoxDialogueExt(int x, int y, int msgId, u16* unkA, int unkB, ProcPtr p
 // sub_80884E0
 // sub_8088520
 // sub_8088548
-// StartCgText
-// EndCgText
+void StartCgText(int x, int y, int width, int height, int msg, void *vram, int pal, ProcPtr parent);
+void EndCgText(void);
 bool sub_80886E0(void);
 // sub_80886FC
 // sub_8088718
@@ -819,8 +819,8 @@ int GetSupportScreenPartnerCount(int charId);
 // nullsub_88
 // sub_80AF984
 // sub_80AFA70
-// sub_80AFB94
-// sub_80AFBE8
+void sub_80AFB94(int a, int b, int c, ProcPtr parent);
+void sub_80AFBE8(int a, int b, int c, ProcPtr parent);
 
 /* lord-select.h */
 
@@ -985,17 +985,17 @@ int sub_80B10D4(int, int);
 // sub_80B4690
 // sub_80B4750
 // sub_80B4778
-// sub_80B4810
-// sub_80B4934
-// sub_80B49A8
-// sub_80B4A20
+void sub_80B4810(int a, int b);
+void sub_80B4934(int a);
+void sub_80B49A8(void);
+void sub_80B4A20(void);
 // sub_80B4A3C
 // sub_80B4A50
 // sub_80B4A90
 // sub_80B4AC8
 // sub_80B4B08
-// sub_80B4B58
-// sub_80B4BB0
+void sub_80B4B58(int a);
+void sub_80B4BB0(void);
 // sub_80B4BDC
 // sub_80B4BF0
 // sub_80B4C34
@@ -1014,27 +1014,27 @@ int sub_80B10D4(int, int);
 // sub_80B549C
 // sub_80B5558
 // sub_80B5600
-// sub_80B5648
-// sub_80B56B0
-// sub_80B5724
-// sub_80B58FC
+void sub_80B5648(int a);
+void sub_80B56B0(int a);
+void sub_80B5724(int a, int b, int c, int d);
+void sub_80B58FC(int a);
 // sub_80B5934
 // sub_80B5970
-// sub_80B59AC
-// sub_80B5A48
-// sub_80B5A80
-// sub_80B5B34
-// sub_80B5B6C
-// sub_80B5CA8
+void sub_80B59AC(int idx, s16 x, s16 y, u8 pal);
+void sub_80B5A48(int a);
+void sub_80B5A80(int idx, s16 x, s16 y, u8 pal);
+void sub_80B5B34(int a);
+void sub_80B5B6C(int a, int b, u16 c);
+void sub_80B5CA8(int a, u16 b);
 // sub_80B5D64
 // sub_80B5D78
-// nullsub_5
-// nullsub_6
-// nullsub_4
-// nullsub_3
-// sub_80B5D98
-// sub_80B5DBC
-// sub_80B5E04
+void nullsub_5(int a, int b, int c);
+void nullsub_6(void);
+void nullsub_4(void);
+void nullsub_3(int a, int b);
+void sub_80B5D98(int a, int b, int c, int d);
+void sub_80B5DBC(int a, int b, int c);
+void sub_80B5E04(int a);
 // sub_80B5E50
 // sub_80B5EE4
 // sub_80B60A0
@@ -1043,24 +1043,24 @@ int sub_80B10D4(int, int);
 // sub_80B6170
 // sub_80B6240
 // sub_80B6250
-// sub_80B6374
-// sub_80B63AC
-// sub_80B63DC
+void sub_80B6374(u8 a, int b, int c, int d);
+void sub_80B63AC(void);
+void sub_80B63DC(int c);
 // StartWorldMapEvent
 // sub_80B6444
 // sub_80B6450
 // sub_80B6464
 // sub_80B647C
-// sub_80B6580
+void sub_80B6580(int a, int b, int c, int d, int e, int f, int g);
 // sub_80B65CC
-// sub_80B6664
+void sub_80B6664(int a);
 // sub_80B66C0
-// sub_80B6754
+void sub_80B6754(int a);
 // sub_80B67B0
 // sub_80B68A4
 // sub_80B6920
-// sub_80B6964
-// sub_80B698C
+void sub_80B6964(int a, int b);
+void sub_80B698C(void);
 // sub_80B69A0
 // sub_80B6A1C
 // sub_80B6B60
@@ -1073,15 +1073,15 @@ int sub_80B10D4(int, int);
 // WorldFlushOut
 // sub_80B7018
 // sub_80B7070
-// sub_80B7084
-// sub_80B7094
+int sub_80B7084(int x);
+int sub_80B7094(int y);
 // sub_80B70A4
 // sub_80B70D0
-// sub_80B7100
-// sub_80B71F8
-// sub_80B7230
-// sub_80B7328
-// sub_80B735C
+int sub_80B7100(void);
+int sub_80B71F8(void);
+int sub_80B7230(void);
+int sub_80B7328(void);
+int sub_80B735C(void);
 // sub_80B73FC
 // sub_80B7448
 // sub_80B7480

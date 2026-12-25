@@ -84,10 +84,10 @@ void SetBlackPal(int palid);
 // ??? FadeExists
 // ??? StartFadeFromBlack
 // ??? StartLockingFadeToBlack
-// ??? StartLockingFadeFromBlack
-// ??? sub_8014470
-// ??? sub_8014488
-// ??? sub_80144A0
+void StartLockingFadeFromBlack(int speed, ProcPtr parent);
+void sub_8014470(int speed, ProcPtr parent);
+void sub_8014488(int speed, ProcPtr parent);
+void sub_80144A0(int speed, ProcPtr parent);
 void StartMidFadeFromBlack(void);
 // ??? StartSlowFadeFromBlack
 // ??? StartFastFadeFromBlack
@@ -95,7 +95,7 @@ void StartMidLockingFadeToBlack(ProcPtr parent);
 // ??? StartSlowLockingFadeToBlack
 // ??? StartFastLockingFadeToBlack
 void StartMidLockingFadeFromBlack(ProcPtr parent);
-// ??? StartSlowLockingFadeFromBlack
+void StartSlowLockingFadeFromBlack(ProcPtr parent);
 // ??? StartFastLockingFadeFromBlack
 // ??? sub_8014530
 // ??? sub_8014540
