@@ -1418,7 +1418,7 @@ void EventLoadUnitsAsParty(struct EventProc *proc)
 		struct Unit *unit = GetUnit(i);
 
 		i++;
-		sub_800A70C(def, unit);
+		FakeLoadUnit(def, unit);
 		def++;
 	}
 
@@ -3166,61 +3166,61 @@ ProcPtr CallSupportViewerEvent(int msg)
 
 void sub_800ECEC(u16 item, ProcPtr parent)
 {
-	sub_800ACD0(item);
-	sub_800ACE8(gUnk_08C00D44, 0x60, 0, parent);
+	SetPopupItem(item);
+	NewPopup_Simple(gUnk_08C00D44, 0x60, 0, parent);
 }
 
 void sub_800ED10(u16 item, ProcPtr parent)
 {
-	sub_800ACD0(item);
-	sub_800ACE8(gUnk_08C00D84, 0x60, 0, parent);
+	SetPopupItem(item);
+	NewPopup_Simple(gUnk_08C00D84, 0x60, 0, parent);
 }
 
 void sub_800ED34(u16 item, ProcPtr parent)
 {
-	sub_800ACD0(item);
-	sub_800ACE8(gUnk_08C00DC4, 0x60, 0, parent);
+	SetPopupItem(item);
+	NewPopup_Simple(gUnk_08C00DC4, 0x60, 0, parent);
 }
 
 void StartPopup_800EE4C(int num, ProcPtr parent)
 {
-	sub_800ACDC(num);
+	SetPopupNumber(num);
 
 	if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
-		sub_800ACE8(gUnk_08C00DEC, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00DEC, 0x60, 0, parent);
 	else
-		sub_800ACE8(gUnk_08C00E24, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00E24, 0x60, 0, parent);
 }
 
 void StartPopup_800EE90(int num, ProcPtr parent)
 {
-	sub_800ACDC(num);
-	sub_800ACE8(gUnk_08C00DEC, 0x60, 0, parent);
+	SetPopupNumber(num);
+	NewPopup_Simple(gUnk_08C00DEC, 0x60, 0, parent);
 }
 
 void StartPopup_800EEB0(struct Unit *unit, u16 item, ProcPtr parent)
 {
-	sub_800ACD0(item);
+	SetPopupItem(item);
 
 	if (UNIT_FACTION(unit) == FACTION_BLUE)
-		sub_800ACE8(gUnk_08C00E5C, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00E5C, 0x60, 0, parent);
 	else
-		sub_800ACE8(gUnk_08C00E9C, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00E9C, 0x60, 0, parent);
 }
 
 void StartStoleItemPopup(u16 item, ProcPtr parent)
 {
-	sub_800ACD0(item);
+	SetPopupItem(item);
 
 	if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
-		sub_800ACE8(gUnk_08C00EDC, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00EDC, 0x60, 0, parent);
 	else
-		sub_800ACE8(gUnk_08C00F1C, 0x60, 0, parent);
+		NewPopup_Simple(gUnk_08C00F1C, 0x60, 0, parent);
 }
 
 void sub_800EE48(ProcPtr parent)
 {
-	sub_800ACE8(gUnk_08C00F5C, 0x60, 0, parent);
+	NewPopup_Simple(gUnk_08C00F5C, 0x60, 0, parent);
 }
 
 void StartGiveItem(struct Unit *unit, u16 item, ProcPtr parent)

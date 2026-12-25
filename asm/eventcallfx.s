@@ -3751,27 +3751,27 @@ sub_807EF7C: @ 0x0807EF7C
 	bl GetUnitFromCharId
 	adds r1, r0, #0
 	ldr r0, _0807F004 @ =gUnk_08DA9B78
-	bl sub_800A70C
+	bl FakeLoadUnit
 	movs r0, #1
 	bl GetUnitFromCharId
 	adds r1, r0, #0
 	ldr r0, _0807F008 @ =gUnk_08DA9B98
-	bl sub_800A70C
+	bl FakeLoadUnit
 	movs r0, #1
 	bl GetUnitFromCharId
 	adds r1, r0, #0
 	ldr r0, _0807F00C @ =gUnk_08DA9A98
-	bl sub_800A70C
+	bl FakeLoadUnit
 	movs r0, #2
 	bl GetUnitFromCharId
 	adds r1, r0, #0
 	ldr r0, _0807F010 @ =gUnk_08DA9AB8
-	bl sub_800A70C
+	bl FakeLoadUnit
 	movs r0, #0x2d
 	bl GetUnitFromCharId
 	adds r1, r0, #0
 	ldr r0, _0807F014 @ =gUnk_08DA9AD8
-	bl sub_800A70C
+	bl FakeLoadUnit
 	movs r4, #1
 _0807EFD2:
 	adds r0, r4, #0
@@ -3858,7 +3858,7 @@ _0807F0D0:
 	bne _0807F0EA
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_800A70C
+	bl FakeLoadUnit
 	adds r5, #0x10
 	ldrb r0, [r5]
 	cmp r0, #0
@@ -3907,7 +3907,7 @@ _0807F114:
 	bne _0807F14A
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_800A70C
+	bl FakeLoadUnit
 	adds r5, #0x10
 	ldrb r0, [r5]
 	cmp r0, #0

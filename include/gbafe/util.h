@@ -97,7 +97,7 @@ void StartMidLockingFadeToBlack(ProcPtr parent);
 void StartMidLockingFadeFromBlack(ProcPtr parent);
 void StartSlowLockingFadeFromBlack(ProcPtr parent);
 // ??? StartFastLockingFadeFromBlack
-// ??? sub_8014530
+void sub_8014530(ProcPtr parent);
 // ??? sub_8014540
 // ??? sub_8014550
 // ??? sub_8014560
@@ -142,7 +142,7 @@ void WaitForFade(ProcPtr proc);
 // ??? sub_8014970
 void sub_80149B4(ProcPtr proc, int arg_1);
 // ??? sub_80149D0
-u8 sub_80149EC(int number, char * buf);
+int sub_80149EC(int number, char * buf);
 // ??? sub_8014AB0
 // ??? sub_8014B14
 // ??? sub_8014B58

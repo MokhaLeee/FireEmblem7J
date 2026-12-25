@@ -108,10 +108,60 @@ struct EventFaceDeamonProc
 	/* 2A */ s16 face_slot;
 };
 
+enum popup_opcode_index
+{
+	POPUP_OP_END,              /* 00 */
+	POPUP_OP_SPACE,            /* 01 */
+	POPUP_OP_ITEM_NAME,        /* 02 */
+	POPUP_OP_UNIT_NAME,        /* 03 */
+	POPUP_OP_MSG,              /* 04 */
+	POPUP_OP_STR,              /* 05 */
+	POPUP_OP_COLOR,            /* 06 */
+	POPUP_OP_ITEM_ICON,        /* 07 */
+	POPUP_OP_WTYPE_ICON,       /* 08 */
+	POPUP_OP_NUM,              /* 09 */
+	POPUP_OP_SOUND,            /* 0A */
+};
+
 struct PopupInstruction
 {
 	u8 opcode;
 	u32 data;
+};
+
+struct PopupProc
+{
+	/* 00 */ PROC_HEADER;
+
+	/* 2C */ struct PopupInstruction const *inst;
+	/* 30 */ int clock;
+	/* 34 */ s8 x_tile_param;
+	/* 35 */ s8 y_tile_param;
+	/* 36 */ u8 window_kind;
+	/* 37 */ u8 x_tile;
+	/* 38 */ u8 y_tile;
+	/* 39 */ u8 x_tile_size;
+	/* 3A */ u8 y_tile_size;
+	/* 3B */ u8 text_color;
+	STRUCT_PAD(0x3C, 0x3E);
+	/* 3E */ u16 icon;
+	/* 40 */ u16 icon_chr;
+	/* 42 */ u8 icon_pal;
+	STRUCT_PAD(0x43, 0x44);
+	/* 44 */ u8 icon_x;
+	STRUCT_PAD(0x45, 0x46);
+	/* 46 */ u16 x_gfx_size;
+	/* 48 */ u16 song;
+};
+
+struct PopupIconUpdateProc
+{
+	/* 00 */ PROC_HEADER;
+
+	/* 2C */ int x;
+	/* 30 */ int y;
+	STRUCT_PAD(0x34, 0x4A);
+	/* 4A */ u16 oam2;
 };
 
 struct ProcEventDragonFlameA
@@ -210,37 +260,41 @@ enum event_func_ret_idx
 
 // sub_800A604
 void LoadUnitCore(struct UnitDefinition const *def, struct EventProc *proc);
-void sub_800A70C(struct UnitDefinition const *def, struct Unit *unit);
-// sub_800A720
-// sub_800A7A4
-// sub_800A7C0
-// sub_800A7D0
-// sub_800A7E8
-// sub_800A8EC
-// sub_800A9C0
-// sub_800A9F4
-// sub_800AA64
-// sub_800AA80
-// sub_800AAA8
-// sub_800AAC4
-// sub_800AAE0
-// sub_800AC34
-// sub_800AC6C
-// sub_800ACC4
-void sub_800ACD0(u16 item);
-void sub_800ACDC(int value);
-void sub_800ACE8(void *script, int x, int y, ProcPtr parent);
-// sub_800AD04
-// sub_800AD50
-// sub_800AD60
-// sub_800AD78
+void FakeLoadUnit(struct UnitDefinition const *def, struct Unit *unit);
+void sub_800A720(struct UnitDefinition const *def, struct Unit *unit, struct EventProc *proc, bool move);
+bool sub_800A7A4(void);
+int sub_800A7C0(void);
+int sub_800A7D0(void);
+int ParsePopupInstAndGetLen(struct PopupProc *proc);
+void GeneratePopupText(struct PopupInstruction const *inst, struct Text text);
+void PopupProc_Init(struct PopupProc *proc);
+void PopupProc_PrepareGfx(struct PopupProc *proc);
+void PopupProc_MaybeSetVolume(struct PopupProc *proc);
+void PopupProc_PlaySound(struct PopupProc *proc);
+void PopupProc_MaybeResetVolume(struct PopupProc *proc);
+void PopupIconUpdateProc_Loop(struct PopupIconUpdateProc *proc);
+void PopupProc_GfxDraw(struct PopupProc *proc);
+void PopupProc_WaitForPress(struct PopupProc *proc);
+void PopupProc_GfxClear(struct PopupProc *proc);
+void SetPopupUnit(struct Unit *unit);
+void SetPopupItem(u16 item);
+void SetPopupNumber(u32 num);
+ProcPtr NewPopup_Simple(struct PopupInstruction const *inst, int clock, int window_kind, ProcPtr parent);
+ProcPtr NewPopupCore(struct PopupInstruction const *inst, int clock, int window_kind, int icon_chr, int icon_pal, ProcPtr parent);
+void EndPopups(void);
+void sub_800AD60(void);
+void sub_800AD78(ProcPtr proc);
 void Event_FadeOutOfBackgroundTalk(struct EventProc *proc);
 void Event_FadeOutOfSkip(struct EventProc *proc);
-// sub_800ADAC
-// sub_800ADC0
-// sub_800ADDC
-// sub_800ADF8
-// sub_800AE34
+void sub_800ADAC(struct EventProc *proc);
+void sub_800ADC0(ProcPtr proc);
+void sub_800ADDC(ProcPtr proc);
+void sub_800ADF8(void);
+void sub_800AE34(ProcPtr proc);
+extern struct Unit *gPopupUnit;
+extern u16 gPopupItem;
+extern u32 gPopupNumber;
+extern int gUnk_03000100;
 ProcPtr StartEvent();
 ProcPtr StartEventLocking(EventScr const *script, ProcPtr parent);
 ProcPtr StartEventInternal(EventScr const *script, ProcPtr parent);
@@ -776,12 +830,12 @@ int sub_80125EC(struct EventProc *proc);
 extern struct UnitDefinition sEventLoadUnitBuf;
 
 extern u32 CONST_DATA gUnk_08BFFE88;
-// ??? gUnk_08BFFE8C
-// ??? gUnk_08BFFE90
-// ??? gUnk_08BFFEF0
-// ??? gUnk_08BFFEF8
-// ??? gUnk_08BFFF30
-// ??? gUnk_08BFFF58
+extern u8 gUnk_08BFFE8C[];
+extern struct ProcCmd gUnk_08BFFE90[];
+extern struct ProcCmd gUnk_08BFFEF0[];
+extern struct ProcCmd gUnk_08BFFEF8[];
+extern struct ProcCmd gUnk_08BFFF30[];
+extern struct ProcCmd gUnk_08BFFF58[];
 extern struct ProcCmd ProcScr_Event[];
 extern struct ProcCmd gUnk_08C00018[];
 extern struct ProcCmd gUnk_08C05CA0[];

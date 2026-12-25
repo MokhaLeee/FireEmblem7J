@@ -218,6 +218,10 @@ SECTIONS
 		. = 0x0000C8; sTalkText = .;
 		. = 0x0000E0; sTalkChoiceResult = .;
 		. = 0x0000E8; sTalkFont = .;
+		. = 0x000100; gUnk_03000100 = .;
+		. = 0x000104; gPopupUnit = .;
+		. = 0x000108; gPopupItem = .;
+		. = 0x00010C; gPopupNumber = .;
 		. = 0x000110;
 		. = ALIGN(4); src/sprite-anim.o(.bss);
 		. = 0x002778; gArenaLevelBackup = .;
@@ -276,7 +280,8 @@ SECTIONS
 		src/talk.o(.text);
 		src/talk-advance.o(.text);
 		src/event.o(.text);
-		asm/event-engine.o(.text);
+		src/event_loadunit.o(.text);
+		src/event_popup.o(.text);
 		src/event-engine.o(.text);
 		src/eventscr.o(.text);
 		src/eventscr_snowstormfx.o(.text);

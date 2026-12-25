@@ -1,5 +1,80 @@
 #include "gbafe.h"
 
+void sub_800AD60(void)
+{
+	Proc_ForEach(ProcScr_Event, sub_800AD78);
+}
+
+void sub_800AD78(ProcPtr proc)
+{
+	EvtCmd_NoSkip(proc);
+}
+
+void Event_FadeOutOfBackgroundTalk(struct EventProc *proc)
+{
+	Proc_StartBlocking(gUnk_08BFFEF8, proc);
+}
+
+void Event_FadeOutOfSkip(struct EventProc *proc)
+{
+	Proc_StartBlocking(gUnk_08BFFF58, proc);
+}
+
+void sub_800ADAC(struct EventProc *proc)
+{
+	Proc_StartBlocking(gUnk_08BFFF30, proc);
+}
+
+void sub_800ADC0(ProcPtr proc)
+{
+	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
+
+	if ((parent->flags & EVENT_FLAG_SKIPPED) == 0)
+		StartMidLockingFadeFromBlack(proc);
+}
+
+void sub_800ADDC(ProcPtr proc)
+{
+	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
+
+	if ((parent->flags & EVENT_FLAG_SKIPPED) == 0)
+		sub_8014530(proc);
+}
+
+void sub_800ADF8(void)
+{
+	RefreshBMapGraphics();
+	UnlockBmDisplay();
+	ReleaseMus();
+
+	TmFill(gBg0Tm, 0);
+	TmFill(gBg1Tm, 0);
+	EnableBgSync(BG0_SYNC_BIT);
+	EnableBgSync(BG1_SYNC_BIT);
+
+	ClearTalk();
+}
+
+void sub_800AE34(ProcPtr proc)
+{
+	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
+
+	TmFill(gBg0Tm, 0);
+	TmFill(gBg1Tm, 0);
+	EnableBgSync(BG0_SYNC_BIT);
+	EnableBgSync(BG1_SYNC_BIT);
+
+	ClearTalk();
+	RefreshBMapGraphics();
+
+	if ((parent->flags & EVENT_FLAG_SKIPPED) != 0) {
+		if (parent->unk_4D)
+			sub_8014470(0x20, proc);
+	} else {
+		sub_8014530(proc);
+	}
+}
+
 ProcPtr StartEvent(EventScr const *script)
 {
 	return StartEventInternal(script, PROC_TREE_3);

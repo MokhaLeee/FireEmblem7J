@@ -112,10 +112,10 @@ void ClearFlag(int flag);
 // sub_807A100
 // sub_807A108
 // sub_807A10C
-// sub_807A124
+bool sub_807A124(struct Unit *unit);
 // sub_807A160
 // sub_807A198
-// sub_807A1E4
+bool sub_807A1E4(struct Unit *unit);
 // sub_807A208
 // sub_807A22C
 // sub_807A260
