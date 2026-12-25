@@ -24,10 +24,10 @@ struct EventProc {
 
     /* 2C */ EventScr const * script_start;
     /* 30 */ EventScr const * script;
-    /* 38 */ EventScr const * script_return;
+    /* 34 */ EventScr const * script_return;
+    /* 38 */ EventScr const * script_return_pc;
 
-    STRUCT_PAD(0x38, 0x40);
-
+    /* 3C */ void (* skip_func)(void);
     /* 40 */ void (* idle_func)(struct EventProc * proc);
     /* 44 */ struct UnitDefinition const * unit_info;
     /* 48 */ int talk_auto_msg;
@@ -36,16 +36,19 @@ struct EventProc {
     /* 4E */ u8 unk_4E;
     /* 4F */ u8 map_change_param;
     /* 50 */ u16 sleep_duration;
+    /* 52 */ s16 unk_52;
 
-    STRUCT_PAD(0x52, 0x55);
+    STRUCT_PAD(0x54, 0x55);
 
     /* 55 */ u8 pid_param; // TODO: what is this exactly?
     /* 56 */ u16 ignore_count;
-
-    STRUCT_PAD(0x58, 0x5C);
-
+    /* 58 */ int unk_58;
     /* 5C */ u16 iid_param;
     /* 5E */ u16 flags;
+
+    STRUCT_PAD(0x60, 0x68);
+
+    /* 68 */ s8 text_speed;
 };
 
 enum event_func_ret_idx {
@@ -276,14 +279,14 @@ void DisplayBackgroundNoClear(int background);
 // sub_800E4C0
 // sub_800E510
 // sub_800E520
-// sub_800E570
-// sub_800E598
-// sub_800E5C0
+int sub_800E570(struct EventProc * proc);
+int sub_800E598(struct EventProc * proc);
+int sub_800E5C0(struct EventProc * proc);
 // sub_800E5EC
-// sub_800E60C
-// sub_800E628
-// sub_800E65C
-// sub_800E698
+int sub_800E60C(struct EventProc * proc);
+int sub_800E628(struct EventProc * proc);
+int sub_800E65C(struct EventProc * proc);
+int sub_800E698(struct EventProc * proc);
 // sub_800E6D4
 // sub_800E6F8
 // sub_800E71C

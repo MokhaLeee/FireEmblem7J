@@ -227,6 +227,8 @@ SECTIONS
 		. = 0x002E58; gOnHBlankB = .;
 		. = 0x003868; gOamAffinePutIt = .;
 		. = 0x003870; IntrMainRam = .;
+		. = 0x004080; gEventQueueCount = .;
+		. = 0x004090; gEventQueue = .;
 		. = 0x0040B0; gSpriteAllocIt = .;
 		. = 0x0040E0; gFaces = .;
 		. = 0x0040F0; sEventLoadUnitBuf = .;
