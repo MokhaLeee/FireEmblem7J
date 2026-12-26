@@ -521,7 +521,7 @@ void sub_8087B80(ProcPtr proc);
 void SetCgTextFlags(int flags);
 // SetCgTextFlag
 // ClearCgTextFlag
-int GetCgTextFlags(void);
+u32 GetCgTextFlags(void);
 // SetCgTextBlendControl
 // GetCgTextBlendControl
 // sub_8087EC8
@@ -838,7 +838,7 @@ void sub_80AFBE8(int a, int b, int c, ProcPtr parent);
 // sub_80B00A0
 // sub_80B0100
 // sub_80B0160
-void sub_80B0170(ProcPtr parent, int);
+ProcPtr sub_80B0170(ProcPtr parent, intptr_t ent);
 // sub_80B018C
 // sub_80B01BC
 // sub_80B0300
@@ -861,7 +861,7 @@ void sub_80B0170(ProcPtr parent, int);
 // sub_80B0D64
 // sub_80B0DF8
 // sub_80B0E7C
-void sub_80B0EBC(ProcPtr parent, int);
+ProcPtr sub_80B0EBC(ProcPtr parent, intptr_t ent);
 // sub_80B0EDC
 // sub_80B0F5C
 // sub_80B10B8
@@ -993,8 +993,8 @@ u16 sub_80B2BB4(int item);
 // sub_80B4690
 // sub_80B4750
 // sub_80B4778
-void sub_80B4810(int a, int b);
-void sub_80B4934(int a);
+void sub_80B4810(u32 slot, int id);
+void sub_80B4934(u32 slot);
 void sub_80B49A8(void);
 void sub_80B4A20(void);
 // sub_80B4A3C
@@ -1002,7 +1002,7 @@ void sub_80B4A20(void);
 // sub_80B4A90
 // sub_80B4AC8
 // sub_80B4B08
-void sub_80B4B58(int a);
+void sub_80B4B58(u8 kind);
 void sub_80B4BB0(void);
 // sub_80B4BDC
 // sub_80B4BF0
@@ -1024,7 +1024,7 @@ void sub_80B4BB0(void);
 // sub_80B5600
 void sub_80B5648(int a);
 void sub_80B56B0(int a);
-void sub_80B5724(int a, int b, int c, int d);
+void sub_80B5724(int idx, int x, int y, u32 config);
 void sub_80B58FC(int a);
 // sub_80B5934
 // sub_80B5970
@@ -1051,15 +1051,15 @@ void sub_80B5E04(int a);
 // sub_80B6170
 // sub_80B6240
 // sub_80B6250
-void sub_80B6374(u8 a, int b, int c, int d);
+void sub_80B6374(u8 mode, int x, int y, u32 flags);
 void sub_80B63AC(void);
-void sub_80B63DC(int c);
+void sub_80B63DC(u32 flags);
 // StartWorldMapEvent
 // sub_80B6444
 // sub_80B6450
 // sub_80B6464
 // sub_80B647C
-void sub_80B6580(int a, int b, int c, int d, int e, int f, int g);
+void sub_80B6580(int delay, u8 cmd, int a0, int a3, int a1, int a2, int a4);
 // sub_80B65CC
 void sub_80B6664(int a);
 // sub_80B66C0
@@ -1080,7 +1080,7 @@ void sub_80B698C(void);
 // WorldFlushInit
 // WorldFlushOut
 // sub_80B7018
-ProcPtr sub_80B7070(ProcPtr parent);
+void sub_80B7070(ProcPtr parent);
 int sub_80B7084(int x);
 int sub_80B7094(int y);
 // sub_80B70A4

@@ -152,7 +152,7 @@ void sub_8008ECC(int talkFaceFrom, int talkFaceTo, bool isSwap);
 // ??? sub_80090C0
 // ??? nullsub_24
 void sub_800914C(struct Proc *parent, int x, int y);
-// ??? sub_8009178
+void sub_8009178(ProcPtr parent, int x, int y, int z);
 // ??? sub_80091AC
 // ??? sub_8009218
 void sub_800925C(struct TalkChoiceEnt const *choices, struct Text *text, u16 *tm, int defaultChoice, int color, struct Proc *parent);
