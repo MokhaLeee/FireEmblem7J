@@ -475,12 +475,12 @@ EventScr CONST_DATA EventScr_Ch01_Beginning[] = {
 	EvtPlayBgm(0x32)
 	EvtTalk(MSG_85A)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E1A4)
+	EvtLoadUnits(Units_Ch01_Beginning_RedA)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtLoadUnits(Udef_08D8E1F4)
+	EvtLoadUnits(Units_Ch01_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch01_Initial)
 	EvtWaitForMovement
@@ -1141,8 +1141,8 @@ CONST_DATA u8 const gUnk_08D712D1[] = {
 EventScr CONST_DATA EventScr_Ch02_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
-	EvtLoadUnits(Udef_08D8E35C)
-	EvtLoadUnits(Udef_08D8E37C)
+	EvtLoadUnits(Units_Ch02_Citizen)
+	EvtLoadUnits(Units_Ch02_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
@@ -1151,7 +1151,7 @@ EventScr CONST_DATA EventScr_Ch02_Beginning[] = {
 	EvtMovePid(0x3, 2, 3)
 	EvtMovePid(0x18, 1, 4)
 	EvtMovePid(0x17, 0, 4)
-	EvtLoadUnits(Udef_08D8E2BC)
+	EvtLoadUnits(Units_Ch02_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1160,7 +1160,7 @@ EventScr CONST_DATA EventScr_Ch02_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_898)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E2EC)
+	EvtLoadUnits(Units_Ch02_Beginning_RedA)
 	EvtWaitForMovement
 	EvtMovePidScript(0x8D, MoveScr_08D712B4)
 	EvtWaitForMovement
@@ -1558,7 +1558,7 @@ EventScr CONST_DATA EventScr_Ch02_Ending[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
-	EvtLoadUnits(Udef_08D8E35C)
+	EvtLoadUnits(Units_Ch02_Citizen)
 	EvtMovePidInstant(0x3, 11, 2)
 	EvtMovePidInstant(0x17, 10, 5)
 	EvtMovePidInstant(0x18, 12, 5)
@@ -1769,7 +1769,7 @@ EventScr CONST_DATA EventScr_Ch03_Beginning[] = {
 	EvtSleep(10)
 	EvtMovePidSpeed(0x17, 12, 4, 0x18)
 	EvtSleep(10)
-	EvtLoadUnits(Udef_08D8E44C)
+	EvtLoadUnits(Units_Ch03_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtFadeToBlack(0x10)
@@ -1788,7 +1788,7 @@ EventScr CONST_DATA EventScr_Ch03_Beginning[] = {
 	EvtMovePidSpeed(0xCD, 12, 5, 0x10)
 	EvtWaitForMovement
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E48C)
+	EvtLoadUnits(Units_Ch03_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtPlayBgm(0x67)
@@ -1834,7 +1834,7 @@ EventScr CONST_DATA EventScr_Ch03_Beginning[] = {
 	EvtPlayBgm(0x32)
 	EvtTalk(MSG_8C8)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E4CC)
+	EvtLoadUnits(Units_Ch03_Beginning_RedA)
 	EvtSleep(10)
 	EvtMovePid(0x8E, 13, 0)
 	EvtSleep(8)
@@ -1892,7 +1892,7 @@ EventScr CONST_DATA EventScr_Ch03_TutorialD_1[] = {
 EventScr CONST_DATA EventScr_Ch03_TutorialD_2[] = {
 	EvtTalk(MSG_8DC)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E54C)
+	EvtLoadUnits(Units_Ch03_Wil)
 	EvtWaitForMovement
 	EvtMapChange(0x2)
 	EvtOverrideBgm(0x42)
@@ -1931,7 +1931,7 @@ EventScr CONST_DATA EventScr_Ch03_Location_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalkContinue
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E54C)
+	EvtLoadUnits(Units_Ch03_Wil)
 	EvtWaitForMovement
 	EvtRestoreBgm(0x6)
 	EvtClearSkip
@@ -2266,7 +2266,7 @@ EventScr CONST_DATA EventScr_Ch04_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_8FD)
 	EvtMovePidInstant(0x3, 13, 4)
-	EvtLoadUnits(Udef_08D8E62C)
+	EvtLoadUnits(Units_Ch04_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearTalk
 	EvtSleep(64)
@@ -2308,12 +2308,12 @@ EventScr CONST_DATA EventScr_Ch04_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_8FF)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E69C)
+	EvtLoadUnits(Units_Ch04_Beginning_RedA)
 	EvtMovePosition(13, 12, 10, 12)
 	EvtMovePid(0x94, 12, 10)
 	EvtWaitForMovement
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E75C)
+	EvtLoadUnits(Units_Ch04_Beginning_RedB)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x8, 13, 9, 0x8)
 	EvtWaitForMovement
@@ -2337,7 +2337,7 @@ EventScr CONST_DATA EventScr_Ch04_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtRemovePid(0xDB)
-	EvtLoadUnits(Udef_08D8E7AC)
+	EvtLoadUnits(Units_Ch04_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x9E, 7, 4)
 	EvtBackground(0x42)
@@ -2427,7 +2427,7 @@ EventScr CONST_DATA EventScr_Ch04_Turn_3[] = {
 EventScr CONST_DATA EventScr_Ch04_Turn_4[] = {
 	EvtGotoIfnFlag(0x2, 0x2)
 	EvtPlayBgm(0xC)
-	EvtLoadUnits(Udef_08D8E7CC)
+	EvtLoadUnits(Units_Ch04_Turn_4)
 	EvtWaitForMovement
 	EvtFlashCursorPid(0x9B)
 	EvtTalk(MSG_914)
@@ -2445,13 +2445,13 @@ EventScr CONST_DATA EventScr_Ch04_Turn_5[] = {
 	EvtTalk(MSG_913)
 	EvtClearTalk
 	EvtLabel(0x1)
-	EvtLoadUnits(Udef_08D8E77C)
+	EvtLoadUnits(Units_Ch04_BanditReinforcements)
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch04_Turn_6[] = {
-	EvtLoadUnits(Udef_08D8E77C)
+	EvtLoadUnits(Units_Ch04_BanditReinforcements)
 	EvtClearSkip
 	EvtEndA
 };
@@ -2968,7 +2968,7 @@ EventScr CONST_DATA EventScr_Ch05_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_926)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E964)
+	EvtLoadUnits(Units_Ch05_Beginning_RedA)
 	EvtMovePidScript(0x99, MoveScr_08D73300)
 	EvtMovePositionScript(0x7, 0x2, MoveScr_08D732F0)
 	EvtMovePositionScript(0x7, 0x4, MoveScr_08D732F7)
@@ -2984,7 +2984,7 @@ EventScr CONST_DATA EventScr_Ch05_Beginning[] = {
 	EvtRemovePid(0xCD)
 	EvtAsmc(sub_807B24C)
 	EvtGotoIfnFunc(0x12, sub_807A870)
-	EvtLoadUnits(Udef_08D8E904)
+	EvtLoadUnits(Units_Ch05_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtLabel(0x12)
 	EvtClearSkip
@@ -2993,7 +2993,7 @@ EventScr CONST_DATA EventScr_Ch05_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch05_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnits(Udef_08D8E9C4)
+	EvtLoadUnits(Units_Ch05_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtPlayBgm(0x66)
@@ -3027,7 +3027,7 @@ EventScr CONST_DATA EventScr_Ch05_Turn_1[] = {
 	EvtClearState(0xA3, 0x2)
 	EvtSleep(64)
 	EvtFadeBgmOut(0x2)
-	EvtLoadUnits(Udef_08D8E994)
+	EvtLoadUnits(Units_Ch05_Turn_1_RedA)
 	EvtPlayBgm(0x30)
 	EvtTalk(MSG_929)
 	EvtClearTalk
@@ -3554,9 +3554,9 @@ CONST_DATA struct BattleHit const BattleScr_08D73D88[] = {
 EventScr CONST_DATA EventScr_Ch06_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
-	EvtLoadUnits(Udef_08D8EB34)
+	EvtLoadUnits(Units_Ch06_Beginning_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8EA74)
+	EvtLoadUnits(Units_Ch06_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtPlayBgm(0x4E)
 	EvtFadeToBlack(0x10)
@@ -3609,7 +3609,7 @@ EventScr CONST_DATA EventScr_Ch06_Beginning[] = {
 	EvtRemovePid(0xDB)
 	EvtCameraPosition(17, 9)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8EB94)
+	EvtLoadUnits(Units_Ch06_Beginning_RedA)
 	EvtLoadUnits(Units_Ch06_Initial)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
@@ -3619,7 +3619,7 @@ EventScr CONST_DATA EventScr_Ch06_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_94A)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8ED64)
+	EvtLoadUnits(Units_Ch06_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtMovePid(0x1C, 10, 9)
 	EvtWaitForMovement
@@ -3685,7 +3685,7 @@ EventScr CONST_DATA EventScr_Ch06_Beginning[] = {
 	EvtMovePidByFactionScriptScript(0x1C, MoveScr_08D73D40, MoveScr_08D73D23)
 	EvtWaitForMovement
 	EvtAsmc(sub_807B24C)
-	EvtLoadUnitsAlive(Udef_08D8EAF4)
+	EvtLoadUnitsAlive(Units_Ch06_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -3730,7 +3730,7 @@ EventScr CONST_DATA EventScr_Ch06_TutorialD_1[] = {
 
 EventScr CONST_DATA EventScr_Ch06_TutorialD_2[] = {
 	EvtCameraPosition(4, 2)
-	EvtLoadUnits(Udef_08D8ED44)
+	EvtLoadUnits(Units_Ch06_Matthew)
 	EvtWaitForMovement
 	EvtMapChange(0x2)
 	EvtOverrideBgm(0x42)
@@ -3766,7 +3766,7 @@ EventScr CONST_DATA EventScr_Ch06_Location_1[] = {
 	EvtLabel(0x7)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
-	EvtLoadUnits(Udef_08D8ED44)
+	EvtLoadUnits(Units_Ch06_Matthew)
 	EvtWaitForMovement
 	EvtGotoIfnTutorial(0x32)
 	EvtSilentSkip
@@ -4172,7 +4172,7 @@ EventScr CONST_DATA EventScr_Ch06_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSetMap(0x31, 0x0, 0x0)
-	EvtLoadUnits(Udef_08D8ED84)
+	EvtLoadUnits(Units_Ch06_Ending)
 	EvtWaitForMovement
 	EvtBackground(0x1E)
 	EvtSleep(64)
@@ -4244,7 +4244,7 @@ EventScr CONST_DATA EventScr_Ch07_Beginning[] = {
 	EvtTalk(MSG_9A5)
 	EvtClearTalk
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8EED4)
+	EvtLoadUnits(Units_Ch07_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFlashCursorPid(0x3)
@@ -4256,7 +4256,7 @@ EventScr CONST_DATA EventScr_Ch07_Beginning[] = {
 	EvtTalk(MSG_9A6)
 	EvtClearTalk
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8EF54)
+	EvtLoadUnits(Units_Ch07_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtSleep(96)
 	EvtMovePidSpeed(0x26, 2, 4, 0x10)
@@ -4274,7 +4274,7 @@ EventScr CONST_DATA EventScr_Ch07_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_9A8)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8EF74)
+	EvtLoadUnits(Units_Ch07_Beginning_RedA)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x6)
 	EvtSleep(64)
@@ -4319,14 +4319,14 @@ EventScr CONST_DATA EventScr_Ch07_Beginning[] = {
 EventScr CONST_DATA EventScr_Ch07_Turn_1[] = {
 	EvtLoadUnitsParty(Units_Ch07_Player)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8F184)
+	EvtLoadUnits(Units_Ch07_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
 	EvtPlayBgm(0x30)
-	EvtLoadUnits(Udef_08D8F1A4)
+	EvtLoadUnits(Units_Ch07_Turn_1_BlueB)
 	EvtWaitForMovement
 	EvtMovePidScript(0x10, MoveScr_08D74BE8)
 	EvtWaitForMovement
@@ -4662,7 +4662,7 @@ EventScr CONST_DATA EventScr_Ch08_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtCameraPosition(0, 0)
-	EvtLoadUnits(Udef_08D8F32C)
+	EvtLoadUnits(Units_Ch08_Beginning_RedA)
 	EvtLoadUnits(Units_Ch08_Initial)
 	EvtWaitForMovement
 	EvtMapChange(0x1)
@@ -4700,11 +4700,11 @@ EventScr CONST_DATA EventScr_Ch08_Beginning[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D8F26C)
+	EvtLoadUnits(Units_Ch08_Beginning_BlueA)
 	EvtSleep(4)
-	EvtLoadUnits(Udef_08D8F2AC)
+	EvtLoadUnits(Units_Ch08_Beginning_MixedA)
 	EvtSleep(4)
-	EvtLoadUnits(Udef_08D8F2EC)
+	EvtLoadUnits(Units_Ch08_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtSleep(128)
 	EvtPlayBgm(0x3A4)
@@ -4742,7 +4742,7 @@ EventScr CONST_DATA EventScr_Ch08_Turn_2[] = {
 	EvtFlashCursorPid(0xAD)
 	EvtTalk(MSG_9CE)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8F57C)
+	EvtLoadUnits(Units_Ch08_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -4789,11 +4789,11 @@ CONST_DATA struct BattleHit const BattleScr_08D756CC[] = {
 EventScr CONST_DATA EventScr_Ch09_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
-	EvtLoadUnits(Udef_08D8F74C)
+	EvtLoadUnits(Units_Ch09_Beginning_RedA)
 	EvtWaitForMovement
 	EvtCameraPosition(0, 0)
 	EvtFadeFromOpening
-	EvtLoadUnits(Udef_08D8F6BC)
+	EvtLoadUnits(Units_Ch09_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSleep(60)
 	EvtFlashCursorPid(0x3)
@@ -4851,7 +4851,7 @@ EventScr CONST_DATA EventScr_Ch09_Turn_1[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch09_Turn_3[] = {
-	EvtLoadUnits(Udef_08D8F99C)
+	EvtLoadUnits(Units_Ch09_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -4971,13 +4971,13 @@ EventScr CONST_DATA EventScr_Ch0A_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_9E1)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8FBAC)
+	EvtLoadUnits(Units_Ch0A_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x1, -1, 6, 0x12)
 	EvtWaitForMovement
 	EvtRemovePid(0x1)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8FBCC)
+	EvtLoadUnits(Units_Ch0A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x6)
 	EvtCameraPid(0x3)
@@ -5020,7 +5020,7 @@ EventScr CONST_DATA EventScr_Ch0A_Turn_1[] = {
 	EvtLabel(0x2)
 	EvtFadeBgmOut(0x6)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8FD5C)
+	EvtLoadUnits(Units_Ch0A_Turn_1)
 	EvtWaitForMovement
 	EvtPlayBgm(0x32)
 	EvtFadeToBlack(0x10)
@@ -5057,57 +5057,57 @@ EventScr CONST_DATA EventScr_Ch0A_Turn_1[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_3[] = {
-	EvtLoadUnits(Udef_08D8FC9C)
+	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_4[] = {
-	EvtLoadUnits(Udef_08D8FCBC)
+	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_5[] = {
-	EvtLoadUnits(Udef_08D8FCDC)
+	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_6[] = {
-	EvtLoadUnits(Udef_08D8FCFC)
+	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_7[] = {
-	EvtLoadUnits(Udef_08D8FD1C)
+	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0A_Turn_8[] = {
-	EvtLoadUnits(Udef_08D8FD3C)
+	EvtLoadUnits(Units_Ch0A_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_080D75BF4[] = {
-	EvtLoadUnits(Udef_08D8FC9C)
+	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCBC)
+	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCDC)
+	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCFC)
+	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FD1C)
+	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -5129,30 +5129,30 @@ EventScr CONST_DATA EventScr_Ch0A_Turn_2[] = {
 };
 
 EventScr CONST_DATA EventScr_080D75C6C[] = {
-	EvtLoadUnits(Udef_08D8FC9C)
+	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCBC)
+	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCDC)
+	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCFC)
+	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FD1C)
+	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_080D75CB0[] = {
-	EvtLoadUnits(Udef_08D8FC9C)
+	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCBC)
+	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCDC)
+	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FCFC)
+	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8FD1C)
+	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -5342,7 +5342,7 @@ CONST_DATA u8 const MoveScr_08D75F84[] = {
 EventScr CONST_DATA EventScr_Ch0B_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
-	EvtLoadUnits(Udef_08D8FE74)
+	EvtLoadUnits(Units_Ch0B_Beginning)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch0B_Initial)
 	EvtWaitForMovement
@@ -5583,11 +5583,11 @@ CONST_DATA u8 const gUnk_08D7633D[] = {
 EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_807DA64)
-	EvtLoadUnits(Udef_08D90484)
+	EvtLoadUnits(Units_Ch0C_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch0C_Player)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90274)
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch0C_Initial)
 	EvtWaitForMovement
@@ -5636,10 +5636,10 @@ EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_A15)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D90294)
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtSleep(30)
-	EvtLoadUnits(Udef_08D90334)
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtMovePidScript(0xE, MoveScr_08D7632C)
 	EvtWaitForMovement
@@ -5655,7 +5655,7 @@ EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtTalk(MSG_A16)
 	EvtClearTalk
 	EvtSleep(30)
-	EvtLoadUnits(Udef_08D902B4)
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0xE, 14, 10, 0x10)
 	EvtSleep(30)
@@ -5675,7 +5675,7 @@ EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtTalk(MSG_A18)
 	EvtClearTalk
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D904C4)
+	EvtLoadUnits(Units_Ch0C_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0xCD, 16, 10, 0x10)
 	EvtWaitForMovement
@@ -5690,13 +5690,13 @@ EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtTalkMore(MSG_A1A)
 	EvtLabel(0xB)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D90364)
+	EvtLoadUnits(Units_Ch0C_Beginning_RedA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D903B4)
+	EvtLoadUnits(Units_Ch0C_Beginning_RedB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D903F4)
+	EvtLoadUnits(Units_Ch0C_Beginning_RedC)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90414)
+	EvtLoadUnits(Units_Ch0C_Beginning_RedD)
 	EvtWaitForMovement
 	EvtGotoIfnFunc(0xE, sub_807AE2C)
 	EvtMovePidScript(0xCD, MoveScr_08D76336)
@@ -5707,13 +5707,13 @@ EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtMovePid(0x1A, 14, 11)
 	EvtMovePidScript(0x1, MoveScr_08D76334)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x2, 0x1, Udef_08D90444)
+	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch0C_Beginning_RedE)
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0C_Turn_1[] = {
-	EvtLoadUnits(Udef_08D902D4)
+	EvtLoadUnits(Units_Ch0C_Turn_1)
 	EvtWaitForMovement
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_A1B)
@@ -5786,10 +5786,10 @@ EventScr CONST_DATA EventScr_Ch0C_Ending[] = {
 	EvtTalk(MSG_A23)
 	EvtTalkMore(MSG_A24)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D904E4)
+	EvtLoadUnits(Units_Ch0C_Ending_BlueA)
 	EvtSleep(5)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08D90554)
+	EvtLoadUnits(Units_Ch0C_Ending_GreenB)
 	EvtWaitForMovement
 	EvtGotoIfnFunc(0x5, sub_807AE2C)
 	EvtTalk(MSG_A25)
@@ -5807,16 +5807,16 @@ EventScr CONST_DATA EventScr_Ch0C_Ending[] = {
 	EvtMovePidSpeed(0x1A, -1, 5, 0xF)
 	EvtWaitForMovement
 	EvtGotoIfyFunc(0x7, sub_807AE2C)
-	EvtLoadUnits(Udef_08D90514)
+	EvtLoadUnits(Units_Ch0C_Ending_GreenA)
 	EvtWaitForMovement
 	EvtTalk(MSG_A27)
 	EvtClearTalk
 	EvtLabel(0x7)
 	EvtGotoIfnFunc(0x8, sub_807A800)
-	EvtLoadUnits(Udef_08D90534)
+	EvtLoadUnits(Units_Ch0C_Ending_BlueB)
 	EvtSleep(16)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08D90514)
+	EvtLoadUnits(Units_Ch0C_Ending_GreenA)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtFadeToBlack(0x10)
@@ -5909,7 +5909,7 @@ EventScr CONST_DATA EventScr_Ch0D_Beginning[] = {
 	EvtSleep(128)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D907E8)
+	EvtLoadUnits(Units_Ch0D_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtLowerBgmVolume
 	EvtTalk(MSG_A2B)
@@ -5918,7 +5918,7 @@ EventScr CONST_DATA EventScr_Ch0D_Beginning[] = {
 	EvtSpriteAnim(EventSpriteAnimConf_SpawnThief, 0xA0, 0x30)
 	EvtPlaySe(0x2F6)
 	EvtSleep(20)
-	EvtLoadUnits(Udef_08D90808)
+	EvtLoadUnits(Units_Ch0D_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtSpriteAnimEnd
 	EvtTalk(MSG_A2C)
@@ -5944,7 +5944,7 @@ EventScr CONST_DATA EventScr_Ch0D_Beginning[] = {
 	EvtFadeBgmOut(0x1)
 	EvtTalkContinue
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D90828)
+	EvtLoadUnits(Units_Ch0D_Beginning_RedB)
 	EvtWaitForMovement
 	EvtSleep(2)
 	EvtSetState(0xDA, 0x1)
@@ -5997,7 +5997,7 @@ EventScr CONST_DATA EventScr_Ch0D_Beginning[] = {
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch0D_Initial)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D907C8)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch0D_Beginning_RedA)
 	EvtClearSkip
 	EvtEndA
 };
@@ -6136,7 +6136,7 @@ EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtPlayBgm(0x32)
 	EvtTalkMore(MSG_A39)
 	EvtClearTalk
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D90B68)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch0E_Beginning_RedC)
 	EvtCameraPosition(10, 10)
 	EvtWaitForMovement
 	EvtMovePidScript(0x1A, MoveScr_08D76D02)
@@ -6171,11 +6171,11 @@ EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtSkipNIfnFunc(0x1, sub_807A7F0)
 	EvtMovePid(0x1A, 3, 12)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90BA8)
+	EvtLoadUnits(Units_Ch0E_Beginning_RedD)
 	EvtWaitForMovement
 	EvtMovePid(0x3F, 15, 1)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x2, 0x1, Udef_08D90A18)
+	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch0E_Beginning_RedA)
 	EvtGotoIfnFunc(0x8, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0x8, 0x8)
 	EvtSleep(60)
@@ -6207,8 +6207,8 @@ EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtClearTalk
 	EvtCameraPosition(0, 0)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D90AC8)
-	EvtLoadUnits(Udef_08D90C78)
+	EvtLoadUnits(Units_Ch0E_Hector)
+	EvtLoadUnits(Units_Ch0E_RedTactician)
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtFadeToBlack(0x10)
@@ -6224,8 +6224,8 @@ EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtClearTalk
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807A830)
-	EvtLoadUnits(Udef_08D90AE8)
-	EvtLoadUnits(Udef_08D90B08)
+	EvtLoadUnits(Units_Ch0E_Matthew)
+	EvtLoadUnits(Units_Ch0E_OswinSerra)
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtFadeToBlack(0x10)
@@ -6240,7 +6240,7 @@ EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtWaitForMovement
 	EvtMovePid(0xB, 3, 2)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D90A78)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch0E_Beginning_RedB)
 	EvtLabel(0x28)
 	EvtClearSkip
 	EvtEndA
@@ -6253,8 +6253,8 @@ EventScr CONST_DATA EventScr_Ch0E_Turn_1[] = {
 	EvtClearTalk
 	EvtCameraPosition(0, 0)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D90AC8)
-	EvtLoadUnits(Udef_08D90C78)
+	EvtLoadUnits(Units_Ch0E_Hector)
+	EvtLoadUnits(Units_Ch0E_RedTactician)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x4)
 	EvtSleep(16)
@@ -6270,8 +6270,8 @@ EventScr CONST_DATA EventScr_Ch0E_Turn_1[] = {
 	EvtRemovePid(0xCD)
 	EvtClearTalk
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90AE8)
-	EvtLoadUnits(Udef_08D90B08)
+	EvtLoadUnits(Units_Ch0E_Matthew)
+	EvtLoadUnits(Units_Ch0E_OswinSerra)
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtFadeToBlack(0x10)
@@ -6546,14 +6546,14 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtTalkContinue
 	EvtPlayBgm(0x53)
 	EvtTalkContinue
-	EvtLoadUnits(Udef_08D90F00)
+	EvtLoadUnits(Units_Ch0F_Beginning_RedA)
 	EvtClearTalk
 	EvtWaitForMovement
 	EvtUnitCameraOn
 	EvtMovePid(0x40, 2, 10)
 	EvtWaitForMovement
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D90F20)
+	EvtLoadUnits(Units_Ch0F_Beginning_RedB)
 	EvtWaitForMovement
 	EvtCameraPosition(8, 15)
 	EvtFlashCursorPosition(8, 15)
@@ -6567,7 +6567,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtClearTalk
 	EvtRestoreBgmVolume
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D90FA0)
+	EvtLoadUnits(Units_Ch0F_Beginning_RedC)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtSleep(16)
@@ -6580,7 +6580,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtMovePidScript(0x2, MoveScr_08D7762A)
 	EvtWaitForMovement
 	EvtSleep(16)
-	EvtLoadUnitsFiltered(0x2, 0x1, Udef_08D910A0)
+	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch0F_Beginning_RedD)
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0x7, 0x19)
 	EvtSleep(60)
@@ -6608,7 +6608,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtTalk(MSG_A59)
 	EvtPlayBgm(0x53)
 	EvtTalkContinue
-	EvtLoadUnits(Udef_08D90F00)
+	EvtLoadUnits(Units_Ch0F_Beginning_RedA)
 	EvtClearTalk
 	EvtWaitForMovement
 	EvtUnitCameraOn
@@ -6635,7 +6635,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtClearTalk
 	EvtRestoreBgmVolume
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D90FA0)
+	EvtLoadUnits(Units_Ch0F_Beginning_RedC)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtSleep(16)
@@ -6647,7 +6647,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtMovePid(0x2, 13, 5)
 	EvtWaitForMovement
 	EvtSleep(16)
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D910F0)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch0F_Beginning_RedE)
 	EvtGotoIfnFunc(0xC, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0xC, 0x23)
 	EvtSleep(60)
@@ -6663,7 +6663,7 @@ EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 };
 
 EventScr CONST_DATA EventScr_080D779B4[] = {
-	EvtLoadUnits(Udef_08D91150)
+	EvtLoadUnits(Units_Ch0F_Turn_1)
 	EvtWaitForMovement
 	EvtSetAiPosition(0x8, 0x11, 0x0, 0x3, 0x0)
 	EvtClearSkip
@@ -6677,7 +6677,7 @@ EventScr CONST_DATA EventScr_080D779D4[] = {
 };
 
 EventScr CONST_DATA EventScr_080D779E8[] = {
-	EvtLoadUnits(Udef_08D91170)
+	EvtLoadUnits(Units_Ch0F_Turn_2)
 	EvtWaitForMovement
 	EvtSetAiPosition(0xB, 0x12, 0x0, 0x3, 0x0)
 	EvtSetAiPosition(0xC, 0x12, 0x0, 0x3, 0x0)
@@ -6693,7 +6693,7 @@ EventScr CONST_DATA EventScr_080D77A14[] = {
 };
 
 EventScr CONST_DATA EventScr_080D77A34[] = {
-	EvtLoadUnits(Udef_08D911C0)
+	EvtLoadUnits(Units_Ch0F_Turn_3)
 	EvtWaitForMovement
 	EvtSetAiPosition(0x0, 0xF, 0x0, 0x3, 0x0)
 	EvtClearSkip
@@ -6881,7 +6881,7 @@ EventScr CONST_DATA EventScr_080D77D30[] = {
 EventScr CONST_DATA EventScr_Ch10_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnitsParty(Units_Ch10_Player)
-	EvtLoadUnits(Udef_08D91744)
+	EvtLoadUnits(Units_Ch10_Beginning_GreenA)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch10_Initial)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch10_InitialHector)
 	EvtWaitForMovement
@@ -6910,7 +6910,7 @@ EventScr CONST_DATA EventScr_Ch10_Beginning[] = {
 	EvtTalk(MSG_A7A)
 	EvtClearTalk
 	EvtLabel(0x5)
-	EvtLoadUnitsByMode(0, Udef_08D915D4, 0, Udef_08D91624)
+	EvtLoadUnitsByMode(0, Units_Ch10_Beginning_RedA, 0, Units_Ch10_Beginning_RedB)
 	EvtClearSkip
 	EvtEndA
 };
@@ -6948,7 +6948,7 @@ EventScr CONST_DATA EventScr_Ch10_Ending[] = {
 	EvtTalkMore(MSG_A81)
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
-	EvtLoadUnits(Udef_08D91764)
+	EvtLoadUnits(Units_Ch10_Ending)
 	EvtSetFlag(0x9B)
 	EvtSetFlag(0x6A)
 	EvtFadeToBlack(0x4)
@@ -7006,7 +7006,7 @@ EventScr CONST_DATA EventScr_Ch11_Beginning[] = {
 	EvtBackground(0x10)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D91FF4)
+	EvtLoadUnits(Units_Ch11_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x2, 16, 6)
 	EvtGotoIfnFunc(0x1, sub_807AE2C)
@@ -7028,7 +7028,7 @@ EventScr CONST_DATA EventScr_Ch11_Beginning[] = {
 	EvtClearTalk
 	EvtFadeBgmOut(0x6)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08D92084)
+	EvtLoadUnits(Units_Ch11_Beginning_RedA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtUnitCameraOff
@@ -7096,15 +7096,15 @@ EventScr CONST_DATA EventScr_Ch11_Beginning[] = {
 	EvtMovePid(0x45, 3, 7)
 	EvtCameraPosition(1, 6)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D920A4)
+	EvtLoadUnits(Units_Ch11_Beginning_RedB)
 	EvtCameraPosition(15, 8)
-	EvtLoadUnits(Udef_08D92114)
+	EvtLoadUnits(Units_Ch11_Beginning_RedC)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08D92194)
+	EvtLoadUnits(Units_Ch11_Beginning_RedD)
 	EvtWaitForMovement
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D92064)
+	EvtLoadUnits(Units_Ch11_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0xDA, 16, 5, 0xC)
 	EvtWaitForMovement
@@ -7171,7 +7171,7 @@ EventScr CONST_DATA EventScr_Ch11_Turn_1[] = {
 	EvtClearTalk
 	EvtRestoreBgmVolume
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D92044)
+	EvtLoadUnits(Units_Ch11_Turn_1)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtClearSkip
@@ -7394,8 +7394,8 @@ EventScr CONST_DATA EventScr_Ch11_Location_1[] = {
 	EvtSetFlag(0x8)
 	EvtLabel(0x9)
 	EvtRestoreBgm(0x6)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D91F14)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D91F34)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch11_PriscillaEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch11_PriscillaHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -7432,8 +7432,8 @@ EventScr CONST_DATA EventScr_Ch11_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtAsmc(sub_807B2DC)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D91F14)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D91F34)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch11_PriscillaEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch11_PriscillaHector)
 	EvtBackground(0x2)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -7491,8 +7491,8 @@ EventScr CONST_DATA EventScr_080D78854[] = {
 
 EventScr CONST_DATA EventScr_Ch12_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D9272C)
-	EvtLoadUnitsAlive(Udef_08D9277C)
+	EvtLoadUnits(Units_Ch12_Beginning_BlueA)
+	EvtLoadUnitsAlive(Units_Ch12_Beginning_BlueB)
 	EvtLoadUnits(Units_Ch12_Initial)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
@@ -7503,7 +7503,7 @@ EventScr CONST_DATA EventScr_Ch12_Beginning[] = {
 	EvtTalk(MSG_AA6)
 	EvtClearTalk
 	EvtCameraPid(0x46)
-	EvtLoadUnits(Udef_08D927DC)
+	EvtLoadUnits(Units_Ch12_Beginning_RedA)
 	EvtWaitForMovement
 	EvtTalk(MSG_AA7)
 	EvtClearTalk
@@ -7639,10 +7639,10 @@ EventScr CONST_DATA EventScr_Ch13_Beginning[] = {
 	EvtWaitForMovement
 	EvtMovePidInstant(0x47, 15, 5)
 	EvtGotoIfyDifficulty(0x1, 0x37)
-	EvtLoadUnits(Udef_08D92FA4)
+	EvtLoadUnits(Units_Ch13_LynGroup)
 	EvtGoto(0x38)
 	EvtLabel(0x37)
-	EvtLoadUnits(Udef_08D93004)
+	EvtLoadUnits(Units_Ch13_LynGroupHard)
 	EvtLabel(0x38)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x1, 0x0)
@@ -7664,7 +7664,7 @@ EventScr CONST_DATA EventScr_Ch13_Beginning[] = {
 	EvtBackground(0x2A)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D931B4)
+	EvtLoadUnits(Units_Ch13_Beginning)
 	EvtWaitForMovement
 	EvtTalk(MSG_AB4)
 	EvtClearTalk
@@ -7776,10 +7776,10 @@ EventScr CONST_DATA EventScr_Ch13_Beginning[] = {
 EventScr CONST_DATA EventScr_Ch13_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch13_Player, Units_Ch13_PlayerHard, Units_Ch13_Player, Units_Ch13_PlayerHard)
 	EvtGotoIfyDifficulty(0x1, 0x37)
-	EvtLoadUnits(Udef_08D92FA4)
+	EvtLoadUnits(Units_Ch13_LynGroup)
 	EvtGoto(0x38)
 	EvtLabel(0x37)
-	EvtLoadUnits(Udef_08D93004)
+	EvtLoadUnits(Units_Ch13_LynGroupHard)
 	EvtLabel(0x38)
 	EvtWaitForMovement
 	EvtAsmc(sub_807DB3C)
@@ -8019,7 +8019,7 @@ EventScr CONST_DATA EventScr_Ch13_Ending[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtCameraPosition(21, 3)
-	EvtLoadUnits(Udef_08D931F4)
+	EvtLoadUnits(Units_Ch13_Ending)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x13, 0x5)
 	EvtWaitForMovement
@@ -8115,8 +8115,8 @@ EventScr CONST_DATA EventScr_Ch14_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x13, 0x15, 0x3)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93EC0)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93E20)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_Beginning_BlueB)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x16, 0x6)
@@ -8154,16 +8154,16 @@ EventScr CONST_DATA EventScr_Ch14_Beginning[] = {
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_Initial)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_InitialHector)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93BD0)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93C10)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93C30)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93C70)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_Beginning_GreenA)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_RavenEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_Beginning_GreenB)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_RavenHector)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D93DC0)
+	EvtLoadUnits(Units_Ch14_CaelinSoldiers)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D93F10)
+	EvtLoadUnits(Units_Ch14_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtGotoIfnFunc(0xA, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xC, 0x1B)
@@ -8187,7 +8187,7 @@ EventScr CONST_DATA EventScr_Ch14_Beginning[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D93F60)
+	EvtLoadUnits(Units_Ch14_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtSetFlag(0x9B)
 	EvtClearState(0x28, 0x400000)
@@ -8207,12 +8207,12 @@ EventScr CONST_DATA EventScr_Ch14_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch14_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch14_Player, Units_Ch14_PlayerHard, Units_Ch14_Player, Units_Ch14_PlayerHard)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93BF0)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93C10)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93C50)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93C70)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_Turn_1_GreenA)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_RavenEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_Turn_1_GreenB)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_RavenHector)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D93DC0)
+	EvtLoadUnits(Units_Ch14_CaelinSoldiers)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfyHectorMode(0x0)
@@ -8234,7 +8234,7 @@ EventScr CONST_DATA EventScr_Ch14_Turn_2[] = {
 	EvtUnitCameraOff
 	EvtMovePid(0x75, 14, 8)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D93E00)
+	EvtLoadUnits(Units_Ch14_Turn_2)
 	EvtWaitForMovement
 	EvtCameraPid(0xDB)
 	EvtSleep(16)
@@ -8567,8 +8567,8 @@ EventScr CONST_DATA EventScr_080D79E08[] = {
 
 EventScr CONST_DATA EventScr_Ch15_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D94814)
-	EvtLoadUnitsAlive(Udef_08D94844)
+	EvtLoadUnits(Units_Ch15_Beginning_BlueA)
+	EvtLoadUnitsAlive(Units_Ch15_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x4, 0x8)
@@ -8617,7 +8617,7 @@ EventScr CONST_DATA EventScr_Ch15_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch15_Initial)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch15_InitialHector)
-	EvtLoadUnits(Udef_08D948D4)
+	EvtLoadUnits(Units_Ch15_Beginning_RedA)
 	EvtWaitForMovement
 	EvtWaitForMovement
 	EvtUnitCameraOn
@@ -8636,7 +8636,7 @@ EventScr CONST_DATA EventScr_Ch15_Beginning[] = {
 	EvtRemovePid(0xDA)
 	EvtSleep(64)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08D948B4)
+	EvtLoadUnits(Units_Ch15_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFlashCursorPid(0x2D)
@@ -8679,8 +8679,8 @@ EventScr CONST_DATA EventScr_Ch15_Turn_1[] = {
 
 EventScr CONST_DATA EventScr_Ch15_Turn_2[] = {
 	EvtPlayBgm(0x12)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D94774)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D947C4)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch15_Turn_2_RedA)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch15_Turn_2_RedB)
 	EvtTalk(MSG_B19)
 	EvtClearTalk
 	EvtClearSkip
@@ -8797,7 +8797,7 @@ EventScr CONST_DATA EventScr_Ch15_Location_4[] = {
 	EvtTalk(MSG_B1E)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
-	EvtLoadUnits(Udef_08D94754)
+	EvtLoadUnits(Units_Ch15_Location_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -8951,18 +8951,18 @@ CONST_DATA u8 const gUnk_08D7A50E[] = {
 EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyHectorMode(0xA)
-	EvtLoadUnits(Udef_08D95240)
+	EvtLoadUnits(Units_Ch16_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtCameraPosition(10, 17)
-	EvtLoadUnits(Udef_08D95200)
+	EvtLoadUnits(Units_Ch16_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0xC, 9, 13, 0x10)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtMovePositionInstant(7, 7, 10, 12)
-	EvtLoadUnits(Udef_08D95390)
+	EvtLoadUnits(Units_Ch16_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtBackground(0xB)
 	EvtFadeFromBlack(0x10)
@@ -8985,7 +8985,7 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtWaitForMovement
 	EvtGoto(0xB)
 	EvtLabel(0xA)
-	EvtLoadUnits(Udef_08D952F0)
+	EvtLoadUnits(Units_Ch16_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x9, 0x9)
@@ -8993,7 +8993,7 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtSleep(0)
 	EvtFadeFromOpening
 	EvtSleep(128)
-	EvtLoadUnits(Udef_08D95370)
+	EvtLoadUnits(Units_Ch16_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtMovePidScript(0x2, MoveScr_08D7A4E4)
 	EvtWaitForMovement
@@ -9031,7 +9031,7 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtMovePidInstant(0x2D, 11, 9)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtMovePidInstant(0xCD, 12, 7)
-	EvtLoadUnits(Udef_08D95390)
+	EvtLoadUnits(Units_Ch16_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtCameraPosition(9, 7)
 	EvtSleep(32)
@@ -9084,7 +9084,7 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtMapChange(0x1)
 	EvtRemovePid(0xE3)
 	EvtRemovePid(0xDA)
-	EvtLoadUnits(Udef_08D953B0)
+	EvtLoadUnits(Units_Ch16_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x2, 12, 6)
 	EvtMovePidInstant(0x2D, 12, 9)
@@ -9098,7 +9098,7 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtAsmc2(StartEventHorizontalQuakefxViolently)
 	EvtSleep(32)
 	EvtAsmc(EndEventHorizontalQuakefx)
-	EvtLoadUnits(Udef_08D953D0)
+	EvtLoadUnits(Units_Ch16_Beginning_GreenD)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -9126,9 +9126,9 @@ EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtRemovePid(0x25)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtHidePid(0xCD)
-	EvtLoadUnits(Udef_08D95410)
+	EvtLoadUnits(Units_Ch16_Beginning_RedA)
 	EvtWaitForMovement
-	EvtLoadUnitsAlive(Udef_08D95280)
+	EvtLoadUnitsAlive(Units_Ch16_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearTalk
 	EvtCameraPid(0x4A)
@@ -9166,7 +9166,7 @@ EventScr CONST_DATA EventScr_Ch16_Turn_1[] = {
 	EvtClearTalk
 	EvtSleep(60)
 	EvtLabel(0x7)
-	EvtLoadUnits(Udef_08D953F0)
+	EvtLoadUnits(Units_Ch16_Turn_1)
 	EvtWaitForMovement
 	EvtGotoIfyHectorMode(0xA)
 	EvtPlayBgm(0x2)
@@ -9194,7 +9194,7 @@ EventScr CONST_DATA EventScr_Ch16_Turn_2[] = {
 	EvtClearTalk
 	EvtMapChangePosition(6, 14)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D95020)
+	EvtLoadUnits(Units_Ch16_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -9238,7 +9238,7 @@ EventScr CONST_DATA EventScr_Ch16_Ending[] = {
 	EvtSleep(64)
 	EvtCameraPosCentered(9, 8)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D954B0)
+	EvtLoadUnits(Units_Ch16_Ending_GreenA)
 	EvtWaitForMovement
 	EvtTalk(MSG_B46)
 	EvtClearTalk
@@ -9277,7 +9277,7 @@ EventScr CONST_DATA EventScr_Ch16_Ending[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x17, 0x9, 0x2)
-	EvtLoadUnits(Udef_08D954F0)
+	EvtLoadUnits(Units_Ch16_Ending_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x8, 0x4)
@@ -9364,7 +9364,7 @@ EventScr CONST_DATA EventScr_Ch17_Beginning[] = {
 	EvtPlayBgm(0x4A)
 	EvtSetMap(0x2E, 0x9, 0x9)
 	EvtSetVisionInstant(0x0)
-	EvtLoadUnits(Udef_08D9608C)
+	EvtLoadUnits(Units_Ch17_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtBackground(0x44)
 	EvtFadeFromBlack(0x4)
@@ -9400,7 +9400,7 @@ EventScr CONST_DATA EventScr_Ch17_Beginning[] = {
 	EvtClearTalk
 	EvtPlaySe(0x2D9)
 	EvtRemovePid(0x39)
-	EvtLoadUnits(Udef_08D960CC)
+	EvtLoadUnits(Units_Ch17_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtRestoreBgm(0x6)
 	EvtTalk(MSG_B54)
@@ -9411,12 +9411,12 @@ EventScr CONST_DATA EventScr_Ch17_Beginning[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x17, 0x0, 0x0)
 	EvtSetVisionInstant(0x3)
-	EvtLoadUnits(Udef_08D960EC)
+	EvtLoadUnits(Units_Ch17_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x8, 0x2)
 	EvtGotoIfyFlag(0x2, 0x88)
-	EvtLoadUnits(Udef_08D95FAC)
+	EvtLoadUnits(Units_Ch17_Dart)
 	EvtWaitForMovement
 	EvtLabel(0x2)
 	EvtPlayBgm(0x3AC)
@@ -9436,7 +9436,7 @@ EventScr CONST_DATA EventScr_Ch17_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_B56)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D9614C)
+	EvtLoadUnits(Units_Ch17_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtMovePidScript(0xCD, MoveScr_08D7AD5B)
@@ -9533,7 +9533,7 @@ EventScr CONST_DATA EventScr_Ch17_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
 	EvtLoadUnitsPartyByMode(Units_Ch17_Player, Units_Ch17_PlayerHard, Units_Ch17_Player, Units_Ch17_PlayerHard)
 	EvtGotoIfyFlag(0x2, 0x88)
-	EvtLoadUnits(Udef_08D95FAC)
+	EvtLoadUnits(Units_Ch17_Dart)
 	EvtWaitForMovement
 	EvtLabel(0x2)
 	EvtFadeFromOpening
@@ -9576,7 +9576,7 @@ EventScr CONST_DATA EventScr_Ch17_Turn_1[] = {
 
 EventScr CONST_DATA EventScr_Ch17_Turn_2[] = {
 	EvtPlayBgm(0x8)
-	EvtLoadUnitsByMode(Udef_08D95FCC, Udef_08D95FEC, Udef_08D95FCC, Udef_08D95FEC)
+	EvtLoadUnitsByMode(Units_Ch17_Turn_2_GreenA, Units_Ch17_Turn_2_GreenB, Units_Ch17_Turn_2_GreenA, Units_Ch17_Turn_2_GreenB)
 	EvtTalk(MSG_B62)
 	EvtClearTalk
 	EvtClearSkip
@@ -9663,11 +9663,11 @@ CONST_DATA u8 const MoveScr_08D7B3F8[] = {
 EventScr CONST_DATA EventScr_Ch18_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(20, 10)
-	EvtLoadUnits(Udef_08D96B48)
+	EvtLoadUnits(Units_Ch18_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x11, 0x5)
-	EvtLoadUnits(Udef_08D96BA8)
+	EvtLoadUnits(Units_Ch18_Beginning_RedA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfyHectorMode(0xA)
@@ -9742,7 +9742,7 @@ EventScr CONST_DATA EventScr_Ch18_Beginning[] = {
 	EvtTalk(MSG_B73)
 	EvtClearTalk
 	EvtWarpPos(14, 10, 0x1)
-	EvtLoadUnits(Udef_08D96BE8)
+	EvtLoadUnits(Units_Ch18_Beginning_RedB)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtFadeToBlack(0x10)
@@ -9778,11 +9778,11 @@ EventScr CONST_DATA EventScr_Ch18_Turn_1[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch18_Turn_2[] = {
-	EvtLoadUnits(Udef_08D96A78)
+	EvtLoadUnits(Units_Ch18_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtAsmc(RenderMap)
 	EvtSleep(1)
-	EvtLoadUnits(Udef_08D96A98)
+	EvtLoadUnits(Units_Ch18_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtPlayBgm(0x52)
 	EvtTalk(MSG_B77)
@@ -9919,9 +9919,9 @@ EventScr CONST_DATA EventScr_Ch19_Beginning[] = {
 	EvtFadeFromBlack(0x2)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D97328)
+	EvtLoadUnits(Units_Ch19_Beginning_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D97348)
+	EvtLoadUnits(Units_Ch19_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtBgFade(0x26, 0x4)
@@ -9949,14 +9949,14 @@ EventScr CONST_DATA EventScr_Ch19_Beginning[] = {
 	EvtRemovePid(0xDA)
 	EvtRemovePid(0xDB)
 	EvtSetMap(0x19, 0x0, 0x0)
-	EvtLoadUnits(Udef_08D973C8)
+	EvtLoadUnits(Units_Ch19_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtCameraPid(0x25)
 	EvtSleep(64)
 	EvtFadeFromWhite(0x2)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D973A8)
+	EvtLoadUnits(Units_Ch19_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtFadeBgmIn(0x3AC, 0x4)
 	EvtTalk(MSG_B96)
@@ -9966,7 +9966,7 @@ EventScr CONST_DATA EventScr_Ch19_Beginning[] = {
 	EvtSleep(64)
 	EvtMovePidSpeed(0x25, 3, 11, 0x4)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D97378)
+	EvtLoadUnits(Units_Ch19_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x3, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x1, 0x10)
@@ -9975,7 +9975,7 @@ EventScr CONST_DATA EventScr_Ch19_Beginning[] = {
 	EvtTalkByFunc(sub_807AE2C, MSG_B98, MSG_B97)
 	EvtClearTalk
 	EvtWarpPos(10, 14, 0x1)
-	EvtLoadUnits(Udef_08D973E8)
+	EvtLoadUnits(Units_Ch19_Beginning_RedA)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtMovePidSpeed(0x5C, 4, 14, 0x10)
@@ -10033,7 +10033,7 @@ EventScr CONST_DATA EventScr_Ch19_Ending[] = {
 	EvtCameraPosition(21, 0)
 	EvtAsmc(sub_807B32C)
 	EvtSetVisionInstant(0x0)
-	EvtLoadUnits(Udef_08D97408)
+	EvtLoadUnits(Units_Ch19_Ending_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xC, 0x8)
@@ -10069,7 +10069,7 @@ EventScr CONST_DATA EventScr_Ch19_Ending[] = {
 	EvtSleep(192)
 	EvtFadeBgmIn(0x3AC, 0x4)
 	EvtWarpPos(15, 6, 0x1)
-	EvtLoadUnits(Udef_08D97458)
+	EvtLoadUnits(Units_Ch19_Ending_GreenA)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(128)
@@ -10115,9 +10115,9 @@ CONST_DATA u8 const MoveScr_08D7BE36[] = {
 EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(0, 21)
-	EvtLoadUnits(Udef_08D98284)
-	EvtLoadUnitsAlive(Udef_08D982E4)
-	EvtLoadUnits(Udef_08D980D4)
+	EvtLoadUnits(Units_Ch1A_Beginning_BlueA)
+	EvtLoadUnitsAlive(Units_Ch1A_Beginning_BlueB)
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
@@ -10137,7 +10137,7 @@ EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtTalkContinue
 	EvtClearTalk
 	EvtWarpPos(8, 17, 0x1)
-	EvtLoadUnits(Udef_08D98134)
+	EvtLoadUnits(Units_Ch1A_Beginning_RedA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
@@ -10187,7 +10187,7 @@ EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtMovePidInstant(0xDA, 14, 2)
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D980F4)
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
@@ -10208,7 +10208,7 @@ EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x2F, 0xD, 0x5)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D98394)
+	EvtLoadUnits(Units_Ch1A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x6)
 	EvtFadeFromBlack(0x10)
@@ -10216,7 +10216,7 @@ EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtSleep(64)
 	EvtMovePid(0xDA, 11, 7)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D98114)
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtUnitCameraOff
@@ -10238,8 +10238,8 @@ EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x1A, 0xA, 0x7)
-	EvtLoadUnits(Udef_08D98284)
-	EvtLoadUnitsAlive(Udef_08D982E4)
+	EvtLoadUnits(Units_Ch1A_Beginning_BlueA)
+	EvtLoadUnitsAlive(Units_Ch1A_Beginning_BlueB)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1A_Initial)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1A_InitialHector)
 	EvtWaitForMovement
@@ -10269,7 +10269,7 @@ EventScr CONST_DATA EventScr_Ch1A_Turn_1[] = {
 	EvtUnitCameraOff
 	EvtLoadUnitsPartyByMode(Units_Ch1A_Player, Units_Ch1A_PlayerHard, Units_Ch1A_Player, Units_Ch1A_PlayerHard)
 	EvtGotoIfyEliwoodMode(0x1)
-	EvtLoadUnits(Udef_08D980B4)
+	EvtLoadUnits(Units_Ch1A_Turn_12)
 	EvtWaitForMovement
 	EvtLabel(0x1)
 	EvtUnitCameraOn
@@ -10300,11 +10300,11 @@ EventScr CONST_DATA EventScr_Ch1A_Turn_1[] = {
 EventScr CONST_DATA EventScr_Ch1A_Turn_2[] = {
 	EvtSleep(60)
 	EvtGotoIfyHectorMode(0x1)
-	EvtLoadUnits(Udef_08D98014)
+	EvtLoadUnits(Units_Ch1A_Turn_2_RedA)
 	EvtGoto(0x2)
 	EvtLabel(0x1)
 	EvtOverrideBgm(0xD)
-	EvtLoadUnits(Udef_08D98034)
+	EvtLoadUnits(Units_Ch1A_Turn_2_RedB)
 	EvtLabel(0x2)
 	EvtWaitForMovement
 	EvtSleep(60)
@@ -10437,9 +10437,9 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtEnterMap
 	EvtSleep(64)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D98174)
+	EvtLoadUnits(Units_Ch1A_Ending_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D981A4)
+	EvtLoadUnits(Units_Ch1A_Ending_BlueA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
@@ -10506,7 +10506,7 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtSpriteAnim(EventSpriteAnimConf_SpawnAssassin, 0xC0, 0xF0)
 	EvtPlaySe(0x2F6)
 	EvtSleep(28)
-	EvtLoadUnits(Udef_08D981E4)
+	EvtLoadUnits(Units_Ch1A_Ending_RedA)
 	EvtWaitForMovement
 	EvtSpriteAnimEnd
 	EvtSleep(32)
@@ -10534,7 +10534,7 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtTalk(MSG_BBF)
 	EvtFadeBgmIn(0x52, 0x4)
 	EvtTalkContinue
-	EvtLoadUnits(Udef_08D98224)
+	EvtLoadUnits(Units_Ch1A_Ending_RedB)
 	EvtWaitForMovement
 	EvtClearTalk
 	EvtCameraPid(0x24)
@@ -10573,7 +10573,7 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
 	EvtSleep(30)
-	EvtLoadUnits(Udef_08D98244)
+	EvtLoadUnits(Units_Ch1A_Ending_RedC)
 	EvtWaitForMovement
 	EvtAsmc2(sub_807DE3C)
 	EvtAsmc(sub_807B400)
@@ -10596,7 +10596,7 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtLoadUnits(Udef_08D98244)
+	EvtLoadUnits(Units_Ch1A_Ending_RedC)
 	EvtWaitForMovement
 	EvtMixPalette(gUnk_081C0FE0, gUnk_081C1000, 0x4, 0x15, 0x1)
 	EvtFadeFromBlack(0x10)
@@ -10647,13 +10647,13 @@ EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtAsmc(ImmediateDisplayMap)
 	EvtMixPalette(gUnk_081C0FE0, gUnk_081C1000, 0x4, 0x15, 0x1)
 	EvtMovePidInstant(0x25, 12, 6)
-	EvtLoadUnits(Udef_08D98264)
+	EvtLoadUnits(Units_Ch1A_Ending_RedD)
 	EvtAsmc2(StartDragonSpriteBlinking)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtSleep(16)
 	EvtCameraPosition(12, 10)
-	EvtLoadUnits(Udef_08D98204)
+	EvtLoadUnits(Units_Ch1A_Ending_GreenB)
 	EvtWaitForMovement
 	EvtCameraPosition(12, 0)
 	EvtPlayBgm(0x35)
@@ -10835,7 +10835,7 @@ EventScr CONST_DATA EventScr_Ch1B_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtLoadUnits(Udef_08D98F38)
+	EvtLoadUnits(Units_Ch1B_Beginning_MixedA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x6, 0x9)
 	EvtWaitForMovement
@@ -10872,7 +10872,7 @@ EventScr CONST_DATA EventScr_Ch1B_Beginning[] = {
 	EvtTalkMore(MSG_BDC)
 	EvtClearTalk
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D98F78)
+	EvtLoadUnits(Units_Ch1B_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtMovePidScript(0x1, MoveScr_08D7CDDD)
 	EvtWaitForMovement
@@ -10893,7 +10893,7 @@ EventScr CONST_DATA EventScr_Ch1B_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
 	EvtLoadUnitsPartyByMode(Units_Ch1B_Player, Units_Ch1B_PlayerHard, Units_Ch1B_Player, Units_Ch1B_PlayerHard)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D98FB8)
+	EvtLoadUnits(Units_Ch1B_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtHidePid(0x26)
 	EvtSetState(0x26, 0x10000)
@@ -10927,7 +10927,7 @@ EventScr CONST_DATA EventScr_Ch1B_Turn_1[] = {
 	EvtTalk(MSG_BDF)
 	EvtClearTalk
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D98F98)
+	EvtLoadUnits(Units_Ch1B_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtMapChange(0x0)
 	EvtGotoIfyHectorMode(0x8)
@@ -11181,20 +11181,20 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x3C, 0x0, 0x0)
-	EvtLoadUnits(Udef_08D99D14)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedA)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtBrownTextBox(0x5DF, 0x84, 0xC)
 	EvtSleep(100)
 	EvtEndBrownTextBox
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D99D34)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedB)
 	EvtSleep(16)
-	EvtLoadUnits(Udef_08D99D54)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedC)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D99D84)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedD)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D99DA4)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedE)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x84, 5, 1, 0xC)
 	EvtMovePidSpeed(0x5B, 4, 2, 0xC)
@@ -11210,9 +11210,9 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtSleep(96)
 	EvtMapChange(0x0)
 	EvtCameraPosition(12, 5)
-	EvtLoadUnits(Udef_08D99DE4)
-	EvtLoadUnits(Udef_08D998F4)
-	EvtLoadUnits(Udef_08D99964)
+	EvtLoadUnits(Units_Ch1C_Beginning_MixedA)
+	EvtLoadUnits(Units_Ch1C_OstiaKnights)
+	EvtLoadUnits(Units_Ch1C_Isadora)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -11230,7 +11230,7 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtClearTalk
 	EvtCameraPosition(12, 0)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D99E34)
+	EvtLoadUnits(Units_Ch1C_Beginning_BlueA)
 	EvtMovePidSpeed(0x25, 11, 1, 0x8)
 	EvtFadeBgmOut(0x2)
 	EvtCameraPid(0xDA)
@@ -11248,7 +11248,7 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtSleep(20)
 	EvtClearTalk
 	EvtRemovePid(0xDA)
-	EvtLoadUnits(Udef_08D99E54)
+	EvtLoadUnits(Units_Ch1C_Nils)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -11270,7 +11270,7 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
 	EvtCameraPosition(21, 22)
-	EvtLoadUnits(Udef_08D99E74)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedF)
 	EvtWaitForMovement
 	EvtPlayBgm(0x53)
 	EvtTalk(MSG_BF8)
@@ -11282,10 +11282,10 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtMovePid(0x50, 10, 21)
 	EvtWaitForMovement
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D99EA4)
+	EvtLoadUnits(Units_Ch1C_Beginning_RedG)
 	EvtWaitForMovement
 	EvtCameraPid(0x2)
-	EvtLoadUnits(Udef_08D99DC4)
+	EvtLoadUnits(Units_Ch1C_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtPlayBgm(0x32)
 	EvtTalk(MSG_BF9)
@@ -11296,13 +11296,13 @@ EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch1C_Player, Units_Ch1C_PlayerHard, Units_Ch1C_Player, Units_Ch1C_PlayerHard)
-	EvtLoadUnits(Udef_08D99E54)
+	EvtLoadUnits(Units_Ch1C_Nils)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D998F4)
+	EvtLoadUnits(Units_Ch1C_OstiaKnights)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D99964)
+	EvtLoadUnits(Units_Ch1C_Isadora)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D99984)
+	EvtLoadUnits(Units_Ch1C_Turn_1)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -11329,7 +11329,7 @@ EventScr CONST_DATA EventScr_Ch1C_Turn_1[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_2[] = {
-	EvtLoadUnits(Udef_08D998B4)
+	EvtLoadUnits(Units_Ch1C_Turn_2)
 	EvtWaitForMovement
 	EvtTalk(MSG_BFC)
 	EvtClearTalk
@@ -11353,7 +11353,7 @@ EventScr CONST_DATA EventScr_Ch1C_Misc_1[] = {
 	EvtGotoIfyFunc(0x2, sub_807AB90)
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSleep(30)
-	EvtLoadUnits(Udef_08D99FB4)
+	EvtLoadUnits(Units_Ch1C_Misc_1)
 	EvtWaitForMovement
 	EvtCameraPid(0xDC)
 	EvtFlashCursorPid(0xDC)
@@ -11428,7 +11428,7 @@ EventScr CONST_DATA EventScr_Ch1C_Ending[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x37, 0x0, 0x0)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D99F24)
+	EvtLoadUnits(Units_Ch1C_Ending)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x5, 0xA)
@@ -11499,10 +11499,10 @@ EventScr CONST_DATA EventScr_080D7DB58[] = {
 
 EventScr CONST_DATA EventScr_Ch1D_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D9AD9C)
+	EvtLoadUnits(Units_Ch1D_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x11, 0x3)
-	EvtLoadUnits(Udef_08D9ADEC)
+	EvtLoadUnits(Units_Ch1D_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtCameraPosition(17, 5)
 	EvtFadeFromOpening
@@ -11548,8 +11548,8 @@ EventScr CONST_DATA EventScr_Ch1D_Beginning[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtLoadUnitsByMode(Units_Ch1D_Initial, Units_Ch1D_InitialHector, Units_Ch1D_InitialHard, Units_Ch1D_InitialHectorHard)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9ABFC)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC1C)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1D_PentEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1D_PentHector)
 	EvtWaitForMovement
 	EvtGotoIfyHectorMode(0xF)
 	EvtMovePidInstant(0x53, 8, 9)
@@ -11597,8 +11597,8 @@ EventScr CONST_DATA EventScr_Ch1D_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch1D_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch1D_Player, Units_Ch1D_PlayerHard, Units_Ch1D_PlayerHector, Units_Ch1D_PlayerHectorHard)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9ABFC)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC1C)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1D_PentEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1D_PentHector)
 	EvtAsmc(sub_807DF0C)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -11630,8 +11630,8 @@ EventScr CONST_DATA EventScr_Ch1D_Turn_2[] = {
 	EvtPlaySe(0x3AF)
 	EvtFadeToWhite(0x4)
 	EvtExitMap
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9AC3C)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC5C)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1D_HawkeyeEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1D_HawkeyeHector)
 	EvtWaitForMovement
 	EvtSleep(30)
 	EvtAsmc2(sub_800F230)
@@ -11648,8 +11648,8 @@ EventScr CONST_DATA EventScr_Ch1D_Turn_8[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(21, 15)
 	EvtPlaySe(0x3AF)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9AC3C)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC5C)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1D_HawkeyeEliwood)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1D_HawkeyeHector)
 	EvtTalk(MSG_C1C)
 	EvtClearTalk
 	EvtClearSkip
@@ -11909,10 +11909,10 @@ EventScr CONST_DATA EventScr_080D7E388[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x38, 0x0, 0x0)
 	EvtGotoIfyFlag(0x13, 0x81)
-	EvtLoadUnits(Udef_08D9AE0C)
+	EvtLoadUnits(Units_Ch1E_Ending)
 	EvtGoto(0x14)
 	EvtLabel(0x13)
-	EvtLoadUnits(Udef_08D9AE8C)
+	EvtLoadUnits(Units_Ch1E_EndingAlt)
 	EvtLabel(0x14)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x8, 0x7)
@@ -11994,7 +11994,7 @@ EventScr CONST_DATA EventScr_080D7E388[] = {
 EventScr CONST_DATA EventScr_Ch1E_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyHectorMode(0x14)
-	EvtLoadUnits(Udef_08D9B7E0)
+	EvtLoadUnits(Units_Ch1E_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtFadeFromOpening
@@ -12003,7 +12003,7 @@ EventScr CONST_DATA EventScr_Ch1E_Beginning[] = {
 	EvtCameraPosition(14, 12)
 	EvtFadeFromOpening
 	EvtWarpPos(10, 10, 0x1)
-	EvtLoadUnits(Udef_08D9B7C0)
+	EvtLoadUnits(Units_Ch1E_Beginning_RedA)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtTalk(MSG_C4C)
@@ -12022,7 +12022,7 @@ EventScr CONST_DATA EventScr_Ch1E_Beginning[] = {
 	EvtRemovePid(0x3B)
 	EvtSleep(128)
 	EvtPlayBgm(0x22)
-	EvtLoadUnits(Udef_08D9B7E0)
+	EvtLoadUnits(Units_Ch1E_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtFadeFromBlack(0x4)
@@ -12195,7 +12195,7 @@ EventScr CONST_DATA EventScr_Ch1E_Misc_1[] = {
 	EvtMapChange(0x13)
 	EvtMapChange(0x14)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D9B770)
+	EvtLoadUnits(Units_Ch1E_Misc_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -12204,7 +12204,7 @@ EventScr CONST_DATA EventScr_Ch1E_Misc_1[] = {
 EventScr CONST_DATA EventScr_Ch1E_Misc_2[] = {
 	EvtCall(EventScr_080D7E8A4)
 	EvtClearOnSkipFunc
-	EvtLoadUnits(Udef_08D9B720)
+	EvtLoadUnits(Units_Ch1E_Misc_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -12344,10 +12344,10 @@ EventScr CONST_DATA EventScr_Ch1F_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(12, 24)
 	EvtFadeFromOpening
-	EvtLoadUnits(Udef_08D9C2F8)
-	EvtLoadUnitsAlive(Udef_08D9C368)
+	EvtLoadUnits(Units_Ch1F_Beginning_MixedA)
+	EvtLoadUnitsAlive(Units_Ch1F_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08D9C398)
+	EvtLoadUnits(Units_Ch1F_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtFlashCursorPid(0x1)
@@ -12463,7 +12463,7 @@ EventScr CONST_DATA EventScr_Ch1F_Beginning[] = {
 	EvtTalk(MSG_C62)
 	EvtClearTalk
 	EvtFadeBgmOut(0x2)
-	EvtLoadUnits(Udef_08D9C3B8)
+	EvtLoadUnits(Units_Ch1F_Beginning_RedA)
 	EvtWaitForMovement
 	EvtMovePid(0xDB, 4, 18)
 	EvtCameraPid(0x1)
@@ -12510,11 +12510,11 @@ EventScr CONST_DATA EventScr_Ch1F_Turn_1[] = {
 	EvtLabel(0x7)
 	EvtGotoIfyHectorMode(0x8)
 	EvtCameraPosition(16, 17)
-	EvtLoadUnits(Udef_08D9C0F8)
+	EvtLoadUnits(Units_Ch1F_Turn_1_GreenA)
 	EvtGoto(0x9)
 	EvtLabel(0x8)
 	EvtCameraPosition(17, 4)
-	EvtLoadUnits(Udef_08D9C118)
+	EvtLoadUnits(Units_Ch1F_Turn_1_GreenB)
 	EvtLabel(0x9)
 	EvtWaitForMovement
 	EvtPlayBgm(0x8)
@@ -12932,16 +12932,16 @@ CONST_DATA u8 const gUnk_08D7F4C1[] = {
 
 EventScr CONST_DATA EventScr_Ch20_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D9D11C)
+	EvtLoadUnits(Units_Ch20_Beginning_BlueA)
 	EvtWaitForMovement
-	EvtLoadUnitsAlive(Udef_08D9D16C)
-	EvtLoadUnits(Udef_08D9D19C)
+	EvtLoadUnitsAlive(Units_Ch20_Beginning_BlueB)
+	EvtLoadUnits(Units_Ch20_Beginning_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9D29C)
+	EvtLoadUnits(Units_Ch20_Beginning_GreenB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9D1CC)
+	EvtLoadUnits(Units_Ch20_Beginning_RedA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9D1FC)
+	EvtLoadUnits(Units_Ch20_Beginning_RedB)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x7, 0xF)
@@ -12990,7 +12990,7 @@ EventScr CONST_DATA EventScr_Ch20_Beginning[] = {
 	EvtLabel(0x3)
 	EvtCameraPosition(13, 3)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08D9D1FC)
+	EvtLoadUnits(Units_Ch20_Beginning_RedB)
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtMovePid(0x14, 13, 2)
@@ -13061,7 +13061,7 @@ EventScr CONST_DATA EventScr_Ch20_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtRemovePid(0x63)
-	EvtLoadUnits(Udef_08D9D30C)
+	EvtLoadUnits(Units_Ch20_Beginning_RedD)
 	EvtWaitForMovement
 	EvtBackground(0x2F)
 	EvtFadeFromBlack(0x10)
@@ -13088,7 +13088,7 @@ EventScr CONST_DATA EventScr_Ch20_Beginning[] = {
 	EvtMovePosition(4, 5, 4, -1)
 	EvtMovePosition(4, 6, 4, -1)
 	EvtMovePosition(2, 8, -1, 7)
-	EvtLoadUnits(Udef_08D9D21C)
+	EvtLoadUnits(Units_Ch20_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkipFadeToPrep
 	EvtEndA
@@ -13120,7 +13120,7 @@ EventScr CONST_DATA EventScr_Ch20_Turn_1[] = {
 	EvtSleep(60)
 	EvtLabel(0x7)
 	EvtGotoIfyHectorMode(0x8)
-	EvtLoadUnits(Udef_08D9CFDC)
+	EvtLoadUnits(Units_Ch20_Turn_1_RedA)
 	EvtWaitForMovement
 	EvtLowerBgmVolume
 	EvtTalk(MSG_C8F)
@@ -13130,7 +13130,7 @@ EventScr CONST_DATA EventScr_Ch20_Turn_1[] = {
 	EvtWaitForMovement
 	EvtGoto(0x9)
 	EvtLabel(0x8)
-	EvtLoadUnits(Udef_08D9CFFC)
+	EvtLoadUnits(Units_Ch20_Turn_1_RedB)
 	EvtWaitForMovement
 	EvtLowerBgmVolume
 	EvtTalk(MSG_C8F)
@@ -13304,7 +13304,7 @@ EventScr CONST_DATA EventScr_Ch20_Ending[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x3A, 0x0, 0xA)
-	EvtLoadUnits(Udef_08D9D32C)
+	EvtLoadUnits(Units_Ch20_Ending_RedA)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -13357,7 +13357,7 @@ EventScr CONST_DATA EventScr_Ch20_Ending[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x3A, 0x0, 0xA)
-	EvtLoadUnits(Udef_08D9D34C)
+	EvtLoadUnits(Units_Ch20_Ending_RedB)
 	EvtWaitForMovement
 	EvtPlayBgm(0x50)
 	EvtFadeFromBlack(0x10)
@@ -13417,7 +13417,7 @@ EventScr CONST_DATA EventScr_Ch21_Beginning[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(16, 17)
 	EvtSleep(8)
-	EvtLoadUnits(Udef_08D9DD80)
+	EvtLoadUnits(Units_Ch21_Beginning)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x11, 0x14)
@@ -13481,7 +13481,7 @@ EventScr CONST_DATA EventScr_Ch21_Turn_7[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch21_Turn_2[] = {
-	EvtLoadUnits(Udef_08D9DB10)
+	EvtLoadUnits(Units_Ch21_Turn_2)
 	EvtWaitForMovement
 	EvtPlayBgm(0x8)
 	EvtTalk(MSG_CAC)
@@ -13516,9 +13516,9 @@ EventScr CONST_DATA EventScr_Ch21_Misc_3[] = {
 
 EventScr CONST_DATA EventScr_Ch21_Turn_3[] = {
 	EvtGotoIfnFlag(0x5, 0xF)
-	EvtLoadUnits(Udef_08D9DD00)
+	EvtLoadUnits(Units_Ch21_Turn_3_RedA)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D9DD30)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch21_Turn_3_RedB)
 	EvtGotoIfnFlag(0x1, 0x10)
 	EvtGotoIfnFlag(0x2, 0x11)
 	EvtGotoIfnFlag(0x3, 0x12)
@@ -13541,9 +13541,9 @@ EventScr CONST_DATA EventScr_Ch21_Turn_3[] = {
 
 EventScr CONST_DATA EventScr_Ch21_Turn_4[] = {
 	EvtGotoIfnFlag(0x5, 0x13)
-	EvtLoadUnits(Udef_08D9DB30)
+	EvtLoadUnits(Units_Ch21_Turn_4_RedA)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D9DB70)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch21_Turn_4_RedB)
 	EvtGotoIfnFlag(0x1, 0x14)
 	EvtGotoIfnFlag(0x2, 0x15)
 	EvtGotoIfnFlag(0x3, 0x16)
@@ -13566,9 +13566,9 @@ EventScr CONST_DATA EventScr_Ch21_Turn_4[] = {
 
 EventScr CONST_DATA EventScr_Ch21_Turn_5[] = {
 	EvtGotoIfnFlag(0x5, 0x17)
-	EvtLoadUnits(Udef_08D9DBA0)
+	EvtLoadUnits(Units_Ch21_Turn_5_RedA)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D9DBE0)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch21_Turn_5_RedB)
 	EvtGotoIfnFlag(0x1, 0x18)
 	EvtGotoIfnFlag(0x2, 0x19)
 	EvtGotoIfnFlag(0x3, 0x1A)
@@ -13873,7 +13873,7 @@ CONST_DATA u8 const gUnk_08D8074A[] = {
 
 EventScr CONST_DATA EventScr_Ch22_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D9EB60)
+	EvtLoadUnits(Units_Ch22_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xB, 0x4)
@@ -13946,7 +13946,7 @@ EventScr CONST_DATA EventScr_Ch22_Beginning[] = {
 	EvtPlayBgm(0x32)
 	EvtTalkMore(MSG_CF2)
 	EvtFadeBgmOut(0x6)
-	EvtLoadUnits(Udef_08D9EC00)
+	EvtLoadUnits(Units_Ch22_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearTalk
 	EvtCameraPosition(10, 8)
@@ -13966,13 +13966,13 @@ EventScr CONST_DATA EventScr_Ch22_Beginning[] = {
 	EvtHidePid(0x25)
 	EvtSleep(32)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08D9EC30)
+	EvtLoadUnits(Units_Ch22_Beginning_RedA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9EBA0)
+	EvtLoadUnits(Units_Ch22_Beginning_BlueB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9EBC0)
+	EvtLoadUnits(Units_Ch22_Beginning_BlueC)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D9EBE0)
+	EvtLoadUnits(Units_Ch22_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtGotoIfnFunc(0xB, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xA, 0x2)
@@ -14031,12 +14031,12 @@ EventScr CONST_DATA EventScr_Ch22_Beginning[] = {
 EventScr CONST_DATA EventScr_Ch22_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch22_Player, Units_Ch22_PlayerHard, Units_Ch22_Player, Units_Ch22_PlayerHard)
 	EvtGotoIfyHectorMode(0x1)
-	EvtLoadUnits(Udef_08D9E890)
+	EvtLoadUnits(Units_Ch22_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtPlayBgm(0x2)
 	EvtGoto(0x2)
 	EvtLabel(0x1)
-	EvtLoadUnits(Udef_08D9E8C0)
+	EvtLoadUnits(Units_Ch22_Turn_1_BlueB)
 	EvtWaitForMovement
 	EvtPlayBgm(0xA)
 	EvtLabel(0x2)
@@ -14183,7 +14183,7 @@ EventScr CONST_DATA EventScr_Ch22_Ending[] = {
 	EvtBackground(0x23)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D9EC70)
+	EvtLoadUnits(Units_Ch22_Ending_MixedA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x2, 0xA)
 	EvtPlayBgm(0x39)
@@ -14208,12 +14208,12 @@ EventScr CONST_DATA EventScr_Ch22_Ending[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D9ECD0)
+	EvtLoadUnits(Units_Ch22_Ending_BlueA)
 	EvtSleep(16)
 	EvtSkipNIfnFunc(0x2, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x2, 0x9)
 	EvtMovePid(0xCD, 6, 5)
-	EvtLoadUnits(Udef_08D9ED10)
+	EvtLoadUnits(Units_Ch22_Ending_MixedB)
 	EvtWaitForMovement
 	EvtTalk(MSG_D09)
 	EvtClearTalk
@@ -14305,7 +14305,7 @@ CONST_DATA u8 const MoveScr_08D80FC3[] = {
 
 EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08DA0D38)
+	EvtLoadUnits(Units_Ch23_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x2, 0x15)
@@ -14337,7 +14337,7 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtSleep(30)
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x3C, 0x0, 0x0)
-	EvtLoadUnits(Udef_08DA0E48)
+	EvtLoadUnits(Units_Ch23_24_SoniaNinoBrendan)
 	EvtWaitForMovement
 	EvtCameraPosition(14, 10)
 	EvtSleep(64)
@@ -14345,9 +14345,9 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtEnterMap
 	EvtSleep(64)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08DA0DA8)
+	EvtLoadUnits(Units_Ch23_24_Lords)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08DA0DE8)
+	EvtLoadUnits(Units_Ch23_24_Tactician)
 	EvtWaitForMovement
 	EvtCameraPid(0x2D)
 	EvtMovePidSpeed(0x2D, 6, 9, 0x10)
@@ -14369,7 +14369,7 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtSpriteAnim(EventSpriteAnimConf_SpawnAssassin, 0x50, 0x20)
 	EvtPlaySe(0x2F6)
 	EvtSleep(20)
-	EvtLoadUnits(Udef_08DA0E88)
+	EvtLoadUnits(Units_Ch23_24_Jaffar)
 	EvtWaitForMovement
 	EvtSpriteAnimEnd
 	EvtTalk(MSG_D0F)
@@ -14399,7 +14399,7 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtMovePidSpeed(0x24, 8, 3, 0x30)
 	EvtWaitForMovement
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08DA0EA8)
+	EvtLoadUnits(Units_Ch23_Beginning_RedA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x2D, 7, 9, 0xE)
 	EvtMovePidSpeed(0x1, 8, 10, 0xE)
@@ -14437,11 +14437,11 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x23, 0x0, 0x19)
-	EvtLoadUnits(Udef_08DA0EC8)
+	EvtLoadUnits(Units_Ch23_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08DA0E08)
+	EvtLoadUnits(Units_Ch23_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x2, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xB, 0x19)
 	EvtMovePid(0xCD, 11, 24)
@@ -14451,7 +14451,7 @@ EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtMovePidSpeed(0x1A, 5, 23, 0xE)
 	EvtWaitForMovement
 	EvtWarpPos(7, 23, 0x1)
-	EvtLoadUnits(Udef_08DA0F08)
+	EvtLoadUnits(Units_Ch23_Beginning_RedB)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtMovePidSpeed(0x2, 11, 23, 0xA)
@@ -14522,14 +14522,14 @@ EventScr CONST_DATA EventScr_Ch23_Turn_1[] = {
 EventScr CONST_DATA EventScr_Ch23_Turn_6[] = {
 	EvtGotoIfyFunc(0x5, sub_807E188)
 	EvtOverrideBgm(0x3A6)
-	EvtLoadUnits(Udef_08DA0A38)
+	EvtLoadUnits(Units_Ch23_Turn_6_GreenA)
 	EvtWaitForMovement
 	EvtTalk(MSG_D19)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
 	EvtGoto(0x9)
 	EvtLabel(0x5)
-	EvtLoadUnits(Udef_08DA0A58)
+	EvtLoadUnits(Units_Ch23_Turn_6_RedA)
 	EvtWaitForMovement
 	EvtLowerBgmVolume
 	EvtTalk(MSG_D1A)
@@ -14658,7 +14658,7 @@ EventScr CONST_DATA EventScr_Ch23_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
-	EvtLoadUnits(Udef_08DA0F28)
+	EvtLoadUnits(Units_Ch23_Ending)
 	EvtWaitForMovement
 	EvtCameraPosition(24, 0)
 	EvtFadeFromBlack(0x4)
@@ -14717,7 +14717,7 @@ CONST_DATA u8 const gUnk_08D818D9[] = {
 
 EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D9FDF0)
+	EvtLoadUnits(Units_Ch24_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x5, 0x17)
@@ -14748,7 +14748,7 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtSleep(30)
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x3C, 0x0, 0x0)
-	EvtLoadUnits(Udef_08DA0E48)
+	EvtLoadUnits(Units_Ch23_24_SoniaNinoBrendan)
 	EvtWaitForMovement
 	EvtCameraPosition(14, 10)
 	EvtSleep(64)
@@ -14756,10 +14756,10 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtEnterMap
 	EvtSleep(64)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08DA0DA8)
+	EvtLoadUnits(Units_Ch23_24_Lords)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08DA0DE8)
+	EvtLoadUnits(Units_Ch23_24_Tactician)
 	EvtCameraPid(0x2D)
 	EvtMovePidSpeed(0x2D, 6, 9, 0x10)
 	EvtMovePidSpeed(0x1, 6, 10, 0xE)
@@ -14780,7 +14780,7 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtSpriteAnim(EventSpriteAnimConf_SpawnAssassin, 0x50, 0x20)
 	EvtPlaySe(0x2F6)
 	EvtSleep(20)
-	EvtLoadUnits(Udef_08DA0E88)
+	EvtLoadUnits(Units_Ch23_24_Jaffar)
 	EvtWaitForMovement
 	EvtSpriteAnimEnd
 	EvtTalk(MSG_D2C)
@@ -14810,7 +14810,7 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtMovePidSpeed(0x24, 8, 3, 0x30)
 	EvtWaitForMovement
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D9FF00)
+	EvtLoadUnits(Units_Ch24_Beginning_RedA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x2D, 7, 9, 0xE)
 	EvtMovePidSpeed(0x1, 8, 10, 0xE)
@@ -14848,13 +14848,13 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x24, 0x0, 0x19)
-	EvtLoadUnits(Udef_08D9FEC0)
+	EvtLoadUnits(Units_Ch24_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtLoadUnits(Udef_08D9FE60)
+	EvtLoadUnits(Units_Ch24_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08D9FEA0)
+	EvtLoadUnits(Units_Ch24_Beginning_GreenA)
 	EvtSleep(1)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x25, 2, 23, 0x10)
@@ -14865,7 +14865,7 @@ EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtMovePidSpeed(0x2, 2, 17, 0xE)
 	EvtWaitForMovement
 	EvtWarpPos(2, 20, 0x1)
-	EvtLoadUnits(Udef_08D9FF20)
+	EvtLoadUnits(Units_Ch24_Beginning_RedB)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(96)
@@ -14959,14 +14959,14 @@ EventScr CONST_DATA EventScr_Ch24_Turn_6[] = {
 EventScr CONST_DATA EventScr_Ch24_Turn_2[] = {
 	EvtGotoIfyFunc(0x5, sub_807E1E8)
 	EvtOverrideBgm(0x3A6)
-	EvtLoadUnits(Udef_08D9FC50)
+	EvtLoadUnits(Units_Ch24_Turn_2_GreenA)
 	EvtWaitForMovement
 	EvtTalk(MSG_D34)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
 	EvtGoto(0x9)
 	EvtLabel(0x5)
-	EvtLoadUnits(Udef_08D9FC70)
+	EvtLoadUnits(Units_Ch24_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtTalk(MSG_D35)
 	EvtClearTalk
@@ -15117,7 +15117,7 @@ CONST_DATA u8 const MoveScr_08D82174[] = {
 EventScr CONST_DATA EventScr_Ch25_Beginning[] = {
 	EvtUnitCameraOff
 	EvtSetVision(0x0)
-	EvtLoadUnits(Udef_08DA1EFC)
+	EvtLoadUnits(Units_Ch25_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtLoadUnit(0x7A, 0x4D, 0xE, 0x10)
 	EvtCameraPid(0x14)
@@ -15212,9 +15212,9 @@ EventScr CONST_DATA EventScr_Ch25_Beginning[] = {
 	EvtClearTalk
 	EvtUnitCameraOff
 	EvtCameraPosition(0, 17)
-	EvtLoadUnits(Udef_08DA1F2C)
+	EvtLoadUnits(Units_Ch25_Beginning_RedA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA1F4C)
+	EvtLoadUnits(Units_Ch25_Beginning_RedB)
 	EvtWaitForMovement
 	EvtTalk(MSG_D50)
 	EvtClearTalk
@@ -15262,9 +15262,9 @@ EventScr CONST_DATA EventScr_Ch25_Beginning[] = {
 	EvtTalk(MSG_D53)
 	EvtClearTalk
 	EvtCameraPosition(15, 4)
-	EvtLoadUnits(Udef_08DA1E5C)
+	EvtLoadUnits(Units_Ch25_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
-	EvtLoadUnits(Udef_08DA1E9C)
+	EvtLoadUnits(Units_Ch25_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtRestoreBgm(0x6)
 	EvtTalk(MSG_D54)
@@ -15275,11 +15275,11 @@ EventScr CONST_DATA EventScr_Ch25_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch25_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch25_Player, Units_Ch25_PlayerHard, Units_Ch25_Player, Units_Ch25_PlayerHard)
-	EvtLoadUnits(Udef_08DA1EBC)
+	EvtLoadUnits(Units_Ch25_Turn_1_GreenB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA1E0C)
+	EvtLoadUnits(Units_Ch25_Turn_1_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnitsByMode(0, Udef_08DA1E3C, 0, Udef_08DA1E3C)
+	EvtLoadUnitsByMode(0, Units_Ch25_Turn_1_RedA, 0, Units_Ch25_Turn_1_RedA)
 	EvtMapChangeInstant(0x8)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -15308,7 +15308,7 @@ EventScr CONST_DATA EventScr_Ch25_Turn_1[] = {
 EventScr CONST_DATA EventScr_Ch25_Turn_2[] = {
 	EvtPlayBgm(0x7)
 	EvtRemovePid(0x7A)
-	EvtLoadUnits(Udef_08DA1EDC)
+	EvtLoadUnits(Units_Ch25_Turn_2)
 	EvtWaitForMovement
 	EvtCameraPid(0x7A)
 	EvtFlashCursorPid(0x7A)
@@ -15460,16 +15460,16 @@ EventScr CONST_DATA EventScr_Ch25_Ending[] = {
 	EvtTalkByFlag(0xA, MSG_D69, MSG_D68)
 	EvtClearTalk
 	EvtPlayBgm(0x38)
-	EvtLoadUnits(Udef_08DA1F8C)
+	EvtLoadUnits(Units_Ch25_Ending_GreenA)
 	EvtWaitForMovement
 	EvtSleep(60)
-	EvtLoadUnits(Udef_08DA1FCC)
+	EvtLoadUnits(Units_Ch25_Ending_BlueA)
 	EvtWaitForMovement
 	EvtGotoIfnFunc(0xC, sub_807A840)
 	EvtGotoIfnFlag(0xC, 0x8)
 	EvtGotoIfyFlag(0xC, 0x82)
 	EvtSetFlag(0x9)
-	EvtLoadUnits(Udef_08DA200C)
+	EvtLoadUnits(Units_Ch25_Ending_MixedA)
 	EvtWaitForMovement
 	EvtCameraPosition(18, 0)
 	EvtTalkByMode(MSG_D6A, MSG_D6B)
@@ -15519,7 +15519,7 @@ EventScr CONST_DATA EventScr_Ch25_Ending[] = {
 	EvtLabel(0x16)
 	EvtOverrideBgm(0x3A7)
 	EvtSleep(96)
-	EvtLoadUnits(Udef_08DA203C)
+	EvtLoadUnits(Units_Ch25_Ending_RedA)
 	EvtWaitForMovement
 	EvtBackground(0xE)
 	EvtFadeFromBlack(0x4)
@@ -15574,7 +15574,7 @@ EventScr CONST_DATA EventScr_Ch25_Ending[] = {
 	EvtPlayBgm(0x38)
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x3D, 0x0, 0x0)
-	EvtLoadUnits(Udef_08DA1FCC)
+	EvtLoadUnits(Units_Ch25_Ending_BlueA)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x1, 7, 4)
 	EvtMovePidInstant(0x2, 8, 5)
@@ -15659,11 +15659,11 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08DA30F4)
+	EvtLoadUnits(Units_Ch26_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x14, 8, 6, 0x10)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA3114)
+	EvtLoadUnits(Units_Ch26_Beginning_BlueB)
 	EvtMovePidSpeed(0x24, 8, 4, 0x30)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
@@ -15682,7 +15682,7 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtHidePid(0x24)
 	EvtHidePid(0x14)
 	EvtSleep(32)
-	EvtLoadUnits(Udef_08DA3134)
+	EvtLoadUnits(Units_Ch26_Beginning_BlueC)
 	EvtSkipNIfnFunc(0x2, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x6, 0xA)
 	EvtMovePid(0xCD, 6, 7)
@@ -15732,13 +15732,13 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtMapChangeInstantNoRender(0x23)
 	EvtMapChangeInstantNoRender(0x25)
 	EvtReRenderMap(0x1)
-	EvtLoadUnits(Udef_08DA3174)
+	EvtLoadUnits(Units_Ch26_Beginning_RedA)
 	EvtWaitForMovement
 	EvtPlayBgm(0x52)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtWarpPos(24, 12, 0x1)
-	EvtLoadUnits(Udef_08DA3194)
+	EvtLoadUnits(Units_Ch26_Beginning_RedB)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(32)
@@ -15753,7 +15753,7 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtTalk(MSG_D7B)
 	EvtClearTalk
 	EvtCameraPosition(22, 19)
-	EvtLoadUnits(Udef_08DA31B4)
+	EvtLoadUnits(Units_Ch26_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x84, 24, 15, 0x10)
 	EvtSleep(16)
@@ -15788,12 +15788,12 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtSleep(64)
 	EvtPlayBgm(0x32)
 	EvtCameraPosition(22, 19)
-	EvtLoadUnits(Udef_08DA31D4)
+	EvtLoadUnits(Units_Ch26_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtTalk(MSG_D7E)
 	EvtClearTalk
 	EvtCameraPosition(0, 8)
-	EvtLoadUnits(Udef_08DA31F4)
+	EvtLoadUnits(Units_Ch26_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0xDA, 7, 12, 0x18)
 	EvtSleep(32)
@@ -15824,7 +15824,7 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtTalkContinue
 	EvtClearTalk
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08DA3224)
+	EvtLoadUnits(Units_Ch26_Beginning_BlueE)
 	EvtWaitForMovement
 	EvtPlayBgm(0x32)
 	EvtTalk(MSG_D82)
@@ -15918,7 +15918,7 @@ EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 
 EventScr CONST_DATA EventScr_Ch26_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch26_Player, Units_Ch26_PlayerHard, Units_Ch26_Player, Units_Ch26_PlayerHard)
-	EvtLoadUnits(Udef_08DA2DA4)
+	EvtLoadUnits(Units_Ch26_Turn_1)
 	EvtWaitForMovement
 	EvtClearState(0x24, 0x10000)
 	EvtFadeFromOpening
@@ -16290,8 +16290,8 @@ EventScr CONST_DATA EventScr_Ch27_Beginning[] = {
 	EvtEnterMap
 	EvtLabel(0x1)
 	EvtGotoIfyFlag(0xB, 0x70)
-	EvtLoadUnits(gUnk_08DA41B0)
-	EvtLoadUnits(Udef_08DA4890)
+	EvtLoadUnits(Units_Ch27_Linus)
+	EvtLoadUnits(Units_Ch27_Beginning_RedC)
 	EvtWaitForMovement
 	EvtCameraPid(0x66)
 	EvtClearTalk
@@ -16306,14 +16306,14 @@ EventScr CONST_DATA EventScr_Ch27_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_D96)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08DA4670)
+	EvtLoadUnits(Units_Ch27_Beginning_RedA)
 	EvtWaitForMovement
 	EvtTalk(MSG_D97)
 	EvtClearTalk
 	EvtGoto(0xC)
 	EvtLabel(0xB)
-	EvtLoadUnits(gUnk_08DA4190)
-	EvtLoadUnits(Udef_08DA4890)
+	EvtLoadUnits(Units_Ch27_Lloyd)
+	EvtLoadUnits(Units_Ch27_Beginning_RedC)
 	EvtWaitForMovement
 	EvtCameraPid(0x65)
 	EvtClearTalk
@@ -16328,18 +16328,18 @@ EventScr CONST_DATA EventScr_Ch27_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_D98)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08DA4670)
+	EvtLoadUnits(Units_Ch27_Beginning_RedA)
 	EvtWaitForMovement
 	EvtTalk(MSG_D99)
 	EvtClearTalk
 	EvtLabel(0xC)
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnits(Udef_08DA4690)
+	EvtLoadUnits(Units_Ch27_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x1A, 0x17)
 	EvtGotoIfnFunc(0x3, sub_807A840)
-	EvtLoadUnits(Udef_08DA46D0)
-	EvtLoadUnitsAlive(Udef_08DA46F0)
+	EvtLoadUnits(Units_Ch27_Beginning_BlueB)
+	EvtLoadUnitsAlive(Units_Ch27_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtLabel(0x3)
 	EvtSleep(64)
@@ -16347,7 +16347,7 @@ EventScr CONST_DATA EventScr_Ch27_Beginning[] = {
 	EvtCameraPosition(28, 26)
 	EvtTalk(MSG_D9A)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08DA4710)
+	EvtLoadUnits(Units_Ch27_Beginning_RedB)
 	EvtWaitForMovement
 	EvtSleep(32)
 	EvtMovePositionSpeed(22, 20, 22, 22, 0x10)
@@ -16380,11 +16380,11 @@ EventScr CONST_DATA EventScr_Ch27_Turn_1[] = {
 	EvtGotoIfyFunc(0x2, sub_807AC00)
 	EvtGotoIfyFunc(0x2, sub_807AC10)
 	EvtGotoIfnFlag(0x1, 0x70)
-	EvtLoadUnits(gUnk_08DA4190)
+	EvtLoadUnits(Units_Ch27_Lloyd)
 	EvtWaitForMovement
 	EvtGoto(0x2)
 	EvtLabel(0x1)
-	EvtLoadUnits(gUnk_08DA41B0)
+	EvtLoadUnits(Units_Ch27_Linus)
 	EvtWaitForMovement
 	EvtLabel(0x2)
 	EvtLoadUnitsPartyByMode(Units_Ch27_Player, Units_Ch27_PlayerHard, Units_Ch27_Player, Units_Ch27_PlayerHard)
@@ -16526,7 +16526,7 @@ EventScr CONST_DATA EventScr_Ch27_Misc_5[] = {
 
 EventScr CONST_DATA EventScr_Ch27_Turn_2[] = {
 	EvtGotoIfnFlag(0x5, 0xB)
-	EvtLoadUnitsByMode(Udef_08DA4220, Udef_08DA4260, Udef_08DA4220, Udef_08DA4300)
+	EvtLoadUnitsByMode(Units_Ch27_Turn_2_RedA, Units_Ch27_Turn_2_RedB, Units_Ch27_Turn_2_RedA, Units_Ch27_Turn_2_RedC)
 	EvtGotoIfnFlag(0x1, 0xC)
 	EvtGotoIfnFlag(0x2, 0xD)
 	EvtGotoIfnFlag(0x3, 0xE)
@@ -16549,7 +16549,7 @@ EventScr CONST_DATA EventScr_Ch27_Turn_2[] = {
 
 EventScr CONST_DATA EventScr_Ch27_Turn_3[] = {
 	EvtGotoIfnFlag(0x5, 0xF)
-	EvtLoadUnitsByMode(Udef_08DA4350, Udef_08DA4390, Udef_08DA4350, Udef_08DA4430)
+	EvtLoadUnitsByMode(Units_Ch27_Turn_3_RedA, Units_Ch27_Turn_3_RedB, Units_Ch27_Turn_3_RedA, Units_Ch27_Turn_3_RedC)
 	EvtGotoIfnFlag(0x1, 0x10)
 	EvtGotoIfnFlag(0x2, 0x11)
 	EvtGotoIfnFlag(0x3, 0x12)
@@ -16572,7 +16572,7 @@ EventScr CONST_DATA EventScr_Ch27_Turn_3[] = {
 
 EventScr CONST_DATA EventScr_Ch27_Turn_4[] = {
 	EvtGotoIfnFlag(0x5, 0x13)
-	EvtLoadUnitsByMode(Udef_08DA4490, Udef_08DA44D0, Udef_08DA4490, Udef_08DA4570)
+	EvtLoadUnitsByMode(Units_Ch27_Turn_4_RedA, Units_Ch27_Turn_4_RedB, Units_Ch27_Turn_4_RedA, Units_Ch27_Turn_4_RedC)
 	EvtGotoIfnFlag(0x1, 0x14)
 	EvtGotoIfnFlag(0x2, 0x15)
 	EvtGotoIfnFlag(0x3, 0x16)
@@ -16596,7 +16596,7 @@ EventScr CONST_DATA EventScr_Ch27_Turn_4[] = {
 EventScr CONST_DATA EventScr_Ch27_Turn_5[] = {
 	EvtGotoIfnFlag(0x5, 0x17)
 	EvtGotoIfnFlag(0x1, 0x18)
-	EvtLoadUnitsByMode(Udef_08DA45D0, Udef_08DA4610, Udef_08DA45D0, Udef_08DA4610)
+	EvtLoadUnitsByMode(Units_Ch27_Turn_5_RedC, Units_Ch27_Turn_5_RedD, Units_Ch27_Turn_5_RedC, Units_Ch27_Turn_5_RedD)
 	EvtGotoIfnFlag(0x2, 0x19)
 	EvtGotoIfnFlag(0x3, 0x1A)
 	EvtGoto(0x9)
@@ -16604,22 +16604,22 @@ EventScr CONST_DATA EventScr_Ch27_Turn_5[] = {
 	EvtGotoIfyFlag(0xF, 0x19)
 	EvtGotoIfyFlag(0xE, 0x89)
 	EvtGotoIfyFunc(0x10, sub_807AE7C)
-	EvtLoadUnits(Udef_08DA41D0)
-	EvtLoadUnits(Udef_08DA41F0)
+	EvtLoadUnits(Units_Ch27_Turn_5_RedA)
+	EvtLoadUnits(Units_Ch27_Turn_5_RedB)
 	EvtWaitForMovement
 	EvtPlayBgm(0xE)
 	EvtTalk(MSG_DA4)
 	EvtClearTalk
 	EvtGoto(0x10)
 	EvtLabel(0xE)
-	EvtLoadUnits(Udef_08DA41F0)
+	EvtLoadUnits(Units_Ch27_Turn_5_RedB)
 	EvtWaitForMovement
 	EvtGoto(0x10)
 	EvtLabel(0xF)
-	EvtLoadUnits(Udef_08DA45D0)
+	EvtLoadUnits(Units_Ch27_Turn_5_RedC)
 	EvtWaitForMovement
-	EvtLoadUnitsFiltered(0x2, 0x1, Udef_08DA4610)
-	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08DA4610)
+	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch27_Turn_5_RedD)
+	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch27_Turn_5_RedD)
 	EvtLabel(0x10)
 	EvtSetFlag(0x18)
 	EvtGoto(0x5)
@@ -16708,20 +16708,20 @@ EventScr CONST_DATA EventScr_Ch27_Ending[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtGotoIfyHectorMode(0x1)
-	EvtLoadUnits(Udef_08DA4750)
+	EvtLoadUnits(Units_Ch27_Ending_BlueA)
 	EvtWaitForMovement
 	EvtGoto(0x2)
 	EvtLabel(0x1)
-	EvtLoadUnits(Udef_08DA4780)
+	EvtLoadUnits(Units_Ch27_Ending_BlueB)
 	EvtWaitForMovement
 	EvtLabel(0x2)
-	EvtLoadUnits(Udef_08DA47B0)
+	EvtLoadUnits(Units_Ch27_Ending_MixedA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0xA, 0xC)
 	EvtSkipNIfnFunc(0x1, sub_807A840)
-	EvtLoadUnits(Udef_08DA4810)
+	EvtLoadUnits(Units_Ch27_Ending_BlueD)
 	EvtSkipNIfnFunc(0x1, sub_807A850)
-	EvtLoadUnits(Udef_08DA4830)
+	EvtLoadUnits(Units_Ch27_Ending_BlueE)
 	EvtWaitForMovement
 	EvtCameraPosCentered(0, 7)
 	EvtAsmc(ImmediateDisplayMap)
@@ -16730,7 +16730,7 @@ EventScr CONST_DATA EventScr_Ch27_Ending[] = {
 	EvtSleep(64)
 	EvtCameraPosition(6, 7)
 	EvtWarpPos(6, 7, 0x1)
-	EvtLoadUnits(Udef_08DA4850)
+	EvtLoadUnits(Units_Ch27_Ending_GreenA)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtMovePidSpeed(0x27, 6, 6, 0x8)
@@ -16850,7 +16850,7 @@ EventScr CONST_DATA EventScr_Ch27_Ending[] = {
 	EvtClearTalk
 	EvtCameraPosition(7, 12)
 	EvtWarpPos(7, 12, 0x1)
-	EvtLoadUnits(Udef_08DA4870)
+	EvtLoadUnits(Units_Ch27_Ending_RedA)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtMovePidSpeed(0x44, 7, 13, 0x8)
@@ -16875,7 +16875,7 @@ EventScr CONST_DATA EventScr_Ch27_Ending[] = {
 	EvtBgFade(0x10, 0x4)
 	EvtOverrideBgm(0x31)
 	EvtRemovePid(0xDA)
-	EvtLoadUnits(Udef_08DA47F0)
+	EvtLoadUnits(Units_Ch27_Ending_BlueC)
 	EvtWaitForMovement
 	EvtAsmc(sub_807B478)
 	EvtPlaySe(0x2E9)
@@ -17096,7 +17096,7 @@ EventScr CONST_DATA EventScr_Ch28_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x2F, 0xD, 0x6)
-	EvtLoadUnits(Udef_08DA50B0)
+	EvtLoadUnits(Units_Ch28_Beginning)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -17317,16 +17317,16 @@ EventScr CONST_DATA EventScr_Ch28_Ending[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x3F, 0x0, 0x0)
 	EvtPlayBgm(0x3A4)
-	EvtLoadUnits(Udef_08DA5120)
+	EvtLoadUnits(Units_Ch28_Ending_BlueB)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x7, 0x4)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(60)
-	EvtLoadUnits(Udef_08DA50E0)
+	EvtLoadUnits(Units_Ch28_Ending_BlueA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA5100)
+	EvtLoadUnits(Units_Ch28_Ending_GreenA)
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtClearTalk
@@ -17398,7 +17398,7 @@ EventScr CONST_DATA EventScr_080D8506C[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(100)
-	EvtLoadUnits(Udef_08DA5160)
+	EvtLoadUnits(Units_Ch28_29_EndingDragon)
 	EvtWaitForMovement
 	EvtSpriteAnimEnd
 	EvtAsmc2(StartEventVeriticalQuakefx)
@@ -17425,7 +17425,7 @@ EventScr CONST_DATA EventScr_080D8506C[] = {
 	EvtClearTalk
 	EvtCameraPosition(8, 8)
 	EvtWarpPos(8, 8, 0x1)
-	EvtLoadUnits(Udef_08DA5180)
+	EvtLoadUnits(Units_Ch28_29_EndingNergal)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(64)
@@ -17470,7 +17470,7 @@ EventScr CONST_DATA EventScr_080D8506C[] = {
 	EvtSleep(180)
 	EvtAsmc(EventCall_PutFallNinian)
 	EvtAsmc(EventCall_NinianReturnToHuman)
-	EvtLoadUnits(Udef_08DA51A0)
+	EvtLoadUnits(Units_Ch28_29_EndingChild)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -17504,7 +17504,7 @@ EventScr CONST_DATA EventScr_080D8506C[] = {
 	EvtSleep(180)
 	EvtAsmc(EventCall_PutFallNinian)
 	EvtAsmc(EventCall_NinianReturnToHuman)
-	EvtLoadUnits(Udef_08DA51A0)
+	EvtLoadUnits(Units_Ch28_29_EndingChild)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -17705,7 +17705,7 @@ EventScr CONST_DATA EventScr_Ch29_Ending[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x28, 0x1, 0x0)
 	EvtCameraPosition(12, 0)
-	EvtLoadUnits(Udef_08DA5630)
+	EvtLoadUnits(Units_Ch29_Ending_MixedA)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtPlayBgm(0x3A8)
@@ -17738,16 +17738,16 @@ EventScr CONST_DATA EventScr_Ch29_Ending[] = {
 	EvtSleep(64)
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x3F, 0x0, 0x0)
-	EvtLoadUnits(Udef_08DA5680)
+	EvtLoadUnits(Units_Ch29_Ending_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x7, 0x4)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08DA56C0)
+	EvtLoadUnits(Units_Ch29_Ending_BlueB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA56E0)
+	EvtLoadUnits(Units_Ch29_Ending_GreenA)
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtClearTalk
@@ -17772,9 +17772,9 @@ EventScr CONST_DATA EventScr_080D85A00[] = {
 EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(15, 24)
-	EvtLoadUnits(Udef_08DA6678)
+	EvtLoadUnits(Units_Ch2A_Beginning_GreenA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA66C8)
+	EvtLoadUnits(Units_Ch2A_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtMovePidSpeed(0x2, 15, 24, 0x10)
@@ -17796,7 +17796,7 @@ EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x40, 0x0, 0x0)
-	EvtLoadUnits(Udef_08DA6718)
+	EvtLoadUnits(Units_Ch2A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x8, 0x2)
@@ -17834,7 +17834,7 @@ EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 	EvtSleepText(32)
 	EvtCgTalkMore(MSG_E01, 0x1)
 	EvtSleepText(64)
-	EvtLoadUnits(Udef_08DA6758)
+	EvtLoadUnits(Units_Ch2A_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtBgFadeToMap(0x2)
 	EvtSleep(64)
@@ -17878,7 +17878,7 @@ EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 	EvtCgTalkMore(MSG_E0C, 0x1)
 	EvtSleepText(64)
 	EvtBgFadeToMap(0x2)
-	EvtLoadUnits(Udef_08DA6778)
+	EvtLoadUnits(Units_Ch2A_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtPlayBgm(0x32)
 	EvtTalk(MSG_E0D)
@@ -17906,7 +17906,7 @@ EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 EventScr CONST_DATA EventScr_Ch2A_Turn_1[] = {
 	EvtPlayBgm(0xB)
 	EvtLoadUnitsPartyByMode(Units_Ch2A_Player, Units_Ch2A_PlayerHard, Units_Ch2A_Player, Units_Ch2A_PlayerHard)
-	EvtLoadUnits(Udef_08DA6208)
+	EvtLoadUnits(Units_Ch2A_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -17944,11 +17944,11 @@ EventScr CONST_DATA EventScr_Ch2A_Turn_1[] = {
 	EvtTalk(MSG_E13)
 	EvtRestoreBgmVolume
 	EvtClearTalk
-	EvtLoadUnits(Udef_08DA6798)
+	EvtLoadUnits(Units_Ch2A_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x26, 20, 3, 0xA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA67B8)
+	EvtLoadUnits(Units_Ch2A_Turn_1_GreenB)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtTalkByFunc(sub_807A7A4, MSG_E14, MSG_E15)
@@ -17989,11 +17989,11 @@ EventScr CONST_DATA EventScr_Ch2A_Ending[] = {
 	EvtCameraPosition(21, 27)
 	EvtSleep(20)
 	EvtLowerBgmVolume
-	EvtLoadUnits(Udef_08DA67D8)
+	EvtLoadUnits(Units_Ch2A_Ending_GreenA)
 	EvtSleep(15)
-	EvtLoadUnits(Udef_08DA6818)
+	EvtLoadUnits(Units_Ch2A_Ending_GreenB)
 	EvtSleep(10)
-	EvtLoadUnits(Udef_08DA6868)
+	EvtLoadUnits(Units_Ch2A_Ending_GreenC)
 	EvtWaitForMovement
 	EvtTalk(MSG_E19)
 	EvtClearTalk
@@ -18025,7 +18025,7 @@ EventScr CONST_DATA EventScr_Ch2A_Ending[] = {
 	EvtFadeBgmOut(0x8)
 	EvtAsmc(sub_807B32C)
 	EvtCameraPosition(0, 0)
-	EvtLoadUnits(Udef_08DA68A8)
+	EvtLoadUnits(Units_Ch2A_Ending_BlueA)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x4)
 	EvtExitMap
@@ -18035,7 +18035,7 @@ EventScr CONST_DATA EventScr_Ch2A_Ending[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(128)
-	EvtLoadUnits(Udef_08DA68C8)
+	EvtLoadUnits(Units_Ch2A_Ending_BlueB)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtMovePidSpeed(0x2, 9, 4, 0xC)
@@ -18081,7 +18081,7 @@ EventScr CONST_DATA EventScr_080D86120[] = {
 	EvtSleep(64)
 	EvtSetMap(0x2F, 0xD, 0x0)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08DA6D4C)
+	EvtLoadUnits(Units_Ch2B_NergalLimstella)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -18133,9 +18133,9 @@ CONST_DATA u8 const gUnk_08D86216[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch2B_Beginning[] = {
-	EvtLoadUnits(Udef_08DA6CBC)
+	EvtLoadUnits(Units_Ch2B_Beginning_BlueA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA6D0C)
+	EvtLoadUnits(Units_Ch2B_Beginning_BlueB)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x3, 0x4)
 	EvtWaitForMovement
@@ -18198,7 +18198,7 @@ EventScr CONST_DATA EventScr_Ch2B_Turn_1[] = {
 	EvtGotoIfyEliwoodMode(0x9)
 	EvtGotoIfnFunc(0x9, sub_807E774)
 	EvtSleep(60)
-	EvtLoadUnits(Udef_08DA6D7C)
+	EvtLoadUnits(Units_Ch2B_Turn_1)
 	EvtWaitForMovement
 	EvtSleep(60)
 	EvtFlashCursorPosition(5, 7)
@@ -18347,7 +18347,7 @@ EventScr CONST_DATA EventScr_Ch2B_Ending[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08DA6D2C)
+	EvtLoadUnits(Units_Ch2B_Ending)
 	EvtWaitForMovement
 	EvtSleep(192)
 	EvtMovePidSpeed(0x2, 6, 3, 0xC)
@@ -18367,7 +18367,7 @@ EventScr CONST_DATA EventScr_Ch2B_Ending[] = {
 	EvtSleep(64)
 	EvtSetMap(0x2F, 0xD, 0x0)
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08DA6D4C)
+	EvtLoadUnits(Units_Ch2B_NergalLimstella)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -18479,12 +18479,12 @@ EventScr CONST_DATA EventScr_Ch2C_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x17, 0xC, 0x6)
-	EvtLoadUnits(Udef_08DA83D0)
+	EvtLoadUnits(Units_Ch2C_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x6, 0x6)
 	EvtSkipNIfnFunc(0x1, sub_807A930)
-	EvtLoadUnits(Udef_08DA8430)
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -18531,7 +18531,7 @@ EventScr CONST_DATA EventScr_Ch2C_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x2F, 0xD, 0x5)
-	EvtLoadUnits(Udef_08DA8450)
+	EvtLoadUnits(Units_Ch2C_Beginning_RedA)
 	EvtWaitForMovement
 	EvtPlayBgm(0x4A)
 	EvtMapChangeInstant(0x1)
@@ -18560,7 +18560,7 @@ EventScr CONST_DATA EventScr_Ch2C_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
 	EvtSetMap(0x2C, 0x3, 0x1A)
-	EvtLoadUnits(Udef_08DA8480)
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x2, 0x1B)
@@ -18585,14 +18585,14 @@ EventScr CONST_DATA EventScr_Ch2C_Beginning[] = {
 	EvtFadeSteps(0xFFFFFFFF, 0x4, 0x100, 0x100, 0x100)
 	EvtFadeEnd
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA84C0)
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtSleep(64)
 	EvtTalk(MSG_E3D)
 	EvtClearTalk
 	EvtSleep(64)
 	EvtWarpPos(2, 23, 0x1)
-	EvtLoadUnits(Udef_08DA84E0)
+	EvtLoadUnits(Units_Ch2C_Beginning_RedB)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(64)
@@ -18689,7 +18689,7 @@ EventScr CONST_DATA EventScr_Ch2C_Misc_1[] = {
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtLoadUnitsByMode(Udef_08DA7BE0, Udef_08DA7D00, Udef_08DA7CA0, Udef_08DA7D90)
+	EvtLoadUnitsByMode(Units_Ch2C_Turn_4, Units_Ch2C_Misc_1_RedB, Units_Ch2C_Misc_1_RedA, Units_Ch2C_Turn_18)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -18700,7 +18700,7 @@ EventScr CONST_DATA EventScr_Ch2C_Misc_2[] = {
 	EvtClearFlag(0xC)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtLoadUnitsByMode(Udef_08DA7E20, Udef_08DA7EC0, Udef_08DA7E60, Udef_08DA7F20)
+	EvtLoadUnitsByMode(Units_Ch2C_Misc_2_RedA, Units_Ch2C_Misc_2_RedC, Units_Ch2C_Misc_2_RedB, Units_Ch2C_Misc_2_RedD)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -18711,7 +18711,7 @@ EventScr CONST_DATA EventScr_Ch2C_Misc_3[] = {
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtLoadUnitsByMode(Udef_08DA7F80, Udef_08DA8020, Udef_08DA7FB0, Udef_08DA8070)
+	EvtLoadUnitsByMode(Units_Ch2C_Misc_3_RedA, Units_Ch2C_Misc_3_RedC, Units_Ch2C_Misc_3_RedB, Units_Ch2C_Misc_3_RedD)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -18722,7 +18722,7 @@ EventScr CONST_DATA EventScr_Ch2C_Misc_4[] = {
 	EvtClearFlag(0xE)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtLoadUnitsByMode(Udef_08DA8120, Udef_08DA81C0, Udef_08DA8160, Udef_08DA8220)
+	EvtLoadUnitsByMode(Units_Ch2C_Misc_4_RedA, Units_Ch2C_Misc_4_RedC, Units_Ch2C_Misc_4_RedB, Units_Ch2C_Misc_4_RedD)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -18733,7 +18733,7 @@ EventScr CONST_DATA EventScr_Ch2C_Location_1[] = {
 	EvtTalk(MSG_E4A)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
-	EvtLoadUnits(Udef_08DA78C0)
+	EvtLoadUnits(Units_Ch2C_Location_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -18747,7 +18747,7 @@ EventScr CONST_DATA EventScr_Ch2C_Turn_2[] = {
 	EvtTalk(MSG_E5C)
 	EvtClearTalk
 	EvtRestoreBgmVolume
-	EvtLoadUnits(Udef_08DA78E0)
+	EvtLoadUnits(Units_Ch2C_Turn_2)
 	EvtWaitForMovement
 	EvtRemovePid(0x12)
 	EvtMapChange(0x3)
@@ -18834,7 +18834,7 @@ EventScr CONST_DATA EventScr_Ch2C_Ending[] = {
 	EvtBgFade(0x1E, 0x2)
 	EvtSleep(64)
 	EvtCgTalk(MSG_E67, 0x1)
-	EvtLoadUnits(Udef_08DA8500)
+	EvtLoadUnits(Units_Ch2C_Ending)
 	EvtWaitForMovement
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x1A, 0x5)
@@ -18888,7 +18888,7 @@ EventScr CONST_DATA EventScr_Ch2D_Beginning[] = {
 	EvtCameraPosition(14, 12)
 	EvtFadeFromOpening
 	EvtWarpPos(10, 10, 0x1)
-	EvtLoadUnits(Udef_08DA8E8C)
+	EvtLoadUnits(Units_Ch2D_Beginning)
 	EvtWaitForMovement
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(128)
@@ -18949,7 +18949,7 @@ EventScr CONST_DATA EventScr_Ch2D_Turn_1[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Misc_1[] = {
-	EvtLoadUnitsByMode(0, 0, Udef_08DA8CDC, Udef_08DA8DBC)
+	EvtLoadUnitsByMode(0, 0, Units_Ch2D_MorphSnipersHector, Units_Ch2D_MorphBerserkersHectorHard)
 	EvtClearSkip
 	EvtEndA
 };
@@ -18958,11 +18958,11 @@ EventScr CONST_DATA EventScr_Ch2D_Turn_2[] = {
 	EvtGotoIfnFunc(0x7, sub_807AD64)
 	EvtGotoIfnFlag(0x2, 0xA)
 	EvtClearFlag(0xA)
-	EvtLoadUnitsByMode(0, 0, Udef_08DA8CDC, Udef_08DA8DBC)
+	EvtLoadUnitsByMode(0, 0, Units_Ch2D_MorphSnipersHector, Units_Ch2D_MorphBerserkersHectorHard)
 	EvtGoto(0x7)
 	EvtLabel(0x2)
 	EvtSetFlag(0xA)
-	EvtLoadUnitsByMode(0, 0, Udef_08DA8D0C, Udef_08DA8DEC)
+	EvtLoadUnitsByMode(0, 0, Units_Ch2D_Turn_2_RedA, Units_Ch2D_Turn_2_RedB)
 	EvtGotoIfyFlag(0x5, 0xB)
 	EvtGotoIfyFlag(0x9, 0xC)
 	EvtSetFlag(0xB)
@@ -18980,7 +18980,7 @@ EventScr CONST_DATA EventScr_Ch2D_Turn_2[] = {
 EventScr CONST_DATA EventScr_Ch2D_Misc_2[] = {
 	EvtGotoIfyFlag(0x9, 0x8)
 	EvtMapChange(0x0)
-	EvtLoadUnits(Udef_08DA8E3C)
+	EvtLoadUnits(Units_Ch2D_Misc_2)
 	EvtWaitForMovement
 	EvtSetFlag(0x8)
 	EvtJump(EventScr_Ch2D_Misc_1)
@@ -19054,7 +19054,7 @@ EventScr CONST_DATA EventScr_Ch2E_Beginning[] = {
 	EvtAsmc(sub_807B4E8)
 	EvtSetMap(0x1A, 0xF, 0x0)
 	EvtMapChangeInstant(0xC)
-	EvtLoadUnits(Udef_08DA963C)
+	EvtLoadUnits(Units_Ch2E_Beginning_BlueA)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x11, 0x2)
 	EvtFadeFromBlack(0x10)
@@ -19064,11 +19064,11 @@ EventScr CONST_DATA EventScr_Ch2E_Beginning[] = {
 	EvtClearTalk
 	EvtWarpPos(14, 2, 0x1)
 	EvtGotoIfnFunc(0x5, sub_807A980)
-	EvtLoadUnits(Udef_08DA968C)
+	EvtLoadUnits(Units_Ch2E_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtGoto(0x7)
 	EvtLabel(0x5)
-	EvtLoadUnits(Udef_08DA968C)
+	EvtLoadUnits(Units_Ch2E_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtAsmc(sub_807E9A4)
 	EvtLabel(0x7)
@@ -19134,9 +19134,9 @@ EventScr CONST_DATA EventScr_Ch2E_Turn_1[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSleep(60)
-	EvtLoadUnits(Udef_08DA96AC)
+	EvtLoadUnits(Units_Ch2E_Turn_1_BlueA)
 	EvtAsmc(sub_807B32C)
-	EvtLoadUnits(Udef_08DA971C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedA)
 	EvtAsmc(sub_807EB80)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x7, 0x13)
@@ -19162,30 +19162,30 @@ EventScr CONST_DATA EventScr_Ch2E_Turn_1[] = {
 	EvtTalkByMode(MSG_E7C, MSG_E80)
 	EvtClearTalk
 	EvtWarpPos(5, 15, 0x1)
-	EvtLoadUnits(Udef_08DA981C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedI)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(5, 16, 0x1)
-	EvtLoadUnits(Udef_08DA973C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedB)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(11, 15, 0x1)
-	EvtLoadUnits(Udef_08DA97DC)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedG)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(11, 16, 0x1)
-	EvtLoadUnits(Udef_08DA97BC)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedF)
 	EvtAsmcWait2(sub_8020F20)
 	EvtTalk(MSG_E7D)
 	EvtClearTalk
 	EvtWarpPos(7, 13, 0x1)
-	EvtLoadUnits(Udef_08DA977C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedD)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(9, 13, 0x1)
-	EvtLoadUnits(Udef_08DA979C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedE)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(6, 14, 0x1)
-	EvtLoadUnits(Udef_08DA975C)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedC)
 	EvtAsmcWait2(sub_8020F20)
 	EvtWarpPos(10, 14, 0x1)
-	EvtLoadUnits(Udef_08DA97FC)
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedH)
 	EvtAsmcWait2(sub_8020F20)
 	EvtTalk(MSG_E7E)
 	EvtClearTalk
@@ -19307,13 +19307,13 @@ EventScr CONST_DATA EventScr_Ch2E_Turn_4[] = {
 	EvtClearFlag(0x2A)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtLoadUnits(Udef_08DA956C)
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedA)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA959C)
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedB)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA95CC)
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedC)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA95FC)
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedD)
 	EvtWaitForMovement
 	EvtLabel(0x9)
 	EvtClearSkip
@@ -19421,7 +19421,7 @@ EventScr CONST_DATA EventScr_Ch2E_Ending[] = {
 	EvtSetMap(0x41, 0x0, 0x9)
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtLoadUnits(Udef_08DA983C)
+	EvtLoadUnits(Units_Ch2E_Ending)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x5, 0xA)
 	EvtAsmc(sub_807EBCC)
@@ -19678,7 +19678,7 @@ EventScr CONST_DATA EventScr_Ch2F_Beginning[] = {
 	EvtAsmc2(sub_807F6B0)
 	EvtSleep(60)
 	EvtWarpPos(12, 14, 0x1)
-	EvtLoadUnits(Udef_08DA9D58)
+	EvtLoadUnits(Units_Ch2F_Beginning_GreenA)
 	EvtSleep(60)
 	EvtAsmcWait2(sub_8020F20)
 	EvtSleep(30)
@@ -19826,7 +19826,7 @@ EventScr CONST_DATA EventScr_Ch2F_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtLoadUnits(Udef_08DA9D78)
+	EvtLoadUnits(Units_Ch2F_Beginning_RedA)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtSleep(30)
@@ -20238,7 +20238,7 @@ EventScr CONST_DATA EventScr_Ch44_Beginning[] = {
 	EvtGotoIfyFunc(0x2, IsSelectButtonHeld)
 	EvtLoadUnits(Units_Ch44_Player)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DAAB28)
+	EvtLoadUnits(Units_Ch44_Beginning_RedA)
 	EvtWaitForMovement
 	EvtMovePid(0x1, 6, 6)
 	EvtWaitForMovement
@@ -20254,19 +20254,19 @@ EventScr CONST_DATA EventScr_Ch44_Beginning[] = {
 	EvtClearTalk
 	EvtGoto(0x3)
 	EvtLabel(0x1)
-	EvtLoadUnits(Udef_08DAAB88)
+	EvtLoadUnits(Units_Ch44_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtGotoIfyFunc(0x16, IsBButtonHeld)
 	EvtLabel(0xB)
-	EvtLoadUnits(Udef_08DAAD48)
+	EvtLoadUnits(Units_Ch44_Beginning_RedB)
 	EvtWaitForMovement
 	EvtGoto(0x3)
 	EvtLabel(0x2)
-	EvtLoadUnits(Udef_08DAAF48)
+	EvtLoadUnits(Units_Ch44_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtGotoIfyFunc(0xB, IsBButtonHeld)
 	EvtLabel(0x16)
-	EvtLoadUnits(Udef_08DAB0F8)
+	EvtLoadUnits(Units_Ch44_Beginning_RedC)
 	EvtWaitForMovement
 	EvtLabel(0x3)
 	EvtWaitForMovement

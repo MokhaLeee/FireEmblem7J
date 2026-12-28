@@ -977,9 +977,9 @@ void sub_807E4E8(struct EventProc *proc)
 void sub_807E514(void)
 {
 	if (CheckFlag(0x70))
-		LoadUnit(gUnk_08DA4190);
+		LoadUnit(Units_Ch27_Lloyd);
 	else
-		LoadUnit(gUnk_08DA41B0);
+		LoadUnit(Units_Ch27_Linus);
 }
 
 int sub_807E540(void)
@@ -1617,26 +1617,26 @@ void sub_807EF68(void)
 
 void sub_807EF7C(void)
 {
-	struct UnitDefinition const *def = gUnk_08DA9AF8;
+	struct UnitDefinition const *def = Units_Ch2F_CutsceneParty;
 	struct Unit *leader;
 	int i;
 
 	BmMapFill(gBmMapOther, 0);
 
 	leader = GetUnitFromCharId(CHARACTER_ATHOS);
-	FakeLoadUnit(gUnk_08DA9B78, leader);
+	FakeLoadUnit(Units_Ch2F_CutsceneAthos, leader);
 
 	leader = GetUnitFromCharId(CHARACTER_ELIWOOD);
-	FakeLoadUnit(gUnk_08DA9B98, leader);
+	FakeLoadUnit(Units_Ch2F_CutsceneNils, leader);
 
 	leader = GetUnitFromCharId(CHARACTER_ELIWOOD);
-	FakeLoadUnit(gUnk_08DA9A98, leader);
+	FakeLoadUnit(Units_Ch2F_CutsceneEliwood, leader);
 
 	leader = GetUnitFromCharId(CHARACTER_HECTOR);
-	FakeLoadUnit(gUnk_08DA9AB8, leader);
+	FakeLoadUnit(Units_Ch2F_CutsceneHector, leader);
 
 	leader = GetUnitFromCharId(CHARACTER_LYN);
-	FakeLoadUnit(gUnk_08DA9AD8, leader);
+	FakeLoadUnit(Units_Ch2F_CutsceneLyn, leader);
 
 	for (i = 1; i < 0x40; i++) {
 		struct Unit *unit = GetUnit(i);
@@ -1712,8 +1712,8 @@ void sub_807F16C(struct UnitDefinition const *def, int pid)
 
 void sub_807F198(void)
 {
-	sub_807F16C(gUnk_08DA9D18, 0x27);
-	sub_807F16C(gUnk_08DA9D38, 0x26);
+	sub_807F16C(Units_Ch2F_CutsceneAthosAlt, 0x27);
+	sub_807F16C(Units_Ch2F_CutsceneNilsAlt, 0x26);
 }
 
 void sub_807F1B8(void)

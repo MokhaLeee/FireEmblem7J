@@ -1,5 +1,10 @@
 // Chapter unit definition lists and their load scripts for FE7J.
 // Extracted from the event data region 0x08D8E0E4..0x08DAB390.
+// Unit groups are named after the chapter event that loads them, by their role
+// for cutscene-only data, or with an _Unused_<Faction><Index> suffix when
+// unreferenced. When an event loads several groups, a _<Faction><Index> suffix
+// distinguishes them. Generic load scripts are named
+// EventScr_LoadUnits_<group suffix>.
 
 #include "gbafe.h"
 
@@ -14,14 +19,14 @@ CONST_DATA struct UnitDefinition const Units_Ch00_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E134[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch00_Player[] = {
 	EvtLoadUnits(Units_Ch00_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E148[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch00_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch00_Initial)
@@ -40,7 +45,7 @@ CONST_DATA struct UnitDefinition const Units_Ch01_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E1A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch01_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_8A, CLASS_BRIGAND, CHARACTER_ZUGU, 1, FACTION_ID_RED, 0, 7, 4, 4, 6, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_8B, CLASS_BRIGAND, CHARACTER_ZUGU, 2, FACTION_ID_RED, 1, 13, 1, 12, 1, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_8A, CLASS_BRIGAND, CHARACTER_ZUGU, 1, FACTION_ID_RED, 0, 11, 6, 9, 9, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x19, 1, 0),
@@ -48,20 +53,20 @@ CONST_DATA struct UnitDefinition const Udef_08D8E1A4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E1F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch01_Beginning_BlueA[] = {
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 0, 5, 0, 5, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 0, 7, 0, 7, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E224[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch01_Player[] = {
 	EvtLoadUnits(Units_Ch01_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E238[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch01_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch01_Initial)
@@ -70,15 +75,15 @@ EventScr CONST_DATA EventScr_080D8E238[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E254[] = {
-	EvtLoadUnits(Udef_08D8E1A4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch01_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch01_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E268[] = {
-	EvtLoadUnits(Udef_08D8E1F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch01_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch01_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -91,7 +96,7 @@ CONST_DATA struct UnitDefinition const Units_Ch02_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E2BC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch02_Beginning_GreenA[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 0, 1, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
@@ -100,7 +105,7 @@ CONST_DATA struct UnitDefinition const Units_Ch02_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E2EC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch02_Beginning_RedA[] = {
 	UNIT(CHARACTER_GLASS, CLASS_MERCENARY, CHARACTER_NONE, 3, FACTION_ID_RED, 0, 11, 9, 11, 2, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 2, 0x20),
 	UNIT(CHARACTER_BANDIT_8A, CLASS_BRIGAND, CHARACTER_GLASS, 1, FACTION_ID_RED, 1, 7, 0, 7, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 8, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_8B, CLASS_BRIGAND, CHARACTER_GLASS, 2, FACTION_ID_RED, 1, 11, 9, 11, 3, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 8, 3, 1, 0),
@@ -110,31 +115,31 @@ CONST_DATA struct UnitDefinition const Udef_08D8E2EC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E35C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch02_Citizen[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BISHOP, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 11, 1, 11, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E37C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch02_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_CIVILIAN_48, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 7, 5, 7, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E39C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Player[] = {
 	EvtLoadUnits(Units_Ch02_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E3B0[] = {
-	EvtLoadUnits(Udef_08D8E2BC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch02_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E3C4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch02_Initial)
@@ -143,22 +148,22 @@ EventScr CONST_DATA EventScr_080D8E3C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E3E0[] = {
-	EvtLoadUnits(Udef_08D8E2EC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch02_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E3F4[] = {
-	EvtLoadUnits(Udef_08D8E35C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Citizen[] = {
+	EvtLoadUnits(Units_Ch02_Citizen)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E408[] = {
-	EvtLoadUnits(Udef_08D8E37C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch02_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch02_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -170,7 +175,7 @@ CONST_DATA struct UnitDefinition const Units_Ch03_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E44C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch03_Beginning_MixedA[] = {
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 14, 4, 13, 4, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 14, 3, 13, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
@@ -180,14 +185,14 @@ CONST_DATA struct UnitDefinition const Units_Ch03_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E48C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch03_Beginning_MixedB[] = {
 	UNIT(CHARACTER_MIGAL, CLASS_BRIGAND, CHARACTER_NONE, 6, FACTION_ID_RED, 0, 0, 7, 3, 7, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 1, 0),
 	UNIT(CHARACTER_BANDIT_90, CLASS_BRIGAND, CHARACTER_MIGAL, 2, FACTION_ID_RED, 1, 0, 8, 2, 8, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 0, 7, 2, 7, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E4CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch03_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_92, CLASS_MERCENARY, CHARACTER_MIGAL, 1, FACTION_ID_RED, 1, 6, 0, 5, 4, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_91, CLASS_ARCHER, CHARACTER_MIGAL, 1, FACTION_ID_RED, 1, 8, 7, 8, 7, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_8F, CLASS_BRIGAND, CHARACTER_MIGAL, 1, FACTION_ID_RED, 1, 13, 8, 13, 8, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -198,26 +203,26 @@ CONST_DATA struct UnitDefinition const Udef_08D8E4CC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E54C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch03_Wil[] = {
 	UNIT(CHARACTER_WIL_TUTORIAL, CLASS_ARCHER, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 3, 6, 3, 7, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E56C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Player[] = {
 	EvtLoadUnits(Units_Ch03_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E580[] = {
-	EvtLoadUnits(Udef_08D8E44C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch03_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E594[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch03_Initial)
@@ -226,22 +231,22 @@ EventScr CONST_DATA EventScr_080D8E594[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E5B0[] = {
-	EvtLoadUnits(Udef_08D8E48C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Beginning_MixedB[] = {
+	EvtLoadUnits(Units_Ch03_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E5C4[] = {
-	EvtLoadUnits(Udef_08D8E4CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch03_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E5D8[] = {
-	EvtLoadUnits(Udef_08D8E54C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch03_Wil[] = {
+	EvtLoadUnits(Units_Ch03_Wil)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -254,7 +259,7 @@ CONST_DATA struct UnitDefinition const Units_Ch04_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E62C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_Beginning_MixedA[] = {
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 14, 5, 14, 5, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 13, 3, 13, 3, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 14, 4, 14, 4, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -267,7 +272,7 @@ CONST_DATA struct UnitDefinition const Units_Ch04_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E69C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_98, CLASS_ARCHER, CHARACTER_CARJIGA, 1, FACTION_ID_RED, 1, 14, 13, 12, 13, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_BANDIT_96, CLASS_BRIGAND, CHARACTER_CARJIGA, 1, FACTION_ID_RED, 1, 7, 13, 7, 11, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_97, CLASS_MERCENARY, CHARACTER_CARJIGA, 1, FACTION_ID_RED, 1, 0, 13, 1, 12, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -282,42 +287,42 @@ CONST_DATA struct UnitDefinition const Udef_08D8E69C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E75C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_Beginning_RedB[] = {
 	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_CARJIGA, 3, FACTION_ID_RED, 0, 14, 9, 14, 9, ITEM_AXE_HANDAXE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0xA, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E77C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_BanditReinforcements[] = {
 	UNIT(CHARACTER_BANDIT_96, CLASS_MERCENARY, CHARACTER_CARJIGA, 1, FACTION_ID_RED, 1, 14, 0, 14, 0, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_97, CLASS_BRIGAND, CHARACTER_CARJIGA, 2, FACTION_ID_RED, 1, 1, 13, 1, 13, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E7AC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_Beginning_GreenA[] = {
 	UNIT(CHARACTER_NATALIE, CLASS_CIVILIAN_48, CHARACTER_NONE, 1, FACTION_ID_GREEN, 1, 7, 3, 7, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E7CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch04_Turn_4[] = {
 	UNIT(CHARACTER_BANDIT_9B, CLASS_BRIGAND, CHARACTER_CARJIGA, 1, FACTION_ID_RED, 1, 14, 13, 14, 12, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E7EC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Player[] = {
 	EvtLoadUnits(Units_Ch04_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E800[] = {
-	EvtLoadUnits(Udef_08D8E62C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch04_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E814[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch04_Initial)
@@ -326,36 +331,36 @@ EventScr CONST_DATA EventScr_080D8E814[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E830[] = {
-	EvtLoadUnits(Udef_08D8E69C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch04_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E844[] = {
-	EvtLoadUnits(Udef_08D8E75C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch04_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E858[] = {
-	EvtLoadUnits(Udef_08D8E77C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_BanditReinforcements[] = {
+	EvtLoadUnits(Units_Ch04_BanditReinforcements)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E86C[] = {
-	EvtLoadUnits(Udef_08D8E7AC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch04_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8E880[] = {
-	EvtLoadUnits(Udef_08D8E7CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch04_Turn_4[] = {
+	EvtLoadUnits(Units_Ch04_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -371,7 +376,7 @@ CONST_DATA struct UnitDefinition const Units_Ch05_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E904[] = {
+CONST_DATA struct UnitDefinition const Units_Ch05_Beginning_BlueA[] = {
 	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 3, 6, 3, 8, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
@@ -383,39 +388,39 @@ CONST_DATA struct UnitDefinition const Units_Ch05_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E964[] = {
+CONST_DATA struct UnitDefinition const Units_Ch05_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_A3, CLASS_ARCHER, CHARACTER_BUG, 1, FACTION_ID_RED, 1, 5, 0, 8, 2, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_A3, CLASS_ARCHER, CHARACTER_BUG, 1, FACTION_ID_RED, 1, 14, 3, 14, 2, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E994[] = {
+CONST_DATA struct UnitDefinition const Units_Ch05_Turn_1_RedA[] = {
 	UNIT(CHARACTER_BANDIT_9C, CLASS_MERCENARY, CHARACTER_BUG, 2, FACTION_ID_RED, 1, 9, 0, 8, 2, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_9C, CLASS_MERCENARY, CHARACTER_BUG, 2, FACTION_ID_RED, 1, 14, 7, 12, 7, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8E9C4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch05_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 10, 6, 9, 5, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 2, 0),
 	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 10, 6, 8, 6, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 2, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8E9F4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Player[] = {
 	EvtLoadUnits(Units_Ch05_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EA08[] = {
-	EvtLoadUnits(Udef_08D8E904)
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch05_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EA1C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch05_Initial)
@@ -424,28 +429,28 @@ EventScr CONST_DATA EventScr_080D8EA1C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EA38[] = {
-	EvtLoadUnits(Udef_08D8E964)
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch05_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EA4C[] = {
-	EvtLoadUnits(Udef_08D8E994)
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Turn_1_RedA[] = {
+	EvtLoadUnits(Units_Ch05_Turn_1_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EA60[] = {
-	EvtLoadUnits(Udef_08D8E9C4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch05_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch05_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EA74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Beginning_MixedA[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 0, 0, 4, 5, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 0, 0, 2, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 17, 9, 17, 10, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -456,14 +461,14 @@ CONST_DATA struct UnitDefinition const Udef_08D8EA74[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EAF4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Beginning_BlueA[] = {
 	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 4, 7, 3, 9, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 4, 7, 6, 11, ITEM_ANIMA_FIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 4, 7, 4, 9, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EB34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Beginning_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CIVILIAN_47, CHARACTER_NONE, 7, FACTION_ID_GREEN, 1, 0, 9, 0, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CIVILIAN_47, CHARACTER_NONE, 7, FACTION_ID_GREEN, 1, 2, 8, 2, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CIVILIAN_47, CHARACTER_NONE, 7, FACTION_ID_GREEN, 1, 6, 12, 6, 12, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0, 0, 0),
@@ -472,7 +477,7 @@ CONST_DATA struct UnitDefinition const Udef_08D8EB34[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EB94[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_9C, CLASS_MERCENARY, CHARACTER_BOOL, 2, FACTION_ID_RED, 1, 17, 10, 8, 9, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
@@ -511,17 +516,17 @@ CONST_DATA struct UnitDefinition const Units_Ch06_InitialHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8ED44[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Matthew[] = {
 	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 4, 1, 4, 3, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8ED64[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Beginning_BlueB[] = {
 	UNIT(CHARACTER_RATH_TUTORIAL, CLASS_NOMAD, CHARACTER_LYN_TUTORIAL, 7, FACTION_ID_BLUE, 0, 17, 11, 17, 11, ITEM_BOW_SHORTBOW, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8ED84[] = {
+CONST_DATA struct UnitDefinition const Units_Ch06_Ending[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 8, 7, 8, 7, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 7, 6, 7, 6, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 7, 8, 7, 8, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -532,42 +537,42 @@ CONST_DATA struct UnitDefinition const Udef_08D8ED84[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8EE04[] = {
-	EvtLoadUnits(Udef_08D8EA74)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch06_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE18[] = {
-	EvtLoadUnits(Udef_08D8EAF4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch06_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE2C[] = {
-	EvtLoadUnits(Udef_08D8EB34)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch06_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE40[] = {
-	EvtLoadUnits(Udef_08D8EB94)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch06_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE54[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Player[] = {
 	EvtLoadUnits(Units_Ch06_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE68[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch06_Initial)
@@ -576,35 +581,35 @@ EventScr CONST_DATA EventScr_080D8EE68[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE84[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_InitialHard[] = {
 	EvtLoadUnits(Units_Ch06_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EE98[] = {
-	EvtLoadUnits(Udef_08D8ED44)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Matthew[] = {
+	EvtLoadUnits(Units_Ch06_Matthew)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EEAC[] = {
-	EvtLoadUnits(Udef_08D8ED64)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch06_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8EEC0[] = {
-	EvtLoadUnits(Udef_08D8ED84)
+EventScr CONST_DATA EventScr_LoadUnits_Ch06_Ending[] = {
+	EvtLoadUnits(Units_Ch06_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EED4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch07_Beginning_MixedA[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 3, 0, 1, 4, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 3, 0, 2, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 0, 0, 3, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -615,12 +620,12 @@ CONST_DATA struct UnitDefinition const Udef_08D8EED4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EF54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch07_Beginning_BlueA[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 4, 1, 4, 1, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8EF74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch07_Beginning_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_AB, CLASS_SHAMAN, CHARACTER_HEINTZ, 1, FACTION_ID_RED, 1, 15, 2, 5, 5, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_BLACK_FANG_A9, CLASS_ARCHER, CHARACTER_HEINTZ, 1, FACTION_ID_RED, 1, 15, 2, 7, 3, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
@@ -665,52 +670,52 @@ CONST_DATA struct UnitDefinition const Units_Ch07_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F184[] = {
+CONST_DATA struct UnitDefinition const Units_Ch07_Turn_1_BlueA[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 4, 1, 4, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F1A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch07_Turn_1_BlueB[] = {
 	UNIT(CHARACTER_LUCIUS, CLASS_MONK, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 4, 1, 4, 1, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8F1C4[] = {
-	EvtLoadUnits(Udef_08D8EED4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch07_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F1D8[] = {
-	EvtLoadUnits(Udef_08D8EF54)
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch07_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F1EC[] = {
-	EvtLoadUnits(Udef_08D8EF74)
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch07_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F200[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Player[] = {
 	EvtLoadUnits(Units_Ch07_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F214[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch07_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F228[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch07_Initial)
@@ -719,42 +724,42 @@ EventScr CONST_DATA EventScr_080D8F228[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F244[] = {
-	EvtLoadUnits(Udef_08D8F184)
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Turn_1_BlueA[] = {
+	EvtLoadUnits(Units_Ch07_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F258[] = {
-	EvtLoadUnits(Udef_08D8F1A4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch07_Turn_1_BlueB[] = {
+	EvtLoadUnits(Units_Ch07_Turn_1_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F26C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Beginning_BlueA[] = {
 	UNIT(CHARACTER_WIL_TUTORIAL, CLASS_ARCHER, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 6, 9, 13, 9, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 4, 9, 11, 8, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 5, 9, 12, 7, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F2AC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Beginning_MixedA[] = {
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 6, 9, 10, 7, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 5, 9, 11, 9, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 4, 9, 10, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F2EC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Beginning_MixedB[] = {
 	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 6, 9, 8, 7, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 5, 9, 9, 8, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 4, 9, 8, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F32C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Beginning_RedA[] = {
 	UNIT(CHARACTER_URSULA_51, CLASS_VALKYRIE, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 10, 2, 10, 2, ITEM_ANIMA_BOLTING, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
@@ -803,65 +808,65 @@ CONST_DATA struct UnitDefinition const Units_Ch08_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F57C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Turn_2[] = {
 	UNIT(CHARACTER_BLACK_FANG_B1, CLASS_SOLDIER, CHARACTER_BEYARD, 1, FACTION_ID_RED, 1, 11, 9, 11, 9, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F59C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_B5, CLASS_MAGE, CHARACTER_BEYARD, 1, FACTION_ID_RED, 1, 3, 1, 3, 1, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BLACK_FANG_B4, CLASS_SHAMAN, CHARACTER_BEYARD, 1, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F5CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch08_Unused_GreenA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 14, 0, 14, 0, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8F5EC[] = {
-	EvtLoadUnits(Udef_08D8F26C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch08_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F600[] = {
-	EvtLoadUnits(Udef_08D8F2AC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch08_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F614[] = {
-	EvtLoadUnits(Udef_08D8F2EC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Beginning_MixedB[] = {
+	EvtLoadUnits(Units_Ch08_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F628[] = {
-	EvtLoadUnits(Udef_08D8F32C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch08_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F63C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Player[] = {
 	EvtLoadUnits(Units_Ch08_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F650[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch08_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F664[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch08_Initial)
@@ -870,28 +875,28 @@ EventScr CONST_DATA EventScr_080D8F664[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F680[] = {
-	EvtLoadUnits(Udef_08D8F57C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Turn_2[] = {
+	EvtLoadUnits(Units_Ch08_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch08_Turn_3[] = {
-	EvtLoadUnits(Udef_08D8F59C)
+	EvtLoadUnits(Units_Ch08_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F6A8[] = {
-	EvtLoadUnits(Udef_08D8F5CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch08_Unused_GreenA[] = {
+	EvtLoadUnits(Units_Ch08_Unused_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F6BC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch09_Beginning_MixedA[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 3, 0, 3, 2, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 4, 0, 4, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 2, 0, 2, 3, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -903,7 +908,7 @@ CONST_DATA struct UnitDefinition const Udef_08D8F6BC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F74C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch09_Beginning_RedA[] = {
 	UNIT(CHARACTER_CAELIN_B9, CLASS_ARCHER, CHARACTER_YOGI, 2, FACTION_ID_RED, 1, 9, 8, 9, 8, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT_END,
 };
@@ -952,41 +957,41 @@ CONST_DATA struct UnitDefinition const Units_Ch09_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8F99C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch09_Turn_3[] = {
 	UNIT(CHARACTER_CAELIN_BA, CLASS_SOLDIER, CHARACTER_YOGI, 2, FACTION_ID_RED, 1, 2, 15, 2, 15, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_CAELIN_BA, CLASS_SOLDIER, CHARACTER_YOGI, 2, FACTION_ID_RED, 1, 1, 14, 1, 14, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8F9CC[] = {
-	EvtLoadUnits(Udef_08D8F6BC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch09_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F9E0[] = {
-	EvtLoadUnits(Udef_08D8F74C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch09_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8F9F4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_Player[] = {
 	EvtLoadUnits(Units_Ch09_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FA08[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch09_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FA1C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch09_Initial)
@@ -995,8 +1000,8 @@ EventScr CONST_DATA EventScr_080D8FA1C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FA38[] = {
-	EvtLoadUnits(Udef_08D8F99C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch09_Turn_3[] = {
+	EvtLoadUnits(Units_Ch09_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -1030,12 +1035,12 @@ CONST_DATA struct UnitDefinition const Units_Ch0A_PlayerHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FBAC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Beginning_GreenA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 5, 1, 5, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FBCC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Beginning_MixedA[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 5, 1, 8, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 5, 2, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 5, 0, 9, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -1054,70 +1059,70 @@ CONST_DATA struct UnitDefinition const Units_Ch0A_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FC9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn3Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 1, 14, 1, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FCBC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn4Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 7, 5, 7, 5, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FCDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn5Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 2, FACTION_ID_RED, 1, 9, 13, 9, 13, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FCFC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn6Caelin[] = {
 	UNIT(CHARACTER_CAELIN_C2, CLASS_ARCHER, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 18, 1, 18, 1, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FD1C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn7Caelin[] = {
 	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_EAGLER, 2, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FD3C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn_8[] = {
 	UNIT(CHARACTER_CAELIN_C4, CLASS_CAVALIER, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 14, 7, 14, 7, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FD5C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0A_Turn_1[] = {
 	UNIT(CHARACTER_WALLACE, CLASS_KNIGHT, CHARACTER_LYN_TUTORIAL, 12, FACTION_ID_BLUE, 0, 4, 6, 2, 8, ITEM_LANCE_IRON, ITEM_AXE_IRON, ITEM_VULNERARY, ITEM_KNIGHTCREST, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D8FD7C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Player[] = {
 	EvtLoadUnits(Units_Ch0A_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FD90[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch0A_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FDA4[] = {
-	EvtLoadUnits(Udef_08D8FBAC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch0A_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FDB8[] = {
-	EvtLoadUnits(Udef_08D8FBCC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch0A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FDCC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0A_Initial)
@@ -1126,56 +1131,56 @@ EventScr CONST_DATA EventScr_080D8FDCC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FDE8[] = {
-	EvtLoadUnits(Udef_08D8FC9C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn3Caelin[] = {
+	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FDFC[] = {
-	EvtLoadUnits(Udef_08D8FCBC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn4Caelin[] = {
+	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FE10[] = {
-	EvtLoadUnits(Udef_08D8FCDC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn5Caelin[] = {
+	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FE24[] = {
-	EvtLoadUnits(Udef_08D8FCFC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn6Caelin[] = {
+	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FE38[] = {
-	EvtLoadUnits(Udef_08D8FD1C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn7Caelin[] = {
+	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FE4C[] = {
-	EvtLoadUnits(Udef_08D8FD3C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn_8[] = {
+	EvtLoadUnits(Units_Ch0A_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8FE60[] = {
-	EvtLoadUnits(Udef_08D8FD5C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0A_Turn_1[] = {
+	EvtLoadUnits(Units_Ch0A_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D8FE74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0B_Beginning[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 1, 1, 1, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 2, 2, 2, 2, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -1236,39 +1241,39 @@ CONST_DATA struct UnitDefinition const Units_Ch0B_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90184[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0B_Turn_2[] = {
 	UNIT(CHARACTER_CAELIN_CA, CLASS_CAVALIER, CHARACTER_LUNDGREN, 1, FACTION_ID_RED, 1, 5, 16, 5, 16, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D901A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0B_Unused_RedA[] = {
 	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 5, 13, 5, 13, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_CAELIN_CC, CLASS_MAGE, CHARACTER_LUNDGREN, 1, FACTION_ID_RED, 1, 6, 14, 6, 14, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D901D4[] = {
-	EvtLoadUnits(Udef_08D8FE74)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0B_Beginning[] = {
+	EvtLoadUnits(Units_Ch0B_Beginning)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D901E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0B_Player[] = {
 	EvtLoadUnits(Units_Ch0B_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D901FC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0B_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch0B_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90210[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0B_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0B_Initial)
@@ -1278,14 +1283,14 @@ EventScr CONST_DATA EventScr_080D90210[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch0B_Turn_2[] = {
-	EvtLoadUnits(Udef_08D90184)
+	EvtLoadUnits(Units_Ch0B_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90240[] = {
-	EvtLoadUnits(Udef_08D901A4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0B_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch0B_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -1296,34 +1301,34 @@ CONST_DATA struct UnitDefinition const Units_Ch0C_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90274[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_BlueA[] = {
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 15, 8, 12, 9, ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90294[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_BlueB[] = {
 	UNIT(CHARACTER_LOWEN, CLASS_CAVALIER, CHARACTER_ELIWOOD, 2, FACTION_ID_BLUE, 0, 3, 7, 4, 9, ITEM_SWORD_IRON, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D902B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_BlueC[] = {
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 15, 9, 14, 9, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D902D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Turn_1[] = {
 	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_ELIWOOD, 3, FACTION_ID_BLUE, 0, 16, 2, 16, 3, ITEM_AXE_STEEL, ITEM_BOOSTER_POW, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_BARTRE, CLASS_FIGHTER, CHARACTER_ELIWOOD, 2, FACTION_ID_BLUE, 0, 16, 2, 17, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90304[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Unused_RedA[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 0, 14, 4, 9, 3, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 0, 2, 10, 4, 10, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90334[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_BlueD[] = {
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 3, 7, 3, 7, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
@@ -1332,7 +1337,7 @@ CONST_DATA struct UnitDefinition const Units_Ch0C_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90364[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_ARCHER, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 0, 2, 10, 3, 9, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 2, FACTION_ID_RED, 1, 2, 10, 2, 8, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 2, FACTION_ID_RED, 1, 2, 10, 4, 8, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -1340,114 +1345,114 @@ CONST_DATA struct UnitDefinition const Udef_08D90364[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D903B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_RedB[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 2, 10, 7, 7, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 3, FACTION_ID_RED, 1, 14, 4, 12, 3, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 14, 4, 15, 5, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D903F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_RedC[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 2, 10, 0, 10, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90414[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_RedD[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_ARCHER, CHARACTER_GROZNYI, 2, FACTION_ID_RED, 1, 14, 4, 8, 3, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 2, 10, 1, 4, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90444[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_RedE[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_GROZNYI, 1, FACTION_ID_RED, 1, 10, 5, 10, 5, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90484[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_GreenA[] = {
 	UNIT(CHARACTER_ELEANORA, CLASS_BISHOP_F, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 17, 11, 17, 10, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ISADORA, CLASS_PALADIN_F, CHARACTER_ELIWOOD, 1, FACTION_ID_GREEN, 0, 17, 11, 17, 11, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_BANDIT_67, CLASS_CAVALIER_F, CHARACTER_ELIWOOD, 1, FACTION_ID_GREEN, 0, 17, 9, 17, 9, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D904C4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Beginning_GreenB[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 15, 9, 16, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D904E4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 3, 7, 1, 8, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 3, 7, 1, 9, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90514[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Ending_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CIVILIAN_47, CHARACTER_NONE, 7, FACTION_ID_GREEN, 1, 3, 7, 3, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90534[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Ending_BlueB[] = {
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 3, 7, 1, 8, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90554[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0C_Ending_GreenB[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 3, 7, 3, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D90574[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Player[] = {
 	EvtLoadUnits(Units_Ch0C_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90588[] = {
-	EvtLoadUnits(Udef_08D90274)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9059C[] = {
-	EvtLoadUnits(Udef_08D90294)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D905B0[] = {
-	EvtLoadUnits(Udef_08D902B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D905C4[] = {
-	EvtLoadUnits(Udef_08D902D4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Turn_1[] = {
+	EvtLoadUnits(Units_Ch0C_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D905D8[] = {
-	EvtLoadUnits(Udef_08D90304)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch0C_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D905EC[] = {
-	EvtLoadUnits(Udef_08D90334)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_BlueD[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90600[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0C_Initial)
@@ -1456,78 +1461,78 @@ EventScr CONST_DATA EventScr_080D90600[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9061C[] = {
-	EvtLoadUnits(Udef_08D90364)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90630[] = {
-	EvtLoadUnits(Udef_08D903B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90644[] = {
-	EvtLoadUnits(Udef_08D903F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90658[] = {
-	EvtLoadUnits(Udef_08D90414)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9066C[] = {
-	EvtLoadUnits(Udef_08D90444)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_RedE[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_RedE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90680[] = {
-	EvtLoadUnits(Udef_08D90484)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90694[] = {
-	EvtLoadUnits(Udef_08D904C4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch0C_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D906A8[] = {
-	EvtLoadUnits(Udef_08D904E4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch0C_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D906BC[] = {
-	EvtLoadUnits(Udef_08D90514)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch0C_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D906D0[] = {
-	EvtLoadUnits(Udef_08D90534)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Ending_BlueB[] = {
+	EvtLoadUnits(Units_Ch0C_Ending_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D906E4[] = {
-	EvtLoadUnits(Udef_08D90554)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0C_Ending_GreenB[] = {
+	EvtLoadUnits(Units_Ch0C_Ending_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -1552,34 +1557,34 @@ CONST_DATA struct UnitDefinition const Units_Ch0D_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D907C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0D_Beginning_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_DE, CLASS_THIEF, CHARACTER_WIRE, 1, FACTION_ID_RED, 1, 15, 11, 15, 11, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 0x12, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D907E8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0D_Beginning_BlueA[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 14, 5, 10, 5, ITEM_AXE_WOLF_BEIL, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90808[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0D_Beginning_BlueB[] = {
 	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_NONE, 2, FACTION_ID_BLUE, 0, 10, 3, 10, 3, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90828[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0D_Beginning_RedB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SOLDIER, CHARACTER_NONE, 5, FACTION_ID_RED, 1, 7, 5, 7, 5, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D90848[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Player[] = {
 	EvtLoadUnits(Units_Ch0D_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9085C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0D_Initial)
@@ -1588,29 +1593,29 @@ EventScr CONST_DATA EventScr_080D9085C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90878[] = {
-	EvtLoadUnits(Udef_08D907C8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch0D_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9088C[] = {
-	EvtLoadUnits(Udef_08D907E8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch0D_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D908A0[] = {
-	EvtLoadUnits(Udef_08D90808)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch0D_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D908B4[] = {
-	EvtLoadUnits(Udef_08D90828)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0D_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch0D_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -1646,7 +1651,7 @@ CONST_DATA struct UnitDefinition const Units_Ch0E_InitialHector[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90A18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_ZAGAN, 2, FACTION_ID_RED, 1, 16, 4, 16, 5, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_ZAGAN, 2, FACTION_ID_RED, 1, 16, 4, 14, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_ZAGAN, 2, FACTION_ID_RED, 1, 16, 4, 15, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -1655,7 +1660,7 @@ CONST_DATA struct UnitDefinition const Udef_08D90A18[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90A78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Beginning_RedB[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_ZAGAN, 3, FACTION_ID_RED, 1, 14, 2, 8, 2, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_ZAGAN, 3, FACTION_ID_RED, 1, 14, 2, 13, 15, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_ZAGAN, 3, FACTION_ID_RED, 1, 14, 2, 11, 5, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
@@ -1663,17 +1668,17 @@ CONST_DATA struct UnitDefinition const Udef_08D90A78[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90AC8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Hector[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 2, 0, 2, 1, ITEM_AXE_WOLF_BEIL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90AE8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Matthew[] = {
 	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_ELIWOOD, 2, FACTION_ID_BLUE, 0, 1, 0, 1, 0, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90B08[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_OswinSerra[] = {
 	UNIT(CHARACTER_OSWIN, CLASS_KNIGHT, CHARACTER_ELIWOOD, 9, FACTION_ID_BLUE, 0, 2, 0, 2, 0, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 1, 0, 1, 1, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
@@ -1685,14 +1690,14 @@ CONST_DATA struct UnitDefinition const Units_Ch0E_PlayerHector[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90B68[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Beginning_RedC[] = {
 	UNIT(CHARACTER_ZAGAN, CLASS_FIGHTER, CHARACTER_NONE, 9, FACTION_ID_RED, 0, 6, 2, 6, 4, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_ZAGAN, 2, FACTION_ID_RED, 1, 5, 3, 8, 8, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 6, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_ZAGAN, 1, FACTION_ID_RED, 1, 6, 3, 10, 8, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90BA8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_Beginning_RedD[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_ZAGAN, 1, FACTION_ID_RED, 1, 16, 9, 15, 9, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_MERCENARY, CHARACTER_ZAGAN, 1, FACTION_ID_RED, 1, 7, 7, 8, 6, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_MERCENARY, CHARACTER_ZAGAN, 1, FACTION_ID_RED, 1, 15, 1, 14, 4, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -1708,19 +1713,19 @@ CONST_DATA struct UnitDefinition const Udef_08D90BA8[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90C78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0E_RedTactician[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_SOLDIER, CHARACTER_ZAGAN, 2, FACTION_ID_RED, 1, 3, 1, 2, 2, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D90C98[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Player[] = {
 	EvtLoadUnits(Units_Ch0E_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90CAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0E_Initial)
@@ -1729,71 +1734,71 @@ EventScr CONST_DATA EventScr_080D90CAC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90CC8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_InitialHector[] = {
 	EvtLoadUnits(Units_Ch0E_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90CDC[] = {
-	EvtLoadUnits(Udef_08D90A18)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch0E_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90CF0[] = {
-	EvtLoadUnits(Udef_08D90A78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch0E_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D04[] = {
-	EvtLoadUnits(Udef_08D90AC8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Hector[] = {
+	EvtLoadUnits(Units_Ch0E_Hector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D18[] = {
-	EvtLoadUnits(Udef_08D90AE8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Matthew[] = {
+	EvtLoadUnits(Units_Ch0E_Matthew)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D2C[] = {
-	EvtLoadUnits(Udef_08D90B08)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_OswinSerra[] = {
+	EvtLoadUnits(Units_Ch0E_OswinSerra)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D40[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_PlayerHector[] = {
 	EvtLoadUnits(Units_Ch0E_PlayerHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D54[] = {
-	EvtLoadUnits(Udef_08D90B68)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch0E_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D68[] = {
-	EvtLoadUnits(Udef_08D90BA8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch0E_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D90D7C[] = {
-	EvtLoadUnits(Udef_08D90C78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0E_RedTactician[] = {
+	EvtLoadUnits(Units_Ch0E_RedTactician)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -1831,12 +1836,12 @@ CONST_DATA struct UnitDefinition const Units_Ch0F_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90F00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Beginning_RedA[] = {
 	UNIT(CHARACTER_BOIES, CLASS_KNIGHT, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 6, 6, 6, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0x20),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90F20[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Beginning_RedB[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_ARCHER, CHARACTER_BOIES, 3, FACTION_ID_RED, 1, 2, 10, 2, 13, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 6, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 2, 10, 1, 11, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 2, 10, 3, 11, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -1847,7 +1852,7 @@ CONST_DATA struct UnitDefinition const Udef_08D90F20[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D90FA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Beginning_RedC[] = {
 	UNIT(CHARACTER_GUY, CLASS_MYRMIDON, CHARACTER_NONE, 3, FACTION_ID_RED, 0, 8, 15, 7, 14, ITEM_SWORD_KILLER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 3, 0, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 8, 15, 9, 13, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_ARCHER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 8, 15, 9, 15, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
@@ -1869,7 +1874,7 @@ CONST_DATA struct UnitDefinition const Units_Ch0F_InitialHector[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D910A0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Beginning_RedD[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 0, 9, 0, 9, ITEM_AXE_HANDAXE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 6, 16, 6, 16, ITEM_AXE_HANDAXE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_BOIES, 1, FACTION_ID_RED, 1, 14, 11, 14, 11, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -1877,7 +1882,7 @@ CONST_DATA struct UnitDefinition const Udef_08D910A0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D910F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Beginning_RedE[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_BOIES, 5, FACTION_ID_RED, 1, 16, 16, 16, 16, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_BOIES, 5, FACTION_ID_RED, 1, 17, 15, 17, 15, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_BOIES, 5, FACTION_ID_RED, 1, 1, 16, 1, 16, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -1886,52 +1891,52 @@ CONST_DATA struct UnitDefinition const Udef_08D910F0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91150[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Turn_1[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 8, 15, 8, 15, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91170[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Turn_2[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 11, 16, 11, 16, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_ARCHER, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 12, 16, 12, 16, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0x29, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D911A0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Unused_RedA[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_BRIGAND, CHARACTER_BOIES, 2, FACTION_ID_RED, 1, 13, 15, 13, 13, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D911C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Turn_3[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_BOIES, 6, FACTION_ID_RED, 1, 0, 13, 0, 13, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0x11, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D911E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Turn_4[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_PEGASUS_KNIGHT, CHARACTER_BOIES, 6, FACTION_ID_RED, 1, 0, 13, 0, 13, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0x11, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91200[] = {
+CONST_DATA struct UnitDefinition const Units_Ch0F_Turn_6[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_CAVALIER, CHARACTER_BOIES, 6, FACTION_ID_RED, 1, 0, 13, 0, 13, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0x11, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D91220[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Player[] = {
 	EvtLoadUnits(Units_Ch0F_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91234[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_PlayerHector[] = {
 	EvtLoadUnits(Units_Ch0F_PlayerHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91248[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch0F_Initial)
@@ -1940,85 +1945,85 @@ EventScr CONST_DATA EventScr_080D91248[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91264[] = {
-	EvtLoadUnits(Udef_08D90F00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch0F_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91278[] = {
-	EvtLoadUnits(Udef_08D90F20)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch0F_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9128C[] = {
-	EvtLoadUnits(Udef_08D90FA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch0F_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D912A0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_InitialHector[] = {
 	EvtLoadUnits(Units_Ch0F_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D912B4[] = {
-	EvtLoadUnits(Udef_08D910A0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch0F_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D912C8[] = {
-	EvtLoadUnits(Udef_08D910F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Beginning_RedE[] = {
+	EvtLoadUnits(Units_Ch0F_Beginning_RedE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0F_Turn_1[] = {
-	EvtLoadUnits(Udef_08D91150)
+	EvtLoadUnits(Units_Ch0F_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0F_Turn_2[] = {
-	EvtLoadUnits(Udef_08D91170)
+	EvtLoadUnits(Units_Ch0F_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91304[] = {
-	EvtLoadUnits(Udef_08D911A0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch0F_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch0F_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0F_Turn_3[] = {
-	EvtLoadUnits(Udef_08D911C0)
+	EvtLoadUnits(Units_Ch0F_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0F_Turn_4[] = {
-	EvtLoadUnits(Udef_08D911E0)
+	EvtLoadUnits(Units_Ch0F_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch0F_Turn_6[] = {
-	EvtLoadUnits(Udef_08D91200)
+	EvtLoadUnits(Units_Ch0F_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -2073,7 +2078,7 @@ CONST_DATA struct UnitDefinition const Units_Ch10_InitialHector[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D915D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Beginning_RedA[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 4, 14, 4, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 2, 10, 2, 10, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_NOMAD, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 0, 4, 0, 4, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -2081,7 +2086,7 @@ CONST_DATA struct UnitDefinition const Udef_08D915D4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91624[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Beginning_RedB[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 4, 14, 4, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 2, 10, 2, 10, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_NOMAD, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 0, 4, 0, 4, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -2093,42 +2098,42 @@ CONST_DATA struct UnitDefinition const Udef_08D91624[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D916B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Turn_2[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_BRIGAND, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 16, 12, 16, 12, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_NOMAD, CHARACTER_PUZON, 2, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D916E4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Turn_1[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_MYRMIDON, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_NOMAD, CHARACTER_PUZON, 2, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91714[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Turn_3[] = {
 	UNIT(CHARACTER_BANDIT_3E, CLASS_MERCENARY, CHARACTER_PUZON, 3, FACTION_ID_RED, 1, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BANDIT_3E, CLASS_MAGE, CHARACTER_PUZON, 2, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91744[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Beginning_GreenA[] = {
 	UNIT(CHARACTER_MERLINUS, CLASS_CIVILIAN_47, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 7, 9, 7, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91764[] = {
+CONST_DATA struct UnitDefinition const Units_Ch10_Ending[] = {
 	UNIT(CHARACTER_MERLINUS, CLASS_TRANSPORTER_TENT, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 7, 9, 7, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D91784[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Player[] = {
 	EvtLoadUnits(Units_Ch10_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91798[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch10_Initial)
@@ -2137,57 +2142,57 @@ EventScr CONST_DATA EventScr_080D91798[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D917B4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_InitialHector[] = {
 	EvtLoadUnits(Units_Ch10_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D917C8[] = {
-	EvtLoadUnits(Udef_08D915D4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch10_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D917DC[] = {
-	EvtLoadUnits(Udef_08D91624)
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch10_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch10_Turn_2[] = {
-	EvtLoadUnits(Udef_08D916B4)
+	EvtLoadUnits(Units_Ch10_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch10_Turn_1[] = {
-	EvtLoadUnits(Udef_08D916E4)
+	EvtLoadUnits(Units_Ch10_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch10_Turn_3[] = {
-	EvtLoadUnits(Udef_08D91714)
+	EvtLoadUnits(Units_Ch10_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9182C[] = {
-	EvtLoadUnits(Udef_08D91744)
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch10_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D91840[] = {
-	EvtLoadUnits(Udef_08D91764)
+EventScr CONST_DATA EventScr_LoadUnits_Ch10_Ending[] = {
+	EvtLoadUnits(Units_Ch10_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -2314,47 +2319,47 @@ CONST_DATA struct UnitDefinition const Units_Ch11_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91EF4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Unused_EmptyA[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91F04[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Unused_EmptyB[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91F14[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_PriscillaEliwood[] = {
 	UNIT(CHARACTER_PRISCILLA, CLASS_TROUBADOUR, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 6, 14, 6, 15, ITEM_STAFF_MEND, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91F34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_PriscillaHector[] = {
 	UNIT(CHARACTER_PRISCILLA, CLASS_TROUBADOUR, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 6, 14, 6, 15, ITEM_STAFF_MEND, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91F54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Turn_8[] = {
 	UNIT(CHARACTER_PIRATE_D8, CLASS_PIRATE, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 17, 16, 17, 16, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91F74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Turn_10[] = {
 	UNIT(CHARACTER_PIRATE_D8, CLASS_PIRATE, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 22, 14, 22, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 1, 0),
 	UNIT(CHARACTER_PIRATE_D8, CLASS_PIRATE, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 27, 14, 27, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91FA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Turn_13[] = {
 	UNIT(CHARACTER_PIRATE_D8, CLASS_PEGASUS_KNIGHT, CHARACTER_ERIK, 6, FACTION_ID_RED, 1, 22, 14, 22, 14, ITEM_LANCE_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 1, 0),
 	UNIT(CHARACTER_PIRATE_D8, CLASS_PEGASUS_KNIGHT, CHARACTER_ERIK, 6, FACTION_ID_RED, 1, 27, 14, 27, 14, ITEM_LANCE_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91FD4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Turn_11[] = {
 	UNIT(CHARACTER_BANDIT_E4, CLASS_BRIGAND, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D91FF4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 14, 6, 14, 6, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 4, FACTION_ID_BLUE, 1, 16, 3, 16, 3, ITEM_AXE_IRON, ITEM_AXE_HAMMER, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 16, 7, 16, 7, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -2362,22 +2367,22 @@ CONST_DATA struct UnitDefinition const Udef_08D91FF4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92044[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Turn_1[] = {
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 9, 2, 11, 2, ITEM_ANIMA_THUNDER, ITEM_BOOSTER_LCK, ITEM_NONE, ITEM_NONE, 3, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92064[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SHAMAN_F, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 22, 1, 22, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92084[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_RedA[] = {
 	UNIT(CHARACTER_ERIK, CLASS_CAVALIER, CHARACTER_NONE, 14, FACTION_ID_RED, 0, 1, 6, 1, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D920A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_RedB[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_MYRMIDON, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 1, 6, 3, 4, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 1, 6, 4, 6, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_ERIK, 2, FACTION_ID_RED, 1, 1, 6, 5, 5, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -2387,7 +2392,7 @@ CONST_DATA struct UnitDefinition const Udef_08D920A4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92114[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_RedC[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 4, 8, 4, 8, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 3, 9, 3, 9, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 3, 10, 3, 10, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -2398,21 +2403,21 @@ CONST_DATA struct UnitDefinition const Udef_08D92114[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92194[] = {
+CONST_DATA struct UnitDefinition const Units_Ch11_Beginning_RedD[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_SOLDIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 14, 1, 14, 1, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_SOLDIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 27, 2, 27, 3, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_SOLDIER, CHARACTER_ERIK, 3, FACTION_ID_RED, 1, 27, 6, 27, 5, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D921D4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Player[] = {
 	EvtLoadUnits(Units_Ch11_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D921E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch11_Initial)
@@ -2421,127 +2426,127 @@ EventScr CONST_DATA EventScr_080D921E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92204[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_InitialHector[] = {
 	EvtLoadUnits(Units_Ch11_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92218[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_InitialHard[] = {
 	EvtLoadUnits(Units_Ch11_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9222C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch11_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92240[] = {
-	EvtLoadUnits(Udef_08D91EF4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Unused_EmptyA[] = {
+	EvtLoadUnits(Units_Ch11_Unused_EmptyA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92254[] = {
-	EvtLoadUnits(Udef_08D91F04)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Unused_EmptyB[] = {
+	EvtLoadUnits(Units_Ch11_Unused_EmptyB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92268[] = {
-	EvtLoadUnits(Udef_08D91F14)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_PriscillaEliwood[] = {
+	EvtLoadUnits(Units_Ch11_PriscillaEliwood)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9227C[] = {
-	EvtLoadUnits(Udef_08D91F34)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_PriscillaHector[] = {
+	EvtLoadUnits(Units_Ch11_PriscillaHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch11_Turn_8[] = {
-	EvtLoadUnits(Udef_08D91F54)
+	EvtLoadUnits(Units_Ch11_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch11_Turn_10[] = {
-	EvtLoadUnits(Udef_08D91F74)
+	EvtLoadUnits(Units_Ch11_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch11_Turn_13[] = {
-	EvtLoadUnits(Udef_08D91FA4)
+	EvtLoadUnits(Units_Ch11_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch11_Turn_11[] = {
-	EvtLoadUnits(Udef_08D91FD4)
+	EvtLoadUnits(Units_Ch11_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D922E0[] = {
-	EvtLoadUnits(Udef_08D91FF4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D922F4[] = {
-	EvtLoadUnits(Udef_08D92044)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Turn_1[] = {
+	EvtLoadUnits(Units_Ch11_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92308[] = {
-	EvtLoadUnits(Udef_08D92064)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9231C[] = {
-	EvtLoadUnits(Udef_08D92084)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92330[] = {
-	EvtLoadUnits(Udef_08D920A4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92344[] = {
-	EvtLoadUnits(Udef_08D92114)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92358[] = {
-	EvtLoadUnits(Udef_08D92194)
+EventScr CONST_DATA EventScr_LoadUnits_Ch11_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch11_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -2607,34 +2612,34 @@ CONST_DATA struct UnitDefinition const Units_Ch12_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9266C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Unused_EmptyA[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9267C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Turn_2[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9269C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Turn_3[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_CAVALIER, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 14, 11, 14, 11, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_CAVALIER, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 14, 9, 14, 9, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D926CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Turn_4[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_MYRMIDON, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 7, 16, 7, 16, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_MERCENARY, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 9, 16, 9, 16, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D926FC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Turn_5[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_SEALEN, 4, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9272C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Beginning_BlueA[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_HECTOR, 3, FACTION_ID_BLUE, 1, 5, 2, 5, 2, ITEM_AXE_IRON, ITEM_AXE_HAMMER, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_HECTOR, 5, FACTION_ID_BLUE, 1, 7, 4, 7, 4, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_OSWIN, CLASS_KNIGHT, CHARACTER_HECTOR, 9, FACTION_ID_BLUE, 1, 9, 6, 9, 6, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -2642,7 +2647,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9272C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9277C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Beginning_BlueB[] = {
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_HECTOR, 5, FACTION_ID_BLUE, 1, 6, 3, 6, 3, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_HECTOR, 4, FACTION_ID_BLUE, 1, 4, 3, 4, 3, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_HECTOR, 3, FACTION_ID_BLUE, 1, 3, 4, 3, 4, ITEM_ANIMA_FIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -2651,26 +2656,26 @@ CONST_DATA struct UnitDefinition const Udef_08D9277C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D927DC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch12_Beginning_RedA[] = {
 	UNIT(CHARACTER_HEATH, CLASS_WYVERN_RIDER, CHARACTER_NONE, 7, FACTION_ID_RED, 0, 9, 16, 13, 10, ITEM_LANCE_AXEREAVER, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D927FC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Player[] = {
 	EvtLoadUnits(Units_Ch12_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92810[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch12_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92824[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch12_Initial)
@@ -2679,64 +2684,64 @@ EventScr CONST_DATA EventScr_080D92824[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92840[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch12_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D92854[] = {
-	EvtLoadUnits(Udef_08D9266C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Unused_EmptyA[] = {
+	EvtLoadUnits(Units_Ch12_Unused_EmptyA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch12_Turn_2[] = {
-	EvtLoadUnits(Udef_08D9267C)
+	EvtLoadUnits(Units_Ch12_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch12_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9269C)
+	EvtLoadUnits(Units_Ch12_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch12_Turn_4[] = {
-	EvtLoadUnits(Udef_08D926CC)
+	EvtLoadUnits(Units_Ch12_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch12_Turn_5[] = {
-	EvtLoadUnits(Udef_08D926FC)
+	EvtLoadUnits(Units_Ch12_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D928B8[] = {
-	EvtLoadUnits(Udef_08D9272C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch12_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D928CC[] = {
-	EvtLoadUnits(Udef_08D9277C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch12_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D928E0[] = {
-	EvtLoadUnits(Udef_08D927DC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch12_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch12_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -2867,7 +2872,7 @@ CONST_DATA struct UnitDefinition const Units_Ch13_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D92FA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_LynGroup[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 21, 14, 21, 14, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA, CLASS_PEGASUS_KNIGHT, CHARACTER_ELIWOOD, 3, FACTION_ID_BLUE, 0, 21, 13, 21, 13, ITEM_LANCE_SLIM, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_WIL, CLASS_ARCHER, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 22, 13, 22, 13, ITEM_BOW_IRON, ITEM_BOW_STEEL, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -2876,7 +2881,7 @@ CONST_DATA struct UnitDefinition const Udef_08D92FA4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93004[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_LynGroupHard[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 21, 14, 21, 14, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA, CLASS_PEGASUS_KNIGHT, CHARACTER_ELIWOOD, 3, FACTION_ID_BLUE, 0, 21, 13, 21, 13, ITEM_LANCE_SLIM, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_WIL, CLASS_ARCHER, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 22, 13, 22, 13, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -2885,7 +2890,7 @@ CONST_DATA struct UnitDefinition const Udef_08D93004[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93064[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Unused_BlueA[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 21, 14, 21, 14, ITEM_SWORD_MKATTI, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA, CLASS_PEGASUS_KNIGHT, CHARACTER_ELIWOOD, 3, FACTION_ID_BLUE, 0, 21, 13, 21, 13, ITEM_LANCE_SLIM, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_WIL, CLASS_ARCHER, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 22, 13, 22, 13, ITEM_BOW_IRON, ITEM_BOW_STEEL, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -2894,47 +2899,47 @@ CONST_DATA struct UnitDefinition const Udef_08D93064[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D930C4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_2[] = {
 	UNIT(CHARACTER_BANDIT_E4, CLASS_BRIGAND, CHARACTER_BAUKER, 3, FACTION_ID_RED, 1, 8, 0, 8, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D930E4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_6[] = {
 	UNIT(CHARACTER_BANDIT_E4, CLASS_BRIGAND, CHARACTER_BAUKER, 3, FACTION_ID_RED, 1, 6, 16, 6, 16, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93104[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_3[] = {
 	UNIT(CHARACTER_BANDIT_E4, CLASS_BRIGAND, CHARACTER_BAUKER, 4, FACTION_ID_RED, 1, 23, 16, 23, 16, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93124[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_4[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_MERCENARY, CHARACTER_BAUKER, 4, FACTION_ID_RED, 1, 15, 2, 15, 2, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BAUKER, 4, FACTION_ID_RED, 1, 15, 4, 15, 4, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93154[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_5[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BAUKER, 3, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BAUKER, 4, FACTION_ID_RED, 1, 3, 0, 3, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93184[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Turn_7[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BAUKER, 7, FACTION_ID_RED, 1, 3, 0, 3, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BAUKER, 7, FACTION_ID_RED, 1, 3, 0, 1, 0, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D931B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Beginning[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 6, FACTION_ID_BLUE, 1, 3, 0, 3, 0, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 5, FACTION_ID_BLUE, 1, 2, 0, 2, 0, ITEM_AXE_IRON, ITEM_AXE_HAMMER, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_ELIWOOD, 3, FACTION_ID_BLUE, 1, 0, 0, 0, 0, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D931F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch13_Ending[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 6, FACTION_ID_BLUE, 1, 21, 5, 21, 5, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 5, FACTION_ID_BLUE, 1, 20, 4, 20, 4, ITEM_AXE_IRON, ITEM_AXE_HAMMER, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 22, 4, 22, 4, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -2943,21 +2948,21 @@ CONST_DATA struct UnitDefinition const Udef_08D931F4[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D93254[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_Player[] = {
 	EvtLoadUnits(Units_Ch13_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93268[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch13_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9327C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch13_Initial)
@@ -2966,99 +2971,99 @@ EventScr CONST_DATA EventScr_080D9327C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93298[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_InitialHector[] = {
 	EvtLoadUnits(Units_Ch13_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D932AC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_InitialHard[] = {
 	EvtLoadUnits(Units_Ch13_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D932C0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch13_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D932D4[] = {
-	EvtLoadUnits(Udef_08D92FA4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_LynGroup[] = {
+	EvtLoadUnits(Units_Ch13_LynGroup)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D932E8[] = {
-	EvtLoadUnits(Udef_08D93004)
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_LynGroupHard[] = {
+	EvtLoadUnits(Units_Ch13_LynGroupHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D932FC[] = {
-	EvtLoadUnits(Udef_08D93064)
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch13_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_2[] = {
-	EvtLoadUnits(Udef_08D930C4)
+	EvtLoadUnits(Units_Ch13_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_6[] = {
-	EvtLoadUnits(Udef_08D930E4)
+	EvtLoadUnits(Units_Ch13_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_3[] = {
-	EvtLoadUnits(Udef_08D93104)
+	EvtLoadUnits(Units_Ch13_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_4[] = {
-	EvtLoadUnits(Udef_08D93124)
+	EvtLoadUnits(Units_Ch13_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_5[] = {
-	EvtLoadUnits(Udef_08D93154)
+	EvtLoadUnits(Units_Ch13_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch13_Turn_7[] = {
-	EvtLoadUnits(Udef_08D93184)
+	EvtLoadUnits(Units_Ch13_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93388[] = {
-	EvtLoadUnits(Udef_08D931B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_Beginning[] = {
+	EvtLoadUnits(Units_Ch13_Beginning)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9339C[] = {
-	EvtLoadUnits(Udef_08D931F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch13_Ending[] = {
+	EvtLoadUnits(Units_Ch13_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -3212,92 +3217,92 @@ CONST_DATA struct UnitDefinition const Units_Ch14_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93BD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_MONK, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 16, 9, 16, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93BF0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_LUCIUS, CLASS_MONK, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 16, 9, 16, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0x13, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93C10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_RavenEliwood[] = {
 	UNIT(CHARACTER_RAVEN, CLASS_MERCENARY, CHARACTER_BERNARD, 5, FACTION_ID_RED, 0, 16, 8, 16, 8, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0x12, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93C30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_MONK, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 16, 9, 16, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0x13, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93C50[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_1_GreenB[] = {
 	UNIT(CHARACTER_LUCIUS, CLASS_MONK, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 16, 9, 16, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0x12, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93C70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_RavenHector[] = {
 	UNIT(CHARACTER_RAVEN, CLASS_MERCENARY, CHARACTER_BERNARD, 5, FACTION_ID_RED, 0, 16, 8, 16, 8, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93C90[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_9[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_ARCHER, CHARACTER_BERNARD, 8, FACTION_ID_RED, 1, 5, 8, 5, 8, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93CB0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_4[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_SHAMAN, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 5, 8, 5, 8, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93CD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_6[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_THIEF, CHARACTER_BERNARD, 8, FACTION_ID_RED, 1, 5, 8, 5, 8, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93CF0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_11[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_THIEF, CHARACTER_BERNARD, 8, FACTION_ID_RED, 1, 5, 8, 5, 8, ITEM_SWORD_IRON, ITEM_SWORD_KILLER, ITEM_LOCKPICK, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93D10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_12[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_THIEF, CHARACTER_BERNARD, 10, FACTION_ID_RED, 1, 5, 8, 5, 8, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0x10, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93D30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_5[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 27, 0, 27, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 26, 0, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93D60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_10[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 27, 0, 27, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 26, 0, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93D90[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_7[] = {
 	UNIT(CHARACTER_LAUS_6A, CLASS_CAVALIER, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 26, 0, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_LAUS_6A, CLASS_NOMAD, CHARACTER_BERNARD, 5, FACTION_ID_RED, 1, 0, 26, 0, 27, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93DC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_CaelinSoldiers[] = {
 	UNIT(CHARACTER_CAELIN_75, CLASS_SOLDIER, CHARACTER_NONE, 6, FACTION_ID_GREEN, 1, 14, 9, 14, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0xC, 9, 0),
 	UNIT(CHARACTER_CAELIN_76, CLASS_SOLDIER, CHARACTER_NONE, 6, FACTION_ID_GREEN, 1, 15, 8, 15, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0xC, 9, 0),
 	UNIT(CHARACTER_CAELIN_77, CLASS_SOLDIER, CHARACTER_NONE, 7, FACTION_ID_GREEN, 1, 15, 9, 15, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0xC, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93E00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Turn_2[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_SOLDIER, CHARACTER_NONE, 1, FACTION_ID_RED, 1, 16, 11, 16, 11, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 0xC, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93E20[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 7, FACTION_ID_BLUE, 1, 21, 5, 21, 5, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 8, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 19, 6, 19, 6, ITEM_AXE_HAMMER, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 19, 5, 19, 5, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -3305,7 +3310,7 @@ CONST_DATA struct UnitDefinition const Udef_08D93E20[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93E70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Unused_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 7, FACTION_ID_BLUE, 1, 16, 26, 12, 26, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 8, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 16, 26, 11, 26, ITEM_AXE_HAMMER, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 16, 27, 10, 27, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -3313,7 +3318,7 @@ CONST_DATA struct UnitDefinition const Udef_08D93E70[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93EC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 7, FACTION_ID_BLUE, 1, 21, 5, 21, 5, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 8, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 19, 6, 19, 6, ITEM_AXE_HAMMER, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 19, 5, 19, 5, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -3321,7 +3326,7 @@ CONST_DATA struct UnitDefinition const Udef_08D93EC0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93F10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_BlueC[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 7, FACTION_ID_BLUE, 1, 16, 26, 12, 26, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 8, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 16, 26, 11, 26, ITEM_AXE_HAMMER, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 16, 27, 10, 27, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -3329,26 +3334,26 @@ CONST_DATA struct UnitDefinition const Udef_08D93F10[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D93F60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch14_Beginning_BlueD[] = {
 	UNIT(CHARACTER_MERLINUS, CLASS_TRANSPORTER_TENT, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 15, 26, 15, 26, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D93F80[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Player[] = {
 	EvtLoadUnits(Units_Ch14_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93F94[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch14_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93FA8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch14_Initial)
@@ -3357,169 +3362,169 @@ EventScr CONST_DATA EventScr_080D93FA8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93FC4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_InitialHector[] = {
 	EvtLoadUnits(Units_Ch14_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93FD8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_InitialHard[] = {
 	EvtLoadUnits(Units_Ch14_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D93FEC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch14_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94000[] = {
-	EvtLoadUnits(Udef_08D93BD0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94014[] = {
-	EvtLoadUnits(Udef_08D93BF0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch14_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94028[] = {
-	EvtLoadUnits(Udef_08D93C10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_RavenEliwood[] = {
+	EvtLoadUnits(Units_Ch14_RavenEliwood)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9403C[] = {
-	EvtLoadUnits(Udef_08D93C30)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94050[] = {
-	EvtLoadUnits(Udef_08D93C50)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Turn_1_GreenB[] = {
+	EvtLoadUnits(Units_Ch14_Turn_1_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94064[] = {
-	EvtLoadUnits(Udef_08D93C70)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_RavenHector[] = {
+	EvtLoadUnits(Units_Ch14_RavenHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_9[] = {
-	EvtLoadUnits(Udef_08D93C90)
+	EvtLoadUnits(Units_Ch14_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_4[] = {
-	EvtLoadUnits(Udef_08D93CB0)
+	EvtLoadUnits(Units_Ch14_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_6[] = {
-	EvtLoadUnits(Udef_08D93CD0)
+	EvtLoadUnits(Units_Ch14_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_11[] = {
-	EvtLoadUnits(Udef_08D93CF0)
+	EvtLoadUnits(Units_Ch14_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_12[] = {
-	EvtLoadUnits(Udef_08D93D10)
+	EvtLoadUnits(Units_Ch14_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_5[] = {
-	EvtLoadUnits(Udef_08D93D30)
+	EvtLoadUnits(Units_Ch14_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_10[] = {
-	EvtLoadUnits(Udef_08D93D60)
+	EvtLoadUnits(Units_Ch14_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch14_Turn_7[] = {
-	EvtLoadUnits(Udef_08D93D90)
+	EvtLoadUnits(Units_Ch14_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94118[] = {
-	EvtLoadUnits(Udef_08D93DC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_CaelinSoldiers[] = {
+	EvtLoadUnits(Units_Ch14_CaelinSoldiers)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9412C[] = {
-	EvtLoadUnits(Udef_08D93E00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Turn_2[] = {
+	EvtLoadUnits(Units_Ch14_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94140[] = {
-	EvtLoadUnits(Udef_08D93E20)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94154[] = {
-	EvtLoadUnits(Udef_08D93E70)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch14_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94168[] = {
-	EvtLoadUnits(Udef_08D93EC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9417C[] = {
-	EvtLoadUnits(Udef_08D93F10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94190[] = {
-	EvtLoadUnits(Udef_08D93F60)
+EventScr CONST_DATA EventScr_LoadUnits_Ch14_Beginning_BlueD[] = {
+	EvtLoadUnits(Units_Ch14_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -3634,12 +3639,12 @@ CONST_DATA struct UnitDefinition const Units_Ch15_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D94754[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Location_4[] = {
 	UNIT(CHARACTER_CANAS, CLASS_SHAMAN, CHARACTER_NONE, 8, FACTION_ID_BLUE, 0, 17, 6, 17, 7, ITEM_DARK_FLUX, ITEM_BOOSTER_SKL, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D94774[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Turn_2_RedA[] = {
 	UNIT(CHARACTER_DAMIAN, CLASS_PALADIN, CHARACTER_DAMIAN, 5, FACTION_ID_RED, 0, 2, 14, 8, 13, ITEM_SWORD_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_CAVALIER, CHARACTER_DAMIAN, 10, FACTION_ID_RED, 1, 2, 14, 9, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_TROUBADOUR, CHARACTER_DAMIAN, 5, FACTION_ID_RED, 1, 2, 14, 7, 14, ITEM_STAFF_HEAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -3647,7 +3652,7 @@ CONST_DATA struct UnitDefinition const Udef_08D94774[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D947C4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Turn_2_RedB[] = {
 	UNIT(CHARACTER_DAMIAN, CLASS_PALADIN, CHARACTER_DAMIAN, 5, FACTION_ID_RED, 0, 2, 14, 8, 13, ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_CAVALIER, CHARACTER_DAMIAN, 5, FACTION_ID_RED, 1, 2, 14, 9, 14, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_TROUBADOUR, CHARACTER_DAMIAN, 5, FACTION_ID_RED, 1, 2, 14, 7, 14, ITEM_STAFF_HEAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -3655,13 +3660,13 @@ CONST_DATA struct UnitDefinition const Udef_08D947C4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D94814[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 7, FACTION_ID_BLUE, 1, 4, 7, 4, 7, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 3, 8, 3, 8, ITEM_AXE_HAMMER, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D94844[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_NONE, 6, FACTION_ID_BLUE, 1, 19, 10, 19, 10, ITEM_ANIMA_FIRE, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 22, 10, 22, 10, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FLORINA, CLASS_PEGASUS_KNIGHT, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 22, 8, 22, 8, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -3671,31 +3676,31 @@ CONST_DATA struct UnitDefinition const Udef_08D94844[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D948B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Beginning_BlueC[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 17, 6, 17, 6, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D948D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch15_Beginning_RedA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_PIRATE, CHARACTER_NONE, 8, FACTION_ID_RED, 0, 19, 7, 19, 7, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_TORCH, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D948F4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Player[] = {
 	EvtLoadUnits(Units_Ch15_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94908[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch15_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9491C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch15_Initial)
@@ -3704,71 +3709,71 @@ EventScr CONST_DATA EventScr_080D9491C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94938[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_InitialHector[] = {
 	EvtLoadUnits(Units_Ch15_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9494C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_InitialHard[] = {
 	EvtLoadUnits(Units_Ch15_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94960[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch15_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94974[] = {
-	EvtLoadUnits(Udef_08D94754)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Location_4[] = {
+	EvtLoadUnits(Units_Ch15_Location_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D94988[] = {
-	EvtLoadUnits(Udef_08D94774)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch15_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9499C[] = {
-	EvtLoadUnits(Udef_08D947C4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Turn_2_RedB[] = {
+	EvtLoadUnits(Units_Ch15_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D949B0[] = {
-	EvtLoadUnits(Udef_08D94814)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch15_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D949C4[] = {
-	EvtLoadUnits(Udef_08D94844)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch15_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D949D8[] = {
-	EvtLoadUnits(Udef_08D948B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch15_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D949EC[] = {
-	EvtLoadUnits(Udef_08D948D4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch15_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch15_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -3890,7 +3895,7 @@ CONST_DATA struct UnitDefinition const Units_Ch16_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95020[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MERCENARY, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 8, 20, 9, 18, ITEM_SWORD_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MERCENARY, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 11, 20, 10, 18, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_SHAMAN, CHARACTER_ZOLDAM, 6, FACTION_ID_RED, 1, 8, 20, 9, 20, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -3898,7 +3903,7 @@ CONST_DATA struct UnitDefinition const Udef_08D95020[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95070[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_ARCHER, CHARACTER_ZOLDAM, 7, FACTION_ID_RED, 1, 8, 19, 8, 19, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_ARCHER, CHARACTER_ZOLDAM, 7, FACTION_ID_RED, 1, 11, 19, 11, 19, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MAGE, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 9, 19, 9, 19, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -3906,13 +3911,13 @@ CONST_DATA struct UnitDefinition const Udef_08D95070[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D950C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MERCENARY, CHARACTER_ZOLDAM, 4, FACTION_ID_RED, 1, 18, 10, 18, 10, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MYRMIDON, CHARACTER_ZOLDAM, 4, FACTION_ID_RED, 1, 18, 5, 18, 5, ITEM_SWORD_ARMORSLAYER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D950F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MERCENARY, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 11, 20, 11, 20, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MERCENARY, CHARACTER_ZOLDAM, 4, FACTION_ID_RED, 1, 8, 20, 8, 20, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_MYRMIDON, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 18, 14, 18, 14, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -3921,7 +3926,7 @@ CONST_DATA struct UnitDefinition const Udef_08D950F0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95150[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_PEGASUS_KNIGHT, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 4, 20, 4, 20, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_PEGASUS_KNIGHT, CHARACTER_ZOLDAM, 4, FACTION_ID_RED, 1, 8, 20, 8, 20, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_PEGASUS_KNIGHT, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 11, 20, 11, 20, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -3930,32 +3935,32 @@ CONST_DATA struct UnitDefinition const Udef_08D95150[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D951B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_SHAMAN, CHARACTER_ZOLDAM, 6, FACTION_ID_RED, 1, 1, 9, 1, 9, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_SHAMAN, CHARACTER_ZOLDAM, 5, FACTION_ID_RED, 1, 1, 10, 1, 10, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D951E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_SHAMAN, CHARACTER_ZOLDAM, 4, FACTION_ID_RED, 1, 0, 18, 0, 18, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95200[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_GreenA[] = {
 	UNIT(CHARACTER_FARGUS, CLASS_BERSERKER, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 8, 6, 8, 6, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_E3, CLASS_PIRATE, CHARACTER_NONE, 4, FACTION_ID_GREEN, 1, 7, 7, 7, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_E3, CLASS_PIRATE, CHARACTER_NONE, 4, FACTION_ID_GREEN, 1, 8, 7, 8, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95240[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 10, 13, 10, 13, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 11, 8, 11, 8, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 11, 9, 11, 9, ITEM_SWORD_MKATTI, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95280[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_BlueB[] = {
 	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 12, 3, 12, 3, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT, CLASS_CAVALIER, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 8, 5, 8, 5, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN, CLASS_CAVALIER, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 8, 2, 8, 2, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, 0, 0, 0, 0),
@@ -3965,7 +3970,7 @@ CONST_DATA struct UnitDefinition const Udef_08D95280[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D952F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 10, 13, 10, 13, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 10, 2, 10, 2, ITEM_SWORD_MKATTI, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_FARGUS, CLASS_BERSERKER, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 9, 13, 9, 13, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
@@ -3976,32 +3981,32 @@ CONST_DATA struct UnitDefinition const Udef_08D952F0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95370[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_BlueC[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 9, 5, 9, 5, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95390[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CHILD_54, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 8, 8, 8, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D953B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_GreenC[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 10, 9, 10, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D953D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_GreenD[] = {
 	UNIT(CHARACTER_DART, CLASS_PIRATE, CHARACTER_NONE, 8, FACTION_ID_GREEN, 0, 8, 9, 9, 9, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_TORCH, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D953F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Turn_1[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_PIRATE, CHARACTER_NONE, 8, FACTION_ID_GREEN, 0, 8, 9, 9, 8, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_TORCH, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95410[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Beginning_RedA[] = {
 	UNIT(CHARACTER_ZOLDAM, CLASS_SHAMAN, CHARACTER_NONE, 18, FACTION_ID_RED, 0, 1, 17, 1, 17, ITEM_DARK_LUNA, ITEM_BOOSTER_SPD, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_F3, CLASS_SHAMAN, CHARACTER_ZOLDAM, 6, FACTION_ID_RED, 1, 1, 13, 1, 13, ITEM_DARK_NOSFERATU, ITEM_PUREWATER, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6E, CLASS_SHAMAN, CHARACTER_ZOLDAM, 6, FACTION_ID_RED, 1, 0, 17, 0, 17, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
@@ -4014,14 +4019,14 @@ CONST_DATA struct UnitDefinition const Udef_08D95410[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D954B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Ending_GreenA[] = {
 	UNIT(CHARACTER_FARGUS, CLASS_BERSERKER, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 8, 9, 8, 8, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 2, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_PIRATE, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 8, 9, 7, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_PIRATE, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 8, 9, 9, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D954F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch16_Ending_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 9, 3, 9, 3, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 6, 4, 6, 4, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 6, 3, 6, 3, ITEM_SWORD_MKATTI, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -4030,21 +4035,21 @@ CONST_DATA struct UnitDefinition const Udef_08D954F0[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D95550[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Player[] = {
 	EvtLoadUnits(Units_Ch16_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95564[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch16_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95578[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch16_Initial)
@@ -4053,21 +4058,21 @@ EventScr CONST_DATA EventScr_080D95578[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95594[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_InitialHector[] = {
 	EvtLoadUnits(Units_Ch16_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D955A8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_InitialHard[] = {
 	EvtLoadUnits(Units_Ch16_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D955BC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch16_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
@@ -4075,133 +4080,133 @@ EventScr CONST_DATA EventScr_080D955BC[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_8[] = {
-	EvtLoadUnits(Udef_08D95020)
+	EvtLoadUnits(Units_Ch16_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D955E4[] = {
-	EvtLoadUnits(Udef_08D95070)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch16_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_3[] = {
-	EvtLoadUnits(Udef_08D950C0)
+	EvtLoadUnits(Units_Ch16_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_5[] = {
-	EvtLoadUnits(Udef_08D950F0)
+	EvtLoadUnits(Units_Ch16_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_6[] = {
-	EvtLoadUnits(Udef_08D95150)
+	EvtLoadUnits(Units_Ch16_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_4[] = {
-	EvtLoadUnits(Udef_08D951B0)
+	EvtLoadUnits(Units_Ch16_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch16_Turn_7[] = {
-	EvtLoadUnits(Udef_08D951E0)
+	EvtLoadUnits(Units_Ch16_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9565C[] = {
-	EvtLoadUnits(Udef_08D95200)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95670[] = {
-	EvtLoadUnits(Udef_08D95240)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95684[] = {
-	EvtLoadUnits(Udef_08D95280)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95698[] = {
-	EvtLoadUnits(Udef_08D952F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D956AC[] = {
-	EvtLoadUnits(Udef_08D95370)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D956C0[] = {
-	EvtLoadUnits(Udef_08D95390)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D956D4[] = {
-	EvtLoadUnits(Udef_08D953B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_GreenC[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D956E8[] = {
-	EvtLoadUnits(Udef_08D953D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_GreenD[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_GreenD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D956FC[] = {
-	EvtLoadUnits(Udef_08D953F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Turn_1[] = {
+	EvtLoadUnits(Units_Ch16_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95710[] = {
-	EvtLoadUnits(Udef_08D95410)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch16_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95724[] = {
-	EvtLoadUnits(Udef_08D954B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch16_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D95738[] = {
-	EvtLoadUnits(Udef_08D954F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch16_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch16_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -4359,54 +4364,54 @@ CONST_DATA struct UnitDefinition const Units_Ch17_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95FAC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Dart[] = {
 	UNIT(CHARACTER_DART, CLASS_PIRATE, CHARACTER_NONE, 8, FACTION_ID_BLUE, 0, 8, 6, 8, 6, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_TORCH, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95FCC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_2_GreenA[] = {
 	UNIT(CHARACTER_FIORA, CLASS_PEGASUS_KNIGHT, CHARACTER_NONE, 7, FACTION_ID_GREEN, 0, 3, 0, 3, 5, ITEM_LANCE_STEEL, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D95FEC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_2_GreenB[] = {
 	UNIT(CHARACTER_FIORA, CLASS_PEGASUS_KNIGHT, CHARACTER_NONE, 7, FACTION_ID_GREEN, 0, 3, 0, 3, 5, ITEM_LANCE_AXEREAVER, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 0, 3, 0xE, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9600C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_UHAI_4B, 6, FACTION_ID_RED, 1, 14, 0, 14, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9602C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_UHAI_4B, 6, FACTION_ID_RED, 1, 14, 0, 14, 0, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9604C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_UHAI_4B, 6, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9606C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD_F, CHARACTER_UHAI_4B, 6, FACTION_ID_RED, 1, 16, 19, 16, 19, ITEM_BOW_SHORTBOW, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9608C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Beginning_MixedA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SAGE, CHARACTER_NONE, 1, FACTION_ID_RED, 0, 9, 11, 9, 11, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LEILA, CLASS_THIEF_F, CHARACTER_NONE, 14, FACTION_ID_GREEN, 0, 7, 11, 7, 11, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 6, 11, 6, 11, ITEM_SWORD_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D960CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Beginning_GreenA[] = {
 	UNIT(CHARACTER_LEILA, CLASS_CIVILIAN, CHARACTER_NONE, 14, FACTION_ID_GREEN, 0, 7, 11, 7, 11, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D960EC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Beginning_MixedB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 8, 3, 8, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 7, 4, 7, 4, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 6, 3, 6, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -4415,26 +4420,26 @@ CONST_DATA struct UnitDefinition const Udef_08D960EC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9614C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch17_Beginning_GreenB[] = {
 	UNIT(CHARACTER_LEILA, CLASS_CIVILIAN_4F, CHARACTER_NONE, 14, FACTION_ID_GREEN, 0, 5, 7, 5, 7, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9616C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Player[] = {
 	EvtLoadUnits(Units_Ch17_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96180[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch17_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96194[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch17_Initial)
@@ -4443,99 +4448,99 @@ EventScr CONST_DATA EventScr_080D96194[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D961B0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_InitialHector[] = {
 	EvtLoadUnits(Units_Ch17_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D961C4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_InitialHard[] = {
 	EvtLoadUnits(Units_Ch17_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D961D8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch17_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D961EC[] = {
-	EvtLoadUnits(Udef_08D95FAC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Dart[] = {
+	EvtLoadUnits(Units_Ch17_Dart)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96200[] = {
-	EvtLoadUnits(Udef_08D95FCC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Turn_2_GreenA[] = {
+	EvtLoadUnits(Units_Ch17_Turn_2_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96214[] = {
-	EvtLoadUnits(Udef_08D95FEC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Turn_2_GreenB[] = {
+	EvtLoadUnits(Units_Ch17_Turn_2_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch17_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9600C)
+	EvtLoadUnits(Units_Ch17_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch17_Turn_4[] = {
-	EvtLoadUnits(Udef_08D9602C)
+	EvtLoadUnits(Units_Ch17_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch17_Turn_5[] = {
-	EvtLoadUnits(Udef_08D9604C)
+	EvtLoadUnits(Units_Ch17_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch17_Turn_6[] = {
-	EvtLoadUnits(Udef_08D9606C)
+	EvtLoadUnits(Units_Ch17_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96278[] = {
-	EvtLoadUnits(Udef_08D9608C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch17_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9628C[] = {
-	EvtLoadUnits(Udef_08D960CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch17_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D962A0[] = {
-	EvtLoadUnits(Udef_08D960EC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Beginning_MixedB[] = {
+	EvtLoadUnits(Units_Ch17_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D962B4[] = {
-	EvtLoadUnits(Udef_08D9614C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch17_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch17_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -4682,12 +4687,12 @@ CONST_DATA struct UnitDefinition const Units_Ch18_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96A78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Turn_2_RedA[] = {
 	UNIT(CHARACTER_KISHUNA, CLASS_MAGIC_SEAL, CHARACTER_NONE, 1, FACTION_ID_RED, 0, 6, 5, 6, 4, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96A98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Turn_2_RedB[] = {
 	UNIT(CHARACTER_MORPH_E1, CLASS_KNIGHT, CHARACTER_KISHUNA, 15, FACTION_ID_RED, 1, 6, 5, 6, 5, ITEM_LANCE_SILVER, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_MORPH_E1, CLASS_KNIGHT, CHARACTER_KISHUNA, 15, FACTION_ID_RED, 1, 6, 5, 6, 3, ITEM_LANCE_SILVER, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_MORPH_E1, CLASS_SNIPER, CHARACTER_KISHUNA, 15, FACTION_ID_RED, 1, 6, 5, 7, 4, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
@@ -4695,22 +4700,22 @@ CONST_DATA struct UnitDefinition const Udef_08D96A98[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96AE8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Unused_EmptyA[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96AF8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_AION, 6, FACTION_ID_RED, 1, 1, 16, 1, 16, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96B18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_AION, 6, FACTION_ID_RED, 1, 18, 3, 18, 3, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_AION, 6, FACTION_ID_RED, 1, 17, 3, 17, 3, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96B48[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 17, 6, 17, 6, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 15, 6, 15, 6, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 16, 7, 16, 7, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -4719,33 +4724,33 @@ CONST_DATA struct UnitDefinition const Udef_08D96B48[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96BA8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Beginning_RedA[] = {
 	UNIT(CHARACTER_AION, CLASS_SAGE, CHARACTER_NONE, 4, FACTION_ID_RED, 0, 2, 6, 2, 6, ITEM_ANIMA_BOLTING, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_AION, 6, FACTION_ID_RED, 1, 1, 7, 1, 7, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_AION, 6, FACTION_ID_RED, 1, 3, 7, 3, 7, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D96BE8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch18_Beginning_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_AION, 10, FACTION_ID_RED, 1, 14, 10, 14, 10, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D96C08[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Player[] = {
 	EvtLoadUnits(Units_Ch18_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C1C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch18_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C30[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch18_Initial)
@@ -4754,78 +4759,78 @@ EventScr CONST_DATA EventScr_080D96C30[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C4C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_InitialHector[] = {
 	EvtLoadUnits(Units_Ch18_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C60[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_InitialHard[] = {
 	EvtLoadUnits(Units_Ch18_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C74[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch18_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C88[] = {
-	EvtLoadUnits(Udef_08D96A78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch18_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96C9C[] = {
-	EvtLoadUnits(Udef_08D96A98)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Turn_2_RedB[] = {
+	EvtLoadUnits(Units_Ch18_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96CB0[] = {
-	EvtLoadUnits(Udef_08D96AE8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Unused_EmptyA[] = {
+	EvtLoadUnits(Units_Ch18_Unused_EmptyA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch18_Turn_4[] = {
-	EvtLoadUnits(Udef_08D96AF8)
+	EvtLoadUnits(Units_Ch18_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch18_Turn_5[] = {
-	EvtLoadUnits(Udef_08D96B18)
+	EvtLoadUnits(Units_Ch18_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96CEC[] = {
-	EvtLoadUnits(Udef_08D96B48)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch18_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96D00[] = {
-	EvtLoadUnits(Udef_08D96BA8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch18_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D96D14[] = {
-	EvtLoadUnits(Udef_08D96BE8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch18_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch18_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -4942,39 +4947,39 @@ CONST_DATA struct UnitDefinition const Units_Ch19_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97328[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_GreenA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_SHAMAN, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 0, 12, 6, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97348[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CHILD_57, CHARACTER_NONE, 1, FACTION_ID_GREEN, 1, 6, 7, 7, 6, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_CHILD_58, CHARACTER_NONE, 1, FACTION_ID_GREEN, 1, 6, 7, 6, 6, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97378[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 17, FACTION_ID_BLUE, 1, 0, 16, 0, 14, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 16, FACTION_ID_BLUE, 1, 1, 16, 2, 15, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D973A8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_BlueB[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 1, 16, 1, 14, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D973C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_GreenC[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 12, FACTION_ID_GREEN, 1, 2, 14, 2, 14, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D973E8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Beginning_RedA[] = {
 	UNIT(CHARACTER_TEODOR, CLASS_DRUID, CHARACTER_SONIA, 6, FACTION_ID_RED, 0, 10, 14, 10, 14, ITEM_DARK_ECLIPSE, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97408[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Ending_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 17, FACTION_ID_BLUE, 1, 10, 7, 10, 7, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 16, FACTION_ID_BLUE, 1, 11, 6, 11, 6, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 12, 7, 12, 7, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -4982,26 +4987,26 @@ CONST_DATA struct UnitDefinition const Udef_08D97408[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97458[] = {
+CONST_DATA struct UnitDefinition const Units_Ch19_Ending_GreenA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 15, 6, 15, 6, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D97478[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Player[] = {
 	EvtLoadUnits(Units_Ch19_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9748C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch19_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D974A0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch19_Initial)
@@ -5010,71 +5015,71 @@ EventScr CONST_DATA EventScr_080D974A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D974BC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_InitialHector[] = {
 	EvtLoadUnits(Units_Ch19_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D974D0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch19_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D974E4[] = {
-	EvtLoadUnits(Udef_08D97328)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D974F8[] = {
-	EvtLoadUnits(Udef_08D97348)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9750C[] = {
-	EvtLoadUnits(Udef_08D97378)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D97520[] = {
-	EvtLoadUnits(Udef_08D973A8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D97534[] = {
-	EvtLoadUnits(Udef_08D973C8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_GreenC[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D97548[] = {
-	EvtLoadUnits(Udef_08D973E8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch19_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9755C[] = {
-	EvtLoadUnits(Udef_08D97408)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch19_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D97570[] = {
-	EvtLoadUnits(Udef_08D97458)
+EventScr CONST_DATA EventScr_LoadUnits_Ch19_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch19_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -5247,144 +5252,144 @@ CONST_DATA struct UnitDefinition const Units_Ch1A_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97ED4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 15, 19, 15, 19, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_FIGHTER, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 17, 19, 17, 19, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97F04[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_DARIN_4D, 6, FACTION_ID_RED, 1, 14, 12, 14, 12, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97F24[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 1, 18, 1, 18, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97F44[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 14, 12, 14, 12, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97F64[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 0, 21, 0, 21, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 0, 21, 1, 20, ITEM_LANCE_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97F94[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_THIEF, CHARACTER_DARIN_4D, 4, FACTION_ID_RED, 1, 20, 16, 20, 16, ITEM_SWORD_IRON, ITEM_CHESTKEY, ITEM_MEMBERCARD, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97FB4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_14[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_THIEF, CHARACTER_DARIN_4D, 4, FACTION_ID_RED, 1, 20, 16, 20, 16, ITEM_SWORD_IRON, ITEM_CHESTKEY, ITEM_NONE, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97FD4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_11[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 4, 13, 4, 13, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D97FF4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_13[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 4, 13, 4, 13, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98014[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_2_RedA[] = {
 	UNIT(CHARACTER_LEGAULT, CLASS_THIEF, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 0, 1, 0, 1, ITEM_SWORD_STEEL, ITEM_LOCKPICK, ITEM_LIGHTRUNE, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98034[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_2_RedB[] = {
 	UNIT(CHARACTER_LEGAULT, CLASS_THIEF, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 20, 16, 20, 16, ITEM_SWORD_STEEL, ITEM_CHESTKEY, ITEM_CHESTKEY, ITEM_NONE, 6, 5, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98054[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98084[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_KNIGHT, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 3, 0, 3, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_KNIGHT, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 4, 0, 4, 0, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D980B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Turn_12[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_FIGHTER, CHARACTER_DARIN_4D, 7, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D980D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_GreenA[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 9, 19, 9, 19, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D980F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_GreenB[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 14, 2, 14, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98114[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_GreenC[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 11, 7, 10, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98134[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_RedA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SAGE, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 8, 17, 8, 17, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98154[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Unused_RedA[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 17, 1, 17, 1, ITEM_SWORD_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98174[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_GreenA[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 12, 5, 12, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ELBERT, CLASS_PEER_4B, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 13, 9, 13, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D981A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 12, 25, 12, 22, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 13, 25, 13, 23, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 13, 25, 13, 24, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D981E4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_RedA[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 12, 15, 12, 15, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98204[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_BARD, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 11, 15, 11, 7, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98224[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_RedB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SAGE, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 11, 5, 11, 5, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98244[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_RedC[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 13, 5, 13, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98264[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Ending_RedD[] = {
 	UNIT(CHARACTER_FIREDRAGON, CLASS_FIRE_DRAGON, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 12, 4, 12, 4, ITEM_ANIMA_FLAMETONGUE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98284[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 8, 19, 8, 19, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 8, FACTION_ID_BLUE, 1, 9, 18, 9, 18, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 8, FACTION_ID_BLUE, 1, 7, 18, 7, 18, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_SWORD_ARMORSLAYER, ITEM_VULNERARY, 0, 0, 0, 0),
@@ -5393,7 +5398,7 @@ CONST_DATA struct UnitDefinition const Udef_08D98284[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D982E4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_ELIWOOD, 10, FACTION_ID_BLUE, 1, 8, 20, 8, 20, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CANAS, CLASS_DRUID, CHARACTER_ELIWOOD, 8, FACTION_ID_BLUE, 1, 12, 18, 12, 18, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN, CLASS_CAVALIER, CHARACTER_ELIWOOD, 10, FACTION_ID_BLUE, 1, 12, 21, 12, 21, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_NONE, 0, 0, 0, 0),
@@ -5407,28 +5412,28 @@ CONST_DATA struct UnitDefinition const Udef_08D982E4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98394[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1A_Beginning_MixedA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 11, 5, 11, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT(CHARACTER_ELBERT, CLASS_PEER_4B, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 14, 6, 14, 6, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SAGE, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 11, 12, 11, 12, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D983D4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Player[] = {
 	EvtLoadUnits(Units_Ch1A_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D983E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1A_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D983FC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1A_Initial)
@@ -5437,21 +5442,21 @@ EventScr CONST_DATA EventScr_080D983FC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98418[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1A_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9842C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1A_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98440[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1A_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
@@ -5459,203 +5464,203 @@ EventScr CONST_DATA EventScr_080D98440[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_3[] = {
-	EvtLoadUnits(Udef_08D97ED4)
+	EvtLoadUnits(Units_Ch1A_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_5[] = {
-	EvtLoadUnits(Udef_08D97F04)
+	EvtLoadUnits(Units_Ch1A_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_4[] = {
-	EvtLoadUnits(Udef_08D97F24)
+	EvtLoadUnits(Units_Ch1A_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_6[] = {
-	EvtLoadUnits(Udef_08D97F44)
+	EvtLoadUnits(Units_Ch1A_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_9[] = {
-	EvtLoadUnits(Udef_08D97F64)
+	EvtLoadUnits(Units_Ch1A_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_10[] = {
-	EvtLoadUnits(Udef_08D97F94)
+	EvtLoadUnits(Units_Ch1A_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_14[] = {
-	EvtLoadUnits(Udef_08D97FB4)
+	EvtLoadUnits(Units_Ch1A_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_11[] = {
-	EvtLoadUnits(Udef_08D97FD4)
+	EvtLoadUnits(Units_Ch1A_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_13[] = {
-	EvtLoadUnits(Udef_08D97FF4)
+	EvtLoadUnits(Units_Ch1A_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98508[] = {
-	EvtLoadUnits(Udef_08D98014)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch1A_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9851C[] = {
-	EvtLoadUnits(Udef_08D98034)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Turn_2_RedB[] = {
+	EvtLoadUnits(Units_Ch1A_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_7[] = {
-	EvtLoadUnits(Udef_08D98054)
+	EvtLoadUnits(Units_Ch1A_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_8[] = {
-	EvtLoadUnits(Udef_08D98084)
+	EvtLoadUnits(Units_Ch1A_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1A_Turn_12[] = {
-	EvtLoadUnits(Udef_08D980B4)
+	EvtLoadUnits(Units_Ch1A_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9856C[] = {
-	EvtLoadUnits(Udef_08D980D4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98580[] = {
-	EvtLoadUnits(Udef_08D980F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98594[] = {
-	EvtLoadUnits(Udef_08D98114)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_GreenC[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_GreenC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D985A8[] = {
-	EvtLoadUnits(Udef_08D98134)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D985BC[] = {
-	EvtLoadUnits(Udef_08D98154)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch1A_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D985D0[] = {
-	EvtLoadUnits(Udef_08D98174)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D985E4[] = {
-	EvtLoadUnits(Udef_08D981A4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D985F8[] = {
-	EvtLoadUnits(Udef_08D981E4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_RedA[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9860C[] = {
-	EvtLoadUnits(Udef_08D98204)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_GreenB[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98620[] = {
-	EvtLoadUnits(Udef_08D98224)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_RedB[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98634[] = {
-	EvtLoadUnits(Udef_08D98244)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_RedC[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98648[] = {
-	EvtLoadUnits(Udef_08D98264)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Ending_RedD[] = {
+	EvtLoadUnits(Units_Ch1A_Ending_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9865C[] = {
-	EvtLoadUnits(Udef_08D98284)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98670[] = {
-	EvtLoadUnits(Udef_08D982E4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98684[] = {
-	EvtLoadUnits(Udef_08D98394)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1A_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch1A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -5786,107 +5791,107 @@ CONST_DATA struct UnitDefinition const Units_Ch1B_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98D48[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Unused_BlueA[] = {
 	UNIT(CHARACTER_HEATH, CLASS_WYVERN_RIDER, CHARACTER_NONE, 7, FACTION_ID_BLUE, 0, 17, 9, 17, 10, ITEM_LANCE_KILLER, ITEM_TORCH, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98D68[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 25, 8, 25, 8, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 25, 5, 25, 5, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98D98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 23, 0, 23, 0, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 22, 14, 22, 14, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98DC8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 23, 0, 23, 0, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 22, 14, 22, 14, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98DF8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 9, FACTION_ID_RED, 1, 23, 0, 23, 0, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 9, FACTION_ID_RED, 1, 22, 14, 22, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98E28[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 23, 14, 23, 14, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 22, 0, 22, 0, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98E58[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 22, 0, 22, 0, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_OLEG, 6, FACTION_ID_RED, 1, 23, 14, 23, 14, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98E88[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_11[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 9, FACTION_ID_RED, 1, 22, 0, 22, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 9, FACTION_ID_RED, 1, 23, 14, 23, 14, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98EB8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_KNIGHT, CHARACTER_OLEG, 7, FACTION_ID_RED, 1, 25, 7, 25, 7, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_KNIGHT, CHARACTER_OLEG, 7, FACTION_ID_RED, 1, 25, 6, 25, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98EE8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 5, FACTION_ID_RED, 1, 25, 1, 25, 1, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_OLEG, 5, FACTION_ID_RED, 1, 25, 14, 25, 14, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98F18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_2[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_OLEG, 9, FACTION_ID_RED, 1, 23, 0, 23, 0, ITEM_AXE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98F38[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Beginning_MixedA[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 9, FACTION_ID_BLUE, 0, 8, 8, 8, 8, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 7, 9, 7, 9, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_BLUEGEM, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 6, 8, 6, 8, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98F78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 10, FACTION_ID_BLUE, 0, 3, 9, 3, 9, ITEM_SWORD_RAPIER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, ITEM_TORCH, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98F98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 3, 9, 3, 9, ITEM_NINISS_GRACE, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D98FB8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1B_Turn_1_BlueA[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 0, 0, 0, 0, ITEM_NINISS_GRACE, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D98FD8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Player[] = {
 	EvtLoadUnits(Units_Ch1B_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D98FEC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1B_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99000[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1B_Initial)
@@ -5895,127 +5900,127 @@ EventScr CONST_DATA EventScr_080D99000[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9901C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1B_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99030[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1B_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99044[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1B_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99058[] = {
-	EvtLoadUnits(Udef_08D98D48)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch1B_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_3[] = {
-	EvtLoadUnits(Udef_08D98D68)
+	EvtLoadUnits(Units_Ch1B_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_5[] = {
-	EvtLoadUnits(Udef_08D98D98)
+	EvtLoadUnits(Units_Ch1B_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_8[] = {
-	EvtLoadUnits(Udef_08D98DC8)
+	EvtLoadUnits(Units_Ch1B_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_10[] = {
-	EvtLoadUnits(Udef_08D98DF8)
+	EvtLoadUnits(Units_Ch1B_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_7[] = {
-	EvtLoadUnits(Udef_08D98E28)
+	EvtLoadUnits(Units_Ch1B_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_9[] = {
-	EvtLoadUnits(Udef_08D98E58)
+	EvtLoadUnits(Units_Ch1B_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_11[] = {
-	EvtLoadUnits(Udef_08D98E88)
+	EvtLoadUnits(Units_Ch1B_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_6[] = {
-	EvtLoadUnits(Udef_08D98EB8)
+	EvtLoadUnits(Units_Ch1B_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_4[] = {
-	EvtLoadUnits(Udef_08D98EE8)
+	EvtLoadUnits(Units_Ch1B_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1B_Turn_2[] = {
-	EvtLoadUnits(Udef_08D98F18)
+	EvtLoadUnits(Units_Ch1B_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99134[] = {
-	EvtLoadUnits(Udef_08D98F38)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch1B_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99148[] = {
-	EvtLoadUnits(Udef_08D98F78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch1B_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9915C[] = {
-	EvtLoadUnits(Udef_08D98F98)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch1B_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99170[] = {
-	EvtLoadUnits(Udef_08D98FB8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1B_Turn_1_BlueA[] = {
+	EvtLoadUnits(Units_Ch1B_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -6154,14 +6159,14 @@ CONST_DATA struct UnitDefinition const Units_Ch1C_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D998B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_2[] = {
 	UNIT(CHARACTER_RATH, CLASS_NOMAD, CHARACTER_NONE, 9, FACTION_ID_GREEN, 0, 16, 0, 16, 1, ITEM_BOW_SHORTBOW, ITEM_BOW_LONGBOW, ITEM_LIGHTRUNE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_RATHS_UNIT, CLASS_CAVALIER, CHARACTER_RATH, 10, FACTION_ID_GREEN, 1, 16, 0, 17, 3, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_RATHS_UNIT, CLASS_MERCENARY, CHARACTER_RATH, 12, FACTION_ID_GREEN, 1, 16, 0, 18, 3, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D998F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_OstiaKnights[] = {
 	UNIT(CHARACTER_OSTIA_E5, CLASS_KNIGHT, CHARACTER_RATH, 7, FACTION_ID_GREEN, 1, 3, 7, 3, 7, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_OSTIA_E5, CLASS_KNIGHT, CHARACTER_RATH, 8, FACTION_ID_GREEN, 1, 5, 7, 5, 7, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_OSTIA_E5, CLASS_KNIGHT, CHARACTER_RATH, 7, FACTION_ID_GREEN, 1, 18, 7, 18, 7, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -6171,17 +6176,17 @@ CONST_DATA struct UnitDefinition const Udef_08D998F4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99964[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Isadora[] = {
 	UNIT(CHARACTER_ISADORA, CLASS_PALADIN_F, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 12, 6, 12, 6, ITEM_SWORD_SILVER, ITEM_LANCE_SHORTSPEAR, ITEM_BOOSTER_HP, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99984[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_1[] = {
 	UNIT(CHARACTER_HEATH, CLASS_WYVERN_RIDER, CHARACTER_NONE, 7, FACTION_ID_RED, 0, 0, 15, 0, 15, ITEM_LANCE_AXEREAVER, ITEM_LANCE_JAVELIN, ITEM_MINE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D999A4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_5[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_MONK, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 9, 22, 9, 22, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_MONK, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 12, 22, 12, 22, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_KNIGHT, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 10, 22, 10, 22, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
@@ -6189,7 +6194,7 @@ CONST_DATA struct UnitDefinition const Udef_08D999A4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D999F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_12[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_MONK, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 9, 22, 9, 22, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_MONK, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 12, 22, 12, 22, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_KNIGHT, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 10, 22, 10, 22, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
@@ -6197,128 +6202,128 @@ CONST_DATA struct UnitDefinition const Udef_08D999F4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99A44[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_10[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_MAGE, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 0, 14, 0, 14, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_MAGE, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 19, 21, 19, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99A74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_17[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_MAGE, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 0, 14, 0, 14, ITEM_ANIMA_THUNDER, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_MAGE, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 19, 21, 19, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99AA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_6[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_NOMAD, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 18, 21, 18, 21, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_ARCHER, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 16, 0, 16, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99AD4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_13[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_CAVALIER, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 16, 0, 16, ITEM_SWORD_LANCEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_NOMAD, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 18, 21, 18, 21, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99B04[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_7[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_PEGASUS_KNIGHT, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 22, 0, 22, ITEM_LANCE_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 6, FACTION_ID_RED, 1, 20, 22, 20, 22, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99B34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_14[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 22, 0, 22, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 6, FACTION_ID_RED, 1, 20, 22, 20, 22, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99B64[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_9[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_PEGASUS_KNIGHT, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 19, 0, 19, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 6, FACTION_ID_RED, 1, 21, 21, 21, 21, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99B94[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_18[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_PEGASUS_KNIGHT, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 0, 19, 0, 19, ITEM_LANCE_IRON, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 6, FACTION_ID_RED, 1, 21, 21, 21, 21, ITEM_LANCE_STEEL, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99BC4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_16[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 6, FACTION_ID_RED, 1, 0, 19, 0, 19, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_WYVERN_RIDER, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 21, 21, 21, 21, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99BF4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_4[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 1, 22, 1, 22, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 14, 22, 14, 22, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99C24[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_11[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 1, 22, 1, 22, ITEM_AXE_SWORDREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 14, 22, 14, 22, ITEM_AXE_SWORDREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99C54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_8[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_ARCHER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 16, 21, 16, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 16, 18, 16, 18, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99C84[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_15[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_ARCHER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 16, 21, 16, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 16, 18, 16, 18, ITEM_AXE_SWORDREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99CB4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_19[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_ARCHER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 16, 21, 16, ITEM_BOW_STEEL, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 16, 18, 16, 18, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99CE4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Turn_20[] = {
 	UNIT(CHARACTER_MERC_5F, CLASS_ARCHER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 21, 16, 21, 16, ITEM_BOW_IRON, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_MERC_5F, CLASS_FIGHTER, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 16, 18, 16, 18, ITEM_AXE_SWORDREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1B, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99D14[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedA[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 6, 5, 6, 5, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99D34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedB[] = {
 	UNIT(CHARACTER_URSULA_51, CLASS_VALKYRIE, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 8, 0, 5, 3, ITEM_ANIMA_BOLTING, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99D54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedC[] = {
 	UNIT(CHARACTER_LLOYD_63, CLASS_SWORDMASTER, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 4, 10, 3, 3, ITEM_SWORD_SILVER, ITEM_REDGEM, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_LINUS_64, CLASS_HERO, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 5, 10, 4, 4, ITEM_BLADE_SILVER, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99D84[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedD[] = {
 	UNIT(CHARACTER_BRENDAN_84, CLASS_WARRIOR, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 1, 0, 1, 1, ITEM_AXE_SILVER, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, 3, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99DA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedE[] = {
 	UNIT(CHARACTER_SONIA, CLASS_SAGE_F, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 1, 0, 1, 0, ITEM_ANIMA_FIMBULVETR, ITEM_ANIMA_BOLTING, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99DC4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_SOLDIER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 10, 11, 10, 4, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99DE4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 11, FACTION_ID_BLUE, 0, 10, 9, 10, 9, ITEM_SWORD_RAPIER, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 10, FACTION_ID_BLUE, 0, 10, 10, 10, 10, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 10, FACTION_ID_BLUE, 0, 11, 9, 11, 9, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_SWORD_ARMORSLAYER, ITEM_VULNERARY, 0, 0, 0, 0),
@@ -6326,23 +6331,23 @@ CONST_DATA struct UnitDefinition const Udef_08D99DE4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99E34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_BlueA[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 12, 0, 12, 0, ITEM_VULNERARY, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99E54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Nils[] = {
 	UNIT(CHARACTER_NILS_29, CLASS_CHILD_49, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 10, 1, 10, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 2, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99E74[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedF[] = {
 	UNIT(CHARACTER_EUBANS, CLASS_PALADIN, CHARACTER_EUBANS, 6, FACTION_ID_RED, 0, 21, 22, 19, 21, ITEM_LANCE_SPEAR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 1, 0),
 	UNIT(CHARACTER_HEATH, CLASS_WYVERN_RIDER, CHARACTER_NONE, 7, FACTION_ID_RED, 0, 21, 22, 19, 22, ITEM_LANCE_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99EA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Beginning_RedG[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_EUBANS, 9, FACTION_ID_RED, 1, 10, 22, 10, 15, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 0, 12, 5, 14, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_EUBANS, 8, FACTION_ID_RED, 1, 11, 22, 11, 15, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -6353,7 +6358,7 @@ CONST_DATA struct UnitDefinition const Udef_08D99EA4[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99F24[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Ending[] = {
 	UNIT(CHARACTER_UTHER, CLASS_GENERAL, CHARACTER_EUBANS, 7, FACTION_ID_GREEN, 1, 7, 2, 7, 2, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_PALADIN, CHARACTER_EUBANS, 7, FACTION_ID_GREEN, 1, 6, 1, 6, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_PALADIN, CHARACTER_EUBANS, 7, FACTION_ID_GREEN, 1, 8, 1, 8, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x10, 0xA, 0),
@@ -6365,26 +6370,26 @@ CONST_DATA struct UnitDefinition const Udef_08D99F24[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D99FB4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1C_Misc_1[] = {
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_SOLDIER, CHARACTER_EUBANS, 7, FACTION_ID_RED, 1, 11, 22, 11, 21, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D99FD4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Player[] = {
 	EvtLoadUnits(Units_Ch1C_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99FE8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1C_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D99FFC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1C_Initial)
@@ -6393,260 +6398,260 @@ EventScr CONST_DATA EventScr_080D99FFC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A018[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1C_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A02C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1C_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A040[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1C_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A054[] = {
-	EvtLoadUnits(Udef_08D998B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Turn_2[] = {
+	EvtLoadUnits(Units_Ch1C_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A068[] = {
-	EvtLoadUnits(Udef_08D998F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_OstiaKnights[] = {
+	EvtLoadUnits(Units_Ch1C_OstiaKnights)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A07C[] = {
-	EvtLoadUnits(Udef_08D99964)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Isadora[] = {
+	EvtLoadUnits(Units_Ch1C_Isadora)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A090[] = {
-	EvtLoadUnits(Udef_08D99984)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Turn_1[] = {
+	EvtLoadUnits(Units_Ch1C_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_5[] = {
-	EvtLoadUnits(Udef_08D999A4)
+	EvtLoadUnits(Units_Ch1C_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_12[] = {
-	EvtLoadUnits(Udef_08D999F4)
+	EvtLoadUnits(Units_Ch1C_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_10[] = {
-	EvtLoadUnits(Udef_08D99A44)
+	EvtLoadUnits(Units_Ch1C_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_17[] = {
-	EvtLoadUnits(Udef_08D99A74)
+	EvtLoadUnits(Units_Ch1C_Turn_17)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_6[] = {
-	EvtLoadUnits(Udef_08D99AA4)
+	EvtLoadUnits(Units_Ch1C_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_13[] = {
-	EvtLoadUnits(Udef_08D99AD4)
+	EvtLoadUnits(Units_Ch1C_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_7[] = {
-	EvtLoadUnits(Udef_08D99B04)
+	EvtLoadUnits(Units_Ch1C_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_14[] = {
-	EvtLoadUnits(Udef_08D99B34)
+	EvtLoadUnits(Units_Ch1C_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_9[] = {
-	EvtLoadUnits(Udef_08D99B64)
+	EvtLoadUnits(Units_Ch1C_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_18[] = {
-	EvtLoadUnits(Udef_08D99B94)
+	EvtLoadUnits(Units_Ch1C_Turn_18)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_16[] = {
-	EvtLoadUnits(Udef_08D99BC4)
+	EvtLoadUnits(Units_Ch1C_Turn_16)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_4[] = {
-	EvtLoadUnits(Udef_08D99BF4)
+	EvtLoadUnits(Units_Ch1C_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_11[] = {
-	EvtLoadUnits(Udef_08D99C24)
+	EvtLoadUnits(Units_Ch1C_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_8[] = {
-	EvtLoadUnits(Udef_08D99C54)
+	EvtLoadUnits(Units_Ch1C_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_15[] = {
-	EvtLoadUnits(Udef_08D99C84)
+	EvtLoadUnits(Units_Ch1C_Turn_15)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_19[] = {
-	EvtLoadUnits(Udef_08D99CB4)
+	EvtLoadUnits(Units_Ch1C_Turn_19)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1C_Turn_20[] = {
-	EvtLoadUnits(Udef_08D99CE4)
+	EvtLoadUnits(Units_Ch1C_Turn_20)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A1F8[] = {
-	EvtLoadUnits(Udef_08D99D14)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A20C[] = {
-	EvtLoadUnits(Udef_08D99D34)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A220[] = {
-	EvtLoadUnits(Udef_08D99D54)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A234[] = {
-	EvtLoadUnits(Udef_08D99D84)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A248[] = {
-	EvtLoadUnits(Udef_08D99DA4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedE[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A25C[] = {
-	EvtLoadUnits(Udef_08D99DC4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A270[] = {
-	EvtLoadUnits(Udef_08D99DE4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A284[] = {
-	EvtLoadUnits(Udef_08D99E34)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A298[] = {
-	EvtLoadUnits(Udef_08D99E54)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Nils[] = {
+	EvtLoadUnits(Units_Ch1C_Nils)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A2AC[] = {
-	EvtLoadUnits(Udef_08D99E74)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedF[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedF)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A2C0[] = {
-	EvtLoadUnits(Udef_08D99EA4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Beginning_RedG[] = {
+	EvtLoadUnits(Units_Ch1C_Beginning_RedG)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A2D4[] = {
-	EvtLoadUnits(Udef_08D99F24)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Ending[] = {
+	EvtLoadUnits(Units_Ch1C_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9A2E8[] = {
-	EvtLoadUnits(Udef_08D99FB4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1C_Misc_1[] = {
+	EvtLoadUnits(Units_Ch1C_Misc_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -6820,66 +6825,66 @@ CONST_DATA struct UnitDefinition const Units_Ch1D_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ABFC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_PentEliwood[] = {
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_GREEN, 0, 9, 10, 9, 10, ITEM_ANIMA_ELFIRE, ITEM_ANIMA_THUNDER, ITEM_ELIXIR, ITEM_NONE, 0, 3, 0xE, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AC1C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_PentHector[] = {
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_GREEN, 0, 1, 4, 1, 6, ITEM_ANIMA_ELFIRE, ITEM_ANIMA_THUNDER, ITEM_ELIXIR, ITEM_NONE, 0, 3, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AC3C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_HawkeyeEliwood[] = {
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_NONE, 4, FACTION_ID_GREEN, 0, 18, 12, 17, 12, ITEM_AXE_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x21, 2, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AC5C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_HawkeyeHector[] = {
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_NONE, 4, FACTION_ID_GREEN, 0, 18, 12, 17, 12, ITEM_AXE_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x22, 2, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AC7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Turn_3[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 2, 15, 2, 15, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 0, 4, 0, 4, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ACAC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Turn_4[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 4, 15, 4, 15, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ACDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Unused_RedA[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 14, 0, 14, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BANDIT_E8, CLASS_WYVERN_RIDER, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 15, 0, 15, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AD0C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Unused_RedB[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_THIEF, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 4, 4, 4, 4, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 5, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AD2C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Turn_5[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_MAGE, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 4, 2, 4, 2, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AD4C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Turn_6[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_SHAMAN, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 0, 11, 0, 11, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BANDIT_E8, CLASS_SHAMAN, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 0, 3, 0, 3, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AD7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Unused_RedC[] = {
 	UNIT(CHARACTER_BANDIT_E8, CLASS_SHAMAN, CHARACTER_PAUL, 9, FACTION_ID_RED, 1, 10, 0, 10, 0, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AD9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 16, 4, 16, 4, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 16, 7, 16, 7, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 14, 3, 14, 3, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -6887,12 +6892,12 @@ CONST_DATA struct UnitDefinition const Udef_08D9AD9C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ADEC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1D_Beginning_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 20, 7, 20, 7, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 2, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AE0C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Ending[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 7, 6, 7, 6, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 5, 6, 5, 6, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 6, 7, 6, 7, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -6903,7 +6908,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9AE0C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9AE8C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_EndingAlt[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 7, 6, 7, 6, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 5, 6, 5, 6, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 9, FACTION_ID_BLUE, 1, 6, 7, 6, 7, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -6914,35 +6919,35 @@ CONST_DATA struct UnitDefinition const Udef_08D9AE8C[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9AF0C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Player[] = {
 	EvtLoadUnits(Units_Ch1D_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF20[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1D_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF34[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_PlayerHector[] = {
 	EvtLoadUnits(Units_Ch1D_PlayerHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF48[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_PlayerHectorHard[] = {
 	EvtLoadUnits(Units_Ch1D_PlayerHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF5C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1D_Initial)
@@ -6951,127 +6956,127 @@ EventScr CONST_DATA EventScr_080D9AF5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF78[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1D_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AF8C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1D_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AFA0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1D_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AFB4[] = {
-	EvtLoadUnits(Udef_08D9ABFC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_PentEliwood[] = {
+	EvtLoadUnits(Units_Ch1D_PentEliwood)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AFC8[] = {
-	EvtLoadUnits(Udef_08D9AC1C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_PentHector[] = {
+	EvtLoadUnits(Units_Ch1D_PentHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AFDC[] = {
-	EvtLoadUnits(Udef_08D9AC3C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_HawkeyeEliwood[] = {
+	EvtLoadUnits(Units_Ch1D_HawkeyeEliwood)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9AFF0[] = {
-	EvtLoadUnits(Udef_08D9AC5C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_HawkeyeHector[] = {
+	EvtLoadUnits(Units_Ch1D_HawkeyeHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1D_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9AC7C)
+	EvtLoadUnits(Units_Ch1D_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1D_Turn_4[] = {
-	EvtLoadUnits(Udef_08D9ACAC)
+	EvtLoadUnits(Units_Ch1D_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B02C[] = {
-	EvtLoadUnits(Udef_08D9ACDC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch1D_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B040[] = {
-	EvtLoadUnits(Udef_08D9AD0C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch1D_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1D_Turn_5[] = {
-	EvtLoadUnits(Udef_08D9AD2C)
+	EvtLoadUnits(Units_Ch1D_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1D_Turn_6[] = {
-	EvtLoadUnits(Udef_08D9AD4C)
+	EvtLoadUnits(Units_Ch1D_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B07C[] = {
-	EvtLoadUnits(Udef_08D9AD7C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch1D_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B090[] = {
-	EvtLoadUnits(Udef_08D9AD9C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch1D_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B0A4[] = {
-	EvtLoadUnits(Udef_08D9ADEC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1D_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch1D_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B0B8[] = {
-	EvtLoadUnits(Udef_08D9AE0C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Ending[] = {
+	EvtLoadUnits(Units_Ch1E_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B0CC[] = {
-	EvtLoadUnits(Udef_08D9AE8C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_EndingAlt[] = {
+	EvtLoadUnits(Units_Ch1E_EndingAlt)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -7190,18 +7195,18 @@ CONST_DATA struct UnitDefinition const Units_Ch1E_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B6D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Unused_BlueA[] = {
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_ELIWOOD, 4, FACTION_ID_BLUE, 0, 17, 1, 17, 1, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B6F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Turn_3[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_MAGE, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 2, 2, 2, 2, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_SHAMAN, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 18, 2, 18, 2, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B720[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Misc_2[] = {
 	UNIT(CHARACTER_MORPH_74, CLASS_ARCHER, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 14, 10, 15, 9, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_74, CLASS_MERCENARY, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 14, 10, 13, 11, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_74, CLASS_KNIGHT, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 14, 10, 13, 9, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -7209,7 +7214,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9B720[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B770[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Misc_1[] = {
 	UNIT(CHARACTER_MORPH_74, CLASS_MAGE, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 6, 10, 5, 9, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_74, CLASS_SHAMAN, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 6, 10, 7, 9, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_74, CLASS_MONK, CHARACTER_KISHUNA, 12, FACTION_ID_RED, 1, 6, 10, 7, 11, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -7217,12 +7222,12 @@ CONST_DATA struct UnitDefinition const Udef_08D9B770[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B7C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Beginning_RedA[] = {
 	UNIT(CHARACTER_KISHUNA, CLASS_MAGIC_SEAL, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 10, 10, 10, 10, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9B7E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1E_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 14, 1, 14, 1, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 15, 2, 15, 2, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_GREEN, 0, 13, 1, 13, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -7231,21 +7236,21 @@ CONST_DATA struct UnitDefinition const Udef_08D9B7E0[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9B840[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Player[] = {
 	EvtLoadUnits(Units_Ch1E_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B854[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1E_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B868[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1E_Initial)
@@ -7254,64 +7259,64 @@ EventScr CONST_DATA EventScr_080D9B868[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B884[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1E_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B898[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1E_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B8AC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1E_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B8C0[] = {
-	EvtLoadUnits(Udef_08D9B6D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch1E_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1E_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9B6F0)
+	EvtLoadUnits(Units_Ch1E_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B8E8[] = {
-	EvtLoadUnits(Udef_08D9B720)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Misc_2[] = {
+	EvtLoadUnits(Units_Ch1E_Misc_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B8FC[] = {
-	EvtLoadUnits(Udef_08D9B770)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Misc_1[] = {
+	EvtLoadUnits(Units_Ch1E_Misc_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B910[] = {
-	EvtLoadUnits(Udef_08D9B7C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch1E_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9B924[] = {
-	EvtLoadUnits(Udef_08D9B7E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1E_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch1E_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -7459,75 +7464,75 @@ CONST_DATA struct UnitDefinition const Units_Ch1F_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C0F8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_WALLACE, CLASS_GENERAL, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 18, 17, 16, 17, ITEM_LANCE_SILVER, ITEM_AXE_HANDAXE, ITEM_ELIXIR, ITEM_NONE, 0, 0xE, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C118[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_1_GreenB[] = {
 	UNIT(CHARACTER_WALLACE, CLASS_GENERAL, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 18, 3, 17, 4, ITEM_LANCE_SILVER, ITEM_AXE_HANDAXE, ITEM_ELIXIR, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C138[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 15, FACTION_ID_RED, 1, 7, 3, 8, 5, ITEM_SWORD_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 7, 3, 7, 5, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C168[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 15, FACTION_ID_RED, 1, 7, 3, 7, 5, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xF, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 15, FACTION_ID_RED, 1, 7, 3, 8, 5, ITEM_BLADE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C198[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_11[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 18, 24, 18, 24, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C1B8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 4, 0, 4, 0, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C1D8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 7, 16, 7, 16, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C208[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C238[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C268[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 15, 0, 15, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 16, 0, 16, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C298[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 17, 0, 17, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 0, 18, 0, 18, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C2C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 10, 6, 10, 6, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_LLOYD_63, 10, FACTION_ID_RED, 1, 10, 5, 10, 5, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C2F8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 0, 20, 3, 20, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 13, FACTION_ID_BLUE, 1, 0, 19, 4, 19, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 0, 18, 3, 18, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -7537,23 +7542,23 @@ CONST_DATA struct UnitDefinition const Udef_08D9C2F8[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C368[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Beginning_BlueA[] = {
 	UNIT(CHARACTER_LEGAULT, CLASS_THIEF, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 0, 0, 20, 1, 20, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 9, 0),
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 0, 22, 2, 22, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C398[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Beginning_GreenA[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 0, 21, 2, 21, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C3B8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch1F_Beginning_RedA[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_MYRMIDON, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9C3D8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 9, 0, 9, 4, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6E, CLASS_MERCENARY, CHARACTER_LINUS_64, 15, FACTION_ID_RED, 1, 9, 0, 8, 5, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 9, 0, 9, 6, ITEM_SWORD_ARMORSLAYER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -7565,21 +7570,21 @@ CONST_DATA struct UnitDefinition const Udef_08D9C3D8[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9C468[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Player[] = {
 	EvtLoadUnits(Units_Ch1F_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C47C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch1F_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C490[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch1F_Initial)
@@ -7588,141 +7593,141 @@ EventScr CONST_DATA EventScr_080D9C490[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C4AC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_InitialHector[] = {
 	EvtLoadUnits(Units_Ch1F_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C4C0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_InitialHard[] = {
 	EvtLoadUnits(Units_Ch1F_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C4D4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch1F_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C4E8[] = {
-	EvtLoadUnits(Udef_08D9C0F8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch1F_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C4FC[] = {
-	EvtLoadUnits(Udef_08D9C118)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Turn_1_GreenB[] = {
+	EvtLoadUnits(Units_Ch1F_Turn_1_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9C138)
+	EvtLoadUnits(Units_Ch1F_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_8[] = {
-	EvtLoadUnits(Udef_08D9C168)
+	EvtLoadUnits(Units_Ch1F_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_11[] = {
-	EvtLoadUnits(Udef_08D9C198)
+	EvtLoadUnits(Units_Ch1F_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_4[] = {
-	EvtLoadUnits(Udef_08D9C1B8)
+	EvtLoadUnits(Units_Ch1F_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_5[] = {
-	EvtLoadUnits(Udef_08D9C1D8)
+	EvtLoadUnits(Units_Ch1F_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_9[] = {
-	EvtLoadUnits(Udef_08D9C208)
+	EvtLoadUnits(Units_Ch1F_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C588[] = {
-	EvtLoadUnits(Udef_08D9C238)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch1F_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_6[] = {
-	EvtLoadUnits(Udef_08D9C268)
+	EvtLoadUnits(Units_Ch1F_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_10[] = {
-	EvtLoadUnits(Udef_08D9C298)
+	EvtLoadUnits(Units_Ch1F_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch1F_Turn_7[] = {
-	EvtLoadUnits(Udef_08D9C2C8)
+	EvtLoadUnits(Units_Ch1F_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C5D8[] = {
-	EvtLoadUnits(Udef_08D9C2F8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch1F_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C5EC[] = {
-	EvtLoadUnits(Udef_08D9C368)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch1F_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C600[] = {
-	EvtLoadUnits(Udef_08D9C398)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch1F_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C614[] = {
-	EvtLoadUnits(Udef_08D9C3B8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch1F_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch1F_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9C628[] = {
-	EvtLoadUnits(Udef_08D9C3D8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch20_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -7900,48 +7905,48 @@ CONST_DATA struct UnitDefinition const Units_Ch20_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9CFDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_1_RedA[] = {
 	UNIT(CHARACTER_GEITZ, CLASS_WARRIOR, CHARACTER_NONE, 3, FACTION_ID_RED, 0, 0, 6, 1, 6, ITEM_AXE_KILLER, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9CFFC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_1_RedB[] = {
 	UNIT(CHARACTER_GEITZ, CLASS_WARRIOR, CHARACTER_NONE, 3, FACTION_ID_RED, 0, 24, 18, 23, 17, ITEM_AXE_KILLER, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D01C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 1, 25, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 3, 25, 3, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D04C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CORSAIR, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 6, 25, 6, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CORSAIR, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 7, 25, 7, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CORSAIR, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 8, 25, 8, ITEM_AXE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D08C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 11, 25, 11, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 25, 12, 25, 12, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D0BC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 13, 0, 13, 0, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 14, 0, 14, 0, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D0EC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 8, 0, 8, 0, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 9, 0, 9, 0, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D11C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 7, 12, 7, 12, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 13, FACTION_ID_BLUE, 1, 6, 13, 6, 13, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 8, 13, 8, 13, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -7949,30 +7954,30 @@ CONST_DATA struct UnitDefinition const Udef_08D9D11C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D16C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_BlueB[] = {
 	UNIT(CHARACTER_LEGAULT, CLASS_THIEF, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 0, 7, 16, 7, 16, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 9, 0),
 	UNIT(CHARACTER_HAWKEYE, CLASS_BERSERKER, CHARACTER_ELIWOOD, 15, FACTION_ID_BLUE, 1, 8, 15, 8, 15, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_VULNERARY, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D19C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_GreenA[] = {
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_GREEN, 0, 11, 15, 11, 15, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LOUISE, CLASS_SNIPER_F, CHARACTER_NONE, 4, FACTION_ID_GREEN, 0, 10, 16, 10, 16, ITEM_BOW_SILVER, ITEM_WHITEGEM, ITEM_ELIXIR, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D1CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_RedA[] = {
 	UNIT(CHARACTER_LINUS_64, CLASS_HERO, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 13, 3, 13, 3, ITEM_BLADE_SILVER, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_LLOYD_63, CLASS_SWORDMASTER, CHARACTER_LINUS_64, 6, FACTION_ID_RED, 1, 12, 2, 12, 2, ITEM_AXE_STEEL, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D1FC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_RedB[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_RED, 0, 13, 0, 13, 0, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D21C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 9, 0, 9, 4, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6E, CLASS_MERCENARY, CHARACTER_LINUS_64, 15, FACTION_ID_RED, 1, 9, 0, 8, 5, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 9, 0, 9, 6, ITEM_SWORD_ARMORSLAYER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -7983,7 +7988,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9D21C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D29C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_CIVILIAN_47, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 4, 2, 4, 2, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_CIVILIAN_47, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 18, 1, 18, 1, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_CIVILIAN_47, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 9, 3, 9, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
@@ -7993,36 +7998,36 @@ CONST_DATA struct UnitDefinition const Udef_08D9D29C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D30C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Beginning_RedD[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_MYRMIDON, CHARACTER_LINUS_64, 10, FACTION_ID_RED, 1, 8, 5, 8, 5, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D32C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Ending_RedA[] = {
 	UNIT(CHARACTER_LINUS_64, CLASS_HERO, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 8, 6, 8, 6, ITEM_BLADE_SILVER, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D34C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch20_Ending_RedB[] = {
 	UNIT(CHARACTER_LLOYD_63, CLASS_SWORDMASTER, CHARACTER_LINUS_64, 6, FACTION_ID_RED, 1, 8, 6, 8, 6, ITEM_AXE_STEEL, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9D36C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Player[] = {
 	EvtLoadUnits(Units_Ch20_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D380[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch20_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D394[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch20_Initial)
@@ -8031,141 +8036,141 @@ EventScr CONST_DATA EventScr_080D9D394[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D3B0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_InitialHector[] = {
 	EvtLoadUnits(Units_Ch20_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D3C4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_InitialHard[] = {
 	EvtLoadUnits(Units_Ch20_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D3D8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch20_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D3EC[] = {
-	EvtLoadUnits(Udef_08D9CFDC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Turn_1_RedA[] = {
+	EvtLoadUnits(Units_Ch20_Turn_1_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D400[] = {
-	EvtLoadUnits(Udef_08D9CFFC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Turn_1_RedB[] = {
+	EvtLoadUnits(Units_Ch20_Turn_1_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch20_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9D01C)
+	EvtLoadUnits(Units_Ch20_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch20_Turn_4[] = {
-	EvtLoadUnits(Udef_08D9D04C)
+	EvtLoadUnits(Units_Ch20_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch20_Turn_5[] = {
-	EvtLoadUnits(Udef_08D9D08C)
+	EvtLoadUnits(Units_Ch20_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch20_Turn_6[] = {
-	EvtLoadUnits(Udef_08D9D0BC)
+	EvtLoadUnits(Units_Ch20_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch20_Turn_7[] = {
-	EvtLoadUnits(Udef_08D9D0EC)
+	EvtLoadUnits(Units_Ch20_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D478[] = {
-	EvtLoadUnits(Udef_08D9D11C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D48C[] = {
-	EvtLoadUnits(Udef_08D9D16C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D4A0[] = {
-	EvtLoadUnits(Udef_08D9D19C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D4B4[] = {
-	EvtLoadUnits(Udef_08D9D1CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D4C8[] = {
-	EvtLoadUnits(Udef_08D9D1FC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D4DC[] = {
-	EvtLoadUnits(Udef_08D9D21C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D4F0[] = {
-	EvtLoadUnits(Udef_08D9D29C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D504[] = {
-	EvtLoadUnits(Udef_08D9D30C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Beginning_RedD[] = {
+	EvtLoadUnits(Units_Ch20_Beginning_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D518[] = {
-	EvtLoadUnits(Udef_08D9D32C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Ending_RedA[] = {
+	EvtLoadUnits(Units_Ch20_Ending_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9D52C[] = {
-	EvtLoadUnits(Udef_08D9D34C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch20_Ending_RedB[] = {
+	EvtLoadUnits(Units_Ch20_Ending_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -8234,7 +8239,7 @@ CONST_DATA struct UnitDefinition const Units_Ch21_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9D8A0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Unused_RedA[] = {
 	UNIT(CHARACTER_PASCAL, CLASS_PALADIN, CHARACTER_NONE, 14, FACTION_ID_RED, 0, 4, 3, 4, 3, ITEM_LANCE_SPEAR, ITEM_KNIGHTCREST, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BISHOP, CHARACTER_PASCAL, 6, FACTION_ID_RED, 1, 21, 4, 21, 4, ITEM_LIGHT_PURGE, ITEM_LIGHT_DIVINE, ITEM_BOOSTER_HP, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6E, CLASS_WARRIOR, CHARACTER_PASCAL, 6, FACTION_ID_RED, 1, 2, 17, 2, 17, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -8276,106 +8281,106 @@ CONST_DATA struct UnitDefinition const Udef_08D9D8A0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DB10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_2[] = {
 	UNIT(CHARACTER_FARINA, CLASS_PEGASUS_KNIGHT, CHARACTER_NONE, 12, FACTION_ID_GREEN, 0, 20, 20, 20, 19, ITEM_LANCE_KILLER, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, 6, 0xB, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DB30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_4_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 5, 5, 5, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 4, 5, 4, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 3, 5, 3, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DB70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_4_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 5, 5, 5, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 3, 5, 3, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DBA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_5_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 2, 17, 1, 18, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 2, 17, 2, 18, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 2, 17, 3, 18, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DBE0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_5_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 2, 17, 1, 19, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 2, 17, 3, 19, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DC10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 20, 0, 20, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 22, 0, 22, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DC40[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Unused_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 21, 0, 21, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 23, 0, 23, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DC70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 18, 0, 18, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 16, 0, 16, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DCA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Unused_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 17, 0, 17, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PEGASUS_KNIGHT, CHARACTER_PASCAL, 15, FACTION_ID_RED, 1, 15, 0, 15, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DCD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 10, 1, 10, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 9, 1, 9, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DD00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_3_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 21, 4, 20, 5, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 21, 4, 22, 5, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DD30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_3_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 21, 4, 20, 6, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 21, 4, 22, 6, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DD60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Turn_11[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PIRATE, CHARACTER_PASCAL, 11, FACTION_ID_RED, 1, 24, 18, 24, 18, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9DD80[] = {
+CONST_DATA struct UnitDefinition const Units_Ch21_Beginning[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 14, 20, 14, 20, ITEM_SWORD_IRON, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 15, 20, 15, 20, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 16, 20, 16, 20, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9DDC0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Player[] = {
 	EvtLoadUnits(Units_Ch21_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DDD4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch21_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DDE8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch21_Initial)
@@ -8384,106 +8389,106 @@ EventScr CONST_DATA EventScr_080D9DDE8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE04[] = {
-	EvtLoadUnits(Udef_08D9D8A0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch21_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE18[] = {
-	EvtLoadUnits(Udef_08D9DB10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_2[] = {
+	EvtLoadUnits(Units_Ch21_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE2C[] = {
-	EvtLoadUnits(Udef_08D9DB30)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_4_RedA[] = {
+	EvtLoadUnits(Units_Ch21_Turn_4_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE40[] = {
-	EvtLoadUnits(Udef_08D9DB70)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_4_RedB[] = {
+	EvtLoadUnits(Units_Ch21_Turn_4_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE54[] = {
-	EvtLoadUnits(Udef_08D9DBA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_5_RedA[] = {
+	EvtLoadUnits(Units_Ch21_Turn_5_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE68[] = {
-	EvtLoadUnits(Udef_08D9DBE0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_5_RedB[] = {
+	EvtLoadUnits(Units_Ch21_Turn_5_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch21_Turn_8[] = {
-	EvtLoadUnits(Udef_08D9DC10)
+	EvtLoadUnits(Units_Ch21_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DE90[] = {
-	EvtLoadUnits(Udef_08D9DC40)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch21_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch21_Turn_9[] = {
-	EvtLoadUnits(Udef_08D9DC70)
+	EvtLoadUnits(Units_Ch21_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DEB8[] = {
-	EvtLoadUnits(Udef_08D9DCA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch21_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch21_Turn_10[] = {
-	EvtLoadUnits(Udef_08D9DCD0)
+	EvtLoadUnits(Units_Ch21_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DEE0[] = {
-	EvtLoadUnits(Udef_08D9DD00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_3_RedA[] = {
+	EvtLoadUnits(Units_Ch21_Turn_3_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DEF4[] = {
-	EvtLoadUnits(Udef_08D9DD30)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Turn_3_RedB[] = {
+	EvtLoadUnits(Units_Ch21_Turn_3_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch21_Turn_11[] = {
-	EvtLoadUnits(Udef_08D9DD60)
+	EvtLoadUnits(Units_Ch21_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9DF1C[] = {
-	EvtLoadUnits(Udef_08D9DD80)
+EventScr CONST_DATA EventScr_LoadUnits_Ch21_Beginning[] = {
+	EvtLoadUnits(Units_Ch21_Beginning)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -8657,19 +8662,19 @@ CONST_DATA struct UnitDefinition const Units_Ch22_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E890[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_1_BlueA[] = {
 	UNIT(CHARACTER_LOUISE, CLASS_SNIPER_F, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 10, 11, 10, 11, ITEM_BOW_SILVER, ITEM_WHITEGEM, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_BLUE, 0, 11, 11, 11, 11, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E8C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_1_BlueB[] = {
 	UNIT(CHARACTER_LOUISE, CLASS_SNIPER_F, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 10, 11, 10, 11, ITEM_BOW_SILVER, ITEM_WHITEGEM, ITEM_ELIXIR, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_PENT, CLASS_SAGE, CHARACTER_NONE, 6, FACTION_ID_BLUE, 0, 11, 11, 11, 11, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E8F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 20, 2, 20, 2, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -8677,7 +8682,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9E8F0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E940[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_2[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 16, 0, 16, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 15, 1, 15, 1, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 16, 2, 16, 2, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -8685,13 +8690,13 @@ CONST_DATA struct UnitDefinition const Udef_08D9E940[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E990[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 3, 12, 3, 12, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 2, 12, 2, 12, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9E9C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 19, 25, 19, 25, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x14, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 20, 26, 20, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x14, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 19, 0, 19, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x14, 0xA, 0),
@@ -8699,13 +8704,13 @@ CONST_DATA struct UnitDefinition const Udef_08D9E9C0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EA10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Unused_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 15, 23, 15, 23, ITEM_BOW_SHORTBOW, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 16, 23, 16, 23, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EA40[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 25, 0, 25, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x15, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 1, 26, 1, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x15, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 19, 26, 19, 26, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x15, 0xA, 0),
@@ -8713,13 +8718,13 @@ CONST_DATA struct UnitDefinition const Udef_08D9EA40[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EA90[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 20, 7, 20, 7, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 20, 6, 20, 6, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EAC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x16, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x16, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 19, 0, 19, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x16, 0xA, 0),
@@ -8727,7 +8732,7 @@ CONST_DATA struct UnitDefinition const Udef_08D9EAC0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EB10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x13, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x13, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 25, 0, 25, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x13, 0xA, 0),
@@ -8735,42 +8740,42 @@ CONST_DATA struct UnitDefinition const Udef_08D9EB10[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EB60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 11, 3, 11, 3, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 10, 3, 10, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 10, 4, 10, 4, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EBA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 10, 2, 11, 4, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EBC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_BlueC[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 10, 2, 10, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EBE0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_BlueD[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 10, 2, 10, 4, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EC00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_MixedA[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 6, 9, 6, 9, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 7, 10, 7, 10, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EC30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Beginning_RedA[] = {
 	UNIT(CHARACTER_VAIDA_2B, CLASS_WYVERN_LORD_F, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 0, 1, 6, 7, ITEM_LANCE_REGINLEIF, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 2, 7, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_VAIDA_2B, 11, FACTION_ID_RED, 1, 0, 0, 5, 6, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9EC70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Ending_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 1, 9, 1, 9, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 3, 8, 3, 8, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 1, 6, 1, 6, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -8779,34 +8784,34 @@ CONST_DATA struct UnitDefinition const Udef_08D9EC70[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ECD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 3, 9, 8, 5, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 2, 9, 7, 4, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 4, 9, 9, 4, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9ED10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch22_Ending_MixedB[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 3, 9, 7, 6, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 4, 9, 9, 6, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9ED40[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Player[] = {
 	EvtLoadUnits(Units_Ch22_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9ED54[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch22_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9ED68[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch22_Initial)
@@ -8815,162 +8820,162 @@ EventScr CONST_DATA EventScr_080D9ED68[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9ED84[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_InitialHector[] = {
 	EvtLoadUnits(Units_Ch22_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9ED98[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_InitialHard[] = {
 	EvtLoadUnits(Units_Ch22_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EDAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch22_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EDC0[] = {
-	EvtLoadUnits(Udef_08D9E890)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Turn_1_BlueA[] = {
+	EvtLoadUnits(Units_Ch22_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EDD4[] = {
-	EvtLoadUnits(Udef_08D9E8C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Turn_1_BlueB[] = {
+	EvtLoadUnits(Units_Ch22_Turn_1_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_7[] = {
-	EvtLoadUnits(Udef_08D9E8F0)
+	EvtLoadUnits(Units_Ch22_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_2[] = {
-	EvtLoadUnits(Udef_08D9E940)
+	EvtLoadUnits(Units_Ch22_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EE10[] = {
-	EvtLoadUnits(Udef_08D9E990)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch22_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_3[] = {
-	EvtLoadUnits(Udef_08D9E9C0)
+	EvtLoadUnits(Units_Ch22_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EE38[] = {
-	EvtLoadUnits(Udef_08D9EA10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch22_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_4[] = {
-	EvtLoadUnits(Udef_08D9EA40)
+	EvtLoadUnits(Units_Ch22_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_8[] = {
-	EvtLoadUnits(Udef_08D9EA90)
+	EvtLoadUnits(Units_Ch22_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_5[] = {
-	EvtLoadUnits(Udef_08D9EAC0)
+	EvtLoadUnits(Units_Ch22_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch22_Turn_6[] = {
-	EvtLoadUnits(Udef_08D9EB10)
+	EvtLoadUnits(Units_Ch22_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EE9C[] = {
-	EvtLoadUnits(Udef_08D9EB60)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EEB0[] = {
-	EvtLoadUnits(Udef_08D9EBA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EEC4[] = {
-	EvtLoadUnits(Udef_08D9EBC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EED8[] = {
-	EvtLoadUnits(Udef_08D9EBE0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_BlueD[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EEEC[] = {
-	EvtLoadUnits(Udef_08D9EC00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EF00[] = {
-	EvtLoadUnits(Udef_08D9EC30)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch22_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EF14[] = {
-	EvtLoadUnits(Udef_08D9EC70)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch22_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EF28[] = {
-	EvtLoadUnits(Udef_08D9ECD0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch22_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9EF3C[] = {
-	EvtLoadUnits(Udef_08D9ED10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch22_Ending_MixedB[] = {
+	EvtLoadUnits(Units_Ch22_Ending_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -9202,57 +9207,57 @@ CONST_DATA struct UnitDefinition const Units_Ch24_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FC50[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_2_GreenA[] = {
 	UNIT(CHARACTER_KAREL, CLASS_SWORDMASTER, CHARACTER_NONE, 8, FACTION_ID_GREEN, 0, 24, 22, 23, 22, ITEM_SWORD_SHAMSIR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FC70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_2_RedA[] = {
 	UNIT(CHARACTER_HARKEN, CLASS_HERO, CHARACTER_NONE, 8, FACTION_ID_RED, 0, 24, 9, 23, 9, ITEM_SWORD_BRAVE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FC90[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 24, 8, 24, 8, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 24, 10, 24, 10, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_NOMAD_TROOPER, CHARACTER_JERME_59, 5, FACTION_ID_RED, 1, 24, 9, 24, 9, ITEM_SWORD_STEEL, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FCD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_FALCOKNIGHT, CHARACTER_JERME_59, 5, FACTION_ID_RED, 1, 24, 21, 24, 21, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_FALCOKNIGHT, CHARACTER_JERME_59, 5, FACTION_ID_RED, 1, 24, 23, 24, 23, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FD00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_LORD, CHARACTER_JERME_59, 8, FACTION_ID_RED, 1, 0, 0, 0, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xD, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FD40[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 24, 8, 24, 8, ITEM_SWORD_LANCEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_CAVALIER, CHARACTER_JERME_59, 12, FACTION_ID_RED, 1, 24, 10, 24, 10, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_PALADIN, CHARACTER_JERME_59, 5, FACTION_ID_RED, 1, 24, 9, 24, 9, ITEM_SWORD_LANCEREAVER, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FD80[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Unused_RedA[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_RED, 0, 9, 16, 9, 16, ITEM_ANIMA_ELFIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 19, 15, 19, 15, ITEM_SWORD_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_SONIA, CLASS_SAGE_F, CHARACTER_NONE, 17, FACTION_ID_RED, 0, 15, 16, 15, 16, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FDC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Unused_RedB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SOLDIER, CHARACTER_NONE, 4, FACTION_ID_RED, 0, 1, 11, 1, 11, ITEM_LANCE_JAVELIN, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_SWORDMASTER, CHARACTER_NONE, 4, FACTION_ID_RED, 0, 1, 10, 1, 10, ITEM_SWORD_STEEL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FDF0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 4, 22, 4, 22, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 4, 20, 4, 20, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 5, 20, 5, 20, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -9262,50 +9267,50 @@ CONST_DATA struct UnitDefinition const Udef_08D9FDF0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FE60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 1, 14, 1, 18, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 1, 14, 1, 16, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 1, 14, 3, 18, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FEA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_GreenA[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 13, 1, 17, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FEC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_MixedB[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 6, 23, 6, 23, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 6, 22, 6, 22, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 5, 24, 5, 24, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FF00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_RedA[] = {
 	UNIT(CHARACTER_JERME_59, CLASS_ASSASSIN, CHARACTER_JERME_59, 13, FACTION_ID_RED, 0, 14, 4, 13, 3, ITEM_SWORD_LIGHTBRAND, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08D9FF20[] = {
+CONST_DATA struct UnitDefinition const Units_Ch24_Beginning_RedB[] = {
 	UNIT(CHARACTER_JERME_59, CLASS_ASSASSIN, CHARACTER_JERME_59, 13, FACTION_ID_RED, 0, 2, 20, 2, 20, ITEM_SWORD_LIGHTBRAND, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080D9FF40[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Player[] = {
 	EvtLoadUnits(Units_Ch24_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FF54[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch24_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FF68[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch24_Initial)
@@ -9314,120 +9319,120 @@ EventScr CONST_DATA EventScr_080D9FF68[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FF84[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_InitialHector[] = {
 	EvtLoadUnits(Units_Ch24_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FF98[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_InitialHard[] = {
 	EvtLoadUnits(Units_Ch24_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FFAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch24_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FFC0[] = {
-	EvtLoadUnits(Udef_08D9FC50)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Turn_2_GreenA[] = {
+	EvtLoadUnits(Units_Ch24_Turn_2_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D9FFD4[] = {
-	EvtLoadUnits(Udef_08D9FC70)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch24_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch24_Turn_7[] = {
-	EvtLoadUnits(Udef_08D9FC90)
+	EvtLoadUnits(Units_Ch24_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch24_Turn_9[] = {
-	EvtLoadUnits(Udef_08D9FCD0)
+	EvtLoadUnits(Units_Ch24_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch24_Turn_10[] = {
-	EvtLoadUnits(Udef_08D9FD00)
+	EvtLoadUnits(Units_Ch24_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch24_Turn_8[] = {
-	EvtLoadUnits(Udef_08D9FD40)
+	EvtLoadUnits(Units_Ch24_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0038[] = {
-	EvtLoadUnits(Udef_08D9FD80)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch24_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA004C[] = {
-	EvtLoadUnits(Udef_08D9FDC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch24_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0060[] = {
-	EvtLoadUnits(Udef_08D9FDF0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0074[] = {
-	EvtLoadUnits(Udef_08D9FE60)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0088[] = {
-	EvtLoadUnits(Udef_08D9FEA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA009C[] = {
-	EvtLoadUnits(Udef_08D9FEC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_MixedB[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA00B0[] = {
-	EvtLoadUnits(Udef_08D9FF00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA00C4[] = {
-	EvtLoadUnits(Udef_08D9FF20)
+EventScr CONST_DATA EventScr_LoadUnits_Ch24_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch24_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -9601,112 +9606,112 @@ CONST_DATA struct UnitDefinition const Units_Ch23_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0A38[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_6_GreenA[] = {
 	UNIT(CHARACTER_KAREL, CLASS_SWORDMASTER, CHARACTER_KENNETH_58, 8, FACTION_ID_GREEN, 0, 0, 8, 2, 8, ITEM_SWORD_SHAMSIR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0A58[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_6_RedA[] = {
 	UNIT(CHARACTER_HARKEN, CLASS_HERO, CHARACTER_KENNETH_58, 8, FACTION_ID_RED, 0, 0, 8, 3, 8, ITEM_SWORD_BRAVE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0A78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0A98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_14[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0AB8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_19[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0AD8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0AF8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0B18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_15[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 11, 3, 11, 3, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0B38[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_9[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_KENNETH_58, 10, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_KENNETH_58, 10, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0B68[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_16[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0B98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_18[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0BC8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Unused_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_BRIGAND, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0BF8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0C28[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_17[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MYRMIDON, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 17, 22, 17, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x1C, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0C58[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_11[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 1, 21, 0, 21, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 1, 23, 0, 23, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0C88[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_12[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 0, 8, 0, 8, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_WYVERN_RIDER, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 0, 10, 0, 10, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0CB8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Turn_13[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_THIEF, CHARACTER_KENNETH_58, 12, FACTION_ID_RED, 1, 0, 9, 0, 9, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0CD8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Unused_RedC[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_RED, 0, 11, 8, 11, 8, ITEM_ANIMA_ELFIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 22, 6, 22, 6, ITEM_SWORD_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_SONIA, CLASS_SAGE_F, CHARACTER_NONE, 17, FACTION_ID_RED, 0, 17, 9, 17, 9, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0D18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Unused_RedD[] = {
 	UNIT(CHARACTER_LAUS_6B, CLASS_SOLDIER, CHARACTER_NONE, 4, FACTION_ID_RED, 0, 6, 2, 6, 2, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0D38[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Beginning_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 4, 21, 4, 21, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 5, 22, 5, 22, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 3, 22, 3, 22, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -9716,76 +9721,76 @@ CONST_DATA struct UnitDefinition const Udef_08DA0D38[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0DA8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_24_Lords[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 14, 10, 10, 10, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 14, 10, 12, 10, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 14, 9, 11, 9, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0DE8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_24_Tactician[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 14, 10, 11, 10, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0E08[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 10, 25, 10, 22, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 13, 25, 13, 23, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 9, 25, 9, 23, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0E48[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_24_SoniaNinoBrendan[] = {
 	UNIT(CHARACTER_SONIA, CLASS_SAGE_F, CHARACTER_NONE, 17, FACTION_ID_RED, 0, 4, 4, 4, 4, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_RED, 0, 5, 4, 5, 4, ITEM_ANIMA_ELFIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_BRENDAN_84, CLASS_WARRIOR, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 4, 3, 4, 3, ITEM_AXE_SILVER, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, 3, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0E88[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_24_Jaffar[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 5, 2, 5, 2, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0EA8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Beginning_RedA[] = {
 	UNIT(CHARACTER_KENNETH_58, CLASS_BISHOP, CHARACTER_KENNETH_58, 13, FACTION_ID_RED, 0, 14, 4, 13, 3, ITEM_LIGHT_AURA, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0EC8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Beginning_MixedB[] = {
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 22, 1, 22, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 1, 23, 1, 23, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_MARCUS, CLASS_PALADIN, CHARACTER_ELIWOOD, 1, FACTION_ID_BLUE, 0, 3, 23, 3, 23, ITEM_SWORD_IRON, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0F08[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Beginning_RedB[] = {
 	UNIT(CHARACTER_KENNETH_58, CLASS_BISHOP, CHARACTER_KENNETH_58, 13, FACTION_ID_RED, 0, 7, 23, 7, 23, ITEM_LIGHT_AURA, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA0F28[] = {
+CONST_DATA struct UnitDefinition const Units_Ch23_Ending[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 20, 5, 20, 5, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_ELIWOOD, 14, FACTION_ID_BLUE, 1, 22, 5, 22, 5, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_ELIWOOD, 12, FACTION_ID_BLUE, 1, 21, 6, 21, 6, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA0F68[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Player[] = {
 	EvtLoadUnits(Units_Ch23_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0F7C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch23_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0F90[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch23_Initial)
@@ -9794,225 +9799,225 @@ EventScr CONST_DATA EventScr_080DA0F90[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0FAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_InitialHector[] = {
 	EvtLoadUnits(Units_Ch23_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0FC0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_InitialHard[] = {
 	EvtLoadUnits(Units_Ch23_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0FD4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch23_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0FE8[] = {
-	EvtLoadUnits(Udef_08DA0A38)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Turn_6_GreenA[] = {
+	EvtLoadUnits(Units_Ch23_Turn_6_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA0FFC[] = {
-	EvtLoadUnits(Udef_08DA0A58)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Turn_6_RedA[] = {
+	EvtLoadUnits(Units_Ch23_Turn_6_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_7[] = {
-	EvtLoadUnits(Udef_08DA0A78)
+	EvtLoadUnits(Units_Ch23_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_14[] = {
-	EvtLoadUnits(Udef_08DA0A98)
+	EvtLoadUnits(Units_Ch23_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_19[] = {
-	EvtLoadUnits(Udef_08DA0AB8)
+	EvtLoadUnits(Units_Ch23_Turn_19)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA104C[] = {
-	EvtLoadUnits(Udef_08DA0AD8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch23_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_8[] = {
-	EvtLoadUnits(Udef_08DA0AF8)
+	EvtLoadUnits(Units_Ch23_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_15[] = {
-	EvtLoadUnits(Udef_08DA0B18)
+	EvtLoadUnits(Units_Ch23_Turn_15)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_9[] = {
-	EvtLoadUnits(Udef_08DA0B38)
+	EvtLoadUnits(Units_Ch23_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_16[] = {
-	EvtLoadUnits(Udef_08DA0B68)
+	EvtLoadUnits(Units_Ch23_Turn_16)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_18[] = {
-	EvtLoadUnits(Udef_08DA0B98)
+	EvtLoadUnits(Units_Ch23_Turn_18)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA10C4[] = {
-	EvtLoadUnits(Udef_08DA0BC8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch23_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_10[] = {
-	EvtLoadUnits(Udef_08DA0BF8)
+	EvtLoadUnits(Units_Ch23_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_17[] = {
-	EvtLoadUnits(Udef_08DA0C28)
+	EvtLoadUnits(Units_Ch23_Turn_17)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_11[] = {
-	EvtLoadUnits(Udef_08DA0C58)
+	EvtLoadUnits(Units_Ch23_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_12[] = {
-	EvtLoadUnits(Udef_08DA0C88)
+	EvtLoadUnits(Units_Ch23_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch23_Turn_13[] = {
-	EvtLoadUnits(Udef_08DA0CB8)
+	EvtLoadUnits(Units_Ch23_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA113C[] = {
-	EvtLoadUnits(Udef_08DA0CD8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch23_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA1150[] = {
-	EvtLoadUnits(Udef_08DA0D18)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Unused_RedD[] = {
+	EvtLoadUnits(Units_Ch23_Unused_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA1164[] = {
-	EvtLoadUnits(Udef_08DA0D38)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch23_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA1178[] = {
-	EvtLoadUnits(Udef_08DA0DA8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_24_Lords[] = {
+	EvtLoadUnits(Units_Ch23_24_Lords)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA118C[] = {
-	EvtLoadUnits(Udef_08DA0DE8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_24_Tactician[] = {
+	EvtLoadUnits(Units_Ch23_24_Tactician)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA11A0[] = {
-	EvtLoadUnits(Udef_08DA0E08)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch23_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA11B4[] = {
-	EvtLoadUnits(Udef_08DA0E48)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_24_SoniaNinoBrendan[] = {
+	EvtLoadUnits(Units_Ch23_24_SoniaNinoBrendan)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA11C8[] = {
-	EvtLoadUnits(Udef_08DA0E88)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_24_Jaffar[] = {
+	EvtLoadUnits(Units_Ch23_24_Jaffar)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA11DC[] = {
-	EvtLoadUnits(Udef_08DA0EA8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch23_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA11F0[] = {
-	EvtLoadUnits(Udef_08DA0EC8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Beginning_MixedB[] = {
+	EvtLoadUnits(Units_Ch23_Beginning_MixedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA1204[] = {
-	EvtLoadUnits(Udef_08DA0F08)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch23_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA1218[] = {
-	EvtLoadUnits(Udef_08DA0F28)
+EventScr CONST_DATA EventScr_LoadUnits_Ch23_Ending[] = {
+	EvtLoadUnits(Units_Ch23_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -10200,150 +10205,150 @@ CONST_DATA struct UnitDefinition const Units_Ch25_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1C6C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 23, 26, 26, 27, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 21, 24, 22, 27, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1C9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_THIEF, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 5, 27, 5, 27, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_FIGHTER, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 7, 27, 7, 27, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1CCC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_13[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_THIEF, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 8, 11, 8, 11, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1CEC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_5[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 0, 27, 0, 27, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 8, 11, 8, 11, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1D1C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_6[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_HERO, CHARACTER_URSULA_51, 6, FACTION_ID_RED, 1, 12, 27, 12, 27, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 11, 27, 11, 27, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1D4C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_10[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_ARCHER, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 6, 27, 6, 27, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SNIPER, CHARACTER_URSULA_51, 5, FACTION_ID_RED, 1, 3, 27, 3, 27, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1D7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_7[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_KNIGHT, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 9, 27, 9, 27, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_GENERAL, CHARACTER_URSULA_51, 5, FACTION_ID_RED, 1, 0, 26, 0, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1DAC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_8[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 8, 27, 8, 27, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 2, 27, 2, 27, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1DDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_14[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_SHAMAN, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 8, 27, 8, 27, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MONK, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 2, 27, 2, 27, ITEM_LIGHT_LIGHTNING, ITEM_DOORKEY, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1E0C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_GREEN, 0, 25, 16, 25, 16, ITEM_ANIMA_ELFIRE, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 6, 3, 0, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_GREEN, 0, 3, 19, 3, 19, ITEM_SWORD_KILLER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1E3C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_1_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_DRUID, CHARACTER_URSULA_51, 8, FACTION_ID_RED, 1, 1, 26, 1, 26, ITEM_DARK_LUNA, ITEM_EARTH_SEAL, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1E5C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 17, FACTION_ID_BLUE, 1, 14, 0, 15, 3, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 16, FACTION_ID_BLUE, 1, 14, 0, 13, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 14, 0, 14, 2, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1E9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Beginning_GreenA[] = {
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 13, 0, 13, 2, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1EBC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_1_GreenB[] = {
 	UNIT(CHARACTER_ZEPHIEL, CLASS_PRINCE_52, CHARACTER_NONE, 11, FACTION_ID_GREEN, 0, 14, 14, 14, 14, ITEM_SWORD_SILVER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 6, 3, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1EDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Turn_2[] = {
 	UNIT(CHARACTER_ZEPHIEL, CLASS_PRINCE_4D, CHARACTER_NONE, 11, FACTION_ID_GREEN, 0, 14, 14, 14, 14, ITEM_SWORD_SILVER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 6, 3, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1EFC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Beginning_GreenB[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_GREEN, 0, 18, 21, 18, 21, ITEM_ANIMA_ELFIRE, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 6, 3, 0x10, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_GREEN, 0, 19, 20, 19, 20, ITEM_SWORD_KILLER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1F2C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Beginning_RedA[] = {
 	UNIT(CHARACTER_URSULA_51, CLASS_VALKYRIE, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 2, 12, 3, 18, ITEM_ANIMA_BOLTING, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1F4C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Beginning_RedB[] = {
 	UNIT(CHARACTER_MAXIME, CLASS_PALADIN, CHARACTER_URSULA_51, 6, FACTION_ID_RED, 1, 2, 12, 2, 17, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 1, 12, 1, 17, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MERCENARY, CHARACTER_URSULA_51, 13, FACTION_ID_RED, 1, 0, 12, 1, 16, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x11, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1F8C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Ending_GreenA[] = {
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_NONE, 2, FACTION_ID_GREEN, 1, 13, 22, 13, 15, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_NONE, 2, FACTION_ID_GREEN, 1, 13, 22, 12, 16, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT(CHARACTER_BANDIT_42, CLASS_SOLDIER, CHARACTER_NONE, 2, FACTION_ID_GREEN, 1, 13, 22, 13, 18, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0x29, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA1FCC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 17, FACTION_ID_BLUE, 1, 14, 1, 14, 1, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 16, FACTION_ID_BLUE, 1, 15, 1, 15, 1, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 14, FACTION_ID_BLUE, 1, 15, 2, 15, 2, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA200C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Ending_MixedA[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 14, 3, 14, 3, ITEM_ANIMA_ELFIRE, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_GREEN, 0, 14, 2, 14, 2, ITEM_SWORD_KILLER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA203C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch25_Ending_RedA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_GENERAL, CHARACTER_NONE, 13, FACTION_ID_RED, 0, 2, 13, 2, 17, ITEM_SWORD_KILLER, ITEM_ELIXIR, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA205C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Player[] = {
 	EvtLoadUnits(Units_Ch25_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2070[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch25_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2084[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch25_Initial)
@@ -10352,21 +10357,21 @@ EventScr CONST_DATA EventScr_080DA2084[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA20A0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_InitialHector[] = {
 	EvtLoadUnits(Units_Ch25_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA20B4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_InitialHard[] = {
 	EvtLoadUnits(Units_Ch25_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA20C8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch25_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
@@ -10374,154 +10379,154 @@ EventScr CONST_DATA EventScr_080DA20C8[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_3[] = {
-	EvtLoadUnits(Udef_08DA1C6C)
+	EvtLoadUnits(Units_Ch25_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_4[] = {
-	EvtLoadUnits(Udef_08DA1C9C)
+	EvtLoadUnits(Units_Ch25_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_13[] = {
-	EvtLoadUnits(Udef_08DA1CCC)
+	EvtLoadUnits(Units_Ch25_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_5[] = {
-	EvtLoadUnits(Udef_08DA1CEC)
+	EvtLoadUnits(Units_Ch25_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_6[] = {
-	EvtLoadUnits(Udef_08DA1D1C)
+	EvtLoadUnits(Units_Ch25_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_10[] = {
-	EvtLoadUnits(Udef_08DA1D4C)
+	EvtLoadUnits(Units_Ch25_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_7[] = {
-	EvtLoadUnits(Udef_08DA1D7C)
+	EvtLoadUnits(Units_Ch25_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_8[] = {
-	EvtLoadUnits(Udef_08DA1DAC)
+	EvtLoadUnits(Units_Ch25_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch25_Turn_14[] = {
-	EvtLoadUnits(Udef_08DA1DDC)
+	EvtLoadUnits(Units_Ch25_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2190[] = {
-	EvtLoadUnits(Udef_08DA1E0C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch25_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA21A4[] = {
-	EvtLoadUnits(Udef_08DA1E3C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Turn_1_RedA[] = {
+	EvtLoadUnits(Units_Ch25_Turn_1_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA21B8[] = {
-	EvtLoadUnits(Udef_08DA1E5C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch25_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA21CC[] = {
-	EvtLoadUnits(Udef_08DA1E9C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch25_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA21E0[] = {
-	EvtLoadUnits(Udef_08DA1EBC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Turn_1_GreenB[] = {
+	EvtLoadUnits(Units_Ch25_Turn_1_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA21F4[] = {
-	EvtLoadUnits(Udef_08DA1EDC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Turn_2[] = {
+	EvtLoadUnits(Units_Ch25_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2208[] = {
-	EvtLoadUnits(Udef_08DA1EFC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch25_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA221C[] = {
-	EvtLoadUnits(Udef_08DA1F2C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch25_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2230[] = {
-	EvtLoadUnits(Udef_08DA1F4C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch25_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2244[] = {
-	EvtLoadUnits(Udef_08DA1F8C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch25_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2258[] = {
-	EvtLoadUnits(Udef_08DA1FCC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch25_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA226C[] = {
-	EvtLoadUnits(Udef_08DA200C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch25_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA2280[] = {
-	EvtLoadUnits(Udef_08DA203C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch25_Ending_RedA[] = {
+	EvtLoadUnits(Units_Ch25_Ending_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -10722,178 +10727,178 @@ CONST_DATA struct UnitDefinition const Units_Ch26_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2DA4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_1[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 2, 10, 2, 10, ITEM_SWORD_KILLER, ITEM_SWORD_STEEL, ITEM_ELIXIR, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2DC4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_16[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_LANCE_HORSESLAYER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_SWORD_SLIM, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2E04[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_18[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 2, 18, 2, 18, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 1, 17, 1, 17, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2E34[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 6, 18, 6, 18, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2E54[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_20[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 12, 18, 12, 18, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 13, 18, 13, 18, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2E84[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_19[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 17, 1, 17, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_THIEF, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 16, 1, 16, 1, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 5, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2EB4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_21[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SHAMAN, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 19, 17, 19, 17, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2EE4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_15[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 8, 1, 8, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 9, 1, 9, 1, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PEGASUS_KNIGHT, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 7, 1, 7, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2F24[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_17[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MERCENARY, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 6, 18, 6, 18, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2F44[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_26[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PEGASUS_KNIGHT, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PEGASUS_KNIGHT, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_FALCOKNIGHT, CHARACTER_SONIA, 6, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2F84[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_29[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 2, 18, 2, 18, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 1, 17, 1, 17, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2FB4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_30[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 6, 18, 6, 18, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA2FD4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_27[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_THIEF, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 12, 18, 12, 18, ITEM_SWORD_IRON, ITEM_CHESTKEY, ITEM_NONE, ITEM_NONE, 6, 5, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 13, 18, 13, 18, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3004[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_34[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_THIEF, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 12, 18, 12, 18, ITEM_SWORD_IRON, ITEM_CHESTKEY, ITEM_NONE, ITEM_NONE, 6, 5, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 13, 18, 13, 18, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3034[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_28[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 17, 1, 17, 1, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 16, 1, 16, 1, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3064[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_31[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 19, 17, 19, 17, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 22, 19, 22, 19, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3094[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_32[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 8, 1, 8, 1, ITEM_AXE_HAMMER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 9, 1, 9, 1, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PIRATE, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 7, 1, 7, 1, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA30D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Turn_33[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_SONIA, 13, FACTION_ID_RED, 1, 6, 18, 6, 18, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA30F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_BlueA[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 12, 7, 12, 7, ITEM_ANIMA_ELFIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3114[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_BlueB[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_BLUE, 0, 10, 4, 10, 4, ITEM_SWORD_KILLER, ITEM_SWORD_STEEL, ITEM_ELIXIR, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3134[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_BlueC[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 9, 10, 8, 7, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 8, 10, 8, 5, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 7, 10, 7, 6, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_BOW_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3174[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_RedA[] = {
 	UNIT(CHARACTER_SONIA, CLASS_SAGE_5A, CHARACTER_NONE, 10, FACTION_ID_RED, 0, 24, 9, 24, 9, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_FELL_CONTRACT, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3194[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_RedB[] = {
 	UNIT(CHARACTER_LIMSTELLA, CLASS_SAGE_5A, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 24, 12, 24, 12, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA31B4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_GreenA[] = {
 	UNIT(CHARACTER_BRENDAN_84, CLASS_WARRIOR, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 22, 19, 22, 19, ITEM_AXE_KILLER, ITEM_BOW_KILLER, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA31D4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BRIGAND, CHARACTER_NONE, 10, FACTION_ID_GREEN, 0, 22, 19, 22, 19, ITEM_AXE_SILVER, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA31F4[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_BlueD[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 5, FACTION_ID_BLUE, 0, 0, 9, 3, 9, ITEM_ANIMA_ELFIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 13, FACTION_ID_BLUE, 0, 0, 8, 2, 8, ITEM_SWORD_KILLER, ITEM_SWORD_STEEL, ITEM_ELIXIR, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA3224[] = {
+CONST_DATA struct UnitDefinition const Units_Ch26_Beginning_BlueE[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 0, 8, 6, 9, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 0, 9, 6, 8, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 0, 10, 5, 8, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_BOW_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA3264[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Player[] = {
 	EvtLoadUnits(Units_Ch26_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA3278[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch26_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA328C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch26_Initial)
@@ -10902,211 +10907,211 @@ EventScr CONST_DATA EventScr_080DA328C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA32A8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_InitialHector[] = {
 	EvtLoadUnits(Units_Ch26_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA32BC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_InitialHard[] = {
 	EvtLoadUnits(Units_Ch26_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA32D0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch26_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA32E4[] = {
-	EvtLoadUnits(Udef_08DA2DA4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Turn_1[] = {
+	EvtLoadUnits(Units_Ch26_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_16[] = {
-	EvtLoadUnits(Udef_08DA2DC4)
+	EvtLoadUnits(Units_Ch26_Turn_16)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_18[] = {
-	EvtLoadUnits(Udef_08DA2E04)
+	EvtLoadUnits(Units_Ch26_Turn_18)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA3320[] = {
-	EvtLoadUnits(Udef_08DA2E34)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch26_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_20[] = {
-	EvtLoadUnits(Udef_08DA2E54)
+	EvtLoadUnits(Units_Ch26_Turn_20)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_19[] = {
-	EvtLoadUnits(Udef_08DA2E84)
+	EvtLoadUnits(Units_Ch26_Turn_19)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_21[] = {
-	EvtLoadUnits(Udef_08DA2EB4)
+	EvtLoadUnits(Units_Ch26_Turn_21)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_15[] = {
-	EvtLoadUnits(Udef_08DA2EE4)
+	EvtLoadUnits(Units_Ch26_Turn_15)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_17[] = {
-	EvtLoadUnits(Udef_08DA2F24)
+	EvtLoadUnits(Units_Ch26_Turn_17)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_26[] = {
-	EvtLoadUnits(Udef_08DA2F44)
+	EvtLoadUnits(Units_Ch26_Turn_26)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_29[] = {
-	EvtLoadUnits(Udef_08DA2F84)
+	EvtLoadUnits(Units_Ch26_Turn_29)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_30[] = {
-	EvtLoadUnits(Udef_08DA2FB4)
+	EvtLoadUnits(Units_Ch26_Turn_30)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_27[] = {
-	EvtLoadUnits(Udef_08DA2FD4)
+	EvtLoadUnits(Units_Ch26_Turn_27)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_34[] = {
-	EvtLoadUnits(Udef_08DA3004)
+	EvtLoadUnits(Units_Ch26_Turn_34)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_28[] = {
-	EvtLoadUnits(Udef_08DA3034)
+	EvtLoadUnits(Units_Ch26_Turn_28)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_31[] = {
-	EvtLoadUnits(Udef_08DA3064)
+	EvtLoadUnits(Units_Ch26_Turn_31)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_32[] = {
-	EvtLoadUnits(Udef_08DA3094)
+	EvtLoadUnits(Units_Ch26_Turn_32)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch26_Turn_33[] = {
-	EvtLoadUnits(Udef_08DA30D4)
+	EvtLoadUnits(Units_Ch26_Turn_33)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA344C[] = {
-	EvtLoadUnits(Udef_08DA30F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA3460[] = {
-	EvtLoadUnits(Udef_08DA3114)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA3474[] = {
-	EvtLoadUnits(Udef_08DA3134)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA3488[] = {
-	EvtLoadUnits(Udef_08DA3174)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA349C[] = {
-	EvtLoadUnits(Udef_08DA3194)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA34B0[] = {
-	EvtLoadUnits(Udef_08DA31B4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA34C4[] = {
-	EvtLoadUnits(Udef_08DA31D4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA34D8[] = {
-	EvtLoadUnits(Udef_08DA31F4)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_BlueD[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_BlueD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA34EC[] = {
-	EvtLoadUnits(Udef_08DA3224)
+EventScr CONST_DATA EventScr_LoadUnits_Ch26_Beginning_BlueE[] = {
+	EvtLoadUnits(Units_Ch26_Beginning_BlueE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -11331,35 +11336,35 @@ CONST_DATA struct UnitDefinition const Units_Ch27_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA4190[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Lloyd[] = {
 	UNIT(CHARACTER_LLOYD_65, CLASS_SWORDMASTER, CHARACTER_NONE, 18, FACTION_ID_RED, 0, 7, 5, 7, 5, ITEM_SWORD_RUNESWORD, ITEM_HOPLON_SHIELD, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA41B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Linus[] = {
 	UNIT(CHARACTER_LINUS_66, CLASS_HERO, CHARACTER_NONE, 18, FACTION_ID_RED, 0, 7, 5, 7, 5, ITEM_SWORD_RUNESWORD, ITEM_HOPLON_SHIELD, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA41D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_5_RedA[] = {
 	UNIT(CHARACTER_VAIDA, CLASS_WYVERN_LORD_F, CHARACTER_NONE, 9, FACTION_ID_RED, 0, 28, 25, 28, 24, ITEM_LANCE_SPEAR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA41F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_5_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 25, 28, 25, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 26, 28, 26, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4220[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_2_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 23, 1, 23, 1, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PALADIN, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 22, 1, 22, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 21, 1, 21, 1, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4260[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_2_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_CAVALIER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 23, 1, 23, 1, ITEM_LANCE_VENIN, ITEM_ANTITOXIN, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PALADIN, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 22, 1, 22, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 21, 1, 21, 1, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11368,14 +11373,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA4260[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA42C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Unused_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 23, 1, 23, 1, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 22, 1, 22, 1, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 21, 1, 21, 1, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4300[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_2_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 23, 1, 23, 1, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 21, 1, 21, 1, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_VALKYRIE, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 21, 1, 21, 0, ITEM_ANIMA_THUNDER, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11383,14 +11388,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA4300[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4350[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_3_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_GENERAL, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 15, 11, 15, 11, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_KNIGHT, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 10, 15, 10, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_KNIGHT, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4390[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_3_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_GENERAL, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 15, 11, 15, 11, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_KNIGHT, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 10, 15, 10, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_KNIGHT, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11399,14 +11404,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA4390[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA43F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Unused_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_BISHOP, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 15, 11, 15, 11, ITEM_LIGHT_DIVINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MONK, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 10, 15, 10, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MONK, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4430[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_3_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_BISHOP, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 15, 11, 15, 11, ITEM_LIGHT_DIVINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MONK, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 10, 15, 10, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MONK, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LIGHT_SHINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11415,14 +11420,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA4430[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4490[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_4_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_HERO, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 7, 15, 7, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MERCENARY, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 8, 15, 8, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MYRMIDON, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA44D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_4_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_HERO, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 7, 15, 7, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MERCENARY, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 8, 15, 8, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MYRMIDON, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -11431,14 +11436,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA44D0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4530[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Unused_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_DRUID, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 7, 15, 7, 15, ITEM_DARK_LUNA, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SHAMAN, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 8, 15, 8, 15, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SHAMAN, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4570[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_4_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_DRUID, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 7, 15, 7, 15, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SHAMAN, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 8, 15, 8, 15, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SHAMAN, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 6, 15, 6, 15, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11447,14 +11452,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA4570[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA45D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_5_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 24, 28, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 25, 28, 25, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 26, 28, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4610[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Turn_5_RedD[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 24, 28, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 25, 28, 25, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_WYVERN_RIDER, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 28, 26, 28, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -11463,80 +11468,80 @@ CONST_DATA struct UnitDefinition const Udef_08DA4610[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4670[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_RedA[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_NOMAD, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 7, 14, 7, 8, ITEM_BOW_SHORTBOW, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4690[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 25, 23, 25, 23, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 26, 25, 26, 25, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 24, 24, 24, 24, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_BOW_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA46D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_BlueB[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 23, 25, 23, 25, ITEM_ANIMA_THUNDER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA46F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_BlueC[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 10, FACTION_ID_BLUE, 0, 24, 25, 24, 25, ITEM_SWORD_SILVER, ITEM_SWORD_STEEL, ITEM_ELIXIR, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4710[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_RedB[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MYRMIDON, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 20, 16, 22, 20, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MYRMIDON, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 19, 15, 21, 20, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_MYRMIDON, CHARACTER_NONE, 14, FACTION_ID_RED, 1, 19, 14, 20, 20, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4750[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 7, 6, 7, 6, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 9, 12, 9, 12, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4780[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_BlueB[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 7, 6, 7, 6, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 9, 12, 9, 12, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA47B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_MixedA[] = {
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 10, 13, 10, 13, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_NINIAN, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 9, 14, 9, 14, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_GREEN, 0, 10, 14, 10, 14, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA47F0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_BlueC[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 9, 11, 9, 11, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4810[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_BlueD[] = {
 	UNIT(CHARACTER_NINO, CLASS_MAGE_F, CHARACTER_NONE, 4, FACTION_ID_BLUE, 0, 5, 19, 5, 19, ITEM_ANIMA_THUNDER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 6, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4830[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_BlueE[] = {
 	UNIT(CHARACTER_JAFFAR, CLASS_ASSASSIN, CHARACTER_NONE, 10, FACTION_ID_BLUE, 0, 6, 19, 6, 19, ITEM_SWORD_SILVER, ITEM_SWORD_STEEL, ITEM_ELIXIR, ITEM_NONE, 7, 3, 0x10, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4850[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_GreenA[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 6, 7, 6, 7, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_SWORD_DURANDAL, ITEM_AXE_ARMADS, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4870[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Ending_RedA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 7, 12, 7, 12, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA4890[] = {
+CONST_DATA struct UnitDefinition const Units_Ch27_Beginning_RedC[] = {
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_SNIPER, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 6, 6, 6, 6, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_PALADIN, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 8, 6, 8, 6, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_BLACK_FANG_70, CLASS_GENERAL, CHARACTER_NONE, 8, FACTION_ID_RED, 1, 6, 7, 6, 7, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -11546,21 +11551,21 @@ CONST_DATA struct UnitDefinition const Udef_08DA4890[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA4900[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Player[] = {
 	EvtLoadUnits(Units_Ch27_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4914[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch27_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4928[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch27_Initial)
@@ -11569,246 +11574,246 @@ EventScr CONST_DATA EventScr_080DA4928[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4944[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_InitialHector[] = {
 	EvtLoadUnits(Units_Ch27_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4958[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_InitialHard[] = {
 	EvtLoadUnits(Units_Ch27_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA496C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch27_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4980[] = {
-	EvtLoadUnits(gUnk_08DA4190)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Lloyd[] = {
+	EvtLoadUnits(Units_Ch27_Lloyd)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4994[] = {
-	EvtLoadUnits(gUnk_08DA41B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Linus[] = {
+	EvtLoadUnits(Units_Ch27_Linus)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA49A8[] = {
-	EvtLoadUnits(Udef_08DA41D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_5_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Turn_5_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA49BC[] = {
-	EvtLoadUnits(Udef_08DA41F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_5_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Turn_5_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA49D0[] = {
-	EvtLoadUnits(Udef_08DA4220)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA49E4[] = {
-	EvtLoadUnits(Udef_08DA4260)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_2_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA49F8[] = {
-	EvtLoadUnits(Udef_08DA42C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A0C[] = {
-	EvtLoadUnits(Udef_08DA4300)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_2_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Turn_2_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A20[] = {
-	EvtLoadUnits(Udef_08DA4350)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_3_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Turn_3_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A34[] = {
-	EvtLoadUnits(Udef_08DA4390)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_3_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Turn_3_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A48[] = {
-	EvtLoadUnits(Udef_08DA43F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A5C[] = {
-	EvtLoadUnits(Udef_08DA4430)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_3_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Turn_3_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A70[] = {
-	EvtLoadUnits(Udef_08DA4490)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_4_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Turn_4_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A84[] = {
-	EvtLoadUnits(Udef_08DA44D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_4_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Turn_4_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4A98[] = {
-	EvtLoadUnits(Udef_08DA4530)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4AAC[] = {
-	EvtLoadUnits(Udef_08DA4570)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_4_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Turn_4_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4AC0[] = {
-	EvtLoadUnits(Udef_08DA45D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_5_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Turn_5_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4AD4[] = {
-	EvtLoadUnits(Udef_08DA4610)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Turn_5_RedD[] = {
+	EvtLoadUnits(Units_Ch27_Turn_5_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4AE8[] = {
-	EvtLoadUnits(Udef_08DA4670)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4AFC[] = {
-	EvtLoadUnits(Udef_08DA4690)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B10[] = {
-	EvtLoadUnits(Udef_08DA46D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B24[] = {
-	EvtLoadUnits(Udef_08DA46F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B38[] = {
-	EvtLoadUnits(Udef_08DA4710)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B4C[] = {
-	EvtLoadUnits(Udef_08DA4750)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch27_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B60[] = {
-	EvtLoadUnits(Udef_08DA4780)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_BlueB[] = {
+	EvtLoadUnits(Units_Ch27_Ending_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B74[] = {
-	EvtLoadUnits(Udef_08DA47B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch27_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B88[] = {
-	EvtLoadUnits(Udef_08DA47F0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_BlueC[] = {
+	EvtLoadUnits(Units_Ch27_Ending_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4B9C[] = {
-	EvtLoadUnits(Udef_08DA4810)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_BlueD[] = {
+	EvtLoadUnits(Units_Ch27_Ending_BlueD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4BB0[] = {
-	EvtLoadUnits(Udef_08DA4830)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_BlueE[] = {
+	EvtLoadUnits(Units_Ch27_Ending_BlueE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4BC4[] = {
-	EvtLoadUnits(Udef_08DA4850)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch27_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4BD8[] = {
-	EvtLoadUnits(Udef_08DA4870)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Ending_RedA[] = {
+	EvtLoadUnits(Units_Ch27_Ending_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA4BEC[] = {
-	EvtLoadUnits(Udef_08DA4890)
+EventScr CONST_DATA EventScr_LoadUnits_Ch27_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch27_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -11900,69 +11905,69 @@ CONST_DATA struct UnitDefinition const Units_Ch28_InitialHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5070[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Unused_RedA[] = {
 	UNIT(CHARACTER_GEORG, CLASS_BERSERKER, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 8, 3, 8, 3, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5090[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Unused_RedB[] = {
 	UNIT(CHARACTER_GEORG, CLASS_BERSERKER, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 8, 3, 8, 3, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA50B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Beginning[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 12, 6, 12, 6, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_DANCER, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 12, 4, 12, 4, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA50E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Ending_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 4, 2, 5, 4, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5100[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Ending_GreenA[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_GREEN, 0, 4, 2, 4, 3, ITEM_ANIMA_FORBLAZE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5120[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_Ending_BlueB[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 4, 5, 4, 5, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 6, 5, 6, 5, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5160[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_29_EndingDragon[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_FIRE_DRAGON_55, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 8, 5, 8, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5180[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_29_EndingNergal[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 8, 8, 8, 8, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA51A0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch28_29_EndingChild[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CHILD_54, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 8, 5, 8, 5, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA51C0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Player[] = {
 	EvtLoadUnits(Units_Ch28_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA51D4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch28_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA51E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch28_Initial)
@@ -11971,78 +11976,78 @@ EventScr CONST_DATA EventScr_080DA51E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5204[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_InitialHector[] = {
 	EvtLoadUnits(Units_Ch28_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5218[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_InitialHard[] = {
 	EvtLoadUnits(Units_Ch28_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA522C[] = {
-	EvtLoadUnits(Udef_08DA5070)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch28_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5240[] = {
-	EvtLoadUnits(Udef_08DA5090)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch28_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5254[] = {
-	EvtLoadUnits(Udef_08DA50B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Beginning[] = {
+	EvtLoadUnits(Units_Ch28_Beginning)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5268[] = {
-	EvtLoadUnits(Udef_08DA50E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch28_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA527C[] = {
-	EvtLoadUnits(Udef_08DA5100)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch28_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5290[] = {
-	EvtLoadUnits(Udef_08DA5120)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_Ending_BlueB[] = {
+	EvtLoadUnits(Units_Ch28_Ending_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA52A4[] = {
-	EvtLoadUnits(Udef_08DA5160)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_29_EndingDragon[] = {
+	EvtLoadUnits(Units_Ch28_29_EndingDragon)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA52B8[] = {
-	EvtLoadUnits(Udef_08DA5180)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_29_EndingNergal[] = {
+	EvtLoadUnits(Units_Ch28_29_EndingNergal)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA52CC[] = {
-	EvtLoadUnits(Udef_08DA51A0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch28_29_EndingChild[] = {
+	EvtLoadUnits(Units_Ch28_29_EndingChild)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -12113,7 +12118,7 @@ CONST_DATA struct UnitDefinition const Units_Ch29_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5630[] = {
+CONST_DATA struct UnitDefinition const Units_Ch29_Ending_MixedA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 8, 3, 8, 3, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 11, 3, 11, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 10, 4, 10, 4, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
@@ -12121,38 +12126,38 @@ CONST_DATA struct UnitDefinition const Udef_08DA5630[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA5680[] = {
+CONST_DATA struct UnitDefinition const Units_Ch29_Ending_BlueA[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 4, 5, 4, 5, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 12, FACTION_ID_BLUE, 1, 6, 5, 6, 5, ITEM_SWORD_MKATTI, ITEM_SWORD_IRON, ITEM_BLADE_IRON, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA56C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch29_Ending_BlueB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 18, FACTION_ID_BLUE, 1, 4, 2, 5, 4, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA56E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch29_Ending_GreenA[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_GREEN, 0, 4, 2, 4, 3, ITEM_ANIMA_FORBLAZE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA5700[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Player[] = {
 	EvtLoadUnits(Units_Ch29_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5714[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch29_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5728[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch29_Initial)
@@ -12161,36 +12166,36 @@ EventScr CONST_DATA EventScr_080DA5728[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5744[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch29_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5758[] = {
-	EvtLoadUnits(Udef_08DA5630)
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Ending_MixedA[] = {
+	EvtLoadUnits(Units_Ch29_Ending_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA576C[] = {
-	EvtLoadUnits(Udef_08DA5680)
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch29_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5780[] = {
-	EvtLoadUnits(Udef_08DA56C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Ending_BlueB[] = {
+	EvtLoadUnits(Units_Ch29_Ending_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA5794[] = {
-	EvtLoadUnits(Udef_08DA56E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch29_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch29_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -12380,7 +12385,7 @@ CONST_DATA struct UnitDefinition const Units_Ch2A_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6208[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_1_GreenA[] = {
 	UNIT(CHARACTER_OSTIA_6F, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 17, 16, 17, 16, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_OSTIA_6F, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 18, 16, 18, 16, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_OSTIA_6F, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 12, 5, 12, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -12391,130 +12396,130 @@ CONST_DATA struct UnitDefinition const Udef_08DA6208[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6288[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_2[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_THIEF, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 15, 26, 15, 26, ITEM_SWORD_VENIN, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 6, 5, 2, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA62A8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_14[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SHAMAN, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 15, 2, 15, 2, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_ARCHER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 20, 2, 20, 2, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA62D8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_8[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SHAMAN, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 15, 2, 15, 2, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_ARCHER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 20, 2, 20, 2, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6308[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_15[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_DRUID, CHARACTER_DENNING, 5, FACTION_ID_RED, 1, 15, 2, 15, 2, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 5, FACTION_ID_RED, 1, 20, 2, 20, 2, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6338[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_4[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 13, 27, 13, 27, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 17, 27, 17, 27, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6368[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_9[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 13, 27, 13, 27, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 17, 27, 17, 27, ITEM_BOW_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6398[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_16[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 13, 27, 13, 27, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_DENNING, 3, FACTION_ID_RED, 1, 17, 27, 17, 27, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA63C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_6[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA63F8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_13[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_LORD, CHARACTER_DENNING, 6, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_LANCE_VENIN, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6438[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_18[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_LORD, CHARACTER_DENNING, 6, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6478[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_5[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 18, 21, 18, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 19, 21, 19, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA64A8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_10[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 18, 21, 18, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 19, 21, 19, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA64D8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_17[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_DENNING, 5, FACTION_ID_RED, 1, 21, 18, 21, 18, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_DENNING, 5, FACTION_ID_RED, 1, 21, 19, 21, 19, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6508[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_7[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_MYRMIDON, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_MYRMIDON, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_SWORD_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6538[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_11[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_DENNING, 6, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_LANCE_VENIN, ITEM_AXE_VENIN, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6578[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_19[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_DENNING, 6, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_AXEREAVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA65B8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_12[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA65F8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_20[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 15, 27, 15, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 14, 27, 14, 27, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_DENNING, 12, FACTION_ID_RED, 1, 16, 27, 16, 27, ITEM_LANCE_VENIN, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0x17, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6638[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_3[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_DRUID, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 15, 21, 15, ITEM_DARK_LUNA, ITEM_DARK_ECLIPSE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6658[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Unused_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_DRUID, CHARACTER_DENNING, 15, FACTION_ID_RED, 1, 21, 15, 21, 15, ITEM_DARK_LUNA, ITEM_DARK_ECLIPSE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6678[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Beginning_GreenA[] = {
 	UNIT(CHARACTER_OSTIA_6F, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 13, 24, 13, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_OSTIA_6F, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 14, 24, 14, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_OSTIA_6F, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 16, 24, 16, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -12522,7 +12527,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA6678[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA66C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 14, 27, 14, 27, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_IRON, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 15, 27, 15, 27, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 16, 27, 16, 27, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_BOW_IRON, 0, 0, 0, 0),
@@ -12530,41 +12535,41 @@ CONST_DATA struct UnitDefinition const Udef_08DA66C8[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6718[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Beginning_MixedA[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 7, 3, 7, 3, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 6, 2, 6, 2, ITEM_SWORD_MKATTI, ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_BOW_IRON, 0, 0, 0, 0),
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_GREEN, 0, 5, 4, 5, 4, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_SWORD_DURANDAL, ITEM_AXE_ARMADS, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6758[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 5, 8, 5, 8, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6778[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Beginning_GreenB[] = {
 	UNIT(CHARACTER_OSTIA_6F, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 9, 10, 9, 8, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6798[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_1_BlueA[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 20, 2, 20, 2, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA67B8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Turn_1_GreenB[] = {
 	UNIT(CHARACTER_OSTIA_6F, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 20, 2, 20, 2, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA67D8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Ending_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 13, 27, 13, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 15, 27, 15, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 17, 27, 17, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6818[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Ending_GreenB[] = {
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 13, 27, 13, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 14, 27, 14, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DB, CLASS_SOLDIER, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 16, 27, 16, 24, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
@@ -12572,38 +12577,38 @@ CONST_DATA struct UnitDefinition const Udef_08DA6818[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6868[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Ending_GreenC[] = {
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 14, 27, 14, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 15, 27, 15, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT(CHARACTER_CITIZEN_DC, CLASS_KNIGHT, CHARACTER_NONE, 10, FACTION_ID_GREEN, 1, 16, 27, 16, 26, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 1, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA68A8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Ending_BlueA[] = {
 	UNIT(CHARACTER_OSWIN, CLASS_KNIGHT, CHARACTER_NONE, 9, FACTION_ID_BLUE, 0, 6, 4, 6, 4, ITEM_LANCE_STEEL, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA68C8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2A_Ending_BlueB[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 1, FACTION_ID_BLUE, 1, 11, 10, 11, 4, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA68E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Player[] = {
 	EvtLoadUnits(Units_Ch2A_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA68FC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch2A_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6910[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2A_Initial)
@@ -12612,253 +12617,253 @@ EventScr CONST_DATA EventScr_080DA6910[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA692C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_InitialHector[] = {
 	EvtLoadUnits(Units_Ch2A_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6940[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_InitialHard[] = {
 	EvtLoadUnits(Units_Ch2A_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6954[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch2A_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6968[] = {
-	EvtLoadUnits(Udef_08DA6208)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Turn_1_GreenA[] = {
+	EvtLoadUnits(Units_Ch2A_Turn_1_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_2[] = {
-	EvtLoadUnits(Udef_08DA6288)
+	EvtLoadUnits(Units_Ch2A_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_14[] = {
-	EvtLoadUnits(Udef_08DA62A8)
+	EvtLoadUnits(Units_Ch2A_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_8[] = {
-	EvtLoadUnits(Udef_08DA62D8)
+	EvtLoadUnits(Units_Ch2A_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_15[] = {
-	EvtLoadUnits(Udef_08DA6308)
+	EvtLoadUnits(Units_Ch2A_Turn_15)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_4[] = {
-	EvtLoadUnits(Udef_08DA6338)
+	EvtLoadUnits(Units_Ch2A_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_9[] = {
-	EvtLoadUnits(Udef_08DA6368)
+	EvtLoadUnits(Units_Ch2A_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_16[] = {
-	EvtLoadUnits(Udef_08DA6398)
+	EvtLoadUnits(Units_Ch2A_Turn_16)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_6[] = {
-	EvtLoadUnits(Udef_08DA63C8)
+	EvtLoadUnits(Units_Ch2A_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_13[] = {
-	EvtLoadUnits(Udef_08DA63F8)
+	EvtLoadUnits(Units_Ch2A_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_18[] = {
-	EvtLoadUnits(Udef_08DA6438)
+	EvtLoadUnits(Units_Ch2A_Turn_18)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_5[] = {
-	EvtLoadUnits(Udef_08DA6478)
+	EvtLoadUnits(Units_Ch2A_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_10[] = {
-	EvtLoadUnits(Udef_08DA64A8)
+	EvtLoadUnits(Units_Ch2A_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_17[] = {
-	EvtLoadUnits(Udef_08DA64D8)
+	EvtLoadUnits(Units_Ch2A_Turn_17)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_7[] = {
-	EvtLoadUnits(Udef_08DA6508)
+	EvtLoadUnits(Units_Ch2A_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_11[] = {
-	EvtLoadUnits(Udef_08DA6538)
+	EvtLoadUnits(Units_Ch2A_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_19[] = {
-	EvtLoadUnits(Udef_08DA6578)
+	EvtLoadUnits(Units_Ch2A_Turn_19)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_12[] = {
-	EvtLoadUnits(Udef_08DA65B8)
+	EvtLoadUnits(Units_Ch2A_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_20[] = {
-	EvtLoadUnits(Udef_08DA65F8)
+	EvtLoadUnits(Units_Ch2A_Turn_20)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2A_Turn_3[] = {
-	EvtLoadUnits(Udef_08DA6638)
+	EvtLoadUnits(Units_Ch2A_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6AF8[] = {
-	EvtLoadUnits(Udef_08DA6658)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch2A_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B0C[] = {
-	EvtLoadUnits(Udef_08DA6678)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch2A_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B20[] = {
-	EvtLoadUnits(Udef_08DA66C8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch2A_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B34[] = {
-	EvtLoadUnits(Udef_08DA6718)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch2A_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B48[] = {
-	EvtLoadUnits(Udef_08DA6758)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch2A_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B5C[] = {
-	EvtLoadUnits(Udef_08DA6778)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Beginning_GreenB[] = {
+	EvtLoadUnits(Units_Ch2A_Beginning_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B70[] = {
-	EvtLoadUnits(Udef_08DA6798)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Turn_1_BlueA[] = {
+	EvtLoadUnits(Units_Ch2A_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B84[] = {
-	EvtLoadUnits(Udef_08DA67B8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Turn_1_GreenB[] = {
+	EvtLoadUnits(Units_Ch2A_Turn_1_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6B98[] = {
-	EvtLoadUnits(Udef_08DA67D8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Ending_GreenA[] = {
+	EvtLoadUnits(Units_Ch2A_Ending_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6BAC[] = {
-	EvtLoadUnits(Udef_08DA6818)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Ending_GreenB[] = {
+	EvtLoadUnits(Units_Ch2A_Ending_GreenB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6BC0[] = {
-	EvtLoadUnits(Udef_08DA6868)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Ending_GreenC[] = {
+	EvtLoadUnits(Units_Ch2A_Ending_GreenC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6BD4[] = {
-	EvtLoadUnits(Udef_08DA68A8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Ending_BlueA[] = {
+	EvtLoadUnits(Units_Ch2A_Ending_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6BE8[] = {
-	EvtLoadUnits(Udef_08DA68C8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2A_Ending_BlueB[] = {
+	EvtLoadUnits(Units_Ch2A_Ending_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -12882,7 +12887,7 @@ CONST_DATA struct UnitDefinition const Units_Ch2B_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6CBC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2B_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 4, 4, 4, 4, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 4, 2, 4, 2, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_MERCENARY_F, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 3, 3, 3, 3, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_SWORD_LANCEREAVER, ITEM_BOW_STEEL, 0, 0, 0, 0),
@@ -12890,35 +12895,35 @@ CONST_DATA struct UnitDefinition const Udef_08DA6CBC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6D0C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2B_Beginning_BlueB[] = {
 	UNIT(CHARACTER_MERLINUS, CLASS_TRANSPORTER_TENT, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 3, 2, 3, 2, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6D2C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2B_Ending[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 0, 8, 3, 3, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6D4C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2B_NergalLimstella[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 12, 6, 12, 6, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_LIMSTELLA, CLASS_SAGE_F, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 12, 8, 12, 8, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA6D7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2B_Turn_1[] = {
 	UNIT(CHARACTER_KARLA, CLASS_SWORDMASTER_F, CHARACTER_NONE, 5, FACTION_ID_GREEN, 0, 5, 7, 5, 7, ITEM_SWORD_SHAMSIR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA6D9C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Player[] = {
 	EvtLoadUnits(Units_Ch2B_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6DB0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2B_Initial)
@@ -12927,36 +12932,36 @@ EventScr CONST_DATA EventScr_080DA6DB0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6DCC[] = {
-	EvtLoadUnits(Udef_08DA6CBC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch2B_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6DE0[] = {
-	EvtLoadUnits(Udef_08DA6D0C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch2B_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6DF4[] = {
-	EvtLoadUnits(Udef_08DA6D2C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Ending[] = {
+	EvtLoadUnits(Units_Ch2B_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6E08[] = {
-	EvtLoadUnits(Udef_08DA6D4C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_NergalLimstella[] = {
+	EvtLoadUnits(Units_Ch2B_NergalLimstella)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA6E1C[] = {
-	EvtLoadUnits(Udef_08DA6D7C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2B_Turn_1[] = {
+	EvtLoadUnits(Units_Ch2B_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -13149,61 +13154,61 @@ CONST_DATA struct UnitDefinition const Units_Ch2C_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA78C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Location_1[] = {
 	UNIT(CHARACTER_RENAULT, CLASS_BISHOP, CHARACTER_NONE, 16, FACTION_ID_BLUE, 0, 5, 2, 5, 3, ITEM_LIGHT_DIVINE, ITEM_STAFF_FORTIFY, ITEM_LIGHTRUNE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA78E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_2[] = {
 	UNIT(CHARACTER_RENAULT, CLASS_BISHOP, CHARACTER_NONE, 16, FACTION_ID_GREEN, 0, 5, 2, 255, 3, ITEM_LIGHT_DIVINE, ITEM_STAFF_FORTIFY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7900[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_17[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 5, 21, 5, 21, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 4, 20, 4, 20, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7930[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_5[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 3, 0, 3, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7960[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Unused_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 3, 0, 3, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 2, 1, 2, 1, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA79A0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_6[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 28, 27, 28, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 26, 29, 26, 29, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA79D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_15[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 28, 27, 28, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 26, 29, 26, 29, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7A00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_19[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_VALKYRIE, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 28, 27, 28, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_VALKYRIE, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 26, 29, 26, 29, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7A30[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_7[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_LORD, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 26, 17, 26, 17, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 16, 27, 16, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 18, 27, 18, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7A70[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_20[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_LORD, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 26, 17, 26, 17, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 16, 27, 16, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 18, 27, 18, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13212,14 +13217,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA7A70[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7AD0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_8[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 8, 1, 8, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 9, 0, 9, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 7, 0, 7, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7B10[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Unused_RedB[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 8, 1, 8, 1, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 9, 0, 9, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 8, 0, 8, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13227,7 +13232,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7B10[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7B60[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_21[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_VALKYRIE, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 8, 1, 8, 1, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_VALKYRIE, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 9, 0, 9, 0, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_VALKYRIE, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 8, 0, 8, 0, ITEM_ANIMA_ELFIRE, ITEM_STAFF_PHYSIC, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13235,13 +13240,13 @@ CONST_DATA struct UnitDefinition const Udef_08DA7B60[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7BB0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_3[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 11, 14, 11, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 12, 15, 12, 15, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7BE0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_4[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 24, 6, 24, 6, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 24, 6, 23, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_KNIGHT, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 24, 6, 25, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13250,7 +13255,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7BE0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7C40[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_16[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 24, 6, 24, 6, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 23, 5, 23, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 25, 5, 25, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13259,7 +13264,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7C40[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7CA0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_1_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 24, 6, 24, 6, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 23, 5, 23, 5, ITEM_BOW_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SNIPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 25, 5, 25, 5, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13268,7 +13273,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7CA0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7D00[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_1_RedB[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 24, 6, 24, 6, ITEM_SWORD_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 23, 5, 23, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 25, 5, 25, 5, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13280,7 +13285,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7D00[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7D90[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_18[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_SHAMAN, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 24, 6, 24, 6, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SHAMAN, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 23, 5, 23, 5, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_DRUID, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 25, 5, 25, 5, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13292,23 +13297,14 @@ CONST_DATA struct UnitDefinition const Udef_08DA7D90[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7E20[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_2_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 12, 17, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7E60[] = {
-	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
-	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
-	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 12, 17, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
-	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 14, 15, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
-	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 14, 17, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
-	UNIT_END,
-};
-
-CONST_DATA struct UnitDefinition const Udef_08DA7EC0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_2_RedB[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 12, 17, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13317,7 +13313,16 @@ CONST_DATA struct UnitDefinition const Udef_08DA7EC0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7F20[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_2_RedC[] = {
+	UNIT(CHARACTER_MORPH_EB, CLASS_PALADIN, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
+	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
+	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 12, 17, 12, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
+	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 15, 14, 15, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
+	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 14, 17, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
+	UNIT_END,
+};
+
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_2_RedD[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_BISHOP, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 16, 13, 16, 13, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_MONK, CHARACTER_LIMSTELLA, 20, FACTION_ID_RED, 1, 15, 12, 15, 12, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_MONK, CHARACTER_LIMSTELLA, 20, FACTION_ID_RED, 1, 17, 12, 17, 12, ITEM_LIGHT_LIGHTNING, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13326,13 +13331,13 @@ CONST_DATA struct UnitDefinition const Udef_08DA7F20[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7F80[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_3_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 27, 27, 27, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 29, 27, 29, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA7FB0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_3_RedB[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 25, 27, 25, 27, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 27, 27, 27, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WARRIOR, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 26, 28, 26, 28, ITEM_AXE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13342,7 +13347,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA7FB0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8020[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_3_RedC[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 27, 27, 27, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 29, 27, 29, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 25, 29, 25, 29, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13350,7 +13355,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA8020[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8070[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_3_RedD[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_MAGE, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 25, 27, 25, 27, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_MAGE, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 27, 27, 27, ITEM_ANIMA_ELFIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_SAGE, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 26, 28, 26, 28, ITEM_ANIMA_ELFIRE, ITEM_ANIMA_BOLTING, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13360,24 +13365,24 @@ CONST_DATA struct UnitDefinition const Udef_08DA8070[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA80E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_9[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 27, 16, 27, 16, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8100[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_10[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 16, 0, 16, 0, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8120[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_4_RedA[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WARRIOR, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 1, 7, 1, 7, ITEM_AXE_DEVIL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 2, 6, 2, 6, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 0, 6, 0, 6, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8160[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_4_RedB[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 1, 7, 1, 7, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 2, 6, 2, 6, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 0, 8, 0, 8, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13386,7 +13391,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA8160[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA81C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_4_RedC[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WARRIOR, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 1, 7, 1, 7, ITEM_AXE_DEVIL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 2, 6, 2, 6, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_BRIGAND, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 0, 6, 0, 6, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13395,7 +13400,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA81C0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8220[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Misc_4_RedD[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 1, 7, 1, 7, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 2, 6, 2, 6, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 6, FACTION_ID_RED, 1, 0, 8, 0, 8, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13404,49 +13409,49 @@ CONST_DATA struct UnitDefinition const Udef_08DA8220[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8280[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_11[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 11, 14, 11, 14, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_CAVALIER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 12, 15, 12, 15, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA82B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_12[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 1, 0, 1, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 0, 1, 0, 1, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA82E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Unused_RedC[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 0, 2, 0, 2, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_FALCOKNIGHT, CHARACTER_LIMSTELLA, 10, FACTION_ID_RED, 1, 2, 0, 2, 0, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0xE, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8310[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_13[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 27, 28, 27, 28, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_NOMAD_TROOPER, CHARACTER_LIMSTELLA, 8, FACTION_ID_RED, 1, 26, 29, 26, 29, ITEM_BOW_STEEL, ITEM_SWORD_STEEL, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8340[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Turn_14[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 18, 29, 18, 29, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 20, 29, 20, 29, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8370[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Unused_RedD[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 19, 29, 19, 29, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 17, 29, 17, 29, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_WYVERN_RIDER, CHARACTER_LIMSTELLA, 16, FACTION_ID_RED, 1, 21, 29, 21, 29, ITEM_LANCE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA83B0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Unused_GreenA[] = {
 	UNIT(CHARACTER_FARGUS, CLASS_CIVILIAN_47, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 2, 27, 2, 27, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA83D0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_MixedA[] = {
 	UNIT(CHARACTER_FARGUS, CLASS_BERSERKER, CHARACTER_NONE, 18, FACTION_ID_GREEN, 0, 8, 3, 8, 3, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 7, 3, 7, 3, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 7, 5, 7, 5, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_STEEL, 0, 0, 0, 0),
@@ -13455,35 +13460,35 @@ CONST_DATA struct UnitDefinition const Udef_08DA83D0[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8430[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_BlueA[] = {
 	UNIT(CHARACTER_DART, CLASS_PIRATE, CHARACTER_NONE, 8, FACTION_ID_BLUE, 0, 8, 7, 8, 7, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_TORCH, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8450[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_RedA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 11, 5, 11, 5, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 6, 3, 9, 0),
 	UNIT(CHARACTER_LIMSTELLA, CLASS_SAGE_5A, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 13, 5, 13, 5, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8480[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 3, 26, 3, 26, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 3, 28, 3, 28, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 4, 27, 4, 27, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_SWORD_LANCEREAVER, ITEM_BOW_STEEL, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA84C0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_BlueC[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 0, 0, 25, 1, 25, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA84E0[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Beginning_RedB[] = {
 	UNIT(CHARACTER_LIMSTELLA, CLASS_SAGE_5A, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 2, 23, 2, 23, ITEM_ANIMA_BOLTING, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8500[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2C_Ending[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 24, 3, 24, 3, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 3, FACTION_ID_BLUE, 1, 24, 5, 24, 5, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 23, 4, 23, 4, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_SWORD_LANCEREAVER, ITEM_BOW_STEEL, 0, 0, 0, 0),
@@ -13491,21 +13496,21 @@ CONST_DATA struct UnitDefinition const Udef_08DA8500[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA8550[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Player[] = {
 	EvtLoadUnits(Units_Ch2C_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8564[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch2C_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8578[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2C_Initial)
@@ -13514,351 +13519,351 @@ EventScr CONST_DATA EventScr_080DA8578[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8594[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_InitialHector[] = {
 	EvtLoadUnits(Units_Ch2C_InitialHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA85A8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_InitialHard[] = {
 	EvtLoadUnits(Units_Ch2C_InitialHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA85BC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch2C_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA85D0[] = {
-	EvtLoadUnits(Udef_08DA78C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Location_1[] = {
+	EvtLoadUnits(Units_Ch2C_Location_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA85E4[] = {
-	EvtLoadUnits(Udef_08DA78E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Turn_2[] = {
+	EvtLoadUnits(Units_Ch2C_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_17[] = {
-	EvtLoadUnits(Udef_08DA7900)
+	EvtLoadUnits(Units_Ch2C_Turn_17)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_5[] = {
-	EvtLoadUnits(Udef_08DA7930)
+	EvtLoadUnits(Units_Ch2C_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8620[] = {
-	EvtLoadUnits(Udef_08DA7960)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_6[] = {
-	EvtLoadUnits(Udef_08DA79A0)
+	EvtLoadUnits(Units_Ch2C_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_15[] = {
-	EvtLoadUnits(Udef_08DA79D0)
+	EvtLoadUnits(Units_Ch2C_Turn_15)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_19[] = {
-	EvtLoadUnits(Udef_08DA7A00)
+	EvtLoadUnits(Units_Ch2C_Turn_19)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_7[] = {
-	EvtLoadUnits(Udef_08DA7A30)
+	EvtLoadUnits(Units_Ch2C_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_20[] = {
-	EvtLoadUnits(Udef_08DA7A70)
+	EvtLoadUnits(Units_Ch2C_Turn_20)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_8[] = {
-	EvtLoadUnits(Udef_08DA7AD0)
+	EvtLoadUnits(Units_Ch2C_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA86AC[] = {
-	EvtLoadUnits(Udef_08DA7B10)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_21[] = {
-	EvtLoadUnits(Udef_08DA7B60)
+	EvtLoadUnits(Units_Ch2C_Turn_21)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_3[] = {
-	EvtLoadUnits(Udef_08DA7BB0)
+	EvtLoadUnits(Units_Ch2C_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_4[] = {
-	EvtLoadUnits(Udef_08DA7BE0)
+	EvtLoadUnits(Units_Ch2C_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_16[] = {
-	EvtLoadUnits(Udef_08DA7C40)
+	EvtLoadUnits(Units_Ch2C_Turn_16)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8710[] = {
-	EvtLoadUnits(Udef_08DA7CA0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_1_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_1_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8724[] = {
-	EvtLoadUnits(Udef_08DA7D00)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_1_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_1_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_18[] = {
-	EvtLoadUnits(Udef_08DA7D90)
+	EvtLoadUnits(Units_Ch2C_Turn_18)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA874C[] = {
-	EvtLoadUnits(Udef_08DA7E20)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_2_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8760[] = {
-	EvtLoadUnits(Udef_08DA7E60)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_2_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8774[] = {
-	EvtLoadUnits(Udef_08DA7EC0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_2_RedC[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_2_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8788[] = {
-	EvtLoadUnits(Udef_08DA7F20)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_2_RedD[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_2_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA879C[] = {
-	EvtLoadUnits(Udef_08DA7F80)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_3_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_3_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA87B0[] = {
-	EvtLoadUnits(Udef_08DA7FB0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_3_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_3_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA87C4[] = {
-	EvtLoadUnits(Udef_08DA8020)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_3_RedC[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_3_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA87D8[] = {
-	EvtLoadUnits(Udef_08DA8070)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_3_RedD[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_3_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_9[] = {
-	EvtLoadUnits(Udef_08DA80E0)
+	EvtLoadUnits(Units_Ch2C_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_10[] = {
-	EvtLoadUnits(Udef_08DA8100)
+	EvtLoadUnits(Units_Ch2C_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8814[] = {
-	EvtLoadUnits(Udef_08DA8120)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_4_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_4_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8828[] = {
-	EvtLoadUnits(Udef_08DA8160)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_4_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_4_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA883C[] = {
-	EvtLoadUnits(Udef_08DA81C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_4_RedC[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_4_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8850[] = {
-	EvtLoadUnits(Udef_08DA8220)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Misc_4_RedD[] = {
+	EvtLoadUnits(Units_Ch2C_Misc_4_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_11[] = {
-	EvtLoadUnits(Udef_08DA8280)
+	EvtLoadUnits(Units_Ch2C_Turn_11)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_12[] = {
-	EvtLoadUnits(Udef_08DA82B0)
+	EvtLoadUnits(Units_Ch2C_Turn_12)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA888C[] = {
-	EvtLoadUnits(Udef_08DA82E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch2C_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_13[] = {
-	EvtLoadUnits(Udef_08DA8310)
+	EvtLoadUnits(Units_Ch2C_Turn_13)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2C_Turn_14[] = {
-	EvtLoadUnits(Udef_08DA8340)
+	EvtLoadUnits(Units_Ch2C_Turn_14)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA88C8[] = {
-	EvtLoadUnits(Udef_08DA8370)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Unused_RedD[] = {
+	EvtLoadUnits(Units_Ch2C_Unused_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA88DC[] = {
-	EvtLoadUnits(Udef_08DA83B0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Unused_GreenA[] = {
+	EvtLoadUnits(Units_Ch2C_Unused_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA88F0[] = {
-	EvtLoadUnits(Udef_08DA83D0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8904[] = {
-	EvtLoadUnits(Udef_08DA8430)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8918[] = {
-	EvtLoadUnits(Udef_08DA8450)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA892C[] = {
-	EvtLoadUnits(Udef_08DA8480)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8940[] = {
-	EvtLoadUnits(Udef_08DA84C0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_BlueC[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_BlueC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8954[] = {
-	EvtLoadUnits(Udef_08DA84E0)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch2C_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8968[] = {
-	EvtLoadUnits(Udef_08DA8500)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2C_Ending[] = {
+	EvtLoadUnits(Units_Ch2C_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -13924,71 +13929,71 @@ CONST_DATA struct UnitDefinition const Units_Ch2D_InitialHectorHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8C7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_3[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_GENERAL, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 18, 6, 18, 6, ITEM_LANCE_SPEAR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8C9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_4[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_SNIPER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 9, 2, 9, 2, ITEM_BOW_SILVER, ITEM_BOW_LONGBOW, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8CBC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_5[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_GENERAL, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 2, 14, 2, 14, ITEM_LANCE_SPEAR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8CDC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_MorphSnipersHector[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_SNIPER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 8, 10, ITEM_BOW_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_SNIPER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 12, 10, 12, 10, ITEM_BOW_LONGBOW, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8D0C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_2_RedA[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_GENERAL, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 8, 10, ITEM_LANCE_SPEAR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_GENERAL, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 12, 10, 12, 10, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8D3C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_6[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_VALKYRIE, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 13, 14, 13, 14, ITEM_ANIMA_ELFIRE, ITEM_ANIMA_BOLTING, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8D5C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_7[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 18, 6, 18, 6, ITEM_AXE_DEVIL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8D7C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_8[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 9, 2, 9, 2, ITEM_AXE_KILLER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8D9C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_9[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 2, 14, 2, 14, ITEM_AXE_DEVIL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8DBC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_MorphBerserkersHectorHard[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 8, 10, ITEM_AXE_SWORDSLAYER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 12, 10, 12, 10, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8DEC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_2_RedB[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 8, 10, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 12, 10, 12, 10, ITEM_AXE_DEVIL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8E1C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Turn_10[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 13, 14, 13, 14, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8E3C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Misc_2[] = {
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 9, 11, ITEM_AXE_TOMAHAWK, ITEM_AXE_SWORDSLAYER, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 8, 10, 9, 12, ITEM_AXE_SWORDSLAYER, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_73, CLASS_BERSERKER, CHARACTER_KISHUNA, 14, FACTION_ID_RED, 1, 12, 10, 11, 11, ITEM_AXE_SWORDSLAYER, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
@@ -13996,26 +14001,26 @@ CONST_DATA struct UnitDefinition const Udef_08DA8E3C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA8E8C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2D_Beginning[] = {
 	UNIT(CHARACTER_KISHUNA, CLASS_MAGIC_SEAL, CHARACTER_NONE, 18, FACTION_ID_RED, 1, 10, 10, 10, 10, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 6, 0xA, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA8EAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Player[] = {
 	EvtLoadUnits(Units_Ch2D_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8EC0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch2D_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8ED4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2D_Initial)
@@ -14024,7 +14029,7 @@ EventScr CONST_DATA EventScr_080DA8ED4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8EF0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_InitialHectorHard[] = {
 	EvtLoadUnits(Units_Ch2D_InitialHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
@@ -14032,98 +14037,98 @@ EventScr CONST_DATA EventScr_080DA8EF0[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_3[] = {
-	EvtLoadUnits(Udef_08DA8C7C)
+	EvtLoadUnits(Units_Ch2D_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_4[] = {
-	EvtLoadUnits(Udef_08DA8C9C)
+	EvtLoadUnits(Units_Ch2D_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_5[] = {
-	EvtLoadUnits(Udef_08DA8CBC)
+	EvtLoadUnits(Units_Ch2D_Turn_5)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8F40[] = {
-	EvtLoadUnits(Udef_08DA8CDC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_MorphSnipersHector[] = {
+	EvtLoadUnits(Units_Ch2D_MorphSnipersHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8F54[] = {
-	EvtLoadUnits(Udef_08DA8D0C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Turn_2_RedA[] = {
+	EvtLoadUnits(Units_Ch2D_Turn_2_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_6[] = {
-	EvtLoadUnits(Udef_08DA8D3C)
+	EvtLoadUnits(Units_Ch2D_Turn_6)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_7[] = {
-	EvtLoadUnits(Udef_08DA8D5C)
+	EvtLoadUnits(Units_Ch2D_Turn_7)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_8[] = {
-	EvtLoadUnits(Udef_08DA8D7C)
+	EvtLoadUnits(Units_Ch2D_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_9[] = {
-	EvtLoadUnits(Udef_08DA8D9C)
+	EvtLoadUnits(Units_Ch2D_Turn_9)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8FB8[] = {
-	EvtLoadUnits(Udef_08DA8DBC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_MorphBerserkersHectorHard[] = {
+	EvtLoadUnits(Units_Ch2D_MorphBerserkersHectorHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8FCC[] = {
-	EvtLoadUnits(Udef_08DA8DEC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Turn_2_RedB[] = {
+	EvtLoadUnits(Units_Ch2D_Turn_2_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch2D_Turn_10[] = {
-	EvtLoadUnits(Udef_08DA8E1C)
+	EvtLoadUnits(Units_Ch2D_Turn_10)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA8FF4[] = {
-	EvtLoadUnits(Udef_08DA8E3C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Misc_2[] = {
+	EvtLoadUnits(Units_Ch2D_Misc_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9008[] = {
-	EvtLoadUnits(Udef_08DA8E8C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2D_Beginning[] = {
+	EvtLoadUnits(Units_Ch2D_Beginning)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -14182,7 +14187,7 @@ CONST_DATA struct UnitDefinition const Units_Ch2E_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA92DC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_RedA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 8, 2, 8, 2, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 18, FACTION_ID_RED, 1, 7, 3, 7, 3, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_DRUID, CHARACTER_NERGAL, 19, FACTION_ID_RED, 1, 9, 3, 9, 3, ITEM_DARK_NOSFERATU, ITEM_STAFF_BERSERK, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -14202,7 +14207,7 @@ CONST_DATA struct UnitDefinition const Udef_08DA92DC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA93EC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_RedB[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 8, 2, 8, 2, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 18, FACTION_ID_RED, 1, 7, 3, 7, 3, ITEM_ANIMA_FIMBULVETR, ITEM_STAFF_FORTIFY, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_DRUID, CHARACTER_NERGAL, 19, FACTION_ID_RED, 1, 9, 3, 9, 3, ITEM_DARK_NOSFERATU, ITEM_STAFF_BERSERK, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
@@ -14225,42 +14230,42 @@ CONST_DATA struct UnitDefinition const Udef_08DA93EC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA952C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_BlueA[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 8, 20, 8, 20, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA954C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_GreenA[] = {
 	UNIT(CHARACTER_CITIZEN_DA, CLASS_CIVILIAN_47, CHARACTER_NONE, 8, FACTION_ID_GREEN, 1, 9, 19, 9, 19, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_LIGHTBRAND, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA956C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_4_RedA[] = {
 	UNIT(CHARACTER_MORPH_72, CLASS_DRUID, CHARACTER_NERGAL, 17, FACTION_ID_RED, 1, 5, 0, 5, 0, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_DRUID, CHARACTER_NERGAL, 19, FACTION_ID_RED, 1, 11, 0, 11, 0, ITEM_DARK_NOSFERATU, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA959C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_4_RedB[] = {
 	UNIT(CHARACTER_MORPH_72, CLASS_BISHOP, CHARACTER_NERGAL, 17, FACTION_ID_RED, 1, 5, 0, 5, 0, ITEM_LIGHT_DIVINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_BISHOP, CHARACTER_NERGAL, 18, FACTION_ID_RED, 1, 11, 0, 11, 0, ITEM_LIGHT_DIVINE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA95CC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_4_RedC[] = {
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 18, FACTION_ID_RED, 1, 5, 0, 5, 0, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 17, FACTION_ID_RED, 1, 11, 0, 11, 0, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA95FC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_4_RedD[] = {
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_NERGAL, 10, FACTION_ID_RED, 1, 8, 26, 8, 24, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_NERGAL, 10, FACTION_ID_RED, 1, 7, 26, 7, 24, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT(CHARACTER_MORPH_EB, CLASS_GENERAL, CHARACTER_NERGAL, 10, FACTION_ID_RED, 1, 9, 26, 9, 24, ITEM_LANCE_SILVER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA963C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 17, 1, 17, 1, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_LIGHTBRAND, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 18, 2, 18, 2, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 19, 1, 19, 1, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_BOW_STEEL, ITEM_SWORD_BRAVE, 0, 0, 0, 0),
@@ -14268,12 +14273,12 @@ CONST_DATA struct UnitDefinition const Udef_08DA963C[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA968C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Beginning_BlueB[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 14, 2, 14, 2, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_SWORD_DURANDAL, ITEM_AXE_ARMADS, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA96AC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 7, 19, 7, 19, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_LIGHTBRAND, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 9, 19, 9, 19, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 6, 20, 6, 20, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_BOW_STEEL, ITEM_SWORD_BRAVE, 0, 0, 0, 0),
@@ -14281,57 +14286,57 @@ CONST_DATA struct UnitDefinition const Udef_08DA96AC[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA96FC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_BlueB[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 10, 20, 10, 20, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_SWORD_DURANDAL, ITEM_AXE_ARMADS, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA971C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedA[] = {
 	UNIT(CHARACTER_NERGAL, CLASS_DARK_DRUID, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 8, 16, 8, 16, ITEM_DARK_ERESHKIGAL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA973C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedB[] = {
 	UNIT(CHARACTER_URSULA_F8, CLASS_VALKYRIE, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 5, 16, 5, 16, ITEM_ANIMA_EXCALIBUR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA975C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedC[] = {
 	UNIT(CHARACTER_KENNETH_F9, CLASS_BISHOP, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 6, 14, 6, 14, ITEM_LIGHT_LUCE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA977C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedD[] = {
 	UNIT(CHARACTER_DARIN_FA, CLASS_GENERAL, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 7, 13, 7, 13, ITEM_LANCE_REX_HASTA, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA979C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedE[] = {
 	UNIT(CHARACTER_BRENDAN_F6, CLASS_WARRIOR, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 9, 13, 9, 13, ITEM_AXE_BASILIKOS, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA97BC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedF[] = {
 	UNIT(CHARACTER_UHAI_F7, CLASS_NOMAD_TROOPER, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 11, 16, 11, 16, ITEM_BOW_RIENFLECHE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA97DC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedG[] = {
 	UNIT(CHARACTER_LINUS_F5, CLASS_HERO, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 11, 15, 11, 15, ITEM_SWORD_BRAVE, ITEM_AXE_TOMAHAWK, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA97FC[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedH[] = {
 	UNIT(CHARACTER_LLOYD_F4, CLASS_SWORDMASTER, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 10, 14, 10, 14, ITEM_SWORD_REGAL_BLADE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA981C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Turn_1_RedI[] = {
 	UNIT(CHARACTER_JERME_56, CLASS_ASSASSIN, CHARACTER_NERGAL, 20, FACTION_ID_RED, 0, 5, 15, 5, 15, ITEM_SWORD_RUNESWORD, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA983C[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Ending[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 6, 10, 6, 10, ITEM_SWORD_SILVER, ITEM_SWORD_RAPIER, ITEM_SWORD_LIGHTBRAND, ITEM_LANCE_STEEL, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 5, FACTION_ID_BLUE, 1, 8, 10, 8, 10, ITEM_AXE_SILVER, ITEM_AXE_HANDAXE, ITEM_AXE_HAMMER, ITEM_AXE_SWORDREAVER, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 8, FACTION_ID_BLUE, 1, 6, 12, 6, 12, ITEM_SWORD_MKATTI, ITEM_SWORD_SILVER, ITEM_BOW_STEEL, ITEM_SWORD_BRAVE, 0, 0, 0, 0),
@@ -14340,21 +14345,21 @@ CONST_DATA struct UnitDefinition const Udef_08DA983C[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA989C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Player[] = {
 	EvtLoadUnits(Units_Ch2E_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA98B0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch2E_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA98C4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2E_Initial)
@@ -14363,176 +14368,176 @@ EventScr CONST_DATA EventScr_080DA98C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA98E0[] = {
-	EvtLoadUnits(Udef_08DA92DC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA98F4[] = {
-	EvtLoadUnits(Udef_08DA93EC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_RedB[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9908[] = {
-	EvtLoadUnits(Udef_08DA952C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA991C[] = {
-	EvtLoadUnits(Udef_08DA954C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_GreenA[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9930[] = {
-	EvtLoadUnits(Udef_08DA956C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_4_RedA[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9944[] = {
-	EvtLoadUnits(Udef_08DA959C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_4_RedB[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9958[] = {
-	EvtLoadUnits(Udef_08DA95CC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_4_RedC[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA996C[] = {
-	EvtLoadUnits(Udef_08DA95FC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_4_RedD[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_4_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9980[] = {
-	EvtLoadUnits(Udef_08DA963C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch2E_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9994[] = {
-	EvtLoadUnits(Udef_08DA968C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch2E_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA99A8[] = {
-	EvtLoadUnits(Udef_08DA96AC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_BlueA[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA99BC[] = {
-	EvtLoadUnits(Udef_08DA96FC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_BlueB[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA99D0[] = {
-	EvtLoadUnits(Udef_08DA971C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedA[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA99E4[] = {
-	EvtLoadUnits(Udef_08DA973C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedB[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA99F8[] = {
-	EvtLoadUnits(Udef_08DA975C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedC[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A0C[] = {
-	EvtLoadUnits(Udef_08DA977C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedD[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedD)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A20[] = {
-	EvtLoadUnits(Udef_08DA979C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedE[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedE)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A34[] = {
-	EvtLoadUnits(Udef_08DA97BC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedF[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedF)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A48[] = {
-	EvtLoadUnits(Udef_08DA97DC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedG[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedG)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A5C[] = {
-	EvtLoadUnits(Udef_08DA97FC)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedH[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedH)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A70[] = {
-	EvtLoadUnits(Udef_08DA981C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Turn_1_RedI[] = {
+	EvtLoadUnits(Units_Ch2E_Turn_1_RedI)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9A84[] = {
-	EvtLoadUnits(Udef_08DA983C)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Ending[] = {
+	EvtLoadUnits(Units_Ch2E_Ending)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9A98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneEliwood[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_KNIGHT_LORD, CHARACTER_NONE, 20, FACTION_ID_BLUE, 1, 12, 16, 12, 16, ITEM_SWORD_RAPIER, ITEM_SWORD_DURANDAL, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9AB8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneHector[] = {
 	UNIT(CHARACTER_HECTOR, CLASS_GREAT_LORD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 1, 13, 17, 13, 17, ITEM_SWORD_BRAVE, ITEM_AXE_ARMADS, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9AD8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneLyn[] = {
 	UNIT(CHARACTER_LYN, CLASS_BLADE_LORD, CHARACTER_NONE, 20, FACTION_ID_BLUE, 1, 11, 17, 11, 17, ITEM_SWORD_SHAMSIR, ITEM_SWORD_SOL_KATTI, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9AF8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneParty[] = {
 	UNIT(CHARACTER_RAVEN, CLASS_MERCENARY, CHARACTER_NONE, 20, FACTION_ID_BLUE, 1, 12, 20, 12, 20, ITEM_SWORD_BRAVE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_REBECCA, CLASS_ARCHER_F, CHARACTER_NONE, 20, FACTION_ID_BLUE, 1, 10, 22, 10, 22, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_NONE, 20, FACTION_ID_BLUE, 1, 13, 21, 13, 21, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
@@ -14543,12 +14548,12 @@ CONST_DATA struct UnitDefinition const gUnk_08DA9AF8[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9B78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneAthos[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 12, 22, 12, 22, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9B98[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneNils[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 14, 21, 14, 21, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
@@ -14581,22 +14586,22 @@ CONST_DATA struct UnitDefinition const Units_Ch2F_PlayerHard[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9D18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneAthosAlt[] = {
 	UNIT(CHARACTER_ATHOS, CLASS_ARCHSAGE, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 12, 11, 12, 11, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const gUnk_08DA9D38[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_CutsceneNilsAlt[] = {
 	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_NONE, 20, FACTION_ID_BLUE, 0, 12, 14, 12, 14, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA9D58[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_Beginning_GreenA[] = {
 	UNIT(CHARACTER_BRAMIMOND, CLASS_BRAMIMOND, CHARACTER_NONE, 20, FACTION_ID_GREEN, 0, 12, 14, 12, 14, ITEM_ANIMA_FORBLAZE, ITEM_LIGHT_AUREOLA, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA9D78[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2F_Beginning_RedA[] = {
 	UNIT(CHARACTER_FIREDRAGON, CLASS_FIRE_DRAGON, CHARACTER_NONE, 20, FACTION_ID_RED, 0, 12, 5, 12, 5, ITEM_ANIMA_FLAMETONGUE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 0xA, 0x20),
 	UNIT_END,
 };
@@ -14612,97 +14617,97 @@ CONST_DATA struct UnitDefinition const Units_Ch2F_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DA9E18[] = {
+CONST_DATA struct UnitDefinition const Units_Ch2E_Unused_RedC[] = {
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 10, FACTION_ID_RED, 1, 4, 12, 4, 12, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0x20),
 	UNIT(CHARACTER_MORPH_72, CLASS_SAGE, CHARACTER_NERGAL, 10, FACTION_ID_RED, 1, 21, 24, 21, 24, ITEM_ANIMA_FIMBULVETR, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0xA, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA9E48[] = {
-	EvtLoadUnits(gUnk_08DA9A98)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneEliwood[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneEliwood)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9E5C[] = {
-	EvtLoadUnits(gUnk_08DA9AB8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneHector[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneHector)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9E70[] = {
-	EvtLoadUnits(gUnk_08DA9AD8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneLyn[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneLyn)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9E84[] = {
-	EvtLoadUnits(gUnk_08DA9AF8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneParty[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneParty)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9E98[] = {
-	EvtLoadUnits(gUnk_08DA9B78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneAthos[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneAthos)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9EAC[] = {
-	EvtLoadUnits(gUnk_08DA9B98)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneNils[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneNils)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9EC0[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_Player[] = {
 	EvtLoadUnits(Units_Ch2F_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9ED4[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_PlayerHard[] = {
 	EvtLoadUnits(Units_Ch2F_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9EE8[] = {
-	EvtLoadUnits(gUnk_08DA9D18)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneAthosAlt[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneAthosAlt)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9EFC[] = {
-	EvtLoadUnits(gUnk_08DA9D38)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_CutsceneNilsAlt[] = {
+	EvtLoadUnits(Units_Ch2F_CutsceneNilsAlt)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9F10[] = {
-	EvtLoadUnits(Udef_08DA9D58)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch2F_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9F24[] = {
-	EvtLoadUnits(Udef_08DA9D78)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch2F_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9F38[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch2F_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch2F_Initial)
@@ -14711,8 +14716,8 @@ EventScr CONST_DATA EventScr_080DA9F38[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9F54[] = {
-	EvtLoadUnits(Udef_08DA9E18)
+EventScr CONST_DATA EventScr_LoadUnits_Ch2E_Unused_RedC[] = {
+	EvtLoadUnits(Units_Ch2E_Unused_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -14727,14 +14732,14 @@ CONST_DATA struct UnitDefinition const Units_Ch31_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA9F98[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch31_Player[] = {
 	EvtLoadUnits(Units_Ch31_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DA9FAC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch31_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch31_Initial)
@@ -14752,14 +14757,14 @@ CONST_DATA struct UnitDefinition const Units_Ch32_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DA9FF8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch32_Player[] = {
 	EvtLoadUnits(Units_Ch32_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA00C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch32_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch32_Initial)
@@ -14777,14 +14782,14 @@ CONST_DATA struct UnitDefinition const Units_Ch33_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA058[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch33_Player[] = {
 	EvtLoadUnits(Units_Ch33_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA06C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch33_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch33_Initial)
@@ -14802,14 +14807,14 @@ CONST_DATA struct UnitDefinition const Units_Ch34_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA0B8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch34_Player[] = {
 	EvtLoadUnits(Units_Ch34_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA0CC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch34_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch34_Initial)
@@ -14827,14 +14832,14 @@ CONST_DATA struct UnitDefinition const Units_Ch35_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA118[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch35_Player[] = {
 	EvtLoadUnits(Units_Ch35_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA12C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch35_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch35_Initial)
@@ -14852,14 +14857,14 @@ CONST_DATA struct UnitDefinition const Units_Ch36_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA178[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch36_Player[] = {
 	EvtLoadUnits(Units_Ch36_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA18C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch36_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch36_Initial)
@@ -14877,14 +14882,14 @@ CONST_DATA struct UnitDefinition const Units_Ch37_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA1D8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch37_Player[] = {
 	EvtLoadUnits(Units_Ch37_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA1EC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch37_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch37_Initial)
@@ -14902,14 +14907,14 @@ CONST_DATA struct UnitDefinition const Units_Ch38_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA238[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch38_Player[] = {
 	EvtLoadUnits(Units_Ch38_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA24C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch38_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch38_Initial)
@@ -14927,14 +14932,14 @@ CONST_DATA struct UnitDefinition const Units_Ch39_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA298[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch39_Player[] = {
 	EvtLoadUnits(Units_Ch39_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA2AC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch39_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch39_Initial)
@@ -14952,14 +14957,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3A_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA2F8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3A_Player[] = {
 	EvtLoadUnits(Units_Ch3A_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA30C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3A_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3A_Initial)
@@ -14977,14 +14982,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3B_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA358[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3B_Player[] = {
 	EvtLoadUnits(Units_Ch3B_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA36C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3B_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3B_Initial)
@@ -15002,14 +15007,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3C_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA3B8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3C_Player[] = {
 	EvtLoadUnits(Units_Ch3C_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA3CC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3C_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3C_Initial)
@@ -15027,14 +15032,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3D_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA418[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3D_Player[] = {
 	EvtLoadUnits(Units_Ch3D_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA42C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3D_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3D_Initial)
@@ -15052,14 +15057,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3E_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA478[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3E_Player[] = {
 	EvtLoadUnits(Units_Ch3E_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA48C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3E_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3E_Initial)
@@ -15077,14 +15082,14 @@ CONST_DATA struct UnitDefinition const Units_Ch3F_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA4D8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3F_Player[] = {
 	EvtLoadUnits(Units_Ch3F_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA4EC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch3F_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch3F_Initial)
@@ -15102,14 +15107,14 @@ CONST_DATA struct UnitDefinition const Units_Ch40_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA538[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch40_Player[] = {
 	EvtLoadUnits(Units_Ch40_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA54C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch40_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch40_Initial)
@@ -15127,14 +15132,14 @@ CONST_DATA struct UnitDefinition const Units_Ch41_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA598[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch41_Player[] = {
 	EvtLoadUnits(Units_Ch41_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA5AC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch41_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch41_Initial)
@@ -15187,42 +15192,42 @@ CONST_DATA struct UnitDefinition const Units_Ch30_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAA828[] = {
+CONST_DATA struct UnitDefinition const Units_Ch30_Turn_1[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 15, FACTION_ID_RED, 1, 0, 13, 1, 13, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 0, 12, 1, 12, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 0, 11, 1, 11, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAA868[] = {
+CONST_DATA struct UnitDefinition const Units_Ch30_Turn_2[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 15, FACTION_ID_RED, 1, 4, 0, 5, 2, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 4, 0, 4, 2, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 4, 0, 4, 1, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAA8A8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch30_Turn_3[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 15, FACTION_ID_RED, 1, 27, 15, 26, 15, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 27, 14, 26, 14, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 27, 13, 26, 13, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAA8E8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch30_Turn_4[] = {
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 15, FACTION_ID_RED, 1, 27, 0, 26, 0, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 27, 1, 26, 1, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT(CHARACTER_BLACK_FANG_6D, CLASS_MAGE, CHARACTER_NONE, 10, FACTION_ID_RED, 1, 27, 2, 26, 2, ITEM_ANIMA_THUNDER, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA928[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch30_Player[] = {
 	EvtLoadUnits(Units_Ch30_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA93C[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch30_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch30_Initial)
@@ -15232,28 +15237,28 @@ EventScr CONST_DATA EventScr_080DAA93C[] = {
 };
 
 EventScr CONST_DATA EventScr_Ch30_Turn_1[] = {
-	EvtLoadUnits(Udef_08DAA828)
+	EvtLoadUnits(Units_Ch30_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch30_Turn_2[] = {
-	EvtLoadUnits(Udef_08DAA868)
+	EvtLoadUnits(Units_Ch30_Turn_2)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch30_Turn_3[] = {
-	EvtLoadUnits(Udef_08DAA8A8)
+	EvtLoadUnits(Units_Ch30_Turn_3)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EventScr CONST_DATA EventScr_Ch30_Turn_4[] = {
-	EvtLoadUnits(Udef_08DAA8E8)
+	EvtLoadUnits(Units_Ch30_Turn_4)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -15268,14 +15273,14 @@ CONST_DATA struct UnitDefinition const Units_Ch43_Initial[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAA9D8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch43_Player[] = {
 	EvtLoadUnits(Units_Ch43_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAA9EC[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch43_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch43_Initial)
@@ -15299,7 +15304,7 @@ CONST_DATA struct UnitDefinition const Units_Ch44_Player[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAAAC8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Unused_BlueA[] = {
 	UNIT(CHARACTER_FARINA, CLASS_PEGASUS_KNIGHT, CHARACTER_ELIWOOD, 10, FACTION_ID_BLUE, 0, 0, 6, 0, 6, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_RAVEN, CLASS_MERCENARY, CHARACTER_ELIWOOD, 10, FACTION_ID_BLUE, 0, 0, 3, 0, 3, ITEM_BLADE_IRON, ITEM_SWORD_ARMORSLAYER, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_GUY, CLASS_MYRMIDON, CHARACTER_ELIWOOD, 10, FACTION_ID_BLUE, 0, 0, 4, 0, 4, ITEM_SWORD_KILLER, ITEM_SWORD_IRON, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
@@ -15311,7 +15316,7 @@ CONST_DATA struct UnitDefinition const Units_Ch44_Initial[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAAB28[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Beginning_RedA[] = {
 	UNIT(CHARACTER_BOIES, CLASS_GENERAL, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 13, 4, 13, 4, ITEM_AXE_STEEL, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_BANDIT_88, CLASS_TROUBADOUR, CHARACTER_BOIES, 17, FACTION_ID_RED, 1, 10, 4, 10, 4, ITEM_LANCE_STEEL, ITEM_STAFF_SILENCE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
 	UNIT(CHARACTER_BANDIT_88, CLASS_TROUBADOUR, CHARACTER_BOIES, 20, FACTION_ID_RED, 1, 10, 6, 10, 6, ITEM_LANCE_STEEL, ITEM_STAFF_RESTORE, ITEM_NONE, ITEM_NONE, 0, 3, 1, 0),
@@ -15320,7 +15325,7 @@ CONST_DATA struct UnitDefinition const Udef_08DAAB28[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAAB88[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Beginning_BlueA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 2, 4, 2, 4, ITEM_SWORD_RAPIER, ITEM_VULNERARY, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_HECTOR, CLASS_LORD_HECTOR, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_AXE_DEVIL, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_LYN, CLASS_LORD_LYN, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 4, 4, 4, 4, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
@@ -15351,7 +15356,7 @@ CONST_DATA struct UnitDefinition const Udef_08DAAB88[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAAD48[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Beginning_RedB[] = {
 	UNIT(CHARACTER_BRAMIMOND, CLASS_DRUID, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 1, 8, 1, 8, ITEM_DARK_NOSFERATU, ITEM_STAFF_HEAL, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_KISHUNA, CLASS_MAGIC_SEAL, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 2, 8, 2, 8, ITEM_ANIMA_FIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_GROZNYI, CLASS_BRIGAND, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 3, 8, 3, 8, ITEM_AXE_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
@@ -15386,7 +15391,7 @@ CONST_DATA struct UnitDefinition const Udef_08DAAD48[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAAF48[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Beginning_BlueB[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 2, 4, 2, 4, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_RATH_TUTORIAL, CLASS_NOMAD, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_BOW_SILVER, ITEM_BOW_LONGBOW, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_NONE, 15, FACTION_ID_BLUE, 0, 4, 4, 4, 4, ITEM_LANCE_STEEL, ITEM_LANCE_JAVELIN, ITEM_MINE, ITEM_LIGHTRUNE, 0, 0, 0, 0),
@@ -15416,7 +15421,7 @@ CONST_DATA struct UnitDefinition const Udef_08DAAF48[] = {
 	UNIT_END,
 };
 
-CONST_DATA struct UnitDefinition const Udef_08DAB0F8[] = {
+CONST_DATA struct UnitDefinition const Units_Ch44_Beginning_RedC[] = {
 	UNIT(CHARACTER_KAIM, CLASS_HERO, CHARACTER_NONE, 15, FACTION_ID_RED, 0, 2, 8, 2, 8, ITEM_AXE_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_DENNING, CLASS_SNIPER, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 3, 8, 3, 8, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
 	UNIT(CHARACTER_LLOYD_63, CLASS_SWORDMASTER, CHARACTER_NONE, 12, FACTION_ID_RED, 0, 4, 8, 4, 8, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0),
@@ -15450,21 +15455,21 @@ CONST_DATA struct UnitDefinition const Udef_08DAB0F8[] = {
 	UNIT_END,
 };
 
-EventScr CONST_DATA EventScr_080DAB2E8[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Player[] = {
 	EvtLoadUnits(Units_Ch44_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB2FC[] = {
-	EvtLoadUnits(Udef_08DAAAC8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Unused_BlueA[] = {
+	EvtLoadUnits(Units_Ch44_Unused_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB310[] = {
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
 	EvtLoadUnits(Units_Ch44_Initial)
@@ -15473,36 +15478,36 @@ EventScr CONST_DATA EventScr_080DAB310[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB32C[] = {
-	EvtLoadUnits(Udef_08DAAB28)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Beginning_RedA[] = {
+	EvtLoadUnits(Units_Ch44_Beginning_RedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB340[] = {
-	EvtLoadUnits(Udef_08DAAB88)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Beginning_BlueA[] = {
+	EvtLoadUnits(Units_Ch44_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB354[] = {
-	EvtLoadUnits(Udef_08DAAD48)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Beginning_RedB[] = {
+	EvtLoadUnits(Units_Ch44_Beginning_RedB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB368[] = {
-	EvtLoadUnits(Udef_08DAAF48)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Beginning_BlueB[] = {
+	EvtLoadUnits(Units_Ch44_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080DAB37C[] = {
-	EvtLoadUnits(Udef_08DAB0F8)
+EventScr CONST_DATA EventScr_LoadUnits_Ch44_Beginning_RedC[] = {
+	EvtLoadUnits(Units_Ch44_Beginning_RedC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
