@@ -549,6 +549,8 @@ SECTIONS
 		. = ALIGN(4); data/const_data_081EF4AC.o(.rodata)
 		. = ALIGN(4); data/const_data_ekrdragon.o(.rodata)
 		. = ALIGN(4); data/const_data_082EB740.o(.rodata)
+		. = ALIGN(4); src/chapterdata.o(.rodata)
+		. = ALIGN(4); data/const_data_083BF728.o(.rodata)
 		. = ALIGN(4); src/mapanim.o(.rodata)
 		. = ALIGN(4); src/mapanim_api.o(.rodata)
 		. = ALIGN(4); src/mapanim_infobox.o(.rodata)

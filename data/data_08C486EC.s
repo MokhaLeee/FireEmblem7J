@@ -487,6 +487,3 @@ gUnk_08D61678:	@ 0x08D61678
 AffinityBonuses:	@ 0x08D61E78
 	.incbin "FireEmblem7J.base.gba", 0xD61E78, 0xD62110 - 0xD61E78
 
-	.global gChapterInfo
-gChapterInfo:	@ 0x08D62110
-	.incbin "FireEmblem7J.base.gba", 0xD62110, 0x94 * 0x45
