@@ -101,3 +101,5 @@
 #include "gbafe/extramenu_unk.h"
 #include "gbafe/uiconfig.h"
 #include "gbafe/colorfade.h"
+
+#include "gbafe/bmmenu.h"

@@ -27,13 +27,6 @@ static inline void PutCompressedTsa(u16 *tm, void const *tsa, u16 tileref)
 	TmApplyTsa_thm(tm, gBuf, tileref);
 }
 
-struct ChapterStats
-{
-	u16 chapter_index : 7;
-	u16 chapter_turn : 9;
-	u16 chapter_time : 16;
-};
-
 extern CONST_DATA struct ChapterInfo gChapterDataTable[];
 extern u16 const *CONST_DATA SpriteLut_GaugePips[];
 extern u16 CONST_DATA Sprite_ClassIntroLine[];
@@ -94,7 +87,6 @@ int ArenaGetResult(void);
 void StartPartialGameLock(ProcPtr proc);
 void StartTemporaryLock(ProcPtr proc, int arg);
 struct Text *PutString(u16 *tm, int color, char const *str);
-void ModifySaveLinkArenaStruct2B(void *buf, int val);
 char *AppendChapterNumberString(int chapter, char *str, u8 unk);
 int CopyTextChar(char const **src, char **dst);
 bool IsPointInQuad(int a, int b, int c, int d, int e, int f, int g, int h);

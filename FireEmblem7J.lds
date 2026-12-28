@@ -12,6 +12,8 @@ SECTIONS
 	. = __ewram_overlay_beg;
     ewram_overlay_0 (NOLOAD) : ALIGN(4)
 	{
+		. = 0x000064; gPlayStChapterBits = .;
+		. = 0x000068; gPlayStChapterMode = .;
 		. = 0x00006C; src/savemenu_tactician.o(ewram_overlay_0);
 		. = 0x0000F4; gBonusClaimData = .;
 
@@ -63,6 +65,9 @@ SECTIONS
     ewram_overlay_savemenu (NOLOAD) : ALIGN(4)
     {
         . = ALIGN(4); src/savemenu.o(ewram_overlay_savemenu);
+		. = 0x000004; gUnk_Savemenu_02000004 = .;
+		. = 0x000044; gSaveMenuSubBoxFont = .;
+		. = 0x00005C; gSaveMenuSubBoxText = .;
 		. = 0x0000A4; gUnk_020000A4 = .;
 		. = 0x01E8D4; gUnk_0201E8D4 = .;
 		. = 0x01E97C; gUnk_0201E97C = .;
@@ -344,8 +349,8 @@ SECTIONS
 		src/bm.o(.text);
 		asm/item.o(.text);
 		src/unit.o(.text);
-		asm/map.o(.text);
-		asm/mapwork.o(.text);
+		src/map.o(.text);
+		src/mapwork.o(.text);
 		asm/debug-menu.o(.text);
 		src/player-phase.o(.text);
 		asm/bmfx.o(.text);
@@ -354,7 +359,7 @@ SECTIONS
 		src/bmfx-swingsword.o(.text);
 		src/bmfx-minefx.o(.text);
 		src/bmfx-niniantransform.o(.text);
-		asm/map-menu.o(.text);
+		src/mapmenu.o(.text);
 		src/faction.o(.text);
 		src/gold.o(.text);
 		asm/target-sel.o(.text);
@@ -399,7 +404,18 @@ SECTIONS
 		src/banim-ekrdragonfx.o(.text);
 		asm/code-banim2.o(.text);
 		asm/mu.o(.text);
-		asm/mapanim.o(.text);
+		src/mapanim.o(.text);
+		src/mapanim_api.o(.text);
+		src/mapanim_infobox.o(.text);
+		src/mapanim_expbar.o(.text);
+		src/mapanim_expbar_extra.o(.text);
+		src/mapanim_debug.o(.text);
+		src/mapanim_specialeffect.o(.text);
+		src/mapanim_staffeffect.o(.text);
+		src/mapanim_lvupfx.o(.text);
+		src/mapanim_lvup.o(.text);
+		src/mapanim_spellassocfx.o(.text);
+		src/mapanim_spellassoc.o(.text);
 		src/scanline.o(.text);
 		src/eventcall.o(.text);
 		src/eventcall_quakefx.o(.text);
@@ -448,16 +464,16 @@ SECTIONS
 		src/prep_uisupport.o(.text);
 		src/prep_password.o(.text);
 		src/save_core.o(.text);
-		asm/save.o(.text);
+		src/save.o(.text);
 		src/savemenu.o(.text);
-		asm/savemenu.o(.text);
+		src/savemenu.o(.text);
 		src/savedraw.o(.text);
-		asm/savedraw.o(.text);
+		src/savedraw.o(.text);
 		src/savedrawfx.o(.text);
-		asm/savedrawfx.o(.text);
-		asm/savemenu_difficulty.o(.text);
+		src/savedrawfx.o(.text);
+		src/savemenu_difficulty.o(.text);
 		src/savemenu_tactician.o(.text);
-		asm/savemenu_tactician.o(.text);
+		src/savemenu_tactician.o(.text);
 		src/savemenu_modeselect.o(.text);
 		src/scrolling_util.o(.text);
 		src/cursor-hand.o(.text);
@@ -533,6 +549,19 @@ SECTIONS
 		. = ALIGN(4); data/const_data_081EF4AC.o(.rodata)
 		. = ALIGN(4); data/const_data_ekrdragon.o(.rodata)
 		. = ALIGN(4); data/const_data_082EB740.o(.rodata)
+		. = ALIGN(4); src/mapanim.o(.rodata)
+		. = ALIGN(4); src/mapanim_api.o(.rodata)
+		. = ALIGN(4); src/mapanim_infobox.o(.rodata)
+		. = ALIGN(4); src/mapanim_expbar.o(.rodata)
+		. = ALIGN(4); data/const_data_08402D10.o(.rodata)
+		. = ALIGN(4); src/mapanim_debug.o(.rodata)
+		. = ALIGN(4); src/mapanim_specialeffect.o(.rodata)
+		. = ALIGN(4); src/mapanim_staffeffect.o(.rodata)
+		. = ALIGN(4); src/mapanim_lvupfx.o(.rodata)
+		. = ALIGN(4); src/mapanim_lvup.o(.rodata)
+		. = ALIGN(4); src/mapanim_spellassocfx.o(.rodata)
+		. = ALIGN(4); src/mapanim_spellassoc.o(.rodata)
+		. = ALIGN(4); data/const_data_084032C0.o(.rodata)
 		. = ALIGN(4); src/eventcall_flamebreath.o(.rodata)
 		. = ALIGN(4); data/const_data_084033A0.o(.rodata)
 		. = ALIGN(4); src/eventcallfx.o(.rodata)
@@ -554,6 +583,10 @@ SECTIONS
 		. = ALIGN(4); data/const_prepscreen3.o(.rodata)
 		. = ALIGN(4); src/save_core.o(.rodata)
 		. = ALIGN(4); data/const_data_0842D270.o(.rodata)
+		. = ALIGN(4); src/save.o(.rodata)
+		. = ALIGN(4); data/const_data_0842D800.o(.rodata)
+		. = ALIGN(4); src/savedrawfx.o(.rodata)
+		. = ALIGN(4); data/const_data_084392E4.o(.rodata)
 		. = ALIGN(4); src/savemenu_tactician.o(.rodata)
 		. = ALIGN(4); src/savemenu_modeselect.o(.rodata)
 		. = ALIGN(4); src/sysutil.o(.rodata)
@@ -666,8 +699,45 @@ SECTIONS
 		src/scanline.o(.rodata)
 		src/bmshop.o(.rodata)
 		src/uiarena.o(.rodata)
+		src/mapanim_expbar_extra.o(.rodata)
 	}
 }
+
+	/* map data symbols */
+	gBmMapBuffer = 0x02001000;
+	sBmMapUnitPool = 0x0202E3F4;
+	sBmMapTerrainPool = 0x0202EBAC;
+	sBmMapFogPool = 0x0202F364;
+	sBmMapHiddenPool = 0x0202FB1C;
+	sBmMapOtherPool = 0x020302D4;
+	sTilesetConfig = 0x02030A8C;
+	sBmBaseTilesPool = 0x02032E8C;
+	sInitializingMap = 0x03000438;
+	sBmMapMovementPool = 0x03000440;
+	sBmMapRangePool = 0x03000BF8;
+	gMovMapFillStPool1 = 0x03004110;
+	gMovMapFillStPool2 = 0x030043B0;
+	gMovMapFillState = 0x030045C0;
+	gWorkingTerrainMoveCosts = 0x03004310;
+
+	gItemSelectMenuFont = 0x02002774;
+
+	/* minimap data symbols */
+	gMinimapWinBuf = 0x02000000;
+	gMinimapFrontWinBuf = 0x02000500;
+	gMinimapBackWinBuf = 0x02000504;
+	gMinimapDisplayedWinBuf = 0x02000508;
+	gMinimapObjectFlashPal = 0x0200050C;
+gManimStarfxConfs = 0x03004830;
+gManimSpellAssocPalBackup = 0x030048B0;
+	gExtraMapStatus = 0x0203EE44;
+	gPidStatsSaveLoc = 0x0203E774;
+	gPidStatsData = 0x0203E778;
+	gChapterStats = 0x0203EBD8;
+	gBonusContentClaimFlags = 0x0203EC98;
+	gSuspendSaveIdOffset = 0x0203EC9C;
+	gMultiArenaSaveTeamBufA = 0x0203ECA0;
+	gMultiArenaSaveTeamBufB = 0x0203ED64;
 
 	/* FE aliases */
 	EventScr_SuspendPrompt = gUnk_08DB0D68;

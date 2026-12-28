@@ -456,13 +456,13 @@ int GetUnitAid(struct Unit *unit);
 int GetUnitMagRange(struct Unit *unit);
 bool UnitHasMagicRank(struct Unit *unit);
 // sub_80188F4
-// GetUnitKeyItemSlotForTerrain
+int GetUnitKeyItemSlotForTerrain(struct Unit *unit, int terrain);
 int GetUnitAidIconId(u32 attributes);
 int GetUnitWeaponUsabilityBits(struct Unit *unit);
 int GetCombinedEnemyWeaponUsabilityBits(void);
 bool CanActiveUnitStillMove(void);
 // IsPositionMagicSealed
-// IsUnitMagicSealed
+bool IsUnitMagicSealed(struct Unit *unit);
 // GetUnitLastItem
 const s8 *GetUnitMovementCost(struct Unit *unit);
 int GetClassSMSId(int classId);

@@ -4,6 +4,9 @@
 #include "proc.h"
 
 extern struct Unit gUnitArrayBlue[];
+extern struct Unit gUnitArrayRed[];
+extern struct Unit gUnitArrayGreen[];
+extern struct Unit gUnitArrayPurple[];
 extern struct Unit *sUnitStackBase;
 extern struct Unit *sUnitStackTop;
 extern u8 sUnitStackSize;

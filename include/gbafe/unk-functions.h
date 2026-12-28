@@ -1,5 +1,9 @@
 #pragma once
 
+void ClearMenuOverrides(void);
+void GetForceDisabledMenuItems(u8 *list);
+void SetForceDisabledMenuItems(u8 const *list);
+
 #include "global.h"
 
 int GetPlayerLeaderUnitId(void);

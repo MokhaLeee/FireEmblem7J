@@ -196,6 +196,18 @@ CLEAN_DIRS += $(BUILD_DIR)
 %/move-data.o:       CFLAG_OPT := -O0
 %/oam.o:             CFLAG_OPT := -O0
 %/sound.o:           CFLAG_OPT := -O0
+%/mapanim.o:        CFLAG_OPT := -O0
+%/mapanim_api.o:        CFLAG_OPT := -O0
+%/mapanim_infobox.o:        CFLAG_OPT := -O0
+%/mapanim_expbar.o:        CFLAG_OPT := -O0
+%/mapanim_expbar_extra.o:        CFLAG_OPT := -O0
+%/mapanim_debug.o:        CFLAG_OPT := -O0
+%/mapanim_specialeffect.o:        CFLAG_OPT := -O0
+%/mapanim_staffeffect.o:        CFLAG_OPT := -O0
+%/mapanim_lvupfx.o:        CFLAG_OPT := -O0
+%/mapanim_lvup.o:        CFLAG_OPT := -O0
+%/mapanim_spellassocfx.o:        CFLAG_OPT := -O0
+%/mapanim_spellassoc.o:        CFLAG_OPT := -O0
 
 # ===============
 # = Symbol file =

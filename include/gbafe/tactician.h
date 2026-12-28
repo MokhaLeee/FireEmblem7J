@@ -3,14 +3,16 @@
 #include "global.h"
 #include "proc.h"
 
-enum {
+enum
+{
 	BGCHR_TACTICIAN_BGSCROLL = 0x8000 / 0x20,
 	BGPAL_TACTICIAN_BGSCROLL = 0xA,
 
 	OBPAL_TACTICIAN_TEXTSHADOW = 1,
 };
 
-enum {
+enum
+{
 	PL_TACTINFO_0 = 0,
 	PL_TACTINFO_1,
 	PL_TACTINFO_2,
@@ -19,7 +21,8 @@ enum {
 	PL_TACTINFO_END,
 };
 
-enum tactinfo_index {
+enum tactinfo_index
+{
 	// ProcTactInfo::cur_index
 	TACTINFO_IDX_NAME = 0,
 	TACTINFO_IDX_BLOOD,
@@ -27,11 +30,12 @@ enum tactinfo_index {
 	TACTINFO_IDX_GENDER,
 };
 
-struct ProcTactInfo {
-    PROC_HEADER;
+struct ProcTactInfo
+{
+	PROC_HEADER;
 
-    /* 2C */ int cur_index;
-    /* 30 */ bool do_helpbox;
+	/* 2C */ int cur_index;
+	/* 30 */ bool do_helpbox;
 };
 
 void TactInfo_StartHelpbox(struct ProcTactInfo *proc);
@@ -62,11 +66,12 @@ int TactGetMsg_Birth(int index);
 int TactGetMsg_Gender(int index);
 int TactGetMsg_Affin(int index);
 
-struct ProcTactBlood {
-    PROC_HEADER;
+struct ProcTactBlood
+{
+	PROC_HEADER;
 
-    /* 2C */ int cur_index;
-    /* 30 */ bool do_helpbox;
+	/* 2C */ int cur_index;
+	/* 30 */ bool do_helpbox;
 };
 
 void Tact_ClearNrVrams(void *vram, u32 chr, u32 nr_chrs);
@@ -74,15 +79,15 @@ void TactBlood_Init(struct ProcTactBlood *proc);
 void TactBlood_Loop(struct ProcTactBlood *proc);
 void TactBlood_End(struct ProcTactBlood *proc);
 void StartTactBloodSelect(struct ProcTactInfo *proc);
-// ??? sub_80A7D9C
-// ??? sub_80A7E4C
-// ??? sub_80A806C
+void sub_80A7D9C(struct ProcTactInfo *proc);
+void sub_80A7E4C(struct ProcTactInfo *proc);
+void sub_80A806C(void);
 void StartTactBirthSelect(struct ProcTactInfo *proc);
-// ??? sub_80A80B8
-// ??? sub_80A8140
-// ??? sub_80A82B8
+void sub_80A80B8(struct ProcTactInfo *proc);
+void sub_80A8140(struct ProcTactInfo *proc);
+void sub_80A82B8(void);
 void StartTactGenderSelect(struct ProcTactInfo *proc);
-void sub_80A8304(s32);
+void sub_80A8304(s32 time);
 // ??? InitModeSelectAnims
 // ??? EndModeSelectAnims
 // ??? PutModeSelectLabelText

@@ -2,6 +2,18 @@
 
 #include "global.h"
 
+enum
+{
+	REACH_NONE = 0,
+
+	REACH_RANGE1 = (1 << 0),
+	REACH_RANGE2 = (1 << 1),
+	REACH_RANGE3 = (1 << 2),
+	REACH_TO10 = (1 << 3),
+	REACH_TO15 = (1 << 4),
+	REACH_MAGBY2 = (1 << 5),
+};
+
 enum item_kind
 {
 	ITYPE_SWORD = 0,
@@ -95,6 +107,7 @@ int MakeNewItem(int item);
 bool CanUnitUseWeapon(struct Unit *unit, int item);
 s8 CanUnitUseItemPrepScreen(struct Unit *unit, int item);
 bool CanUnitUseWeaponNow(struct Unit *unit, int item);
+s8 CanUnitUseItem(struct Unit *unit, int item);
 bool CanUnitUseStaff(struct Unit *unit, int item);
 // sub_80168A4
 // sub_80168EC
@@ -157,3 +170,8 @@ int GetItemAwardedExp(int item);
 u32 GetGold(void);
 void AddGold(s32 amount);
 void SetGold(s32 amount);
+
+int sub_8017844(int item);
+int sub_8017364(struct Unit *unit, int slot);
+int GetItemCantUseMsgid(struct Unit *unit, int item);
+void DoItemUse(struct Unit *unit, int item);

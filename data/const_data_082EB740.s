@@ -426,24 +426,4 @@ gUnk_084029FC:	@ 0x084029FC
 
 	.global gUnk_08402A4C
 gUnk_08402A4C:	@ 0x08402A4C
-	.incbin "FireEmblem7J.base.gba", 0x402A4C, 0x402BF0 - 0x402A4C
-
-	.global gUnk_08402BF0
-gUnk_08402BF0:	@ 0x08402BF0
-	.incbin "FireEmblem7J.base.gba", 0x402BF0, 0x402F68 - 0x402BF0
-
-	.global gUnk_08402F68
-gUnk_08402F68:	@ 0x08402F68
-	.incbin "FireEmblem7J.base.gba", 0x402F68, 0x402F84 - 0x402F68
-
-	.global gUnk_08402F84
-gUnk_08402F84:	@ 0x08402F84
-	.incbin "FireEmblem7J.base.gba", 0x402F84, 0x402FB0 - 0x402F84
-
-	.global gUnk_08402FB0
-gUnk_08402FB0:	@ 0x08402FB0
-	.incbin "FireEmblem7J.base.gba", 0x402FB0, 0x403050 - 0x402FB0
-
-	.global gUnk_08403050
-gUnk_08403050:	@ 0x08403050
-	.incbin "FireEmblem7J.base.gba", 0x403050, 0x403398 - 0x403050
+	.incbin "FireEmblem7J.base.gba", 0x402A4C, 0x402B8C - 0x402A4C

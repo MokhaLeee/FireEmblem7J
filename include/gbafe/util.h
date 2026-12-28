@@ -31,8 +31,8 @@ void PutAppliedBitmap(u16 *tm, int tileref, int width, int height);
 // ??? sub_80138A0
 // ??? sub_80138A8
 // ??? sub_80138BC
-// ??? sub_80138C8
-// ??? sub_80138E8
+void sub_80138C8(s16 *array);
+void sub_80138E8(s16 *array, int x0, int y0, int x1, int y1);
 // ??? sub_8013970
 // ??? sub_8013A98
 // ??? nullsub_34
@@ -168,7 +168,7 @@ void CallDelayed(void (*)(), int);
 // ??? sub_8015044
 // ??? sub_8015068
 // ??? sub_80150A0
-// ??? sub_80150CC
+void sub_80150CC(u16 const *src, u16 *dst, int size, u16 tileref);
 // ??? sub_80150F0
 // ??? sub_801514C
 // ??? sub_80151D4

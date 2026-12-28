@@ -48,7 +48,6 @@ extern struct Trap *sub_802BF8C(int x, int y, int type, int meta);
 extern struct Trap *sub_8034C18(int x, int y, int item);
 extern void sub_801F484(ProcPtr proc, int icon, char *str);
 extern int GetBattleAnimType(void);
-extern void PidStatsRecordLoseData(int pid);
 
 void RegisterTrapDeathBWL(struct ProcBmTrap *proc);
 void ExecFireTileTrapAnim1(struct ProcBmTrap *proc);

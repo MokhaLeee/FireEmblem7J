@@ -55,7 +55,6 @@ extern u16 const *const gUnk_08DADD34[];
 extern u16 const *const gUnk_08DADD78[];
 extern u16 const *const gUnk_08DADD84[];
 extern char const gUnk_08439BE8[];
-int LoadBonusContentData(void *data);
 u32 sub_80A0F08(void);
 void sub_80A0F14(u32 flags);
 

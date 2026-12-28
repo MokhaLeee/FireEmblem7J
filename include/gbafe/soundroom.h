@@ -110,7 +110,6 @@ extern struct ProcCmd gUnk_08DAEEF0[];
 extern u16 const gUnk_08DAEF20[];
 extern struct ProcCmd gUnk_08DAEF38[];
 
-bool LoadAndVerifySoundRoomData(u32 *flags);
 bool sub_80A01EC(void *buf);
 
 bool sub_80ABC04(void);

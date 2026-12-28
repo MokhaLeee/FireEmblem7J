@@ -3,6 +3,8 @@
 EWRAM_OVERLAY(0) struct Font gTactInfoFont = {};
 EWRAM_OVERLAY(0) struct Text gTactInfoTexts[3] = {};
 
+#define TACT_TEXTS ((struct Text *)(&gTactInfoFont + 1))
+
 // tactician config position
 
 CONST_DATA struct Vec4 TactInfoPos[] = {
@@ -75,8 +77,7 @@ void TactInfo_StartHelpbox(struct ProcTactInfo *proc)
 	StartHelpBox(
 		TactInfoPos[proc->cur_index].x,
 		TactInfoPos[proc->cur_index].y,
-		TactInfoHelpboxMsgs[proc->cur_index]
-	);
+		TactInfoHelpboxMsgs[proc->cur_index]);
 }
 
 void TactInfo_CloseHelpbox(struct ProcTactInfo *proc)
@@ -144,8 +145,7 @@ void sub_80A7424(void)
 	PutIcon(
 		gBg0Tm + TM_OFFSET(0xE, 0x5),
 		TacticianAffins[gPlaySt.tact_birth][gPlaySt.tact_blood] + 0x79,
-		0x5000
-	);
+		0x5000);
 
 	SetTextFont(NULL);
 }
@@ -265,8 +265,7 @@ void TactInfoFx_Thread(struct ProcTactInfo *proc)
 			0x80 + 0x20 * i,
 			0x28,
 			Sprite_32x16,
-			0xF880 + 4 * i
-		);
+			0xF880 + 4 * i);
 	}
 
 	PutSpriteExt(4, 0x48, 0x48, Sprite_32x16, 0xF888);
@@ -574,12 +573,293 @@ void TactBlood_Init(struct ProcTactBlood *proc)
 
 	for (i = 0; i < 4; i++) {
 		Text_InsertDrawString(
-			&gTactInfoTexts[1],
+			&TACT_TEXTS[1],
 			0x18 * i,
 			TEXT_COLOR_SYSTEM_WHITE,
-			DecodeMsg(TactGetMsg_Blood(i))
-		);
+			DecodeMsg(TactGetMsg_Blood(i)));
 	}
 
 	SetTextFont(NULL);
+}
+
+void TactBlood_Loop(struct ProcTactBlood *proc)
+{
+	int i;
+	int index_pre = proc->cur_index;
+
+	for (i = 0; i < 3; i++)
+		PutSpriteExt(4, 0x26 + 0x20 * i, 0x60, Sprite_32x16, 0xF4C0 + 4 * i);
+
+	if (gpKeySt->pressed & A_BUTTON) {
+		PlaySoundEffect(SONG_38A);
+		gPlaySt.tact_blood = proc->cur_index;
+
+		PutIcon(
+			gBg0Tm + TM_OFFSET(0xE, 0x5),
+			TacticianAffins[gPlaySt.tact_birth][gPlaySt.tact_blood] + 0x79,
+			0x5000);
+
+		SetTextFont(&gTactInfoFont);
+		SetTextFontGlyphs(1);
+		Tact_ClearNrVrams((void *)OBJ_VRAM0 + 0x1000, 8, 4);
+
+		Text_InsertDrawString(
+			TACT_TEXTS,
+			0x40,
+			4,
+			DecodeMsg(TactGetMsg_Blood(gPlaySt.tact_blood)));
+
+		SetTextFont(NULL);
+		EnableBgSync(BG0_SYNC_BIT);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->pressed & B_BUTTON) {
+		PlaySoundEffect(0x38B);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->repeated & DPAD_LEFT) {
+		if (proc->cur_index > 0)
+			proc->cur_index--;
+		else if (gpKeySt->pressed & DPAD_LEFT)
+			proc->cur_index = 3;
+	}
+
+	if (gpKeySt->repeated & DPAD_RIGHT) {
+		if (proc->cur_index <= 2)
+			proc->cur_index++;
+		else if (gpKeySt->pressed & DPAD_RIGHT)
+			proc->cur_index = 0;
+	}
+
+	if (proc->cur_index != index_pre) {
+		ShowSysHandCursor(proc->cur_index * 0x18 + 0x22, 0x60, 2, 0x800);
+		PlaySoundEffect(0x385);
+	}
+}
+
+void TactBlood_End(struct ProcTactBlood *proc)
+{
+	TmFill(gBg1Tm, 0);
+	SetTextFont(&gTactInfoFont);
+	SpriteText_DrawBackgroundExt(&TACT_TEXTS[1], 0);
+	SetTextFont(NULL);
+	EnableBgSync(BG1_SYNC_BIT);
+}
+
+void StartTactBloodSelect(struct ProcTactInfo *proc)
+{
+	Proc_StartBlocking(ProcScr_TactBloodSelect, proc);
+}
+
+void sub_80A7D9C(struct ProcTactInfo *proc)
+{
+	int i;
+
+	proc->cur_index = gPlaySt.tact_birth;
+	DrawUiFrame2(2, 11, 26, 6, 0);
+	EnableBgSync(BG1_SYNC_BIT);
+	ShowSysHandCursor((proc->cur_index % 6) * 0x20 + 0x1A, (proc->cur_index / 6) * 0x10 + 0x60, 1, 0x800);
+	SetTextFont(&gTactInfoFont);
+	SetTextFontGlyphs(0);
+
+	for (i = 0; i < 6; i++) {
+		Text_InsertDrawString(&TACT_TEXTS[1], i * 0x20, 0, DecodeMsg(TactGetMsg_Birth(i)));
+		Text_InsertDrawString(&TACT_TEXTS[2], i * 0x20, 0, DecodeMsg(TactGetMsg_Birth(i + 6)));
+	}
+
+	SetTextFont(NULL);
+}
+
+void sub_80A7E4C(struct ProcTactInfo *proc)
+{
+	int i;
+	int index_pre = proc->cur_index;
+
+	for (i = 0; i < 3; i++)
+		PutSpriteExt(4, 0x1E + 0x40 * i, 0x60, Sprite_64x32, 0xF4C0 + 8 * i);
+
+	if (gpKeySt->pressed & A_BUTTON) {
+		PlaySoundEffect(SONG_38A);
+		gPlaySt.tact_birth = proc->cur_index;
+
+		PutIcon(
+			gBg0Tm + TM_OFFSET(0xE, 0x5),
+			TacticianAffins[gPlaySt.tact_birth][gPlaySt.tact_blood] + 0x79,
+			0x5000);
+
+		SetTextFont(&gTactInfoFont);
+		SetTextFontGlyphs(1);
+		Tact_ClearNrVrams((void *)OBJ_VRAM0 + 0x1000, 0xC, 4);
+
+		Text_InsertDrawString(TACT_TEXTS, 0x60, 4, DecodeMsg(TactGetMsg_Birth(gPlaySt.tact_birth)));
+
+		SetTextFont(NULL);
+		EnableBgSync(BG0_SYNC_BIT);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->pressed & B_BUTTON) {
+		PlaySoundEffect(0x38B);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->repeated & DPAD_UP) {
+		if (proc->cur_index / 6 > 0)
+			proc->cur_index -= 6;
+		else if (gpKeySt->pressed & DPAD_UP)
+			proc->cur_index += 6;
+	}
+
+	if (gpKeySt->repeated & DPAD_DOWN) {
+		if (proc->cur_index / 6 < 1)
+			proc->cur_index += 6;
+		else if (gpKeySt->pressed & DPAD_UP)
+			proc->cur_index -= 6;
+	}
+
+	if (gpKeySt->repeated & DPAD_LEFT) {
+		if (proc->cur_index % 6 > 0)
+			proc->cur_index -= 1;
+		else if (gpKeySt->pressed & DPAD_LEFT)
+			proc->cur_index += 5;
+	}
+
+	if (gpKeySt->repeated & DPAD_RIGHT) {
+		if (proc->cur_index % 6 < 5)
+			proc->cur_index += 1;
+		else if (gpKeySt->pressed & DPAD_RIGHT)
+			proc->cur_index -= 5;
+	}
+
+	if (proc->cur_index != index_pre) {
+		ShowSysHandCursor((proc->cur_index % 6) * 0x20 + 0x1A, (proc->cur_index / 6) * 0x10 + 0x60, 1, 0x800);
+		PlaySoundEffect(SONG_385);
+	}
+}
+
+void sub_80A806C(void)
+{
+	TmFill(gBg1Tm, 0);
+	SetTextFont(&gTactInfoFont);
+	SpriteText_DrawBackgroundExt(&TACT_TEXTS[1], 0);
+	SetTextFont(NULL);
+	EnableBgSync(BG1_SYNC_BIT);
+}
+
+void StartTactBirthSelect(struct ProcTactInfo *proc)
+{
+	Proc_StartBlocking(gUnk_08DADF98, proc);
+}
+
+void sub_80A80B8(struct ProcTactInfo *proc)
+{
+	int i;
+
+	proc->cur_index = gPlaySt.tact_gender;
+	DrawUiFrame2(0x15, 11, 7, 4, 0);
+	EnableBgSync(BG1_SYNC_BIT);
+	ShowSysHandCursor(proc->cur_index * 0x18 + 0xb0, 0x60, 1, 0x800);
+	SetTextFont(&gTactInfoFont);
+	SetTextFontGlyphs(0);
+
+	for (i = 0; i < 2; i++)
+		Text_InsertDrawString(&TACT_TEXTS[1], i * 0x18, 0, DecodeMsg(TactGetMsg_Gender(i)));
+
+	SetTextFont(NULL);
+}
+
+void sub_80A8140(struct ProcTactInfo *proc)
+{
+	int i;
+	int index_pre = proc->cur_index;
+
+	for (i = 0; i < 3; i++)
+		PutSpriteExt(4, 0xb4 + 0x20 * i, 0x60, Sprite_32x16, 0xF4C0 + 4 * i);
+
+	if (gpKeySt->pressed & A_BUTTON) {
+		PlaySoundEffect(SONG_38A);
+		gPlaySt.tact_gender = proc->cur_index;
+
+		SetTextFont(&gTactInfoFont);
+		SetTextFontGlyphs(1);
+		Tact_ClearNrVrams((void *)OBJ_VRAM0 + 0x1000, 0x10, 4);
+
+		Text_InsertDrawString(TACT_TEXTS, 0x80, 4, DecodeMsg(TactGetMsg_Gender(gPlaySt.tact_gender)));
+
+		SetTextFont(NULL);
+		EnableBgSync(BG0_SYNC_BIT);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->pressed & B_BUTTON) {
+		PlaySoundEffect(0x38B);
+		Proc_Break(proc);
+		return;
+	}
+
+	if (gpKeySt->repeated & DPAD_LEFT) {
+		if (proc->cur_index > 0)
+			proc->cur_index--;
+		else if (gpKeySt->pressed & DPAD_LEFT)
+			proc->cur_index = 1;
+	}
+
+	if (gpKeySt->repeated & DPAD_RIGHT) {
+		if (proc->cur_index <= 0)
+			proc->cur_index++;
+		else if (gpKeySt->pressed & DPAD_RIGHT)
+			proc->cur_index = 0;
+	}
+
+	if (proc->cur_index != index_pre) {
+		ShowSysHandCursor(proc->cur_index * 0x18 + 0xb0, 0x60, 1, 0x800);
+		PlaySoundEffect(SONG_385);
+	}
+}
+
+void sub_80A82B8(void)
+{
+	TmFill(gBg1Tm, 0);
+	SetTextFont(&gTactInfoFont);
+	SpriteText_DrawBackgroundExt(&TACT_TEXTS[1], 0);
+	SetTextFont(NULL);
+	EnableBgSync(BG1_SYNC_BIT);
+}
+
+void StartTactGenderSelect(struct ProcTactInfo *proc)
+{
+	Proc_StartBlocking(gUnk_08DADFC8, proc);
+}
+
+void sub_80A8304(s32 time)
+{
+	int a, b;
+	u16 *dst = gPal + 0x1BD;
+	u16 *src = gUnk_08434460;
+	u16 c1 = src[0];
+	u16 c2 = src[1];
+
+	time &= 0x3F;
+
+	if (time < 0x20) {
+		a = 0x20 - time;
+		b = time;
+	} else {
+		a = time - 0x20;
+		b = 0x40 - time;
+	}
+
+	*dst =
+		((((c1 & 0x1F) * a + (c2 & 0x1F) * b) >> 5) & 0x1F) +
+		((((c1 & 0x3E0) * a + (c2 & 0x3E0) * b) >> 5) & 0x3E0) +
+		((((c1 & 0x7C00) * a + (c2 & 0x7C00) * b) >> 5) & 0x7C00);
+
+	EnablePalSync();
 }

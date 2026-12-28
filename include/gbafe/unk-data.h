@@ -291,7 +291,7 @@ extern u16 Pal_Unk_08432694[];
 // ??? gUnk_08433CA0
 extern u8 Img_ModeSelect_Sprites[];
 extern u16 Pal_08434448[];
-// ??? gUnk_08434460
+extern u16 gUnk_08434460[];
 extern u8 Tsa_ModeSelect_Menu[];
 extern u8 Img_ModeSelect_Menu[];
 extern u16 Pal_ModeSelect_Menu[];
@@ -1398,10 +1398,10 @@ extern const u16 Pal_LimitViewGreen[];
 // ??? gUnk_08404BB4
 // ??? gUnk_08404BD4
 extern u16 Pal_08404D90[];
-// ??? gUnk_08404DA2
-// ??? gUnk_08404DC2
-// ??? gUnk_08404EA2
-// ??? gUnk_08404EC2
+extern u16 gUnk_08404DA2[];
+extern u16 gUnk_08404DC2[];
+extern u16 gUnk_08404EA2[];
+extern u16 gUnk_08404EC2[];
 extern u16 Pal_08404ED0[];
 extern u8 Img_ChapterIntroMotif[];
 extern u8 Tm_ChapterIntroMotif[];
@@ -2144,9 +2144,9 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? Msgs_TactBirth
 // ??? Msgs_TactGender
 // ??? Msgs_TactAffin
-// ??? ProcScr_TactBloodSelect
-// ??? gUnk_08DADF98
-// ??? gUnk_08DADFC8
+extern struct ProcCmd ProcScr_TactBloodSelect[];
+extern struct ProcCmd gUnk_08DADF98[];
+extern struct ProcCmd gUnk_08DADFC8[];
 // ??? gUnk_08DADFF8
 // ??? gUnk_08DAE004
 // ??? gUnk_08DAE010
