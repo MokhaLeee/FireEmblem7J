@@ -58,80 +58,9 @@ u8 IsDifficultMode(void)
 	return difficultState ? TRUE : FALSE;
 }
 
-char const gChapterDebugNames[] =
-	"test\0\0\0\0" // chapter 0x44
-	"sakaba\0\0" // chapter 0x43
-	"VS\0\0" // chapter 0x42
-	"E22)32\0\0" // chapter 0x41
-	"E19)29\0\0" // chapter 0x40
-	"E18)28\0\0" // chapter 0x3F
-	"E16)26x\0" // chapter 0x3E
-	"E16)26\0\0" // chapter 0x3D
-	"E15)25\0\0" // chapter 0x3C
-	"E14)24\0\0" // chapter 0x3B
-	"E13)23b\0" // chapter 0x3A
-	"E12)22xa\0\0\0\0" // chapter 0x39
-	"E12)22\0\0" // chapter 0x38
-	"E11)21\0\0" // chapter 0x37
-	"E08)18hx\0\0\0\0" // chapter 0x36
-	"E04)14\0\0" // chapter 0x35
-	"E03)13\0\0" // chapter 0x34
-	"E01)11h\0" // chapter 0x33
-	"ET08)08x\0\0\0\0" // chapter 0x32
-	"ET07)07\0" // chapter 0x31
-	"EX01\0\0\0\0" // chapter 0x30
-	"22)32\0\0\0" // chapter 0x2F
-	"21)31\0\0\0" // chapter 0x2E
-	"20)30hx\0" // chapter 0x2D
-	"20)30\0\0\0" // chapter 0x2C
-	"19)29x\0\0" // chapter 0x2B
-	"19)29\0\0\0" // chapter 0x2A
-	"18)28h\0\0" // chapter 0x29
-	"18)28\0\0\0" // chapter 0x28
-	"17)27\0\0\0" // chapter 0x27
-	"16)26x\0\0" // chapter 0x26
-	"16)26\0\0\0" // chapter 0x25
-	"15)25b\0\0" // chapter 0x24
-	"15)25\0\0\0" // chapter 0x23
-	"14)24\0\0\0" // chapter 0x22
-	"13)23h\0\0" // chapter 0x21
-	"13)23b\0\0" // chapter 0x20
-	"13)23\0\0\0" // chapter 0x1F
-	"12)22xa\0" // chapter 0x1E
-	"12)22\0\0\0" // chapter 0x1D
-	"11)21\0\0\0" // chapter 0x1C
-	"10)20\0\0\0" // chapter 0x1B
-	"09)19\0\0\0" // chapter 0x1A
-	"08)18hx\0" // chapter 0x19
-	"08)18x\0\0" // chapter 0x18
-	"08)18\0\0\0" // chapter 0x17
-	"07)17\0\0\0" // chapter 0x16
-	"06)16x\0\0" // chapter 0x15
-	"06)16\0\0\0" // chapter 0x14
-	"05)15\0\0\0" // chapter 0x13
-	"04)14h\0\0" // chapter 0x12
-	"04)14\0\0\0" // chapter 0x11
-	"03)13x\0\0" // chapter 0x10
-	"03)13\0\0\0" // chapter 0x0F
-	"02)12\0\0\0" // chapter 0x0E
-	"01)11h\0\0" // chapter 0x0D
-	"01)11\0\0\0" // chapter 0x0C
-	"T11)10\0\0" // chapter 0x0B
-	"T10)09\0\0" // chapter 0x0A
-	"T09)08\0\0" // chapter 0x09
-	"T08x)07x\0\0\0\0" // chapter 0x08
-	"T08)07\0\0" // chapter 0x07
-	"T07)06\0\0" // chapter 0x06
-	"T06)05\0\0" // chapter 0x05
-	"T05)04\0\0" // chapter 0x04
-	"T04)03\0\0" // chapter 0x03
-	"T03)02\0\0" // chapter 0x02
-	"T02)01\0\0" // chapter 0x01
-	"T01)00\0"; // chapter 0x00
-
 CONST_DATA struct ChapterInfo gChapterInfo[] = {
 	[CHAPTER_00] = {
-		.debug_name = gChapterDebugNames + 0x22C, // "T01)00"
+		.debug_name = "T01)00",
 		.asset_img_a = 1,
 		.asset_img_b = 0,
 		.asset_pal = 2,
@@ -201,7 +130,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_01] = {
-		.debug_name = gChapterDebugNames + 0x224, // "T02)01"
+		.debug_name = "T02)01",
 		.asset_img_a = 1,
 		.asset_img_b = 0,
 		.asset_pal = 7,
@@ -271,7 +200,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_02] = {
-		.debug_name = gChapterDebugNames + 0x21C, // "T03)02"
+		.debug_name = "T03)02",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 11,
@@ -341,7 +270,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_03] = {
-		.debug_name = gChapterDebugNames + 0x214, // "T04)03"
+		.debug_name = "T04)03",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 17,
@@ -411,7 +340,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_04] = {
-		.debug_name = gChapterDebugNames + 0x20C, // "T05)04"
+		.debug_name = "T05)04",
 		.asset_img_a = 22,
 		.asset_img_b = 0,
 		.asset_pal = 23,
@@ -481,7 +410,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_05] = {
-		.debug_name = gChapterDebugNames + 0x204, // "T06)05"
+		.debug_name = "T06)05",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -551,7 +480,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_06] = {
-		.debug_name = gChapterDebugNames + 0x1FC, // "T07)06"
+		.debug_name = "T07)06",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 34,
@@ -621,7 +550,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_07] = {
-		.debug_name = gChapterDebugNames + 0x1F4, // "T08)07"
+		.debug_name = "T08)07",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -691,7 +620,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_08] = {
-		.debug_name = gChapterDebugNames + 0x1E8, // "T08x)07x"
+		.debug_name = "T08x)07x",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 41,
@@ -761,7 +690,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_09] = {
-		.debug_name = gChapterDebugNames + 0x1E0, // "T09)08"
+		.debug_name = "T09)08",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -831,7 +760,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0A] = {
-		.debug_name = gChapterDebugNames + 0x1D8, // "T10)09"
+		.debug_name = "T10)09",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -901,7 +830,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0B] = {
-		.debug_name = gChapterDebugNames + 0x1D0, // "T11)10"
+		.debug_name = "T11)10",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 51,
@@ -971,7 +900,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0C] = {
-		.debug_name = gChapterDebugNames + 0x1C8, // "01)11"
+		.debug_name = "01)11",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -1041,7 +970,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0D] = {
-		.debug_name = gChapterDebugNames + 0x1C0, // "01)11h"
+		.debug_name = "01)11h",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -1111,7 +1040,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0E] = {
-		.debug_name = gChapterDebugNames + 0x1B8, // "02)12"
+		.debug_name = "02)12",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -1181,7 +1110,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_0F] = {
-		.debug_name = gChapterDebugNames + 0x1B0, // "03)13"
+		.debug_name = "03)13",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -1251,7 +1180,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_10] = {
-		.debug_name = gChapterDebugNames + 0x1A8, // "03)13x"
+		.debug_name = "03)13x",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 68,
@@ -1321,7 +1250,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_11] = {
-		.debug_name = gChapterDebugNames + 0x1A0, // "04)14"
+		.debug_name = "04)14",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 72,
@@ -1391,7 +1320,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_12] = {
-		.debug_name = gChapterDebugNames + 0x198, // "04)14h"
+		.debug_name = "04)14h",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -1461,7 +1390,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_13] = {
-		.debug_name = gChapterDebugNames + 0x190, // "05)15"
+		.debug_name = "05)15",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -1531,7 +1460,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_14] = {
-		.debug_name = gChapterDebugNames + 0x188, // "06)16"
+		.debug_name = "06)16",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 82,
@@ -1601,7 +1530,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_15] = {
-		.debug_name = gChapterDebugNames + 0x180, // "06)16x"
+		.debug_name = "06)16x",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 86,
@@ -1671,7 +1600,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_16] = {
-		.debug_name = gChapterDebugNames + 0x178, // "07)17"
+		.debug_name = "07)17",
 		.asset_img_a = 91,
 		.asset_img_b = 0,
 		.asset_pal = 92,
@@ -1741,7 +1670,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_17] = {
-		.debug_name = gChapterDebugNames + 0x170, // "08)18"
+		.debug_name = "08)18",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 98,
@@ -1811,7 +1740,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_18] = {
-		.debug_name = gChapterDebugNames + 0x168, // "08)18x"
+		.debug_name = "08)18x",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 102,
@@ -1881,7 +1810,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_19] = {
-		.debug_name = gChapterDebugNames + 0x160, // "08)18hx"
+		.debug_name = "08)18hx",
 		.asset_img_a = 106,
 		.asset_img_b = 0,
 		.asset_pal = 107,
@@ -1951,7 +1880,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1A] = {
-		.debug_name = gChapterDebugNames + 0x158, // "09)19"
+		.debug_name = "09)19",
 		.asset_img_a = 106,
 		.asset_img_b = 0,
 		.asset_pal = 107,
@@ -2021,7 +1950,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1B] = {
-		.debug_name = gChapterDebugNames + 0x150, // "10)20"
+		.debug_name = "10)20",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 115,
@@ -2091,7 +2020,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1C] = {
-		.debug_name = gChapterDebugNames + 0x148, // "11)21"
+		.debug_name = "11)21",
 		.asset_img_a = 22,
 		.asset_img_b = 0,
 		.asset_pal = 119,
@@ -2161,7 +2090,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1D] = {
-		.debug_name = gChapterDebugNames + 0x140, // "12)22"
+		.debug_name = "12)22",
 		.asset_img_a = 123,
 		.asset_img_b = 0,
 		.asset_pal = 124,
@@ -2231,7 +2160,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1E] = {
-		.debug_name = gChapterDebugNames + 0x138, // "12)22xa"
+		.debug_name = "12)22xa",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 128,
@@ -2301,7 +2230,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_1F] = {
-		.debug_name = gChapterDebugNames + 0x130, // "13)23"
+		.debug_name = "13)23",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -2371,7 +2300,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_20] = {
-		.debug_name = gChapterDebugNames + 0x128, // "13)23b"
+		.debug_name = "13)23b",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 86,
@@ -2441,7 +2370,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_21] = {
-		.debug_name = gChapterDebugNames + 0x120, // "13)23h"
+		.debug_name = "13)23h",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 138,
@@ -2511,7 +2440,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_22] = {
-		.debug_name = gChapterDebugNames + 0x118, // "14)24"
+		.debug_name = "14)24",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -2581,7 +2510,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_23] = {
-		.debug_name = gChapterDebugNames + 0x110, // "15)25"
+		.debug_name = "15)25",
 		.asset_img_a = 145,
 		.asset_img_b = 0,
 		.asset_pal = 146,
@@ -2651,7 +2580,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_24] = {
-		.debug_name = gChapterDebugNames + 0x108, // "15)25b"
+		.debug_name = "15)25b",
 		.asset_img_a = 145,
 		.asset_img_b = 0,
 		.asset_pal = 146,
@@ -2721,7 +2650,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_25] = {
-		.debug_name = gChapterDebugNames + 0x100, // "16)26"
+		.debug_name = "16)26",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 155,
@@ -2791,7 +2720,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_26] = {
-		.debug_name = gChapterDebugNames + 0xF8, // "16)26x"
+		.debug_name = "16)26x",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 159,
@@ -2861,7 +2790,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_27] = {
-		.debug_name = gChapterDebugNames + 0xF0, // "17)27"
+		.debug_name = "17)27",
 		.asset_img_a = 106,
 		.asset_img_b = 0,
 		.asset_pal = 107,
@@ -2931,7 +2860,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_28] = {
-		.debug_name = gChapterDebugNames + 0xE8, // "18)28"
+		.debug_name = "18)28",
 		.asset_img_a = 167,
 		.asset_img_b = 0,
 		.asset_pal = 168,
@@ -3001,7 +2930,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_29] = {
-		.debug_name = gChapterDebugNames + 0xE0, // "18)28h"
+		.debug_name = "18)28h",
 		.asset_img_a = 174,
 		.asset_img_b = 0,
 		.asset_pal = 175,
@@ -3071,7 +3000,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2A] = {
-		.debug_name = gChapterDebugNames + 0xD8, // "19)29"
+		.debug_name = "19)29",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -3141,7 +3070,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2B] = {
-		.debug_name = gChapterDebugNames + 0xD0, // "19)29x"
+		.debug_name = "19)29x",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 183,
@@ -3211,7 +3140,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2C] = {
-		.debug_name = gChapterDebugNames + 0xC8, // "20)30"
+		.debug_name = "20)30",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -3281,7 +3210,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2D] = {
-		.debug_name = gChapterDebugNames + 0xC0, // "20)30hx"
+		.debug_name = "20)30hx",
 		.asset_img_a = 106,
 		.asset_img_b = 0,
 		.asset_pal = 189,
@@ -3351,7 +3280,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2E] = {
-		.debug_name = gChapterDebugNames + 0xB8, // "21)31"
+		.debug_name = "21)31",
 		.asset_img_a = 193,
 		.asset_img_b = 0,
 		.asset_pal = 194,
@@ -3421,7 +3350,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[CHAPTER_2F] = {
-		.debug_name = gChapterDebugNames + 0xB0, // "22)32"
+		.debug_name = "22)32",
 		.asset_img_a = 193,
 		.asset_img_b = 0,
 		.asset_pal = 194,
@@ -3491,7 +3420,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x30] = {
-		.debug_name = gChapterDebugNames + 0xA8, // "EX01"
+		.debug_name = "EX01",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -3561,7 +3490,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x31] = {
-		.debug_name = gChapterDebugNames + 0xA0, // "ET07)07"
+		.debug_name = "ET07)07",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 205,
@@ -3631,7 +3560,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x32] = {
-		.debug_name = gChapterDebugNames + 0x94, // "ET08)08x"
+		.debug_name = "ET08)08x",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 41,
@@ -3701,7 +3630,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x33] = {
-		.debug_name = gChapterDebugNames + 0x8C, // "E01)11h"
+		.debug_name = "E01)11h",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -3771,7 +3700,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x34] = {
-		.debug_name = gChapterDebugNames + 0x84, // "E03)13"
+		.debug_name = "E03)13",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -3841,7 +3770,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x35] = {
-		.debug_name = gChapterDebugNames + 0x7C, // "E04)14"
+		.debug_name = "E04)14",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -3911,7 +3840,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x36] = {
-		.debug_name = gChapterDebugNames + 0x70, // "E08)18hx"
+		.debug_name = "E08)18hx",
 		.asset_img_a = 106,
 		.asset_img_b = 0,
 		.asset_pal = 217,
@@ -3981,7 +3910,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x37] = {
-		.debug_name = gChapterDebugNames + 0x68, // "E11)21"
+		.debug_name = "E11)21",
 		.asset_img_a = 22,
 		.asset_img_b = 0,
 		.asset_pal = 119,
@@ -4051,7 +3980,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x38] = {
-		.debug_name = gChapterDebugNames + 0x60, // "E12)22"
+		.debug_name = "E12)22",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 222,
@@ -4121,7 +4050,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x39] = {
-		.debug_name = gChapterDebugNames + 0x54, // "E12)22xa"
+		.debug_name = "E12)22xa",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -4191,7 +4120,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3A] = {
-		.debug_name = gChapterDebugNames + 0x4C, // "E13)23b"
+		.debug_name = "E13)23b",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 183,
@@ -4261,7 +4190,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3B] = {
-		.debug_name = gChapterDebugNames + 0x44, // "E14)24"
+		.debug_name = "E14)24",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 229,
@@ -4331,7 +4260,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3C] = {
-		.debug_name = gChapterDebugNames + 0x3C, // "E15)25"
+		.debug_name = "E15)25",
 		.asset_img_a = 145,
 		.asset_img_b = 0,
 		.asset_pal = 146,
@@ -4401,7 +4330,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3D] = {
-		.debug_name = gChapterDebugNames + 0x34, // "E16)26"
+		.debug_name = "E16)26",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -4471,7 +4400,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3E] = {
-		.debug_name = gChapterDebugNames + 0x2C, // "E16)26x"
+		.debug_name = "E16)26x",
 		.asset_img_a = 16,
 		.asset_img_b = 0,
 		.asset_pal = 236,
@@ -4541,7 +4470,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x3F] = {
-		.debug_name = gChapterDebugNames + 0x24, // "E18)28"
+		.debug_name = "E18)28",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
@@ -4611,7 +4540,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x40] = {
-		.debug_name = gChapterDebugNames + 0x1C, // "E19)29"
+		.debug_name = "E19)29",
 		.asset_img_a = 10,
 		.asset_img_b = 0,
 		.asset_pal = 58,
@@ -4681,7 +4610,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x41] = {
-		.debug_name = gChapterDebugNames + 0x14, // "E22)32"
+		.debug_name = "E22)32",
 		.asset_img_a = 193,
 		.asset_img_b = 0,
 		.asset_pal = 194,
@@ -4751,7 +4680,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x42] = {
-		.debug_name = gChapterDebugNames + 0x10, // "VS"
+		.debug_name = "VS",
 		.asset_img_a = 22,
 		.asset_img_b = 0,
 		.asset_pal = 119,
@@ -4821,7 +4750,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x43] = {
-		.debug_name = gChapterDebugNames + 0x8, // "sakaba"
+		.debug_name = "sakaba",
 		.asset_img_a = 193,
 		.asset_img_b = 0,
 		.asset_pal = 194,
@@ -4891,7 +4820,7 @@ CONST_DATA struct ChapterInfo gChapterInfo[] = {
 		.unk93 = 0,
 	},
 	[0x44] = {
-		.debug_name = gChapterDebugNames + 0x0, // "test"
+		.debug_name = "test",
 		.asset_img_a = 28,
 		.asset_img_b = 29,
 		.asset_pal = 30,
