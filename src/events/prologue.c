@@ -102,7 +102,7 @@ static const EventScr EventScr_Ch00_Turn_1[] = {
 	EvtBoxTalk(1, 44, 32, MSG_838)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_08D6FC7C)
+	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch00_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
 	EvtGotoIfyDifficulty(1, 0x63)

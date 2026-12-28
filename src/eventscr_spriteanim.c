@@ -131,7 +131,7 @@ u16 CONST_DATA gUnk_08C016F4[] = {
 	0x403, 0x402, 0x400
 };
 
-CONST_DATA u8 const MoveScr_08C016FA[] = {
+CONST_DATA u8 const MoveScr_Ch2E_Tactician[] = {
 	MOVE_CMD_MOVE_RIGHT,
 	MOVE_CMD_HALT,
 };
