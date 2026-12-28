@@ -687,7 +687,7 @@ SECTIONS
 		. = ALIGN(4); src/events/ch01.o(.rodata.events.units)
 		. = ALIGN(4); src/events/ch02.o(.rodata.events.units)
 		. = ALIGN(4); src/events/event_units.o(.rodata.events.units)
-		. = ALIGN(4); src/events/event_mapchanges.o(.rodata.events.mapchgs)
+		. = ALIGN(4); src/events/event_mapchgs.o(.rodata.events.mapchgs)
 		. = ALIGN(4); src/save_core.o(.data)
 		. = ALIGN(4); data/data_08DAD284.o(.data)
 		. = ALIGN(4); src/savemenu.o(.data)
