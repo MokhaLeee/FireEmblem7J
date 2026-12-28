@@ -194,7 +194,35 @@ gUnk_08C04FB4:	@ 0x08C04FB4
 
 	.global gUnk_08C04FD4
 gUnk_08C04FD4:	@ 0x08C04FD4
-	.incbin "FireEmblem7J.base.gba", 0xC04FD4, 0xC05414 - 0xC04FD4
+	.incbin "FireEmblem7J.base.gba", 0xC04FD4, 0xC04FF4 - 0xC04FD4
+
+	.global TileGfxAnim_08C04FF4
+TileGfxAnim_08C04FF4:	@ 0x08C04FF4
+	.incbin "FireEmblem7J.base.gba", 0xC04FF4, 0xC0507C - 0xC04FF4
+
+	.global TileGfxAnim_08C0507C
+TileGfxAnim_08C0507C:	@ 0x08C0507C
+	.incbin "FireEmblem7J.base.gba", 0xC0507C, 0xC050C4 - 0xC0507C
+
+	.global TileGfxAnim_08C050C4
+TileGfxAnim_08C050C4:	@ 0x08C050C4
+	.incbin "FireEmblem7J.base.gba", 0xC050C4, 0xC0520C - 0xC050C4
+
+	.global TileGfxAnim_08C0520C
+TileGfxAnim_08C0520C:	@ 0x08C0520C
+	.incbin "FireEmblem7J.base.gba", 0xC0520C, 0xC05254 - 0xC0520C
+
+	.global TileGfxAnim_08C05254
+TileGfxAnim_08C05254:	@ 0x08C05254
+	.incbin "FireEmblem7J.base.gba", 0xC05254, 0xC0529C - 0xC05254
+
+	.global TilePalAnim_08C0529C
+TilePalAnim_08C0529C:	@ 0x08C0529C
+	.incbin "FireEmblem7J.base.gba", 0xC0529C, 0xC0535C - 0xC0529C
+
+	.global TilePalAnim_08C0535C
+TilePalAnim_08C0535C:	@ 0x08C0535C
+	.incbin "FireEmblem7J.base.gba", 0xC0535C, 0xC05414 - 0xC0535C
 
 	.global gUnk_08C05414
 gUnk_08C05414:	@ 0x08C05414

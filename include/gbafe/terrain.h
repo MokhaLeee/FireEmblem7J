@@ -31,6 +31,17 @@ struct Trap {
 
 #define TRAP_INDEX(aTrap) ((aTrap) - GetTrap(0))
 
+struct MapChange {
+    /* 00 */ s8 id;
+    /* 01 */ u8 xOrigin;
+    /* 02 */ u8 yOrigin;
+    /* 03 */ u8 xSize;
+    /* 04 */ u8 ySize;
+    /* 08 */ const u16 *data;
+};
+
+GBA_SIZE_CHECK(struct MapChange, 0xC);
+
 struct Trap *GetTrap(int id);
 void ClearTraps(void);
 struct Trap *GetTrapAt(int x, int y);

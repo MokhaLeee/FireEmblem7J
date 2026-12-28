@@ -2414,4 +2414,368 @@ Udef_08DAAF48:	@ 0x08DAAF48
 
 	.global Udef_08DAB0F8
 Udef_08DAB0F8:	@ 0x08DAB0F8
-	.incbin "FireEmblem7J.base.gba", 0xDAB0F8, 0xDAD280 - 0xDAB0F8
+	.incbin "FireEmblem7J.base.gba", 0xDAB0F8, 0xDAB3A4 - 0xDAB0F8
+
+	.global MapChanges_Ch02
+MapChanges_Ch02:	@ 0x08DAB3A4
+	.incbin "FireEmblem7J.base.gba", 0xDAB3A4, 0xDAB3D4 - 0xDAB3A4
+
+	.global gUnk_08DAB3D4
+gUnk_08DAB3D4:	@ 0x08DAB3D4
+	.incbin "FireEmblem7J.base.gba", 0xDAB3D4, 0xDAB3F0 - 0xDAB3D4
+
+	.global MapChanges_Ch03
+MapChanges_Ch03:	@ 0x08DAB3F0
+	.incbin "FireEmblem7J.base.gba", 0xDAB3F0, 0xDAB42C - 0xDAB3F0
+
+	.global gUnk_08DAB42C
+gUnk_08DAB42C:	@ 0x08DAB42C
+	.incbin "FireEmblem7J.base.gba", 0xDAB42C, 0xDAB43C - 0xDAB42C
+
+	.global MapChanges_Ch04
+MapChanges_Ch04:	@ 0x08DAB43C
+	.incbin "FireEmblem7J.base.gba", 0xDAB43C, 0xDAB454 - 0xDAB43C
+
+	.global gUnk_08DAB454
+gUnk_08DAB454:	@ 0x08DAB454
+	.incbin "FireEmblem7J.base.gba", 0xDAB454, 0xDAB544 - 0xDAB454
+
+	.global MapChanges_Ch06
+MapChanges_Ch06:	@ 0x08DAB544
+	.incbin "FireEmblem7J.base.gba", 0xDAB544, 0xDAB5EC - 0xDAB544
+
+	.global gUnk_08DAB5EC
+gUnk_08DAB5EC:	@ 0x08DAB5EC
+	.incbin "FireEmblem7J.base.gba", 0xDAB5EC, 0xDAB60C - 0xDAB5EC
+
+	.global MapChanges_Ch07
+MapChanges_Ch07:	@ 0x08DAB60C
+	.incbin "FireEmblem7J.base.gba", 0xDAB60C, 0xDAB63C - 0xDAB60C
+
+	.global gUnk_08DAB63C
+gUnk_08DAB63C:	@ 0x08DAB63C
+	.incbin "FireEmblem7J.base.gba", 0xDAB63C, 0xDAB668 - 0xDAB63C
+
+	.global MapChanges_Ch08
+MapChanges_Ch08:	@ 0x08DAB668
+	.incbin "FireEmblem7J.base.gba", 0xDAB668, 0xDAB6C8 - 0xDAB668
+
+	.global gUnk_08DAB6C8
+gUnk_08DAB6C8:	@ 0x08DAB6C8
+	.incbin "FireEmblem7J.base.gba", 0xDAB6C8, 0xDAB6DC - 0xDAB6C8
+
+	.global MapChanges_Ch09
+MapChanges_Ch09:	@ 0x08DAB6DC
+	.incbin "FireEmblem7J.base.gba", 0xDAB6DC, 0xDAB700 - 0xDAB6DC
+
+	.global gUnk_08DAB700
+gUnk_08DAB700:	@ 0x08DAB700
+	.incbin "FireEmblem7J.base.gba", 0xDAB700, 0xDAB714 - 0xDAB700
+
+	.global MapChanges_Ch0A
+MapChanges_Ch0A:	@ 0x08DAB714
+	.incbin "FireEmblem7J.base.gba", 0xDAB714, 0xDAB738 - 0xDAB714
+
+	.global gUnk_08DAB738
+gUnk_08DAB738:	@ 0x08DAB738
+	.incbin "FireEmblem7J.base.gba", 0xDAB738, 0xDAB758 - 0xDAB738
+
+	.global MapChanges_Ch0B
+MapChanges_Ch0B:	@ 0x08DAB758
+	.incbin "FireEmblem7J.base.gba", 0xDAB758, 0xDAB794 - 0xDAB758
+
+	.global gUnk_08DAB794
+gUnk_08DAB794:	@ 0x08DAB794
+	.incbin "FireEmblem7J.base.gba", 0xDAB794, 0xDAB798 - 0xDAB794
+
+	.global MapChanges_Ch0C
+MapChanges_Ch0C:	@ 0x08DAB798
+	.incbin "FireEmblem7J.base.gba", 0xDAB798, 0xDAB7B0 - 0xDAB798
+
+	.global gUnk_08DAB7B0
+gUnk_08DAB7B0:	@ 0x08DAB7B0
+	.incbin "FireEmblem7J.base.gba", 0xDAB7B0, 0xDAB7DC - 0xDAB7B0
+
+	.global MapChanges_Ch0D
+MapChanges_Ch0D:	@ 0x08DAB7DC
+	.incbin "FireEmblem7J.base.gba", 0xDAB7DC, 0xDAB854 - 0xDAB7DC
+
+	.global gUnk_08DAB854
+gUnk_08DAB854:	@ 0x08DAB854
+	.incbin "FireEmblem7J.base.gba", 0xDAB854, 0xDAB868 - 0xDAB854
+
+	.global MapChanges_Ch0E
+MapChanges_Ch0E:	@ 0x08DAB868
+	.incbin "FireEmblem7J.base.gba", 0xDAB868, 0xDAB88C - 0xDAB868
+
+	.global gUnk_08DAB88C
+gUnk_08DAB88C:	@ 0x08DAB88C
+	.incbin "FireEmblem7J.base.gba", 0xDAB88C, 0xDAB8C8 - 0xDAB88C
+
+	.global MapChanges_Ch0F
+MapChanges_Ch0F:	@ 0x08DAB8C8
+	.incbin "FireEmblem7J.base.gba", 0xDAB8C8, 0xDAB91C - 0xDAB8C8
+
+	.global gUnk_08DAB91C
+gUnk_08DAB91C:	@ 0x08DAB91C
+	.incbin "FireEmblem7J.base.gba", 0xDAB91C, 0xDAB970 - 0xDAB91C
+
+	.global MapChanges_Ch10
+MapChanges_Ch10:	@ 0x08DAB970
+	.incbin "FireEmblem7J.base.gba", 0xDAB970, 0xDAB9E8 - 0xDAB970
+
+	.global gUnk_08DAB9E8
+gUnk_08DAB9E8:	@ 0x08DAB9E8
+	.incbin "FireEmblem7J.base.gba", 0xDAB9E8, 0xDABA10 - 0xDAB9E8
+
+	.global MapChanges_Ch11
+MapChanges_Ch11:	@ 0x08DABA10
+	.incbin "FireEmblem7J.base.gba", 0xDABA10, 0xDABA4C - 0xDABA10
+
+	.global gUnk_08DABA4C
+gUnk_08DABA4C:	@ 0x08DABA4C
+	.incbin "FireEmblem7J.base.gba", 0xDABA4C, 0xDABA64 - 0xDABA4C
+
+	.global MapChanges_Ch12
+MapChanges_Ch12:	@ 0x08DABA64
+	.incbin "FireEmblem7J.base.gba", 0xDABA64, 0xDABAB8 - 0xDABA64
+
+	.global gUnk_08DABAB8
+gUnk_08DABAB8:	@ 0x08DABAB8
+	.incbin "FireEmblem7J.base.gba", 0xDABAB8, 0xDABAE0 - 0xDABAB8
+
+	.global MapChanges_Ch13
+MapChanges_Ch13:	@ 0x08DABAE0
+	.incbin "FireEmblem7J.base.gba", 0xDABAE0, 0xDABB1C - 0xDABAE0
+
+	.global gUnk_08DABB1C
+gUnk_08DABB1C:	@ 0x08DABB1C
+	.incbin "FireEmblem7J.base.gba", 0xDABB1C, 0xDABB40 - 0xDABB1C
+
+	.global MapChanges_Ch14
+MapChanges_Ch14:	@ 0x08DABB40
+	.incbin "FireEmblem7J.base.gba", 0xDABB40, 0xDABBC4 - 0xDABB40
+
+	.global gUnk_08DABBC4
+gUnk_08DABBC4:	@ 0x08DABBC4
+	.incbin "FireEmblem7J.base.gba", 0xDABBC4, 0xDABBD0 - 0xDABBC4
+
+	.global MapChanges_Ch15
+MapChanges_Ch15:	@ 0x08DABBD0
+	.incbin "FireEmblem7J.base.gba", 0xDABBD0, 0xDABC18 - 0xDABBD0
+
+	.global gUnk_08DABC18
+gUnk_08DABC18:	@ 0x08DABC18
+	.incbin "FireEmblem7J.base.gba", 0xDABC18, 0xDABE74 - 0xDABC18
+
+	.global MapChanges_Ch16
+MapChanges_Ch16:	@ 0x08DABE74
+	.incbin "FireEmblem7J.base.gba", 0xDABE74, 0xDABEA4 - 0xDABE74
+
+	.global gUnk_08DABEA4
+gUnk_08DABEA4:	@ 0x08DABEA4
+	.incbin "FireEmblem7J.base.gba", 0xDABEA4, 0xDABEB8 - 0xDABEA4
+
+	.global MapChanges_Ch17
+MapChanges_Ch17:	@ 0x08DABEB8
+	.incbin "FireEmblem7J.base.gba", 0xDABEB8, 0xDABEE8 - 0xDABEB8
+
+	.global gUnk_08DABEE8
+gUnk_08DABEE8:	@ 0x08DABEE8
+	.incbin "FireEmblem7J.base.gba", 0xDABEE8, 0xDABEF8 - 0xDABEE8
+
+	.global MapChanges_Ch18
+MapChanges_Ch18:	@ 0x08DABEF8
+	.incbin "FireEmblem7J.base.gba", 0xDABEF8, 0xDABF1C - 0xDABEF8
+
+	.global gUnk_08DABF1C
+gUnk_08DABF1C:	@ 0x08DABF1C
+	.incbin "FireEmblem7J.base.gba", 0xDABF1C, 0xDABF30 - 0xDABF1C
+
+	.global MapChanges_Ch19
+MapChanges_Ch19:	@ 0x08DABF30
+	.incbin "FireEmblem7J.base.gba", 0xDABF30, 0xDABF90 - 0xDABF30
+
+	.global gUnk_08DABF90
+gUnk_08DABF90:	@ 0x08DABF90
+	.incbin "FireEmblem7J.base.gba", 0xDABF90, 0xDABFEC - 0xDABF90
+
+	.global MapChanges_Ch1A
+MapChanges_Ch1A:	@ 0x08DABFEC
+	.incbin "FireEmblem7J.base.gba", 0xDABFEC, 0xDAC0B8 - 0xDABFEC
+
+	.global gUnk_08DAC0B8
+gUnk_08DAC0B8:	@ 0x08DAC0B8
+	.incbin "FireEmblem7J.base.gba", 0xDAC0B8, 0xDAC0F4 - 0xDAC0B8
+
+	.global MapChanges_Ch1B
+MapChanges_Ch1B:	@ 0x08DAC0F4
+	.incbin "FireEmblem7J.base.gba", 0xDAC0F4, 0xDAC16C - 0xDAC0F4
+
+	.global gUnk_08DAC16C
+gUnk_08DAC16C:	@ 0x08DAC16C
+	.incbin "FireEmblem7J.base.gba", 0xDAC16C, 0xDAC188 - 0xDAC16C
+
+	.global MapChanges_Ch1C
+MapChanges_Ch1C:	@ 0x08DAC188
+	.incbin "FireEmblem7J.base.gba", 0xDAC188, 0xDAC1E8 - 0xDAC188
+
+	.global gUnk_08DAC1E8
+gUnk_08DAC1E8:	@ 0x08DAC1E8
+	.incbin "FireEmblem7J.base.gba", 0xDAC1E8, 0xDAC278 - 0xDAC1E8
+
+	.global MapChanges_Ch1E
+MapChanges_Ch1E:	@ 0x08DAC278
+	.incbin "FireEmblem7J.base.gba", 0xDAC278, 0xDAC380 - 0xDAC278
+
+	.global gUnk_08DAC380
+gUnk_08DAC380:	@ 0x08DAC380
+	.incbin "FireEmblem7J.base.gba", 0xDAC380, 0xDAC3B4 - 0xDAC380
+
+	.global MapChanges_Ch1F
+MapChanges_Ch1F:	@ 0x08DAC3B4
+	.incbin "FireEmblem7J.base.gba", 0xDAC3B4, 0xDAC3FC - 0xDAC3B4
+
+	.global gUnk_08DAC3FC
+gUnk_08DAC3FC:	@ 0x08DAC3FC
+	.incbin "FireEmblem7J.base.gba", 0xDAC3FC, 0xDAC428 - 0xDAC3FC
+
+	.global MapChanges_Ch20
+MapChanges_Ch20:	@ 0x08DAC428
+	.incbin "FireEmblem7J.base.gba", 0xDAC428, 0xDAC47C - 0xDAC428
+
+	.global gUnk_08DAC47C
+gUnk_08DAC47C:	@ 0x08DAC47C
+	.incbin "FireEmblem7J.base.gba", 0xDAC47C, 0xDAC490 - 0xDAC47C
+
+	.global MapChanges_Ch21
+MapChanges_Ch21:	@ 0x08DAC490
+	.incbin "FireEmblem7J.base.gba", 0xDAC490, 0xDAC4B4 - 0xDAC490
+
+	.global gUnk_08DAC4B4
+gUnk_08DAC4B4:	@ 0x08DAC4B4
+	.incbin "FireEmblem7J.base.gba", 0xDAC4B4, 0xDAC4C8 - 0xDAC4B4
+
+	.global MapChanges_Ch22
+MapChanges_Ch22:	@ 0x08DAC4C8
+	.incbin "FireEmblem7J.base.gba", 0xDAC4C8, 0xDAC4EC - 0xDAC4C8
+
+	.global gUnk_08DAC4EC
+gUnk_08DAC4EC:	@ 0x08DAC4EC
+	.incbin "FireEmblem7J.base.gba", 0xDAC4EC, 0xDAC4FC - 0xDAC4EC
+
+	.global MapChanges_Ch23
+MapChanges_Ch23:	@ 0x08DAC4FC
+	.incbin "FireEmblem7J.base.gba", 0xDAC4FC, 0xDAC550 - 0xDAC4FC
+
+	.global gUnk_08DAC550
+gUnk_08DAC550:	@ 0x08DAC550
+	.incbin "FireEmblem7J.base.gba", 0xDAC550, 0xDAC7FC - 0xDAC550
+
+	.global MapChanges_Ch24
+MapChanges_Ch24:	@ 0x08DAC7FC
+	.incbin "FireEmblem7J.base.gba", 0xDAC7FC, 0xDAC880 - 0xDAC7FC
+
+	.global gUnk_08DAC880
+gUnk_08DAC880:	@ 0x08DAC880
+	.incbin "FireEmblem7J.base.gba", 0xDAC880, 0xDAC898 - 0xDAC880
+
+	.global MapChanges_Ch25
+MapChanges_Ch25:	@ 0x08DAC898
+	.incbin "FireEmblem7J.base.gba", 0xDAC898, 0xDAC910 - 0xDAC898
+
+	.global gUnk_08DAC910
+gUnk_08DAC910:	@ 0x08DAC910
+	.incbin "FireEmblem7J.base.gba", 0xDAC910, 0xDACAA0 - 0xDAC910
+
+	.global MapChanges_Ch26
+MapChanges_Ch26:	@ 0x08DACAA0
+	.incbin "FireEmblem7J.base.gba", 0xDACAA0, 0xDACCA4 - 0xDACAA0
+
+	.global gUnk_08DACCA4
+gUnk_08DACCA4:	@ 0x08DACCA4
+	.incbin "FireEmblem7J.base.gba", 0xDACCA4, 0xDACCB8 - 0xDACCA4
+
+	.global MapChanges_Ch27
+MapChanges_Ch27:	@ 0x08DACCB8
+	.incbin "FireEmblem7J.base.gba", 0xDACCB8, 0xDACCDC - 0xDACCB8
+
+	.global gUnk_08DACCDC
+gUnk_08DACCDC:	@ 0x08DACCDC
+	.incbin "FireEmblem7J.base.gba", 0xDACCDC, 0xDACCE8 - 0xDACCDC
+
+	.global MapChanges_Ch28
+MapChanges_Ch28:	@ 0x08DACCE8
+	.incbin "FireEmblem7J.base.gba", 0xDACCE8, 0xDACD30 - 0xDACCE8
+
+	.global gUnk_08DACD30
+gUnk_08DACD30:	@ 0x08DACD30
+	.incbin "FireEmblem7J.base.gba", 0xDACD30, 0xDACD38 - 0xDACD30
+
+	.global MapChanges_Ch29
+MapChanges_Ch29:	@ 0x08DACD38
+	.incbin "FireEmblem7J.base.gba", 0xDACD38, 0xDACD68 - 0xDACD38
+
+	.global gUnk_08DACD68
+gUnk_08DACD68:	@ 0x08DACD68
+	.incbin "FireEmblem7J.base.gba", 0xDACD68, 0xDACD84 - 0xDACD68
+
+	.global MapChanges_Ch2A
+MapChanges_Ch2A:	@ 0x08DACD84
+	.incbin "FireEmblem7J.base.gba", 0xDACD84, 0xDACDE4 - 0xDACD84
+
+	.global gUnk_08DACDE4
+gUnk_08DACDE4:	@ 0x08DACDE4
+	.incbin "FireEmblem7J.base.gba", 0xDACDE4, 0xDACE14 - 0xDACDE4
+
+	.global MapChanges_Ch2C
+MapChanges_Ch2C:	@ 0x08DACE14
+	.incbin "FireEmblem7J.base.gba", 0xDACE14, 0xDACE8C - 0xDACE14
+
+	.global gUnk_08DACE8C
+gUnk_08DACE8C:	@ 0x08DACE8C
+	.incbin "FireEmblem7J.base.gba", 0xDACE8C, 0xDACE94 - 0xDACE8C
+
+	.global MapChanges_Ch2D
+MapChanges_Ch2D:	@ 0x08DACE94
+	.incbin "FireEmblem7J.base.gba", 0xDACE94, 0xDACEC4 - 0xDACE94
+
+	.global gUnk_08DACEC4
+gUnk_08DACEC4:	@ 0x08DACEC4
+	.incbin "FireEmblem7J.base.gba", 0xDACEC4, 0xDAD038 - 0xDACEC4
+
+	.global MapChanges_Ch2E
+MapChanges_Ch2E:	@ 0x08DAD038
+	.incbin "FireEmblem7J.base.gba", 0xDAD038, 0xDAD098 - 0xDAD038
+
+	.global gUnk_08DAD098
+gUnk_08DAD098:	@ 0x08DAD098
+	.incbin "FireEmblem7J.base.gba", 0xDAD098, 0xDAD0BC - 0xDAD098
+
+	.global MapChanges_Ch2F
+MapChanges_Ch2F:	@ 0x08DAD0BC
+	.incbin "FireEmblem7J.base.gba", 0xDAD0BC, 0xDAD0E0 - 0xDAD0BC
+
+	.global gUnk_08DAD0E0
+gUnk_08DAD0E0:	@ 0x08DAD0E0
+	.incbin "FireEmblem7J.base.gba", 0xDAD0E0, 0xDAD0E4 - 0xDAD0E0
+
+	.global MapChanges_Ch32
+MapChanges_Ch32:	@ 0x08DAD0E4
+	.incbin "FireEmblem7J.base.gba", 0xDAD0E4, 0xDAD0FC - 0xDAD0E4
+
+	.global gUnk_08DAD0FC
+gUnk_08DAD0FC:	@ 0x08DAD0FC
+	.incbin "FireEmblem7J.base.gba", 0xDAD0FC, 0xDAD1C4 - 0xDAD0FC
+
+	.global MapChanges_Ch41
+MapChanges_Ch41:	@ 0x08DAD1C4
+	.incbin "FireEmblem7J.base.gba", 0xDAD1C4, 0xDAD1DC - 0xDAD1C4
+
+	.global gUnk_08DAD1DC
+gUnk_08DAD1DC:	@ 0x08DAD1DC
+	.incbin "FireEmblem7J.base.gba", 0xDAD1DC, 0xDAD208 - 0xDAD1DC
+
+	.global MapChanges_Ch44
+MapChanges_Ch44:	@ 0x08DAD208
+	.incbin "FireEmblem7J.base.gba", 0xDAD208, 0xDAD280 - 0xDAD208
