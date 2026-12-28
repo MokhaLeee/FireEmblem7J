@@ -646,6 +646,8 @@ SECTIONS
 		. = ALIGN(4); src/chapterdata.o(.data)
 		. = ALIGN(4); data/data_08D64CE4.o(.data)
 		. = ALIGN(4); src/events/chapterevents.o(.data)
+		. = ALIGN(4); src/events/event_shops.o(.data)
+		. = ALIGN(4); src/events/event_traps.o(.data)
 		. = ALIGN(4); src/eventcall.o(.data)
 		. = ALIGN(4); src/eventcall_quakefx.o(.data)
 		. = ALIGN(4); src/eventcall_dragongate.o(.data)
