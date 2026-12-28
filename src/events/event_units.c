@@ -9,37 +9,6 @@
 #include "gbafe.h"
 
 EVENT_DATA_UNITS
-const struct UnitDefinition Units_Ch00_Player[] = {
-	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 14, 9, 13, 7, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
-	UNIT_END,
-};
-
-EVENT_DATA_UNITS
-const struct UnitDefinition Units_Ch00_Initial[] = {
-	UNIT(CHARACTER_BATTA, CLASS_BRIGAND, CHARACTER_NONE, 2, FACTION_ID_RED, 0, 3, 2, 3, 2, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0x20),
-	UNIT(CHARACTER_BANDIT_88, CLASS_BRIGAND, CHARACTER_BATTA, 1, FACTION_ID_RED, 0, 2, 6, 2, 6, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
-	UNIT_END,
-};
-
-EVENT_DATA_UNITS
-const EventScr EventScr_LoadUnits_Ch00_Player[] = {
-	EvtLoadUnits(Units_Ch00_Player)
-	EvtWaitForMovement
-	EvtClearSkip
-	EvtEndA
-};
-
-EVENT_DATA_UNITS
-const EventScr EventScr_LoadUnits_Ch00_Initial[] = {
-	EvtUnitCameraOff
-	EvtNoSkip
-	EvtLoadUnits(Units_Ch00_Initial)
-	EvtWaitForMovement
-	EvtClearSkip
-	EvtEndA
-};
-
-EVENT_DATA_UNITS
 const struct UnitDefinition Units_Ch01_Player[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 2, FACTION_ID_BLUE, 0, 2, 8, 2, 8, ITEM_SWORD_IRON, ITEM_VULNERARY, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT_END,

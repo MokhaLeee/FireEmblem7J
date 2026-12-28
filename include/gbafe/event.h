@@ -1016,11 +1016,6 @@ extern struct BackgroundInfo gBackgroundTable[];
 // ??? gUnk_08C00C60
 // ??? gUnk_08C00C88
 // ??? gUnk_08C00CC8
-extern const EventScr EventScr_Prologue_Beginning[];
-extern const EventScr EventScr_Ch00_Turn_1[];
-extern const EventScr EventScr_Ch00_TutorialD_1[];
-extern const EventScr EventScr_Ch00_Turn_2[];
-extern const EventScr EventScr_Ch00_TutorialD_2[];
 extern struct BattleHit const BattleScr_08D6FC80[];
 extern struct BattleHit const BattleScr_08D6FC90[];
 extern struct BattleHit const BattleScr_08D6FCA0[];
@@ -1028,8 +1023,6 @@ extern struct BattleHit const BattleScr_08D6FCB0[];
 extern struct BattleHit const BattleScr_08D70840[];
 extern struct BattleHit const BattleScr_08D709A4[];
 extern u8 const MoveScr_08D6FC7C[];
-extern struct UnitDefinition const Units_Ch00_Player[];
-extern struct UnitDefinition const Units_Ch00_Initial[];
 extern struct UnitDefinition const Units_Ch01_Player[];
 extern struct UnitDefinition const Units_Ch01_Initial[];
 extern struct UnitDefinition const Units_Ch01_Beginning_RedA[];
@@ -1317,28 +1310,6 @@ extern const EventScr EventScr_Ch06_Misc_5[];
 extern const EventScr EventScr_Ch06_Misc_6[];
 extern const EventScr EventScr_Ch06_Misc_7[];
 extern const EventScr EventScr_Ch06_Ending[];
-extern const EventScr EventScr_Ch00_TutorialD_3[];
-extern const EventScr EventScr_Ch00_Turn_3[];
-extern const EventScr EventScr_Ch00_TutorialD_4[];
-extern const EventScr EventScr_Ch00_TutorialA_1[];
-extern const EventScr EventScr_Ch00_TutorialA_2[];
-extern const EventScr EventScr_Ch00_TutorialA_3[];
-extern const EventScr EventScr_Ch00_TutorialA_4[];
-extern const EventScr EventScr_Ch00_TutorialA_5[];
-extern const EventScr EventScr_Ch00_TutorialB_1[];
-extern const EventScr EventScr_Ch00_TutorialB_2[];
-extern const EventScr EventScr_Ch00_TutorialB_3[];
-extern const EventScr EventScr_Ch00_TutorialB_4[];
-extern const EventScr EventScr_Ch00_TutorialB_5[];
-extern const EventScr EventScr_Ch00_TutorialC_1[];
-extern const EventScr EventScr_Ch00_TutorialC_2[];
-extern const EventScr EventScr_Ch00_TutorialC_3[];
-extern const EventScr EventScr_Ch00_Misc_1[];
-extern const EventScr EventScr_Ch00_Misc_2[];
-extern const EventScr EventScr_Ch00_Misc_3[];
-extern const EventScr EventScr_Ch00_Misc_4[];
-extern const EventScr EventScr_Ch00_Misc_5[];
-extern const EventScr EventScr_Ch00_Ending[];
 extern struct BattleHit const BattleScr_08D74BD8[];
 extern u8 const MoveScr_08D74BE8[];
 extern const EventScr EventScr_Ch07_Beginning[];
@@ -2654,11 +2625,6 @@ extern const EventScr EventScr_080D89C50[];
 extern const EventScr EventScr_080D89EC4[];
 
 // Chapter event area lists (referenced by event lists and tutorial cursor scripts).
-extern const u8 AreaList_Ch00_TutorialB1[][4];
-extern const u8 AreaList_Ch00_TutorialB2[][4];
-extern const u8 AreaList_Ch00_TutorialB3[][4];
-extern const u8 AreaList_Ch00_TutorialB4[][4];
-extern const u8 AreaList_Ch00_TutorialB5[][4];
 extern const u8 AreaList_Ch01_TutorialB1[][4];
 extern const u8 AreaList_Ch01_TutorialB2[][4];
 extern const u8 AreaList_Ch01_TutorialB3[][4];
@@ -3323,8 +3289,6 @@ extern struct UnitDefinition const Units_Ch30_Turn_4[];
 extern struct UnitDefinition const Units_Ch44_Unused_BlueA[];
 
 // Chapter event scripts extracted from 0x08D8E0E4..0x08DAB390.
-extern const EventScr EventScr_LoadUnits_Ch00_Player[];
-extern const EventScr EventScr_LoadUnits_Ch00_Initial[];
 extern const EventScr EventScr_LoadUnits_Ch01_Player[];
 extern const EventScr EventScr_LoadUnits_Ch01_Initial[];
 extern const EventScr EventScr_LoadUnits_Ch01_Beginning_RedA[];
