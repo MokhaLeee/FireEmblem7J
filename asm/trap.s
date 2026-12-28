@@ -1113,13 +1113,13 @@ sub_802C68C: @ 0x0802C68C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802C6A0
-	ldr r0, _0802C6A4 @ =gUnk_08D6F71C
+	ldr r0, _0802C6A4 @ =gEvent_GameOver
 	bl StartEvent
 _0802C6A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802C6A4: .4byte gUnk_08D6F71C
+_0802C6A4: .4byte gEvent_GameOver
 
 	thumb_func_start sub_802C6A8
 sub_802C6A8: @ 0x0802C6A8

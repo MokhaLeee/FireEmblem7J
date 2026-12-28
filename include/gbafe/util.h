@@ -91,7 +91,7 @@ void sub_8014470(int speed, ProcPtr parent);
 void sub_8014488(int speed, ProcPtr parent);
 void sub_80144A0(int speed, ProcPtr parent);
 void StartMidFadeFromBlack(void);
-// ??? StartSlowFadeFromBlack
+void StartSlowFadeFromBlack(void);
 // ??? StartFastFadeFromBlack
 void StartMidLockingFadeToBlack(ProcPtr parent);
 // ??? StartSlowLockingFadeToBlack

@@ -1331,7 +1331,7 @@ void sub_8079ED4(void)
 	SetFlag(0x65);
 	StartBgm(0x2B, NULL);
 	gPlaySt.cfgDisableBgm = TRUE;
-	StartEvent(gUnk_08D6F71C);
+	StartEvent(gEvent_GameOver);
 }
 
 s8 sub_8079F04(void)

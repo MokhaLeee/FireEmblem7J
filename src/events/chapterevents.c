@@ -2,20 +2,21 @@
 // Extracted from the event data region 0x08D68510..0x08D6F7EC.
 
 #include "gbafe.h"
+#include "gbafe/code_080AFE38.h"
 
 EventListScr CONST_DATA EvList_Ch00_Turn[] = {
 	TURN(0, EventScr_Prologue_Beginning, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D6FDC4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D6FEA8, 2, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D6FF5C, 4, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch00_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch00_Turn_2, 2, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch00_Turn_3, 4, 0, FACTION_RED, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch00_TutorialD[] = {
-	TURN(0, EventScr_080D6FE50, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D6FECC, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D6FF24, 4, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D6FF80, 5, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch00_TutorialD_1, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch00_TutorialD_2, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch00_TutorialD_3, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch00_TutorialD_4, 5, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -29,20 +30,20 @@ EventListScr CONST_DATA EvList_Ch00_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch00_TutorialA[] = {
-	AFEV(0x7, EventScr_080D6FFF0, 0x6),
-	AFEV(0x8, EventScr_080D70084, 0x7),
-	AFEV(0x9, EventScr_080D700F4, 0x8),
-	AFEV(0xA, EventScr_080D70170, 0x9),
-	AFEV(0xB, EventScr_080D701A8, 0xA),
+	AFEV(0x7, EventScr_Ch00_TutorialA_1, 0x6),
+	AFEV(0x8, EventScr_Ch00_TutorialA_2, 0x7),
+	AFEV(0x9, EventScr_Ch00_TutorialA_3, 0x8),
+	AFEV(0xA, EventScr_Ch00_TutorialA_4, 0x9),
+	AFEV(0xB, EventScr_Ch00_TutorialA_5, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D685EC[][4] = {
+CONST_DATA u8 AreaList_Ch00_TutorialB1[][4] = {
 	{ 8, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D685F4[][4] = {
+CONST_DATA u8 AreaList_Ch00_TutorialB2[][4] = {
 	{ 8, 6, 0, 0 },
 	{ 6, 6, 0, 0 },
 	{ 7, 5, 0, 0 },
@@ -50,46 +51,46 @@ CONST_DATA u8 AreaList_08D685F4[][4] = {
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68608[][4] = {
+CONST_DATA u8 AreaList_Ch00_TutorialB3[][4] = {
 	{ 5, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68610[][4] = {
+CONST_DATA u8 AreaList_Ch00_TutorialB4[][4] = {
 	{ 3, 3, 0, 0 },
 	{ 2, 2, 0, 0 },
 	{ 4, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68620[][4] = {
+CONST_DATA u8 AreaList_Ch00_TutorialB5[][4] = {
 	{ 3, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch00_TutorialB[] = {
-	TUTORIAL_POS(0xC, AreaList_08D685EC, EventScr_080D701E0, 0x7),
-	TUTORIAL_POS(0xD, AreaList_08D685F4, EventScr_080D70218, 0x8),
-	TUTORIAL_POS(0xE, AreaList_08D68608, EventScr_080D70274, 0x9),
-	TUTORIAL_POS(0xF, AreaList_08D68610, EventScr_080D70298, 0xA),
-	TUTORIAL_POS(0x10, AreaList_08D68620, EventScr_080D702BC, 0xB),
+	TUTORIAL_POS(0xC, AreaList_Ch00_TutorialB1, EventScr_Ch00_TutorialB_1, 0x7),
+	TUTORIAL_POS(0xD, AreaList_Ch00_TutorialB2, EventScr_Ch00_TutorialB_2, 0x8),
+	TUTORIAL_POS(0xE, AreaList_Ch00_TutorialB3, EventScr_Ch00_TutorialB_3, 0x9),
+	TUTORIAL_POS(0xF, AreaList_Ch00_TutorialB4, EventScr_Ch00_TutorialB_4, 0xA),
+	TUTORIAL_POS(0x10, AreaList_Ch00_TutorialB5, EventScr_Ch00_TutorialB_5, 0xB),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch00_TutorialC[] = {
-	AFEV(0x11, EventScr_080D702E0, 0xC),
-	AFEV(0x12, EventScr_080D70314, 0xD),
-	AFEV(0x13, EventScr_080D70378, 0xE),
+	AFEV(0x11, EventScr_Ch00_TutorialC_1, 0xC),
+	AFEV(0x12, EventScr_Ch00_TutorialC_2, 0xD),
+	AFEV(0x13, EventScr_Ch00_TutorialC_3, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch00_Misc[] = {
-	AFEV(0x14, EventScr_080D703D4, 0xC),
-	AFEV(0x15, EventScr_080D703F8, 0xD),
-	AFEV(0x16, EventScr_080D70410, 0xE),
-	AFEV(0x17, EventScr_080D70428, 0xF),
-	AFEV(0x18, EventScr_080D7044C, 0x10),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0x14, EventScr_Ch00_Misc_1, 0xC),
+	AFEV(0x15, EventScr_Ch00_Misc_2, 0xD),
+	AFEV(0x16, EventScr_Ch00_Misc_3, 0xE),
+	AFEV(0x17, EventScr_Ch00_Misc_4, 0xF),
+	AFEV(0x18, EventScr_Ch00_Misc_5, 0x10),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -98,33 +99,33 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch00 = {
 	EvList_Ch00_Character,
 	EvList_Ch00_Location,
 	EvList_Ch00_Misc,
-	&Traps_Ch00,
-	&Traps_Ch00_Hector,
+	Traps_Ch00,
+	Traps_Ch00_Hector,
 	{
-		Udef_08D8E104,
-		Udef_08D8E104,
-		Udef_08D8E104,
-		Udef_08D8E104,
+		Units_Ch00_Initial,
+		Units_Ch00_Initial,
+		Units_Ch00_Initial,
+		Units_Ch00_Initial,
 	},
 	{
-		Udef_08D8E0E4,
-		Udef_08D8E0E4,
-		Udef_08D8E0E4,
-		Udef_08D8E0E4,
+		Units_Ch00_Player,
+		Units_Ch00_Player,
+		Units_Ch00_Player,
+		Units_Ch00_Player,
 	},
 	EventScr_Prologue_Beginning,
-	EventScr_080D70464,
+	EventScr_Ch00_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch01_Turn[] = {
-	TURN(0, EventScr_080D70588, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D70648, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch01_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch01_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch01_TutorialD[] = {
-	TURN(0, EventScr_080D706C0, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D70700, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch01_TutorialD_1, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch01_TutorialD_2, 3, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -137,83 +138,83 @@ EventListScr CONST_DATA EvList_Ch01_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch01_TutorialA[] = {
-	AFEV(0x8, EventScr_080D7075C, 0x7),
-	AFEV(0x9, EventScr_080D708EC, 0x8),
-	AFEV(0xA, EventScr_080D70A20, 0x9),
-	AFEV(0xC, EventScr_080D70B08, 0xB),
-	AFEV(0xD, EventScr_080D70C84, 0xC),
-	AFEV(0xE, EventScr_080D70DB8, 0xD),
-	AFEV(0x10, EventScr_080D70E94, 0xF),
+	AFEV(0x8, EventScr_Ch01_TutorialA_1, 0x7),
+	AFEV(0x9, EventScr_Ch01_TutorialA_2, 0x8),
+	AFEV(0xA, EventScr_Ch01_TutorialA_3, 0x9),
+	AFEV(0xC, EventScr_Ch01_TutorialA_4, 0xB),
+	AFEV(0xD, EventScr_Ch01_TutorialA_5, 0xC),
+	AFEV(0xE, EventScr_Ch01_TutorialA_6, 0xD),
+	AFEV(0x10, EventScr_Ch01_TutorialA_7, 0xF),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D687D8[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB1[][4] = {
 	{ 4, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D687E0[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB2[][4] = {
 	{ 4, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D687E8[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB3[][4] = {
 	{ 3, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D687F0[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB4[][4] = {
 	{ 5, 9, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D687F8[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB5[][4] = {
 	{ 6, 8, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68800[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB6[][4] = {
 	{ 5, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68808[][4] = {
+CONST_DATA u8 AreaList_Ch01_TutorialB7[][4] = {
 	{ 5, 5, 0, 0 },
 	{ 4, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch01_TutorialB[] = {
-	TUTORIAL_POS(0x11, AreaList_08D687D8, EventScr_080D70804, 0x8),
-	TUTORIAL_POS(0x12, AreaList_08D687E0, EventScr_080D70980, 0x9),
-	TUTORIAL_POS(0x13, AreaList_08D687E8, EventScr_080D70AB8, 0xA),
-	TUTORIAL_POS(0x14, AreaList_08D687F0, EventScr_080D70B8C, 0xC),
-	TUTORIAL_POS(0x15, AreaList_08D687F8, EventScr_080D70D04, 0xD),
-	TUTORIAL_POS(0x16, AreaList_08D68800, EventScr_080D70E58, 0xE),
-	TUTORIAL_POS(0x17, AreaList_08D68808, EventScr_080D70F54, 0xF),
+	TUTORIAL_POS(0x11, AreaList_Ch01_TutorialB1, EventScr_Ch01_TutorialB_1, 0x8),
+	TUTORIAL_POS(0x12, AreaList_Ch01_TutorialB2, EventScr_Ch01_TutorialB_2, 0x9),
+	TUTORIAL_POS(0x13, AreaList_Ch01_TutorialB3, EventScr_Ch01_TutorialB_3, 0xA),
+	TUTORIAL_POS(0x14, AreaList_Ch01_TutorialB4, EventScr_Ch01_TutorialB_4, 0xC),
+	TUTORIAL_POS(0x15, AreaList_Ch01_TutorialB5, EventScr_Ch01_TutorialB_5, 0xD),
+	TUTORIAL_POS(0x16, AreaList_Ch01_TutorialB6, EventScr_Ch01_TutorialB_6, 0xE),
+	TUTORIAL_POS(0x17, AreaList_Ch01_TutorialB7, EventScr_Ch01_TutorialB_7, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch01_TutorialC[] = {
-	AFEV(0x18, EventScr_080D7084C, 0x8),
-	AFEV(0x19, EventScr_080D709B0, 0x9),
-	AFEV(0x1A, EventScr_080D70AA4, 0xA),
-	AFEV(0x1B, EventScr_080D70BD0, 0xC),
-	AFEV(0x1C, EventScr_080D70D48, 0xD),
-	AFEV(0x1D, EventScr_080D70FC0, 0xF),
+	AFEV(0x18, EventScr_Ch01_TutorialC_1, 0x8),
+	AFEV(0x19, EventScr_Ch01_TutorialC_2, 0x9),
+	AFEV(0x1A, EventScr_Ch01_TutorialC_3, 0xA),
+	AFEV(0x1B, EventScr_Ch01_TutorialC_4, 0xC),
+	AFEV(0x1C, EventScr_Ch01_TutorialC_5, 0xD),
+	AFEV(0x1D, EventScr_Ch01_TutorialC_6, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch01_Misc[] = {
-	ASME(0, EventScr_080D711D8, sub_807AA5C),
-	AFEV(0x1E, EventScr_080D70860, 0x8),
-	AFEV(0x1F, EventScr_080D709F4, 0x9),
-	AFEV(0x20, EventScr_080D70AF0, 0xA),
-	AFEV(0x21, EventScr_080D70C10, 0xC),
-	AFEV(0x22, EventScr_080D70D84, 0xD),
-	AFEV(0x23, EventScr_080D70E7C, 0xE),
-	AFEV(0x24, EventScr_080D710E8, 0xF),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch01_Ending, sub_807AA5C),
+	AFEV(0x1E, EventScr_Ch01_Misc_1, 0x8),
+	AFEV(0x1F, EventScr_Ch01_Misc_2, 0x9),
+	AFEV(0x20, EventScr_Ch01_Misc_3, 0xA),
+	AFEV(0x21, EventScr_Ch01_Misc_4, 0xC),
+	AFEV(0x22, EventScr_Ch01_Misc_5, 0xD),
+	AFEV(0x23, EventScr_Ch01_Misc_6, 0xE),
+	AFEV(0x24, EventScr_Ch01_Misc_7, 0xF),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -222,33 +223,33 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch01 = {
 	EvList_Ch01_Character,
 	EvList_Ch01_Location,
 	EvList_Ch01_Misc,
-	&Traps_Ch01,
-	&Traps_Ch01_Hector,
+	Traps_Ch01,
+	Traps_Ch01_Hector,
 	{
-		Udef_08D8E184,
-		Udef_08D8E184,
-		Udef_08D8E184,
-		Udef_08D8E184,
+		Units_Ch01_Initial,
+		Units_Ch01_Initial,
+		Units_Ch01_Initial,
+		Units_Ch01_Initial,
 	},
 	{
-		Udef_08D8E164,
-		Udef_08D8E164,
-		Udef_08D8E164,
-		Udef_08D8E164,
+		Units_Ch01_Player,
+		Units_Ch01_Player,
+		Units_Ch01_Player,
+		Units_Ch01_Player,
 	},
-	EventScr_080D70588,
-	EventScr_080D711D8,
+	EventScr_Ch01_Beginning,
+	EventScr_Ch01_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch02_Turn[] = {
-	TURN(0, EventScr_080D712D4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D71510, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch02_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch02_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch02_TutorialD[] = {
-	TURN(0, EventScr_080D71574, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D715B0, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch02_TutorialD_1, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch02_TutorialD_2, 3, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -258,39 +259,39 @@ EventListScr CONST_DATA EvList_Ch02_Character[] = {
 
 EventListScr CONST_DATA EvList_Ch02_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 11, 1, 0xF),
-	LOCA(0, EventScr_080D715E4, 1, 7, 0xE),
-	LOCA(0, EventScr_080D7161C, 0, 9, 0xE),
-	LOCA(0, EventScr_080D71654, 0, 7, 0xE),
+	LOCA(0, EventScr_Ch02_Location_1, 1, 7, 0xE),
+	LOCA(0, EventScr_Ch02_Location_2, 0, 9, 0xE),
+	LOCA(0, EventScr_Ch02_Location_3, 0, 7, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch02_TutorialA[] = {
-	AFEV(0x7, EventScr_080D7168C, 0x6),
-	AFEV(0x9, EventScr_080D71730, 0x8),
-	AFEV(0xB, EventScr_080D717EC, 0xA),
+	AFEV(0x7, EventScr_Ch02_TutorialA_1, 0x6),
+	AFEV(0x9, EventScr_Ch02_TutorialA_2, 0x8),
+	AFEV(0xB, EventScr_Ch02_TutorialA_3, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D68A2C[][4] = {
+CONST_DATA u8 AreaList_Ch02_TutorialB1[][4] = {
 	{ 0, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68A34[][4] = {
+CONST_DATA u8 AreaList_Ch02_TutorialB2[][4] = {
 	{ 1, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68A3C[][4] = {
+CONST_DATA u8 AreaList_Ch02_TutorialB3[][4] = {
 	{ 0, 9, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch02_TutorialB[] = {
-	TUTORIAL_POS(0xE, AreaList_08D68A2C, EventScr_080D7191C, 0x7),
-	TUTORIAL_POS(0xF, AreaList_08D68A34, EventScr_080D71958, 0x9),
-	TUTORIAL_POS(0x10, AreaList_08D68A34, EventScr_080D71998, 0xC),
-	TUTORIAL_POS(0x10, AreaList_08D68A3C, EventScr_080D71998, 0xD),
+	TUTORIAL_POS(0xE, AreaList_Ch02_TutorialB1, EventScr_Ch02_TutorialB_1, 0x7),
+	TUTORIAL_POS(0xF, AreaList_Ch02_TutorialB2, EventScr_Ch02_TutorialB_2, 0x9),
+	TUTORIAL_POS(0x10, AreaList_Ch02_TutorialB2, EventScr_Ch02_TutorialB_3, 0xC),
+	TUTORIAL_POS(0x10, AreaList_Ch02_TutorialB3, EventScr_Ch02_TutorialB_3, 0xD),
 	EVLIST_END
 };
 
@@ -299,12 +300,12 @@ EventListScr CONST_DATA EvList_Ch02_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch02_Misc[] = {
-	AFEV(0x11, EventScr_080D71A18, 0x7),
-	AFEV(0x12, EventScr_080D71AF0, 0x9),
-	AFEV(0x13, EventScr_080D71B2C, 0x9),
-	AFEV(0x14, EventScr_080D71B90, 0xB),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0x15, EventScr_080D71BD4, 0x2),
+	AFEV(0x11, EventScr_Ch02_Misc_1, 0x7),
+	AFEV(0x12, EventScr_Ch02_Misc_2, 0x9),
+	AFEV(0x13, EventScr_Ch02_Misc_3, 0x9),
+	AFEV(0x14, EventScr_Ch02_Misc_4, 0xB),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0x15, EventScr_Ch02_Misc_5, 0x2),
 	EVLIST_END
 };
 
@@ -313,33 +314,33 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch02 = {
 	EvList_Ch02_Character,
 	EvList_Ch02_Location,
 	EvList_Ch02_Misc,
-	&Traps_Ch02,
-	&Traps_Ch02_Hector,
+	Traps_Ch02,
+	Traps_Ch02_Hector,
 	{
-		Udef_08D8E2BC + 2,
-		Udef_08D8E2BC + 2,
-		Udef_08D8E2BC + 2,
-		Udef_08D8E2BC + 2,
+		Units_Ch02_Initial,
+		Units_Ch02_Initial,
+		Units_Ch02_Initial,
+		Units_Ch02_Initial,
 	},
 	{
-		Udef_08D8E27C,
-		Udef_08D8E27C,
-		Udef_08D8E27C,
-		Udef_08D8E27C,
+		Units_Ch02_Player,
+		Units_Ch02_Player,
+		Units_Ch02_Player,
+		Units_Ch02_Player,
 	},
-	EventScr_080D712D4,
-	EventScr_080D71C08,
+	EventScr_Ch02_Beginning,
+	EventScr_Ch02_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch03_Turn[] = {
-	TURN(0, EventScr_080D71E6C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D720F8, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch03_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch03_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch03_TutorialD[] = {
-	TURN(0, EventScr_080D72160, 2, 0, FACTION_BLUE, 0),
-	TURN(0x14, EventScr_080D721AC, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch03_TutorialD_1, 2, 0, FACTION_BLUE, 0),
+	TURN(0x14, EventScr_Ch03_TutorialD_2, 3, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
@@ -348,55 +349,55 @@ EventListScr CONST_DATA EvList_Ch03_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch03_Location[] = {
-	SHOP(0, ShopList_08D6F1AC, 13, 7, 0x13),
-	VILL(0x14, EventScr_080D721FC, 3, 6, 0xE),
+	SHOP(0, ShopList_Ch03_Armory, 13, 7, 0x13),
+	VILL(0x14, EventScr_Ch03_Location_1, 3, 6, 0xE),
 	LOCA(0x14, EVENT_NOSCRIPT, 3, 5, 0x1D),
-	VILL(0x15, EventScr_080D7226C, 2, 2, 0xE),
+	VILL(0x15, EventScr_Ch03_Location_2, 2, 2, 0xE),
 	LOCA(0x15, EVENT_NOSCRIPT, 2, 1, 0x1D),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch03_TutorialA[] = {
-	AFEV(0x9, EventScr_080D722DC, 0x8),
-	AFEV(0xA, EventScr_080D72384, 0x9),
-	AFEV(0xB, EventScr_080D7242C, 0xA),
+	AFEV(0x9, EventScr_Ch03_TutorialA_1, 0x8),
+	AFEV(0xA, EventScr_Ch03_TutorialA_2, 0x9),
+	AFEV(0xB, EventScr_Ch03_TutorialA_3, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D68BCC[][4] = {
+CONST_DATA u8 AreaList_Ch03_TutorialB1[][4] = {
 	{ 3, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68BD4[][4] = {
+CONST_DATA u8 AreaList_Ch03_TutorialB2[][4] = {
 	{ 5, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68BDC[][4] = {
+CONST_DATA u8 AreaList_Ch03_TutorialB3[][4] = {
 	{ 4, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch03_TutorialB[] = {
-	TUTORIAL_POS(0xC, AreaList_08D68BCC, EventScr_080D724DC, 0x9),
-	TUTORIAL_POS(0xD, AreaList_08D68BD4, EventScr_080D72518, 0xA),
-	TUTORIAL_POS(0xE, AreaList_08D68BDC, EventScr_080D72560, 0xB),
+	TUTORIAL_POS(0xC, AreaList_Ch03_TutorialB1, EventScr_Ch03_TutorialB_1, 0x9),
+	TUTORIAL_POS(0xD, AreaList_Ch03_TutorialB2, EventScr_Ch03_TutorialB_2, 0xA),
+	TUTORIAL_POS(0xE, AreaList_Ch03_TutorialB3, EventScr_Ch03_TutorialB_3, 0xB),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch03_TutorialC[] = {
-	AFEV(0xF, EventScr_080D725A0, 0xD),
-	AFEV(0x10, EventScr_080D725B8, 0xE),
+	AFEV(0xF, EventScr_Ch03_TutorialC_1, 0xD),
+	AFEV(0x10, EventScr_Ch03_TutorialC_2, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch03_Misc[] = {
-	ASME(0, EventScr_080D726B0, sub_807AA5C),
-	AFEV(0x11, EventScr_080D725CC, 0xC),
-	AFEV(0x12, EventScr_080D72618, 0xD),
-	AFEV(0x13, EventScr_080D72668, 0xE),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch03_Ending, sub_807AA5C),
+	AFEV(0x11, EventScr_Ch03_Misc_1, 0xC),
+	AFEV(0x12, EventScr_Ch03_Misc_2, 0xD),
+	AFEV(0x13, EventScr_Ch03_Misc_3, 0xE),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -405,34 +406,34 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch03 = {
 	EvList_Ch03_Character,
 	EvList_Ch03_Location,
 	EvList_Ch03_Misc,
-	&Traps_Ch03,
-	&Traps_Ch03_Hector,
+	Traps_Ch03,
+	Traps_Ch03_Hector,
 	{
-		Udef_08D8E44C + 3,
-		Udef_08D8E44C + 3,
-		Udef_08D8E44C + 3,
-		Udef_08D8E44C + 3,
+		Units_Ch03_Initial,
+		Units_Ch03_Initial,
+		Units_Ch03_Initial,
+		Units_Ch03_Initial,
 	},
 	{
-		Udef_08D8E41C,
-		Udef_08D8E41C,
-		Udef_08D8E41C,
-		Udef_08D8E41C,
+		Units_Ch03_Player,
+		Units_Ch03_Player,
+		Units_Ch03_Player,
+		Units_Ch03_Player,
 	},
-	EventScr_080D71E6C,
-	EventScr_080D726B0,
+	EventScr_Ch03_Beginning,
+	EventScr_Ch03_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch04_Turn[] = {
-	TURN(0, EventScr_080D72778, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D72B10, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D72B38, 1, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D72B58, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D72BD4, 2, 0, FACTION_GREEN, 0),
-	TURN(0, EventScr_080D72C14, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D72C54, 4, 7, FACTION_BLUE, 0),
-	TURN(0x7, EventScr_080D72CE8, 1, 8, FACTION_GREEN, 0),
-	TURN(0, EventScr_080D7310C, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch04_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch04_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch04_Turn_2, 1, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch04_Turn_3, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch04_Turn_4, 2, 0, FACTION_GREEN, 0),
+	TURN(0, EventScr_Ch04_Turn_5, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch04_Turn_6, 4, 7, FACTION_BLUE, 0),
+	TURN(0x7, EventScr_Ch04_Turn_7, 1, 8, FACTION_GREEN, 0),
+	TURN(0, EventScr_Ch04_Ending, 8, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -441,8 +442,8 @@ EventListScr CONST_DATA EvList_Ch04_TutorialD[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch04_Character[] = {
-	CHAR(0x6, EventScr_080D72C64, CHARACTER_LYN_TUTORIAL, CHARACTER_DORCAS, 0, 0),
-	CHAR(0x7, EventScr_080D72CC0, CHARACTER_DORCAS, CHARACTER_NATALIE, 0, 0),
+	CHAR(0x6, EventScr_Ch04_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_DORCAS, 0, 0),
+	CHAR(0x7, EventScr_Ch04_Character_2, CHARACTER_DORCAS, CHARACTER_NATALIE, 0, 0),
 	EVLIST_END
 };
 
@@ -451,29 +452,29 @@ EventListScr CONST_DATA EvList_Ch04_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch04_TutorialA[] = {
-	AFEV(0xA, EventScr_080D72D24, 0x8),
-	AFEV(0xB, EventScr_080D72DC8, 0xA),
-	AFEV(0xD, EventScr_080D72DF8, 0x9),
-	AFEV(0xE, EventScr_080D72E88, 0xD),
+	AFEV(0xA, EventScr_Ch04_TutorialA_1, 0x8),
+	AFEV(0xB, EventScr_Ch04_TutorialA_2, 0xA),
+	AFEV(0xD, EventScr_Ch04_TutorialA_3, 0x9),
+	AFEV(0xE, EventScr_Ch04_TutorialA_4, 0xD),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D68DA8[][4] = {
+CONST_DATA u8 AreaList_Ch04_TutorialB1[][4] = {
 	{ 10, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68DB0[][4] = {
+CONST_DATA u8 AreaList_Ch04_TutorialB2[][4] = {
 	{ 4, 2, 0, 0 },
 	{ 10, 9, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68DB8[][4] = {
+CONST_DATA u8 AreaList_Ch04_TutorialB3[][4] = {
 	{ 11, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68DC0[][4] = {
+CONST_DATA u8 AreaList_Ch04_TutorialB4[][4] = {
 	{ 12, 2, 0, 0 },
 	{ 13, 2, 0, 0 },
 	{ 10, 3, 0, 0 },
@@ -486,24 +487,24 @@ CONST_DATA u8 AreaList_08D68DC0[][4] = {
 };
 
 EventListScr CONST_DATA EvList_Ch04_TutorialB[] = {
-	TUTORIAL_POS(0xF, AreaList_08D68DA8, EventScr_080D72F60, 0xA),
-	TUTORIAL_AREA(0x10, AreaList_08D68DB0, EventScr_080D72F9C, 0xC),
-	TUTORIAL_POS(0x11, AreaList_08D68DB8, EventScr_080D72FCC, 0xD),
-	TUTORIAL_POS(0x12, AreaList_08D68DC0, EventScr_080D7300C, 0xE),
+	TUTORIAL_POS(0xF, AreaList_Ch04_TutorialB1, EventScr_Ch04_TutorialB_1, 0xA),
+	TUTORIAL_AREA(0x10, AreaList_Ch04_TutorialB2, EventScr_Ch04_TutorialB_2, 0xC),
+	TUTORIAL_POS(0x11, AreaList_Ch04_TutorialB3, EventScr_Ch04_TutorialB_3, 0xD),
+	TUTORIAL_POS(0x12, AreaList_Ch04_TutorialB4, EventScr_Ch04_TutorialB_4, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch04_TutorialC[] = {
-	AFEV(0x13, EventScr_080D73034, 0xE),
+	AFEV(0x13, EventScr_Ch04_TutorialC_1, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch04_Misc[] = {
-	AFEV(0, EventScr_080D730E0, 0x17),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0x14, EventScr_080D73048, 0xA),
-	AFEV(0x15, EventScr_080D73068, 0xC),
-	AFEV(0x16, EventScr_080D73098, 0xE),
+	AFEV(0, EventScr_Ch04_Misc_1, 0x17),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0x14, EventScr_Ch04_Misc_2, 0xA),
+	AFEV(0x15, EventScr_Ch04_Misc_3, 0xC),
+	AFEV(0x16, EventScr_Ch04_Misc_4, 0xE),
 	EVLIST_END
 };
 
@@ -512,27 +513,27 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch04 = {
 	EvList_Ch04_Character,
 	EvList_Ch04_Location,
 	EvList_Ch04_Misc,
-	&Traps_Ch04,
-	&Traps_Ch04_Hector,
+	Traps_Ch04,
+	Traps_Ch04_Hector,
 	{
-		Udef_08D8E66C,
-		Udef_08D8E66C,
-		Udef_08D8E66C,
-		Udef_08D8E66C,
+		Units_Ch04_Initial,
+		Units_Ch04_Initial,
+		Units_Ch04_Initial,
+		Units_Ch04_Initial,
 	},
 	{
-		Udef_08D8E5EC,
-		Udef_08D8E5EC,
-		Udef_08D8E5EC,
-		Udef_08D8E5EC,
+		Units_Ch04_Player,
+		Units_Ch04_Player,
+		Units_Ch04_Player,
+		Units_Ch04_Player,
 	},
-	EventScr_080D72778,
-	EventScr_080D7310C,
+	EventScr_Ch04_Beginning,
+	EventScr_Ch04_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch05_Turn[] = {
-	TURN(0, EventScr_080D73340, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D73500, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch05_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch05_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -541,37 +542,37 @@ EventListScr CONST_DATA EvList_Ch05_TutorialD[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch05_Character[] = {
-	CHAR(0x6, EventScr_080D73660, CHARACTER_LYN_TUTORIAL, CHARACTER_SERRA, 0, 0),
-	CHAR(0x6, EventScr_080D73660, CHARACTER_LYN_TUTORIAL, CHARACTER_ERK, 0, 0),
+	CHAR(0x6, EventScr_Ch05_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_SERRA, 0, 0),
+	CHAR(0x6, EventScr_Ch05_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_ERK, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch05_Location[] = {
-	SHOP(0, ShopList_08D6F1B2, 14, 3, 0x13),
-	LOCA(0, EventScr_080D73714, 8, 3, 0xE),
-	LOCA(0, EventScr_080D73744, 10, 7, 0xE),
-	LOCA(0, EventScr_080D73774, 13, 2, 0xE),
+	SHOP(0, ShopList_Ch05_Armory, 14, 3, 0x13),
+	LOCA(0, EventScr_Ch05_Location_1, 8, 3, 0xE),
+	LOCA(0, EventScr_Ch05_Location_2, 10, 7, 0xE),
+	LOCA(0, EventScr_Ch05_Location_3, 13, 2, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch05_TutorialA[] = {
-	AFEV(0x8, EventScr_080D737A4, 0x7),
-	AFEV(0x9, EventScr_080D73854, 0x8),
-	AFEV(0xA, EventScr_080D73908, 0x9),
+	AFEV(0x8, EventScr_Ch05_TutorialA_1, 0x7),
+	AFEV(0x9, EventScr_Ch05_TutorialA_2, 0x8),
+	AFEV(0xA, EventScr_Ch05_TutorialA_3, 0x9),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D68F60[][4] = {
+CONST_DATA u8 AreaList_Ch05_TutorialB1[][4] = {
 	{ 5, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68F68[][4] = {
+CONST_DATA u8 AreaList_Ch05_TutorialB2[][4] = {
 	{ 6, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D68F70[][4] = {
+CONST_DATA u8 AreaList_Ch05_TutorialB3[][4] = {
 	{ 6, 4, 0, 0 },
 	{ 6, 5, 0, 0 },
 	{ 7, 5, 0, 0 },
@@ -581,9 +582,9 @@ CONST_DATA u8 AreaList_08D68F70[][4] = {
 };
 
 EventListScr CONST_DATA EvList_Ch05_TutorialB[] = {
-	TUTORIAL_POS(0xB, AreaList_08D68F60, EventScr_080D739C4, 0x8),
-	TUTORIAL_POS(0xC, AreaList_08D68F68, EventScr_080D73A00, 0x9),
-	TUTORIAL_POS(0xD, AreaList_08D68F70, EventScr_080D73A3C, 0xA),
+	TUTORIAL_POS(0xB, AreaList_Ch05_TutorialB1, EventScr_Ch05_TutorialB_1, 0x8),
+	TUTORIAL_POS(0xC, AreaList_Ch05_TutorialB2, EventScr_Ch05_TutorialB_2, 0x9),
+	TUTORIAL_POS(0xD, AreaList_Ch05_TutorialB3, EventScr_Ch05_TutorialB_3, 0xA),
 	EVLIST_END
 };
 
@@ -592,11 +593,11 @@ EventListScr CONST_DATA EvList_Ch05_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch05_Misc[] = {
-	ASME(0, EventScr_080D73B3C, sub_807AA5C),
-	AFEV(0xE, EventScr_080D73A5C, 0x8),
-	AFEV(0xF, EventScr_080D73AC4, 0x9),
-	AFEV(0x10, EventScr_080D73B24, 0xA),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch05_Ending, sub_807AA5C),
+	AFEV(0xE, EventScr_Ch05_Misc_1, 0x8),
+	AFEV(0xF, EventScr_Ch05_Misc_2, 0x9),
+	AFEV(0x10, EventScr_Ch05_Misc_3, 0xA),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -605,50 +606,50 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch05 = {
 	EvList_Ch05_Character,
 	EvList_Ch05_Location,
 	EvList_Ch05_Misc,
-	&Traps_Ch05,
-	&Traps_Ch05_Hector,
+	Traps_Ch05,
+	Traps_Ch05_Hector,
 	{
-		Udef_08D8E924,
-		Udef_08D8E924,
-		Udef_08D8E924,
-		Udef_08D8E924,
+		Units_Ch05_Initial,
+		Units_Ch05_Initial,
+		Units_Ch05_Initial,
+		Units_Ch05_Initial,
 	},
 	{
-		Udef_08D8E894,
-		Udef_08D8E894,
-		Udef_08D8E894,
-		Udef_08D8E894,
+		Units_Ch05_Player,
+		Units_Ch05_Player,
+		Units_Ch05_Player,
+		Units_Ch05_Player,
 	},
-	EventScr_080D73340,
-	EventScr_080D73B3C,
+	EventScr_Ch05_Beginning,
+	EventScr_Ch05_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch06_Turn[] = {
-	TURN(0, EventScr_080D73D90, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D74168, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch06_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch06_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch06_TutorialD[] = {
-	TURN(0, EventScr_080D741CC, 2, 0, FACTION_BLUE, 0),
-	TURN(0x17, EventScr_080D7422C, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch06_TutorialD_1, 2, 0, FACTION_BLUE, 0),
+	TURN(0x17, EventScr_Ch06_TutorialD_2, 3, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch06_Character[] = {
-	CHAR(0x16, EventScr_080D7425C, CHARACTER_SERRA, CHARACTER_MATTHEW, 0, 0),
-	CHAR(0x16, EventScr_080D7425C, CHARACTER_MATTHEW, CHARACTER_SERRA, 0, 0),
+	CHAR(0x16, EventScr_Ch06_Character_1, CHARACTER_SERRA, CHARACTER_MATTHEW, 0, 0),
+	CHAR(0x16, EventScr_Ch06_Character_1, CHARACTER_MATTHEW, CHARACTER_SERRA, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch06_Location[] = {
-	VILL(0x17, EventScr_080D74278, 4, 2, 0xE),
+	VILL(0x17, EventScr_Ch06_Location_1, 4, 2, 0xE),
 	LOCA(0x17, EVENT_NOSCRIPT, 4, 1, 0x1D),
-	VILL(0x18, EventScr_080D74320, 7, 8, 0xE),
+	VILL(0x18, EventScr_Ch06_Location_2, 7, 8, 0xE),
 	LOCA(0x18, EVENT_NOSCRIPT, 7, 7, 0x1D),
-	LOCA(0, EventScr_080D74360, 2, 2, 0xE),
-	LOCA(0, EventScr_080D74390, 1, 7, 0xE),
-	LOCA(0, EventScr_080D743C0, 4, 12, 0xE),
+	LOCA(0, EventScr_Ch06_Location_3, 2, 2, 0xE),
+	LOCA(0, EventScr_Ch06_Location_4, 1, 7, 0xE),
+	LOCA(0, EventScr_Ch06_Location_5, 4, 12, 0xE),
 	CHES(0, ITEM_BOOSTER_HP, 0, 12, 6, 0x12),
 	CHES(0x19, ITEM_SWORD_ARMORSLAYER, 0, 16, 1, 0x12),
 	DOOR(0, EVENT_NOSCRIPT, 16, 3, 0x10),
@@ -658,38 +659,38 @@ EventListScr CONST_DATA EvList_Ch06_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch06_TutorialA[] = {
-	AFEV(0x7, EventScr_080D743F0, 0x6),
-	AFEV(0x8, EventScr_080D74484, 0x7),
-	AFEV(0x9, EventScr_080D74518, 0x8),
-	AFEV(0xB, EventScr_080D745A0, 0xA),
+	AFEV(0x7, EventScr_Ch06_TutorialA_1, 0x6),
+	AFEV(0x8, EventScr_Ch06_TutorialA_2, 0x7),
+	AFEV(0x9, EventScr_Ch06_TutorialA_3, 0x8),
+	AFEV(0xB, EventScr_Ch06_TutorialA_4, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D69174[][4] = {
+CONST_DATA u8 AreaList_Ch06_TutorialB1[][4] = {
 	{ 4, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D6917C[][4] = {
+CONST_DATA u8 AreaList_Ch06_TutorialB2[][4] = {
 	{ 8, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D69184[][4] = {
+CONST_DATA u8 AreaList_Ch06_TutorialB3[][4] = {
 	{ 8, 1, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D6918C[][4] = {
+CONST_DATA u8 AreaList_Ch06_TutorialB4[][4] = {
 	{ 12, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch06_TutorialB[] = {
-	TUTORIAL_POS(0xC, AreaList_08D69174, EventScr_080D74640, 0x7),
-	TUTORIAL_POS(0xD, AreaList_08D6917C, EventScr_080D74680, 0x8),
-	TUTORIAL_POS(0xE, AreaList_08D69184, EventScr_080D746C0, 0x9),
-	TUTORIAL_POS(0xF, AreaList_08D6918C, EventScr_080D74700, 0xB),
+	TUTORIAL_POS(0xC, AreaList_Ch06_TutorialB1, EventScr_Ch06_TutorialB_1, 0x7),
+	TUTORIAL_POS(0xD, AreaList_Ch06_TutorialB2, EventScr_Ch06_TutorialB_2, 0x8),
+	TUTORIAL_POS(0xE, AreaList_Ch06_TutorialB3, EventScr_Ch06_TutorialB_3, 0x9),
+	TUTORIAL_POS(0xF, AreaList_Ch06_TutorialB4, EventScr_Ch06_TutorialB_4, 0xB),
 	EVLIST_END
 };
 
@@ -698,14 +699,14 @@ EventListScr CONST_DATA EvList_Ch06_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch06_Misc[] = {
-	AFEV(0x1A, EventScr_080D7480C, 0x19),
-	AFEV(0x13, EventScr_080D74740, 0x7),
-	AFEV(0x14, EventScr_080D7476C, 0x8),
-	AFEV(0x15, EventScr_080D747C0, 0xB),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0x10, EventScr_080D748BC, 8, 1, 8, 1),
-	AREA(0x11, EventScr_080D74960, 16, 7, 16, 7),
-	AREA(0x12, EventScr_080D74A14, 12, 1, 12, 1),
+	AFEV(0x1A, EventScr_Ch06_Misc_1, 0x19),
+	AFEV(0x13, EventScr_Ch06_Misc_2, 0x7),
+	AFEV(0x14, EventScr_Ch06_Misc_3, 0x8),
+	AFEV(0x15, EventScr_Ch06_Misc_4, 0xB),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0x10, EventScr_Ch06_Misc_5, 8, 1, 8, 1),
+	AREA(0x11, EventScr_Ch06_Misc_6, 16, 7, 16, 7),
+	AREA(0x12, EventScr_Ch06_Misc_7, 12, 1, 12, 1),
 	EVLIST_END
 };
 
@@ -714,26 +715,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch06 = {
 	EvList_Ch06_Character,
 	EvList_Ch06_Location,
 	EvList_Ch06_Misc,
-	&Traps_Ch06,
-	&Traps_Ch06_Hector,
+	Traps_Ch06,
+	Traps_Ch06_Hector,
 	{
-		Udef_08D8EC44,
-		Udef_08D8EC44 + 8,
-		Udef_08D8EC44,
-		Udef_08D8EC44,
+		Units_Ch06_Initial,
+		Units_Ch06_InitialHard,
+		Units_Ch06_Initial,
+		Units_Ch06_Initial,
 	},
 	{
-		Udef_08D8EB94 + 2,
-		Udef_08D8EB94 + 2,
-		Udef_08D8EB94 + 2,
-		Udef_08D8EB94 + 2,
+		Units_Ch06_Player,
+		Units_Ch06_Player,
+		Units_Ch06_Player,
+		Units_Ch06_Player,
 	},
-	EventScr_080D73D90,
-	EventScr_080D74A74,
+	EventScr_Ch06_Beginning,
+	EventScr_Ch06_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch07_Turn[] = {
-	TURN(0, EventScr_080D74D9C, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch07_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -746,34 +747,34 @@ EventListScr CONST_DATA EvList_Ch07_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch07_Location[] = {
-	LOCA(0, EventScr_080D74E64, 3, 2, 0xE),
-	LOCA(0, EventScr_080D74E94, 4, 1, 0xE),
-	LOCA(0, EventScr_080D74EF0, 17, 11, 0xE),
-	VILL(0xD, EventScr_080D74FA8, 17, 2, 0xE),
+	LOCA(0, EventScr_Ch07_Location_1, 3, 2, 0xE),
+	LOCA(0, EventScr_Ch07_Location_2, 4, 1, 0xE),
+	LOCA(0, EventScr_Ch07_Location_3, 17, 11, 0xE),
+	VILL(0xD, EventScr_Ch07_Location_4, 17, 2, 0xE),
 	LOCA(0xD, EVENT_NOSCRIPT, 17, 1, 0x1D),
-	SHOP(0, ShopList_08D6F1BA, 7, 2, 0x14),
+	SHOP(0, ShopList_Ch07_Vendor, 7, 2, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch07_TutorialA[] = {
-	AFEV(0x7, EventScr_080D74FE8, 0x6),
-	AFEV(0x8, EventScr_080D750A4, 0x7),
+	AFEV(0x7, EventScr_Ch07_TutorialA_1, 0x6),
+	AFEV(0x8, EventScr_Ch07_TutorialA_2, 0x7),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D69304[][4] = {
+CONST_DATA u8 AreaList_Ch07_TutorialB1[][4] = {
 	{ 3, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_08D6930C[][4] = {
+CONST_DATA u8 AreaList_Ch07_TutorialB2[][4] = {
 	{ 2, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch07_TutorialB[] = {
-	TUTORIAL_POS(0x9, AreaList_08D69304, EventScr_080D75150, 0x7),
-	TUTORIAL_POS(0xA, AreaList_08D6930C, EventScr_080D75190, 0x8),
+	TUTORIAL_POS(0x9, AreaList_Ch07_TutorialB1, EventScr_Ch07_TutorialB_1, 0x7),
+	TUTORIAL_POS(0xA, AreaList_Ch07_TutorialB2, EventScr_Ch07_TutorialB_2, 0x8),
 	EVLIST_END
 };
 
@@ -782,10 +783,10 @@ EventListScr CONST_DATA EvList_Ch07_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch07_Misc[] = {
-	AFEV(0, EventScr_080D7528C, 0x2),
-	AFEV(0xB, EventScr_080D751D0, 0x9),
-	AFEV(0xC, EventScr_080D75238, 0xA),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch07_Ending, 0x2),
+	AFEV(0xB, EventScr_Ch07_Misc_1, 0x9),
+	AFEV(0xC, EventScr_Ch07_Misc_2, 0xA),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -794,28 +795,28 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch07 = {
 	EvList_Ch07_Character,
 	EvList_Ch07_Location,
 	EvList_Ch07_Misc,
-	&Traps_Ch07,
-	&Traps_Ch07_Hector,
+	Traps_Ch07,
+	Traps_Ch07_Hector,
 	{
-		Udef_08D8EFA4 + 18,
-		Udef_08D8EFA4 + 18,
-		Udef_08D8EFA4 + 18,
-		Udef_08D8EFA4 + 18,
+		Units_Ch07_Initial,
+		Units_Ch07_Initial,
+		Units_Ch07_Initial,
+		Units_Ch07_Initial,
 	},
 	{
-		Udef_08D8EFA4,
-		Udef_08D8EFA4 + 9,
-		Udef_08D8EFA4,
-		Udef_08D8EFA4,
+		Units_Ch07_Player,
+		Units_Ch07_PlayerHard,
+		Units_Ch07_Player,
+		Units_Ch07_Player,
 	},
-	EventScr_080D74BF4,
-	EventScr_080D7528C,
+	EventScr_Ch07_Beginning,
+	EventScr_Ch07_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch08_Turn[] = {
-	TURN(0, EventScr_080D7560C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D75624, 3, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D8F694, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch08_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch08_Turn_2, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch08_Turn_3, 4, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -847,8 +848,8 @@ EventListScr CONST_DATA EvList_Ch08_TutorialB[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch08_Misc[] = {
-	ASME(0, EventScr_080D75650, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch08_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -857,28 +858,28 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch08 = {
 	EvList_Ch08_Character,
 	EvList_Ch08_Location,
 	EvList_Ch08_Misc,
-	&Traps_Ch08,
-	&Traps_Ch08_Hector,
+	Traps_Ch08,
+	Traps_Ch08_Hector,
 	{
-		Udef_08D8F4AC,
-		Udef_08D8F4AC,
-		Udef_08D8F4AC,
-		Udef_08D8F4AC,
+		Units_Ch08_Initial,
+		Units_Ch08_Initial,
+		Units_Ch08_Initial,
+		Units_Ch08_Initial,
 	},
 	{
-		Udef_08D8F34C,
-		Udef_08D8F34C + 11,
-		Udef_08D8F34C,
-		Udef_08D8F34C,
+		Units_Ch08_Player,
+		Units_Ch08_PlayerHard,
+		Units_Ch08_Player,
+		Units_Ch08_Player,
 	},
-	EventScr_080D75478,
-	EventScr_080D75650,
+	EventScr_Ch08_Beginning,
+	EventScr_Ch08_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch09_Turn[] = {
-	TURN(0, EventScr_080D757D8, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D75840, 2, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D7582C, 3, 4, FACTION_RED, 0),
+	TURN(0, EventScr_Ch09_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch09_Turn_2, 2, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch09_Turn_3, 3, 4, FACTION_RED, 0),
 	EVLIST_END
 };
 
@@ -891,9 +892,9 @@ EventListScr CONST_DATA EvList_Ch09_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch09_Location[] = {
-	VILL(0x6, EventScr_080D75854, 13, 3, 0xE),
+	VILL(0x6, EventScr_Ch09_Location_1, 13, 3, 0xE),
 	LOCA(0x6, EVENT_NOSCRIPT, 13, 2, 0x1D),
-	SHOP(0, ShopList_08D6F1C2, 1, 3, 0x13),
+	SHOP(0, ShopList_Ch09_Armory, 1, 3, 0x13),
 	EVLIST_END
 };
 
@@ -910,8 +911,8 @@ EventListScr CONST_DATA EvList_Ch09_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch09_Misc[] = {
-	ASME(0, EventScr_080D758B4, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch09_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -920,33 +921,33 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch09 = {
 	EvList_Ch09_Character,
 	EvList_Ch09_Location,
 	EvList_Ch09_Misc,
-	&Traps_Ch09,
-	&Traps_Ch09_Hector,
+	Traps_Ch09,
+	Traps_Ch09_Hector,
 	{
-		Udef_08D8F76C + 20,
-		Udef_08D8F76C + 20,
-		Udef_08D8F76C + 20,
-		Udef_08D8F76C + 20,
+		Units_Ch09_Initial,
+		Units_Ch09_Initial,
+		Units_Ch09_Initial,
+		Units_Ch09_Initial,
 	},
 	{
-		Udef_08D8F76C,
-		Udef_08D8F76C + 10,
-		Udef_08D8F76C,
-		Udef_08D8F76C,
+		Units_Ch09_Player,
+		Units_Ch09_PlayerHard,
+		Units_Ch09_Player,
+		Units_Ch09_Player,
 	},
-	EventScr_080D756D4,
-	EventScr_080D758B4,
+	EventScr_Ch09_Beginning,
+	EventScr_Ch09_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0A_Turn[] = {
-	TURN(0, EventScr_080D75A78, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D75C38, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D75B7C, 1, 4, FACTION_RED, 0),
-	TURN(0, EventScr_080D75B90, 1, 3, FACTION_RED, 0),
-	TURN(0, EventScr_080D75BA4, 1, 2, FACTION_RED, 0),
-	TURN(0, EventScr_080D75BB8, 1, 2, FACTION_RED, 0),
-	TURN(0, EventScr_080D75BCC, 1, 4, FACTION_RED, 0),
-	TURN(0, EventScr_080D75BE0, 1, 3, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0A_Turn_2, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0A_Turn_3, 1, 4, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_4, 1, 3, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_5, 1, 2, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_6, 1, 2, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_7, 1, 4, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0A_Turn_8, 1, 3, FACTION_RED, 0),
 	EVLIST_END
 };
 
@@ -960,24 +961,24 @@ EventListScr CONST_DATA EvList_Ch0A_Character[] = {
 
 EventListScr CONST_DATA EvList_Ch0A_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 17, 13, 0xF),
-	VILL(0xE, EventScr_080D75D24, 1, 5, 0xE),
+	VILL(0xE, EventScr_Ch0A_Location_1, 1, 5, 0xE),
 	LOCA(0xE, EVENT_NOSCRIPT, 1, 4, 0x1D),
-	LOCA(0, EventScr_080D75CF4, 14, 1, 0xE),
+	LOCA(0, EventScr_Ch0A_Location_2, 14, 1, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0A_TutorialA[] = {
-	AFEV(0x7, EventScr_080D75D64, 0x6),
+	AFEV(0x7, EventScr_Ch0A_TutorialA_1, 0x6),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_08D69618[][4] = {
+CONST_DATA u8 AreaList_Ch0A_TutorialB[][4] = {
 	{ 2, 8, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EventListScr CONST_DATA EvList_Ch0A_TutorialB[] = {
-	TUTORIAL_POS(0x8, AreaList_08D69618, EventScr_080D75E34, 0x7),
+	TUTORIAL_POS(0x8, AreaList_Ch0A_TutorialB, EventScr_Ch0A_TutorialB_1, 0x7),
 	EVLIST_END
 };
 
@@ -986,8 +987,8 @@ EventListScr CONST_DATA EvList_Ch0A_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch0A_Misc[] = {
-	AFEV(0x9, EventScr_080D75E74, 0x8),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0x9, EventScr_Ch0A_Misc_1, 0x8),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -996,50 +997,50 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0A = {
 	EvList_Ch0A_Character,
 	EvList_Ch0A_Location,
 	EvList_Ch0A_Misc,
-	&Traps_Ch0A,
-	&Traps_Ch0A_Hector,
+	Traps_Ch0A,
+	Traps_Ch0A_Hector,
 	{
-		Udef_08D8FBCC + 7,
-		Udef_08D8FBCC + 7,
-		Udef_08D8FBCC + 7,
-		Udef_08D8FBCC + 7,
+		Units_Ch0A_Initial,
+		Units_Ch0A_Initial,
+		Units_Ch0A_Initial,
+		Units_Ch0A_Initial,
 	},
 	{
-		Udef_08D8FA4C,
-		Udef_08D8FA4C + 11,
-		Udef_08D8FA4C,
-		Udef_08D8FA4C,
+		Units_Ch0A_Player,
+		Units_Ch0A_PlayerHard,
+		Units_Ch0A_Player,
+		Units_Ch0A_Player,
 	},
-	EventScr_080D75940,
-	EventScr_080D75E98,
+	EventScr_Ch0A_Beginning,
+	EventScr_Ch0A_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0B_Turn[] = {
-	TURN(0, EventScr_080D7607C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9022C, 5, 7, FACTION_RED, 0),
-	TURN(0, 0x08D9022C, 8, 9, FACTION_RED, 0),
-	TURN(0, EventScr_080D76094, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760A8, 4, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760E0, 5, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D76094, 8, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 9, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760BC, 9, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760E0, 10, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D76094, 14, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 15, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760BC, 15, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760E0, 16, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D76094, 19, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 20, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760BC, 20, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760E0, 21, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D76094, 24, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 25, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760A8, 26, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760E0, 27, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D76094, 30, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D760D0, 31, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_2, 5, 7, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0B_Turn_2, 8, 9, FACTION_RED, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_5, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_6, 5, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 9, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_7, 9, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_6, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 14, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 15, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_7, 15, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_6, 16, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 19, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 20, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_7, 20, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_6, 21, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 24, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 25, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_5, 26, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_6, 27, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_3, 30, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0B_Turn_4, 31, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -1052,14 +1053,14 @@ EventListScr CONST_DATA EvList_Ch0B_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch0B_Location[] = {
-	VILL(0x9, EventScr_080D7617C, 15, 12, 0xE),
+	VILL(0x9, EventScr_Ch0B_Location_1, 15, 12, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 15, 11, 0x1D),
-	LOCA(0, EventScr_080D760EC, 3, 1, 0xE),
-	LOCA(0, EventScr_080D7611C, 13, 16, 0xE),
-	LOCA(0, EventScr_080D7614C, 16, 2, 0xE),
+	LOCA(0, EventScr_Ch0B_Location_2, 3, 1, 0xE),
+	LOCA(0, EventScr_Ch0B_Location_3, 13, 16, 0xE),
+	LOCA(0, EventScr_Ch0B_Location_4, 16, 2, 0xE),
 	LOCA(0x3, EVENT_NOSCRIPT, 2, 16, 0xF),
-	SHOP(0, ShopList_08D6F1CC, 12, 15, 0x13),
-	SHOP(0, ShopList_08D6F1D6, 11, 15, 0x14),
+	SHOP(0, ShopList_Ch0B_Armory, 12, 15, 0x13),
+	SHOP(0, ShopList_Ch0B_Vendor, 11, 15, 0x14),
 	EVLIST_END
 };
 
@@ -1076,7 +1077,7 @@ EventListScr CONST_DATA EvList_Ch0B_TutorialC[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch0B_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1085,27 +1086,27 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0B = {
 	EvList_Ch0B_Character,
 	EvList_Ch0B_Location,
 	EvList_Ch0B_Misc,
-	&Traps_Ch0B,
-	&Traps_Ch0B_Hector,
+	Traps_Ch0B,
+	Traps_Ch0B_Hector,
 	{
-		Udef_08D900C4,
-		Udef_08D900C4,
-		Udef_08D900C4,
-		Udef_08D900C4,
+		Units_Ch0B_Initial,
+		Units_Ch0B_Initial,
+		Units_Ch0B_Initial,
+		Units_Ch0B_Initial,
 	},
 	{
-		Udef_08D8FF04,
-		Udef_08D8FF04 + 14,
-		Udef_08D8FF04,
-		Udef_08D8FF04,
+		Units_Ch0B_Player,
+		Units_Ch0B_PlayerHard,
+		Units_Ch0B_Player,
+		Units_Ch0B_Player,
 	},
-	EventScr_080D75F88,
-	EventScr_080D761BC,
+	EventScr_Ch0B_Beginning,
+	EventScr_Ch0B_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0C_Turn[] = {
-	TURN(0, EventScr_080D76340, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7665C, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0C_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0C_Turn_1, 2, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -1114,17 +1115,17 @@ EventListScr CONST_DATA EvList_Ch0C_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch0C_Location[] = {
-	LOCA(0, EventScr_080D76684, 9, 2, 0xE),
-	LOCA(0, EventScr_080D766BC, 10, 2, 0xE),
-	VILL(0x8, EventScr_080D766EC, 16, 2, 0xE),
+	LOCA(0, EventScr_Ch0C_Location_1, 9, 2, 0xE),
+	LOCA(0, EventScr_Ch0C_Location_2, 10, 2, 0xE),
+	VILL(0x8, EventScr_Ch0C_Location_3, 16, 2, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 16, 1, 0x1D),
 	LOCA(0x3, EVENT_NOSCRIPT, 3, 7, 0xF),
-	SHOP(0, ShopList_08D6F1E2, 6, 4, 0x14),
+	SHOP(0, ShopList_Ch0C_Vendor, 6, 4, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0C_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1133,26 +1134,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0C = {
 	EvList_Ch0C_Character,
 	EvList_Ch0C_Location,
 	EvList_Ch0C_Misc,
-	&Traps_Ch0C,
-	&Traps_Ch0C_Hector,
+	Traps_Ch0C,
+	Traps_Ch0C_Hector,
 	{
-		Udef_08D90354,
-		Udef_08D90354,
-		Udef_08D90354,
-		Udef_08D90354,
+		Units_Ch0C_Initial,
+		Units_Ch0C_Initial,
+		Units_Ch0C_Initial,
+		Units_Ch0C_Initial,
 	},
 	{
-		Udef_08D90254,
-		Udef_08D90254,
-		Udef_08D90254,
-		Udef_08D90254,
+		Units_Ch0C_Player,
+		Units_Ch0C_Player,
+		Units_Ch0C_Player,
+		Units_Ch0C_Player,
 	},
-	EventScr_080D76340,
-	EventScr_080D76758,
+	EventScr_Ch0C_Beginning,
+	EventScr_Ch0C_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0D_Turn[] = {
-	TURN(0, EventScr_080D76920, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0D_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -1171,8 +1172,8 @@ EventListScr CONST_DATA EvList_Ch0D_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch0D_Misc[] = {
-	AFEV(0, EventScr_080D76C5C, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch0D_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1181,55 +1182,55 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0D = {
 	EvList_Ch0D_Character,
 	EvList_Ch0D_Location,
 	EvList_Ch0D_Misc,
-	&Traps_Ch0D,
-	&Traps_Ch0D_Hector,
+	Traps_Ch0D,
+	Traps_Ch0D_Hector,
 	{
-		Udef_08D90728,
-		Udef_08D90728,
-		Udef_08D90728,
-		Udef_08D90728,
+		Units_Ch0D_Initial,
+		Units_Ch0D_Initial,
+		Units_Ch0D_Initial,
+		Units_Ch0D_Initial,
 	},
 	{
-		Udef_08D906F8,
-		Udef_08D906F8,
-		Udef_08D906F8,
-		Udef_08D906F8,
+		Units_Ch0D_Player,
+		Units_Ch0D_Player,
+		Units_Ch0D_Player,
+		Units_Ch0D_Player,
 	},
-	EventScr_080D76920,
-	EventScr_080D76C5C,
+	EventScr_Ch0D_Beginning,
+	EventScr_Ch0D_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0E_Turn[] = {
-	TURN(0, EventScr_080D76D14, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D77124, 4, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D77228, 3, 0, FACTION_RED, 1),
-	TURN(0, EventScr_080D77228, 2, 0, FACTION_RED, 2),
-	TURN(0, EventScr_080D77124, 4, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D77228, 3, 0, FACTION_RED, 3),
-	TURN(0, EventScr_080D77228, 3, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch0E_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0E_Turn_1, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch0E_Turn_2, 3, 0, FACTION_RED, 1),
+	TURN(0, EventScr_Ch0E_Turn_2, 2, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch0E_Turn_1, 4, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch0E_Turn_2, 3, 0, FACTION_RED, 3),
+	TURN(0, EventScr_Ch0E_Turn_2, 3, 0, FACTION_RED, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0E_Character[] = {
-	CHAR(0x7, EventScr_080D77350, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 0, 0),
-	CHAR(0x7, EventScr_080D77350, CHARACTER_HECTOR, CHARACTER_ELIWOOD, 0, 0),
+	CHAR(0x7, EventScr_Ch0E_Character_1, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 0, 0),
+	CHAR(0x7, EventScr_Ch0E_Character_1, CHARACTER_HECTOR, CHARACTER_ELIWOOD, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0E_Location[] = {
-	LOCA(0, EventScr_080D77390, 0, 13, 0xE),
-	LOCA(0, EventScr_080D773C0, 7, 4, 0xE),
-	LOCA(0, EventScr_080D773F0, 7, 15, 0xE),
-	VILL(0x8, EventScr_080D77420, 1, 8, 0xE),
+	LOCA(0, EventScr_Ch0E_Location_1, 0, 13, 0xE),
+	LOCA(0, EventScr_Ch0E_Location_2, 7, 4, 0xE),
+	LOCA(0, EventScr_Ch0E_Location_3, 7, 15, 0xE),
+	VILL(0x8, EventScr_Ch0E_Location_4, 1, 8, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 1, 7, 0x1D),
-	SHOP(0, ShopList_08D6F1E6, 1, 13, 0x14),
-	SHOP(0, ShopList_08D6F1EA, 7, 10, 0x13),
+	SHOP(0, ShopList_Ch0E_Vendor, 1, 13, 0x14),
+	SHOP(0, ShopList_Ch0E_Armory, 7, 10, 0x13),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0E_Misc[] = {
-	ASME(0, EventScr_080D77460, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch0E_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1240,64 +1241,64 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0E = {
 	EvList_Ch0E_Character,
 	EvList_Ch0E_Location,
 	EvList_Ch0E_Misc,
-	&Traps_Ch0E,
-	&Traps_Ch0E_Hector,
+	Traps_Ch0E,
+	Traps_Ch0E_Hector,
 	{
-		Udef_08D908C8 + 7,
-		Udef_08D908C8 + 7,
-		Udef_08D90948,
-		Udef_08D908C8 + 7,
+		Units_Ch0E_Initial,
+		Units_Ch0E_Initial,
+		Units_Ch0E_InitialHector,
+		Units_Ch0E_Initial,
 	},
 	{
-		Udef_08D908C8,
-		Udef_08D908C8,
-		Udef_08D90B08 + 3,
-		Udef_08D908C8,
+		Units_Ch0E_Player,
+		Units_Ch0E_Player,
+		Units_Ch0E_PlayerHector,
+		Units_Ch0E_Player,
 	},
-	EventScr_080D76D14,
-	EventScr_080D77460,
+	EventScr_Ch0E_Beginning,
+	EventScr_Ch0E_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch0F_Turn[] = {
-	TURN(0, EventScr_080D77634, 1, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D912DC, 3, 4, FACTION_BLUE, 1),
-	TURN(0, 0x08D912F0, 5, 6, FACTION_BLUE, 1),
-	TURN(0, 0x08D91318, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D912DC, 3, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08D912F0, 5, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08D9132C, 7, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D77A90, 5, 0, FACTION_RED, 2),
-	TURN(0, 0x08D912DC, 2, 4, FACTION_BLUE, 5),
-	TURN(0, 0x08D912F0, 5, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D91318, 6, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08D91340, 6, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9132C, 7, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D91340, 8, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D77A90, 5, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch0F_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch0F_Turn_1, 3, 4, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch0F_Turn_2, 5, 6, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch0F_Turn_3, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch0F_Turn_1, 3, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch0F_Turn_2, 5, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch0F_Turn_4, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch0F_Turn_5, 5, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch0F_Turn_1, 2, 4, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch0F_Turn_2, 5, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch0F_Turn_3, 6, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch0F_Turn_6, 6, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch0F_Turn_4, 7, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch0F_Turn_6, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch0F_Turn_5, 5, 0, FACTION_RED, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0F_Character[] = {
-	CHAR(0x7, EventScr_080D77A68, CHARACTER_MATTHEW, CHARACTER_GUY, 0, 0),
+	CHAR(0x7, EventScr_Ch0F_Character_1, CHARACTER_MATTHEW, CHARACTER_GUY, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0F_Location[] = {
-	LOCA(0, EventScr_080D77AA4, 10, 6, 0xE),
-	LOCA(0, EventScr_080D77AD4, 15, 1, 0xE),
-	LOCA(0, EventScr_080D77B10, 2, 15, 0xE),
-	VILL(0x8, EventScr_080D77B7C, 12, 9, 0xE),
+	LOCA(0, EventScr_Ch0F_Location_1, 10, 6, 0xE),
+	LOCA(0, EventScr_Ch0F_Location_2, 15, 1, 0xE),
+	LOCA(0, EventScr_Ch0F_Location_3, 2, 15, 0xE),
+	VILL(0x8, EventScr_Ch0F_Location_4, 12, 9, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 12, 8, 0x1D),
-	VILL(0x9, EventScr_080D77BF4, 1, 2, 0xE),
+	VILL(0x9, EventScr_Ch0F_Location_5, 1, 2, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 1, 1, 0x1D),
-	SHOP(0, ShopList_08D6F1F4, 5, 5, 0x13),
-	SHOP(0, ShopList_08D6F1FE, 6, 5, 0x14),
+	SHOP(0, ShopList_Ch0F_Armory, 5, 5, 0x13),
+	SHOP(0, ShopList_Ch0F_Vendor, 6, 5, 0x14),
 	LOCA(0x3, EVENT_NOSCRIPT, 2, 10, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch0F_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1306,41 +1307,41 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0F = {
 	EvList_Ch0F_Character,
 	EvList_Ch0F_Location,
 	EvList_Ch0F_Misc,
-	&Traps_Ch0F,
-	&Traps_Ch0F_Hector,
+	Traps_Ch0F,
+	Traps_Ch0F_Hector,
 	{
-		Udef_08D90E40 + 11,
-		Udef_08D90E40 + 11,
-		Udef_08D90FF0,
-		Udef_08D90E40 + 11,
+		Units_Ch0F_Initial,
+		Units_Ch0F_Initial,
+		Units_Ch0F_InitialHector,
+		Units_Ch0F_Initial,
 	},
 	{
-		Udef_08D90D90,
-		Udef_08D90D90,
-		Udef_08D90E40,
-		Udef_08D90D90,
+		Units_Ch0F_Player,
+		Units_Ch0F_Player,
+		Units_Ch0F_PlayerHector,
+		Units_Ch0F_Player,
 	},
-	EventScr_080D77634,
-	EventScr_080D77C34,
+	EventScr_Ch0F_Beginning,
+	EventScr_Ch0F_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch10_Turn[] = {
-	TURN(0, EventScr_080D77D44, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D77E54, 8, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D91804, 2, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D91804, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D917F0, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D91804, 1, 2, FACTION_BLUE, 2),
-	TURN(0, 0x08D91804, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D917F0, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D917F0, 4, 0, FACTION_RED, 2),
-	TURN(0, 0x08D91804, 2, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D91804, 5, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D917F0, 3, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D91818, 4, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D91804, 1, 0, FACTION_RED, 4),
-	TURN(0, 0x08D91804, 6, 0, FACTION_RED, 4),
-	TURN(0, 0x08D917F0, 4, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch10_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch10_Ending, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch10_Turn_1, 2, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch10_Turn_1, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch10_Turn_2, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch10_Turn_1, 1, 2, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch10_Turn_1, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch10_Turn_2, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch10_Turn_2, 4, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch10_Turn_1, 2, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch10_Turn_1, 5, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch10_Turn_2, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch10_Turn_3, 4, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch10_Turn_1, 1, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch10_Turn_1, 6, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch10_Turn_2, 4, 0, FACTION_RED, 4),
 	EVLIST_END
 };
 
@@ -1349,13 +1350,13 @@ EventListScr CONST_DATA EvList_Ch10_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch10_Location[] = {
-	VILL(0x8, EventScr_080D77E14, 14, 3, 0xE),
+	VILL(0x8, EventScr_Ch10_Location_1, 14, 3, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 14, 2, 0x1D),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch10_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1364,82 +1365,82 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch10 = {
 	EvList_Ch10_Character,
 	EvList_Ch10_Location,
 	EvList_Ch10_Misc,
-	&Traps_Ch10,
-	&Traps_Ch10_Hector,
+	Traps_Ch10,
+	Traps_Ch10_Hector,
 	{
-		Udef_08D91414,
-		Udef_08D91414,
-		Udef_08D914F4,
-		Udef_08D91414,
+		Units_Ch10_Initial,
+		Units_Ch10_Initial,
+		Units_Ch10_InitialHector,
+		Units_Ch10_Initial,
 	},
 	{
-		Udef_08D91354,
-		Udef_08D91354,
-		Udef_08D91354,
-		Udef_08D91354,
+		Units_Ch10_Player,
+		Units_Ch10_Player,
+		Units_Ch10_Player,
+		Units_Ch10_Player,
 	},
-	EventScr_080D77D44,
-	EventScr_080D77E54,
+	EventScr_Ch10_Beginning,
+	EventScr_Ch10_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch11_Turn[] = {
-	TURN(0, EventScr_080D781D8, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D782F8, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7835C, 4, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D783E8, 4, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D78430, 5, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7840C, 7, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D78440, 8, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D92290, 3, 4, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D783D0, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D922A4, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D922CC, 4, 5, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D7844C, 5, 0, FACTION_RED, 1),
-	TURN(0, 0x08D92290, 1, 2, FACTION_RED, 2),
-	TURN(0, EventScr_080D783D0, 1, 0, FACTION_RED, 2),
-	TURN(0, 0x08D922B8, 4, 0, FACTION_RED, 2),
-	TURN(0, 0x08D922CC, 1, 2, FACTION_RED, 2),
-	TURN(0, EventScr_080D7844C, 4, 0, FACTION_RED, 2),
-	TURN(0, EventScr_080D784B4, 5, 0, FACTION_RED, 2),
-	TURN(0, 0x08D92290, 3, 5, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D783D0, 3, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D922A4, 6, 7, FACTION_BLUE, 3),
-	TURN(0, 0x08D922CC, 3, 5, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D7844C, 5, 0, FACTION_RED, 3),
-	TURN(0, 0x08D92290, 1, 2, FACTION_BLUE, 4),
-	TURN(0, 0x08D92290, 5, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D783D0, 1, 0, FACTION_RED, 4),
-	TURN(0, 0x08D922B8, 4, 0, FACTION_RED, 4),
-	TURN(0, 0x08D922B8, 6, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D922CC, 1, 3, FACTION_RED, 4),
-	TURN(0, EventScr_080D7844C, 4, 0, FACTION_RED, 4),
-	TURN(0, EventScr_080D784B4, 5, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch11_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_2, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 4, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_5, 5, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 7, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_7, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_8, 3, 4, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch11_Turn_9, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch11_Turn_10, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch11_Turn_11, 4, 5, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch11_Turn_12, 5, 0, FACTION_RED, 1),
+	TURN(0, EventScr_Ch11_Turn_8, 1, 2, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_9, 1, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_13, 4, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_11, 1, 2, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_12, 4, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_14, 5, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch11_Turn_8, 3, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch11_Turn_9, 3, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch11_Turn_10, 6, 7, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch11_Turn_11, 3, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch11_Turn_12, 5, 0, FACTION_RED, 3),
+	TURN(0, EventScr_Ch11_Turn_8, 1, 2, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch11_Turn_8, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch11_Turn_9, 1, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch11_Turn_13, 4, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch11_Turn_13, 6, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch11_Turn_11, 1, 3, FACTION_RED, 4),
+	TURN(0, EventScr_Ch11_Turn_12, 4, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch11_Turn_14, 5, 0, FACTION_RED, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch11_Character[] = {
-	CHAR(0x7, EventScr_080D784EC, CHARACTER_SERRA, CHARACTER_ERK, 0, 0),
-	CHAR(0x8, EventScr_080D78510, CHARACTER_PRISCILLA, CHARACTER_ERK, 0, 0),
-	CHAR(0x8, EventScr_080D78574, CHARACTER_ERK, CHARACTER_PRISCILLA, 0, 0),
+	CHAR(0x7, EventScr_Ch11_Character_1, CHARACTER_SERRA, CHARACTER_ERK, 0, 0),
+	CHAR(0x8, EventScr_Ch11_Character_2, CHARACTER_PRISCILLA, CHARACTER_ERK, 0, 0),
+	CHAR(0x8, EventScr_Ch11_Character_3, CHARACTER_ERK, CHARACTER_PRISCILLA, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch11_Location[] = {
-	VILL(0x9, EventScr_080D78630, 6, 14, 0xE),
+	VILL(0x9, EventScr_Ch11_Location_1, 6, 14, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 6, 13, 0x1D),
-	VILL(0xA, EventScr_080D786C4, 9, 2, 0xE),
+	VILL(0xA, EventScr_Ch11_Location_2, 9, 2, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 9, 1, 0x1D),
-	LOCA(0, EventScr_080D78590, 7, 3, 0xE),
-	LOCA(0, EventScr_080D785C0, 22, 1, 0xE),
-	LOCA(0, EventScr_080D785F0, 23, 1, 0xE),
-	SHOP(0, ShopList_08D6F204, 9, 12, 0x13),
-	SHOP(0, ShopList_08D6F20E, 11, 13, 0x14),
+	LOCA(0, EventScr_Ch11_Location_3, 7, 3, 0xE),
+	LOCA(0, EventScr_Ch11_Location_4, 22, 1, 0xE),
+	LOCA(0, EventScr_Ch11_Location_5, 23, 1, 0xE),
+	SHOP(0, ShopList_Ch11_Armory, 9, 12, 0x13),
+	SHOP(0, ShopList_Ch11_Vendor, 11, 13, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch11_Misc[] = {
-	ASME(0, EventScr_080D78704, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch11_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1448,35 +1449,35 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch11 = {
 	EvList_Ch11_Character,
 	EvList_Ch11_Location,
 	EvList_Ch11_Misc,
-	&Traps_Ch11,
-	&Traps_Ch11_Hector,
+	Traps_Ch11,
+	Traps_Ch11_Hector,
 	{
-		Udef_08D91854 + 12,
-		Udef_08D91854 + 53,
-		Udef_08D91854 + 34,
-		Udef_08D91854 + 76,
+		Units_Ch11_Initial,
+		Units_Ch11_InitialHard,
+		Units_Ch11_InitialHector,
+		Units_Ch11_InitialHectorHard,
 	},
 	{
-		Udef_08D91854,
-		Udef_08D91854,
-		Udef_08D91854,
-		Udef_08D91854,
+		Units_Ch11_Player,
+		Units_Ch11_Player,
+		Units_Ch11_Player,
+		Units_Ch11_Player,
 	},
-	EventScr_080D77EF4,
-	EventScr_080D78704,
+	EventScr_Ch11_Beginning,
+	EventScr_Ch11_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch12_Turn[] = {
-	TURN(0, EventScr_080D788F4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D789A4, 8, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D92868, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9287C, 5, 7, FACTION_BLUE, 2),
-	TURN(0, 0x08D92890, 3, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08D92868, 2, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D9287C, 4, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08D92890, 3, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D928A4, 3, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D928A4, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch12_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch12_Ending, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch12_Turn_2, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch12_Turn_3, 5, 7, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch12_Turn_4, 3, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch12_Turn_2, 2, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch12_Turn_3, 4, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch12_Turn_4, 3, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch12_Turn_5, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch12_Turn_5, 5, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -1494,8 +1495,8 @@ EventListScr CONST_DATA EvList_Ch12_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch12_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0, EventScr_080D78970, 5, 2, 5, 2),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0, EventScr_Ch12_Misc_1, 5, 2, 5, 2),
 	EVLIST_END
 };
 
@@ -1504,83 +1505,83 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch12 = {
 	EvList_Ch12_Character,
 	EvList_Ch12_Location,
 	EvList_Ch12_Misc,
-	&Traps_Ch12,
-	&Traps_Ch12_Hector,
+	Traps_Ch12,
+	Traps_Ch12_Hector,
 	{
-		Udef_08D924AC,
-		Udef_08D924AC,
-		Udef_08D924AC,
-		Udef_08D924AC + 11,
+		Units_Ch12_Initial,
+		Units_Ch12_Initial,
+		Units_Ch12_Initial,
+		Units_Ch12_InitialHectorHard,
 	},
 	{
-		Udef_08D9236C,
-		Udef_08D9236C + 10,
-		Udef_08D9236C,
-		Udef_08D9236C + 10,
+		Units_Ch12_Player,
+		Units_Ch12_PlayerHard,
+		Units_Ch12_Player,
+		Units_Ch12_PlayerHard,
 	},
-	EventScr_080D78864,
-	EventScr_080D789A4,
+	EventScr_Ch12_Beginning,
+	EventScr_Ch12_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch13_Turn[] = {
-	TURN(0, EventScr_080D78E6C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D93310, 3, 4, FACTION_BLUE, 1),
-	TURN(0, 0x08D93338, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9334C, 5, 6, FACTION_BLUE, 1),
-	TURN(0, 0x08D93360, 10, 13, FACTION_BLUE, 1),
-	TURN(0, 0x08D93324, 3, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08D93338, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9334C, 5, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08D93374, 10, 13, FACTION_BLUE, 2),
-	TURN(0, 0x08D93310, 2, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D93338, 5, 6, FACTION_BLUE, 3),
-	TURN(0, 0x08D9334C, 5, 6, FACTION_BLUE, 3),
-	TURN(0, 0x08D93360, 9, 13, FACTION_BLUE, 3),
-	TURN(0, 0x08D93324, 2, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D93338, 5, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08D9334C, 4, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08D93374, 9, 13, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch13_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch13_Turn_2, 3, 4, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch13_Turn_3, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch13_Turn_4, 5, 6, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch13_Turn_5, 10, 13, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch13_Turn_6, 3, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch13_Turn_3, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch13_Turn_4, 5, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch13_Turn_7, 10, 13, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch13_Turn_2, 2, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch13_Turn_3, 5, 6, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch13_Turn_4, 5, 6, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch13_Turn_5, 9, 13, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch13_Turn_6, 2, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch13_Turn_3, 5, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch13_Turn_4, 4, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch13_Turn_7, 9, 13, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch13_Character[] = {
-	CHAR(0x7, EventScr_080D78F78, CHARACTER_LYN, CHARACTER_ELIWOOD, 0, 0),
-	CHAR(0x7, EventScr_080D78F78, CHARACTER_ELIWOOD, CHARACTER_LYN, 0, 0),
-	CHAR(0x8, EventScr_080D78F94, CHARACTER_LYN, CHARACTER_HECTOR, 0, 0),
-	CHAR(0x8, EventScr_080D78F94, CHARACTER_HECTOR, CHARACTER_LYN, 0, 0),
-	CHAR(0x9, EventScr_080D78FB0, CHARACTER_LYN, CHARACTER_FLORINA, 0, 0),
-	CHAR(0x9, EventScr_080D78FB0, CHARACTER_FLORINA, CHARACTER_LYN, 0, 0),
-	CHAR(0xA, EventScr_080D78FCC, CHARACTER_HECTOR, CHARACTER_FLORINA, 2, 0),
-	CHAR(0xA, EventScr_080D78FCC, CHARACTER_FLORINA, CHARACTER_HECTOR, 2, 0),
-	CHAR(0xD, EventScr_080D78FE8, CHARACTER_LYN, CHARACTER_MATTHEW, 0, 0),
-	CHAR(0xD, EventScr_080D78FE8, CHARACTER_MATTHEW, CHARACTER_LYN, 0, 0),
-	CHAR(0xE, EventScr_080D79004, CHARACTER_LYN, CHARACTER_SERRA, 0, 0),
-	CHAR(0xE, EventScr_080D79004, CHARACTER_SERRA, CHARACTER_LYN, 0, 0),
-	CHAR(0xF, EventScr_080D79020, CHARACTER_LYN, CHARACTER_ERK, 0, 0),
-	CHAR(0xF, EventScr_080D79020, CHARACTER_ERK, CHARACTER_LYN, 0, 0),
-	CHAR(0x10, EventScr_080D7903C, CHARACTER_LYN, CHARACTER_DORCAS, 0, 0),
-	CHAR(0x10, EventScr_080D7903C, CHARACTER_DORCAS, CHARACTER_LYN, 0, 0),
+	CHAR(0x7, EventScr_Ch13_Character_1, CHARACTER_LYN, CHARACTER_ELIWOOD, 0, 0),
+	CHAR(0x7, EventScr_Ch13_Character_1, CHARACTER_ELIWOOD, CHARACTER_LYN, 0, 0),
+	CHAR(0x8, EventScr_Ch13_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, 0, 0),
+	CHAR(0x8, EventScr_Ch13_Character_2, CHARACTER_HECTOR, CHARACTER_LYN, 0, 0),
+	CHAR(0x9, EventScr_Ch13_Character_3, CHARACTER_LYN, CHARACTER_FLORINA, 0, 0),
+	CHAR(0x9, EventScr_Ch13_Character_3, CHARACTER_FLORINA, CHARACTER_LYN, 0, 0),
+	CHAR(0xA, EventScr_Ch13_Character_4, CHARACTER_HECTOR, CHARACTER_FLORINA, 2, 0),
+	CHAR(0xA, EventScr_Ch13_Character_4, CHARACTER_FLORINA, CHARACTER_HECTOR, 2, 0),
+	CHAR(0xD, EventScr_Ch13_Character_5, CHARACTER_LYN, CHARACTER_MATTHEW, 0, 0),
+	CHAR(0xD, EventScr_Ch13_Character_5, CHARACTER_MATTHEW, CHARACTER_LYN, 0, 0),
+	CHAR(0xE, EventScr_Ch13_Character_6, CHARACTER_LYN, CHARACTER_SERRA, 0, 0),
+	CHAR(0xE, EventScr_Ch13_Character_6, CHARACTER_SERRA, CHARACTER_LYN, 0, 0),
+	CHAR(0xF, EventScr_Ch13_Character_7, CHARACTER_LYN, CHARACTER_ERK, 0, 0),
+	CHAR(0xF, EventScr_Ch13_Character_7, CHARACTER_ERK, CHARACTER_LYN, 0, 0),
+	CHAR(0x10, EventScr_Ch13_Character_8, CHARACTER_LYN, CHARACTER_DORCAS, 0, 0),
+	CHAR(0x10, EventScr_Ch13_Character_8, CHARACTER_DORCAS, CHARACTER_LYN, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch13_Location[] = {
-	VILL(0xB, EventScr_080D79160, 1, 11, 0xE),
+	VILL(0xB, EventScr_Ch13_Location_1, 1, 11, 0xE),
 	LOCA(0xB, EVENT_NOSCRIPT, 1, 10, 0x1D),
-	VILL(0xC, EventScr_080D791F0, 12, 14, 0xE),
+	VILL(0xC, EventScr_Ch13_Location_2, 12, 14, 0xE),
 	LOCA(0xC, EVENT_NOSCRIPT, 12, 13, 0x1D),
-	LOCA(0, EventScr_080D79058, 6, 4, 0xE),
-	LOCA(0, EventScr_080D790F4, 9, 5, 0xE),
-	LOCA(0, EventScr_080D79088, 21, 11, 0xE),
-	LOCA(0, EventScr_080D790B8, 19, 14, 0xE),
-	SHOP(0, ShopList_08D6F216, 21, 15, 0x13),
-	SHOP(0, ShopList_08D6F224, 22, 15, 0x13),
-	SHOP(0, ShopList_08D6F232, 20, 15, 0x14),
+	LOCA(0, EventScr_Ch13_Location_3, 6, 4, 0xE),
+	LOCA(0, EventScr_Ch13_Location_4, 9, 5, 0xE),
+	LOCA(0, EventScr_Ch13_Location_5, 21, 11, 0xE),
+	LOCA(0, EventScr_Ch13_Location_6, 19, 14, 0xE),
+	SHOP(0, ShopList_Ch13_Armory1, 21, 15, 0x13),
+	SHOP(0, ShopList_Ch13_Armory2, 22, 15, 0x13),
+	SHOP(0, ShopList_Ch13_Vendor, 20, 15, 0x14),
 	LOCA(0x3, EVENT_NOSCRIPT, 21, 3, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch13_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1591,63 +1592,63 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch13 = {
 	EvList_Ch13_Character,
 	EvList_Ch13_Location,
 	EvList_Ch13_Misc,
-	&Traps_Ch13,
-	&Traps_Ch13_Hector,
+	Traps_Ch13,
+	Traps_Ch13_Hector,
 	{
-		Udef_08D92A44,
-		Udef_08D92B84 + 19,
-		Udef_08D92B84,
-		Udef_08D92B84 + 41,
+		Units_Ch13_Initial,
+		Units_Ch13_InitialHard,
+		Units_Ch13_InitialHector,
+		Units_Ch13_InitialHectorHard,
 	},
 	{
-		Udef_08D928F4,
-		Udef_08D929B4,
-		Udef_08D928F4,
-		Udef_08D929B4,
+		Units_Ch13_Player,
+		Units_Ch13_PlayerHard,
+		Units_Ch13_Player,
+		Units_Ch13_PlayerHard,
 	},
-	EventScr_080D78A24,
-	EventScr_080D79280,
+	EventScr_Ch13_Beginning,
+	EventScr_Ch13_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch14_Turn[] = {
-	TURN(0, EventScr_080D796D8, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D79784, 1, 0, FACTION_RED, 0),
-	TURN(0x12, EventScr_080D7998C, 7, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9408C, 9, 12, FACTION_BLUE, 1),
-	TURN(0, 0x08D9408C, 9, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08D940DC, 8, 10, FACTION_BLUE, 1),
-	TURN(0, 0x08D940A0, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D94104, 8, 10, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D79BDC, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D94078, 8, 12, FACTION_BLUE, 5),
-	TURN(0, 0x08D940F0, 7, 11, FACTION_BLUE, 3),
-	TURN(0, 0x08D940B4, 4, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D940C8, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D94104, 7, 10, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D79BDC, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch14_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch14_Turn_2, 1, 0, FACTION_RED, 0),
+	TURN(0x12, EventScr_Ch14_Turn_3, 7, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch14_Turn_4, 9, 12, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch14_Turn_4, 9, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch14_Turn_5, 8, 10, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch14_Turn_6, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch14_Turn_7, 8, 10, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch14_Turn_8, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch14_Turn_9, 8, 12, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch14_Turn_10, 7, 11, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch14_Turn_11, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch14_Turn_12, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch14_Turn_7, 7, 10, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch14_Turn_8, 3, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch14_Character[] = {
-	CHAR(0x7, EventScr_080D79AB8, CHARACTER_PRISCILLA, CHARACTER_RAVEN, 0, 0),
-	CHAR(0x8, EventScr_080D79AE0, CHARACTER_RAVEN, CHARACTER_LUCIUS, 0, 0),
-	CHAR(0x9, EventScr_080D79B08, CHARACTER_LYN, CHARACTER_LUCIUS, 0, 0),
-	CHAR(0x9, EventScr_080D79B08, CHARACTER_LUCIUS, CHARACTER_LYN, 0, 0),
-	CHAR(0x13, EventScr_080D79B50, CHARACTER_LYN, CHARACTER_CAELIN_75, 0, 0),
-	CHAR(0x13, EventScr_080D79B50, CHARACTER_LYN, CHARACTER_CAELIN_76, 0, 0),
-	CHAR(0x13, EventScr_080D79B50, CHARACTER_LYN, CHARACTER_CAELIN_77, 0, 0),
-	CHAR(0x14, EventScr_080D79B6C, CHARACTER_KENT, CHARACTER_CAELIN_75, 0, 0),
-	CHAR(0x14, EventScr_080D79B6C, CHARACTER_KENT, CHARACTER_CAELIN_76, 0, 0),
-	CHAR(0x14, EventScr_080D79B6C, CHARACTER_KENT, CHARACTER_CAELIN_77, 0, 0),
-	CHAR(0x15, EventScr_080D79B88, CHARACTER_SAIN, CHARACTER_CAELIN_75, 0, 0),
-	CHAR(0x15, EventScr_080D79B88, CHARACTER_SAIN, CHARACTER_CAELIN_76, 0, 0),
-	CHAR(0x15, EventScr_080D79B88, CHARACTER_SAIN, CHARACTER_CAELIN_77, 0, 0),
-	CHAR(0x16, EventScr_080D79BA4, CHARACTER_WIL, CHARACTER_CAELIN_75, 0, 0),
-	CHAR(0x16, EventScr_080D79BA4, CHARACTER_WIL, CHARACTER_CAELIN_76, 0, 0),
-	CHAR(0x16, EventScr_080D79BA4, CHARACTER_WIL, CHARACTER_CAELIN_77, 0, 0),
-	CHAR(0x17, EventScr_080D79BC0, CHARACTER_FLORINA, CHARACTER_CAELIN_75, 0, 0),
-	CHAR(0x17, EventScr_080D79BC0, CHARACTER_FLORINA, CHARACTER_CAELIN_76, 0, 0),
-	CHAR(0x17, EventScr_080D79BC0, CHARACTER_FLORINA, CHARACTER_CAELIN_77, 0, 0),
+	CHAR(0x7, EventScr_Ch14_Character_1, CHARACTER_PRISCILLA, CHARACTER_RAVEN, 0, 0),
+	CHAR(0x8, EventScr_Ch14_Character_2, CHARACTER_RAVEN, CHARACTER_LUCIUS, 0, 0),
+	CHAR(0x9, EventScr_Ch14_Character_3, CHARACTER_LYN, CHARACTER_LUCIUS, 0, 0),
+	CHAR(0x9, EventScr_Ch14_Character_3, CHARACTER_LUCIUS, CHARACTER_LYN, 0, 0),
+	CHAR(0x13, EventScr_Ch14_Character_4, CHARACTER_LYN, CHARACTER_CAELIN_75, 0, 0),
+	CHAR(0x13, EventScr_Ch14_Character_4, CHARACTER_LYN, CHARACTER_CAELIN_76, 0, 0),
+	CHAR(0x13, EventScr_Ch14_Character_4, CHARACTER_LYN, CHARACTER_CAELIN_77, 0, 0),
+	CHAR(0x14, EventScr_Ch14_Character_5, CHARACTER_KENT, CHARACTER_CAELIN_75, 0, 0),
+	CHAR(0x14, EventScr_Ch14_Character_5, CHARACTER_KENT, CHARACTER_CAELIN_76, 0, 0),
+	CHAR(0x14, EventScr_Ch14_Character_5, CHARACTER_KENT, CHARACTER_CAELIN_77, 0, 0),
+	CHAR(0x15, EventScr_Ch14_Character_6, CHARACTER_SAIN, CHARACTER_CAELIN_75, 0, 0),
+	CHAR(0x15, EventScr_Ch14_Character_6, CHARACTER_SAIN, CHARACTER_CAELIN_76, 0, 0),
+	CHAR(0x15, EventScr_Ch14_Character_6, CHARACTER_SAIN, CHARACTER_CAELIN_77, 0, 0),
+	CHAR(0x16, EventScr_Ch14_Character_7, CHARACTER_WIL, CHARACTER_CAELIN_75, 0, 0),
+	CHAR(0x16, EventScr_Ch14_Character_7, CHARACTER_WIL, CHARACTER_CAELIN_76, 0, 0),
+	CHAR(0x16, EventScr_Ch14_Character_7, CHARACTER_WIL, CHARACTER_CAELIN_77, 0, 0),
+	CHAR(0x17, EventScr_Ch14_Character_8, CHARACTER_FLORINA, CHARACTER_CAELIN_75, 0, 0),
+	CHAR(0x17, EventScr_Ch14_Character_8, CHARACTER_FLORINA, CHARACTER_CAELIN_76, 0, 0),
+	CHAR(0x17, EventScr_Ch14_Character_8, CHARACTER_FLORINA, CHARACTER_CAELIN_77, 0, 0),
 	EVLIST_END
 };
 
@@ -1665,8 +1666,8 @@ EventListScr CONST_DATA EvList_Ch14_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch14_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0x12, EventScr_080D79858, 0x11),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0x12, EventScr_Ch14_Misc_1, 0x11),
 	EVLIST_END
 };
 
@@ -1675,57 +1676,57 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch14 = {
 	EvList_Ch14_Character,
 	EvList_Ch14_Location,
 	EvList_Ch14_Misc,
-	&Traps_Ch14,
-	&Traps_Ch14_Hector,
+	Traps_Ch14,
+	Traps_Ch14_Hector,
 	{
-		Udef_08D93520,
-		Udef_08D936B0 + 25,
-		Udef_08D936B0,
-		Udef_08D936B0 + 53,
+		Units_Ch14_Initial,
+		Units_Ch14_InitialHard,
+		Units_Ch14_InitialHector,
+		Units_Ch14_InitialHectorHard,
 	},
 	{
-		Udef_08D933B0,
-		Udef_08D93470,
-		Udef_08D933B0,
-		Udef_08D93470,
+		Units_Ch14_Player,
+		Units_Ch14_PlayerHard,
+		Units_Ch14_Player,
+		Units_Ch14_PlayerHard,
 	},
-	EventScr_080D7942C,
-	EventScr_080D79BF0,
+	EventScr_Ch14_Beginning,
+	EventScr_Ch14_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch15_Turn[] = {
-	TURN(0, EventScr_080D7A040, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7A0E8, 2, 0, FACTION_RED, 0),
-	TURN(0x10, EventScr_080D7A118, 1, 99, FACTION_GREEN, 0),
+	TURN(0, EventScr_Ch15_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch15_Turn_2, 2, 0, FACTION_RED, 0),
+	TURN(0x10, EventScr_Ch15_Turn_3, 1, 99, FACTION_GREEN, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch15_Character[] = {
-	CHAR(0, EventScr_080D7A418, CHARACTER_NONE, CHARACTER_FARGUS, 0, 0),
+	CHAR(0, EventScr_Ch15_Ending, CHARACTER_NONE, CHARACTER_FARGUS, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch15_Location[] = {
-	VILL(0x8, EventScr_080D7A278, 3, 1, 0xE),
+	VILL(0x8, EventScr_Ch15_Location_1, 3, 1, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 3, 0, 0x1D),
-	VILL(0x9, EventScr_080D7A2B8, 8, 5, 0xE),
+	VILL(0x9, EventScr_Ch15_Location_2, 8, 5, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 8, 4, 0x1D),
-	VILL(0xA, EventScr_080D7A2F8, 12, 4, 0xE),
+	VILL(0xA, EventScr_Ch15_Location_3, 12, 4, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 12, 3, 0x1D),
-	VILL(0xB, EventScr_080D7A338, 17, 6, 0xE),
+	VILL(0xB, EventScr_Ch15_Location_4, 17, 6, 0xE),
 	LOCA(0xB, EVENT_NOSCRIPT, 17, 5, 0x1D),
-	VILL(0xC, EventScr_080D7A374, 15, 9, 0xE),
+	VILL(0xC, EventScr_Ch15_Location_5, 15, 9, 0xE),
 	LOCA(0xC, EVENT_NOSCRIPT, 15, 8, 0x1D),
-	LOCA(0, EventScr_080D7A3B4, 21, 6, 0xE),
-	LOCA(0, EventScr_080D7A3E8, 8, 12, 0xE),
-	SHOP(0, ShopList_08D6F23C, 4, 4, 0x14),
+	LOCA(0, EventScr_Ch15_Location_6, 21, 6, 0xE),
+	LOCA(0, EventScr_Ch15_Location_7, 8, 12, 0xE),
+	SHOP(0, ShopList_Ch15_Vendor, 4, 4, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch15_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0xD, EventScr_080D7A150, 0, 5, 14, 14),
-	AREA(0xF, EventScr_080D7A260, 2, 8, 2, 8),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0xD, EventScr_Ch15_Misc_1, 0, 5, 14, 14),
+	AREA(0xF, EventScr_Ch15_Misc_2, 2, 8, 2, 8),
 	EVLIST_END
 };
 
@@ -1734,53 +1735,53 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch15 = {
 	EvList_Ch15_Character,
 	EvList_Ch15_Location,
 	EvList_Ch15_Misc,
-	&Traps_Ch15,
-	&Traps_Ch15_Hector,
+	Traps_Ch15,
+	Traps_Ch15_Hector,
 	{
-		Udef_08D942B4,
-		Udef_08D943A4 + 15,
-		Udef_08D943A4,
-		Udef_08D943A4 + 37,
+		Units_Ch15_Initial,
+		Units_Ch15_InitialHard,
+		Units_Ch15_InitialHector,
+		Units_Ch15_InitialHectorHard,
 	},
 	{
-		Udef_08D941A4,
-		Udef_08D94244,
-		Udef_08D941A4,
-		Udef_08D94244,
+		Units_Ch15_Player,
+		Units_Ch15_PlayerHard,
+		Units_Ch15_Player,
+		Units_Ch15_PlayerHard,
 	},
-	EventScr_080D79E18,
-	EventScr_080D7A418,
+	EventScr_Ch15_Beginning,
+	EventScr_Ch15_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch16_Turn[] = {
-	TURN(0, EventScr_080D7A9EC, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7AB18, 7, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D7AB8C, 12, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D955F8, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D95634, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D955F8, 10, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D955F8, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D95634, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D955F8, 10, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9560C, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D95620, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D955F8, 3, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D955F8, 10, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D95634, 3, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D95634, 5, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D95648, 3, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D955F8, 5, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D955D0, 9, 12, FACTION_BLUE, 3),
-	TURN(0, 0x08D9560C, 9, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D95634, 10, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D95648, 3, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08D95620, 4, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D955F8, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D95620, 6, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D95648, 9, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D95620, 9, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D955D0, 9, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08D95634, 10, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch16_Turn_2, 7, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch16_Ending, 12, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch16_Turn_3, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch16_Turn_4, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch16_Turn_3, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch16_Turn_3, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch16_Turn_4, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch16_Turn_3, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch16_Turn_5, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch16_Turn_6, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch16_Turn_3, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch16_Turn_3, 10, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch16_Turn_4, 3, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_4, 5, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_7, 3, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_3, 5, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_8, 9, 12, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_5, 9, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_4, 10, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch16_Turn_7, 3, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_6, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_3, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_6, 6, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_7, 9, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_6, 9, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_8, 9, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch16_Turn_4, 10, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -1789,14 +1790,14 @@ EventListScr CONST_DATA EvList_Ch16_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch16_Location[] = {
-	SHOP(0, ShopList_08D6F248, 9, 5, 0x13),
-	SHOP(0, ShopList_08D6F25A, 10, 5, 0x14),
+	SHOP(0, ShopList_Ch16_Armory, 9, 5, 0x13),
+	SHOP(0, ShopList_Ch16_Vendor, 10, 5, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch16_Misc[] = {
-	AFEV(0, EventScr_080D7AB8C, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch16_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1805,40 +1806,40 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch16 = {
 	EvList_Ch16_Character,
 	EvList_Ch16_Location,
 	EvList_Ch16_Misc,
-	&Traps_Ch16,
-	&Traps_Ch16_Hector,
+	Traps_Ch16,
+	Traps_Ch16_Hector,
 	{
-		Udef_08D94AC0 + 9,
-		Udef_08D94AC0 + 40,
-		Udef_08D94AC0 + 28,
-		Udef_08D94AC0 + 61,
+		Units_Ch16_Initial,
+		Units_Ch16_InitialHard,
+		Units_Ch16_InitialHector,
+		Units_Ch16_InitialHectorHard,
 	},
 	{
-		Udef_08D94A00,
-		Udef_08D94AC0,
-		Udef_08D94A00,
-		Udef_08D94AC0,
+		Units_Ch16_Player,
+		Units_Ch16_PlayerHard,
+		Units_Ch16_Player,
+		Units_Ch16_PlayerHard,
 	},
-	EventScr_080D7A510,
-	EventScr_080D7AB8C,
+	EventScr_Ch16_Beginning,
+	EventScr_Ch16_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch17_Turn[] = {
-	TURN(0, EventScr_080D7B144, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7B280, 4, 0, FACTION_GREEN, 0),
-	TURN(0, 0x08D96228, 3, 5, FACTION_BLUE, 1),
-	TURN(0, 0x08D9623C, 3, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08D96250, 3, 5, FACTION_BLUE, 1),
-	TURN(0, 0x08D96250, 3, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08D96250, 2, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D96264, 3, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D96228, 3, 6, FACTION_BLUE, 3),
-	TURN(0, 0x08D9623C, 3, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch17_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch17_Turn_2, 4, 0, FACTION_GREEN, 0),
+	TURN(0, EventScr_Ch17_Turn_3, 3, 5, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch17_Turn_4, 3, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch17_Turn_5, 3, 5, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch17_Turn_5, 3, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch17_Turn_5, 2, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch17_Turn_6, 3, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch17_Turn_3, 3, 6, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch17_Turn_4, 3, 6, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch17_Character[] = {
-	CHAR(0x7, EventScr_080D7B2AC, CHARACTER_FLORINA, CHARACTER_FIORA, 0, 0),
+	CHAR(0x7, EventScr_Ch17_Character_1, CHARACTER_FLORINA, CHARACTER_FIORA, 0, 0),
 	EVLIST_END
 };
 
@@ -1847,8 +1848,8 @@ EventListScr CONST_DATA EvList_Ch17_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch17_Misc[] = {
-	AFEV(0, EventScr_080D7B2D4, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch17_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1857,37 +1858,37 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch17 = {
 	EvList_Ch17_Character,
 	EvList_Ch17_Location,
 	EvList_Ch17_Misc,
-	&Traps_Ch17,
-	&Traps_Ch17_Hector,
+	Traps_Ch17,
+	Traps_Ch17_Hector,
 	{
-		Udef_08D9581C + 13,
-		Udef_08D9581C + 57,
-		Udef_08D9581C + 35,
-		Udef_08D9581C + 87,
+		Units_Ch17_Initial,
+		Units_Ch17_InitialHard,
+		Units_Ch17_InitialHector,
+		Units_Ch17_InitialHectorHard,
 	},
 	{
-		Udef_08D9574C,
-		Udef_08D9581C,
-		Udef_08D9574C,
-		Udef_08D9581C,
+		Units_Ch17_Player,
+		Units_Ch17_PlayerHard,
+		Units_Ch17_Player,
+		Units_Ch17_PlayerHard,
 	},
-	EventScr_080D7AD64,
-	EventScr_080D7B2D4,
+	EventScr_Ch17_Beginning,
+	EventScr_Ch17_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch18_Turn[] = {
-	TURN(0, EventScr_080D7B65C, 1, 0, FACTION_BLUE, 0),
-	TURN(0x9, EventScr_080D7B6BC, 3, 0, FACTION_RED, 0),
-	AFEV(0xC, EventScr_080D7B744, 0xB),
-	TURN(0, 0x08D96CC4, 1, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D96CD8, 9, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08D96CC4, 1, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D96CD8, 9, 0, FACTION_BLUE, 1),
-	TURN(0xC, EventScr_080D7B744, 15, 0, FACTION_RED, 2),
-	TURN(0, 0x08D96CC4, 1, 2, FACTION_BLUE, 5),
-	TURN(0, 0x08D96CD8, 8, 9, FACTION_BLUE, 5),
-	TURN(0, 0x08D96CD8, 10, 12, FACTION_BLUE, 4),
-	TURN(0xC, EventScr_080D7B744, 12, 0, FACTION_RED, 4),
+	TURN(0, EventScr_Ch18_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0x9, EventScr_Ch18_Turn_2, 3, 0, FACTION_RED, 0),
+	AFEV(0xC, EventScr_Ch18_Turn_3, 0xB),
+	TURN(0, EventScr_Ch18_Turn_4, 1, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch18_Turn_5, 9, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch18_Turn_4, 1, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch18_Turn_5, 9, 0, FACTION_BLUE, 1),
+	TURN(0xC, EventScr_Ch18_Turn_3, 15, 0, FACTION_RED, 2),
+	TURN(0, EventScr_Ch18_Turn_4, 1, 2, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch18_Turn_5, 8, 9, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch18_Turn_5, 10, 12, FACTION_BLUE, 4),
+	TURN(0xC, EventScr_Ch18_Turn_3, 12, 0, FACTION_RED, 4),
 	EVLIST_END
 };
 
@@ -1896,15 +1897,15 @@ EventListScr CONST_DATA EvList_Ch18_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch18_Location[] = {
-	VILL(0x8, EventScr_080D7B804, 18, 14, 0xE),
+	VILL(0x8, EventScr_Ch18_Location_1, 18, 14, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 18, 13, 0x1D),
 	LOCA(0x3, EVENT_NOSCRIPT, 2, 6, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch18_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0, EventScr_080D7B71C, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0, EventScr_Ch18_Misc_1, 0x2),
 	EVLIST_END
 };
 
@@ -1913,26 +1914,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch18 = {
 	EvList_Ch18_Character,
 	EvList_Ch18_Location,
 	EvList_Ch18_Misc,
-	&Traps_Ch18,
-	&Traps_Ch18_Hector,
+	Traps_Ch18,
+	Traps_Ch18_Hector,
 	{
-		Udef_08D96398 + 9,
-		Udef_08D96398 + 53,
-		Udef_08D96398 + 33,
-		Udef_08D96398 + 80,
+		Units_Ch18_Initial,
+		Units_Ch18_InitialHard,
+		Units_Ch18_InitialHector,
+		Units_Ch18_InitialHectorHard,
 	},
 	{
-		Udef_08D962C8,
-		Udef_08D96398,
-		Udef_08D962C8,
-		Udef_08D96398,
+		Units_Ch18_Player,
+		Units_Ch18_PlayerHard,
+		Units_Ch18_Player,
+		Units_Ch18_PlayerHard,
 	},
-	EventScr_080D7B3FC,
-	EventScr_080D7B844,
+	EventScr_Ch18_Beginning,
+	EventScr_Ch18_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch19_Turn[] = {
-	TURN(0, EventScr_080D7BC24, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch19_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -1954,7 +1955,7 @@ EventListScr CONST_DATA EvList_Ch19_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch19_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -1963,102 +1964,102 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch19 = {
 	EvList_Ch19_Character,
 	EvList_Ch19_Location,
 	EvList_Ch19_Misc,
-	&Traps_Ch19,
-	&Traps_Ch19_Hector,
+	Traps_Ch19,
+	Traps_Ch19_Hector,
 	{
-		Udef_08D96DE8 + 9,
-		Udef_08D96DE8 + 9,
-		Udef_08D96DE8 + 32,
-		Udef_08D96DE8 + 56,
+		Units_Ch19_Initial,
+		Units_Ch19_Initial,
+		Units_Ch19_InitialHector,
+		Units_Ch19_InitialHectorHard,
 	},
 	{
-		Udef_08D96D28,
-		Udef_08D96DE8,
-		Udef_08D96D28,
-		Udef_08D96DE8,
+		Units_Ch19_Player,
+		Units_Ch19_PlayerHard,
+		Units_Ch19_Player,
+		Units_Ch19_PlayerHard,
 	},
-	EventScr_080D7B93C,
-	EventScr_080D7BC4C,
+	EventScr_Ch19_Beginning,
+	EventScr_Ch19_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1A_Turn[] = {
-	TURN(0, EventScr_080D7C1DC, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7C2AC, 2, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98454, 5, 6, FACTION_BLUE, 1),
-	TURN(0, 0x08D9847C, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98468, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98490, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98468, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98490, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98530, 20, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98544, 21, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98530, 22, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98544, 23, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98530, 24, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D98544, 25, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D984A4, 9, 10, FACTION_BLUE, 1),
-	TURN(0, 0x08D984B8, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D984E0, 5, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D7C2AC, 1, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98558, 2, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98454, 5, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08D9847C, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98468, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98490, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98468, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98490, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98530, 20, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98544, 21, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98530, 22, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98544, 23, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98530, 24, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D98544, 25, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D984A4, 9, 11, FACTION_BLUE, 2),
-	TURN(0, 0x08D984B8, 2, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D984F4, 5, 8, FACTION_BLUE, 2),
-	TURN(0, 0x08D98454, 4, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D9847C, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D984A4, 8, 10, FACTION_BLUE, 5),
-	TURN(0, 0x08D98468, 3, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98490, 4, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98468, 5, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98490, 6, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98468, 7, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98490, 8, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 15, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98530, 16, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 17, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98530, 18, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 19, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98530, 20, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 21, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98530, 22, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 23, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98530, 24, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D98544, 25, 0, FACTION_BLUE, 5),
-	TURN(0, EventScr_080D7C2AC, 2, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D984E0, 4, 5, FACTION_BLUE, 3),
-	TURN(0, 0x08D984CC, 6, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08D984B8, 7, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D7C2AC, 1, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D984A4, 11, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D984B8, 2, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D984CC, 3, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D984F4, 4, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D98558, 2, 3, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1A_Turn_2, 2, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_3, 5, 6, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_4, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_5, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_6, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_5, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_6, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_7, 20, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_8, 21, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_7, 22, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_8, 23, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_7, 24, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_8, 25, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_9, 9, 10, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_10, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_11, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1A_Turn_2, 1, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_12, 2, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_3, 5, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_4, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_5, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_6, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_5, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_6, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_7, 20, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_8, 21, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_7, 22, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_8, 23, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_7, 24, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_8, 25, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_9, 9, 11, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_10, 2, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_13, 5, 8, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1A_Turn_3, 4, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_4, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_9, 8, 10, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_5, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_6, 4, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_5, 5, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_6, 6, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_5, 7, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_6, 8, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 15, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_7, 16, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 17, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_7, 18, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 19, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_7, 20, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 21, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_7, 22, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 23, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_7, 24, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_8, 25, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1A_Turn_2, 2, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1A_Turn_11, 4, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1A_Turn_14, 6, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1A_Turn_10, 7, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1A_Turn_2, 1, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_9, 11, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_10, 2, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_14, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_13, 4, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1A_Turn_12, 2, 3, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1A_Character[] = {
-	CHAR(0x7, EventScr_080D7C32C, CHARACTER_ELIWOOD, CHARACTER_LEGAULT, 1, 0),
-	CHAR(0x7, EventScr_080D7C32C, CHARACTER_HECTOR, CHARACTER_LEGAULT, 2, 0),
-	CHAR(0x7, EventScr_080D7C358, CHARACTER_LYN, CHARACTER_LEGAULT, 0, 0),
+	CHAR(0x7, EventScr_Ch1A_Character_1, CHARACTER_ELIWOOD, CHARACTER_LEGAULT, 1, 0),
+	CHAR(0x7, EventScr_Ch1A_Character_1, CHARACTER_HECTOR, CHARACTER_LEGAULT, 2, 0),
+	CHAR(0x7, EventScr_Ch1A_Character_2, CHARACTER_LYN, CHARACTER_LEGAULT, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1A_Location[] = {
-	SHOP(0, ShopList_08D6F26C, 21, 21, 0x15),
-	SHOP(0, ShopList_08D6F27C, 7, 5, 0x15),
+	SHOP(0, ShopList_Ch1A_Secret1, 21, 21, 0x15),
+	SHOP(0, ShopList_Ch1A_Secret2, 7, 5, 0x15),
 	CHES(0xD, ITEM_BLUEGEM, 0, 0, 9, 0x12),
 	CHES(0xC, ITEM_DARK_LUNA, 0, 1, 8, 0x12),
 	CHES(0xF, ITEM_BOW_BRAVE, 0, 2, 17, 0x12),
@@ -2073,7 +2074,7 @@ EventListScr CONST_DATA EvList_Ch1A_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch1A_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2082,50 +2083,50 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1A = {
 	EvList_Ch1A_Character,
 	EvList_Ch1A_Location,
 	EvList_Ch1A_Misc,
-	&Traps_Ch1A,
-	&Traps_Ch1A_Hector,
+	Traps_Ch1A,
+	Traps_Ch1A_Hector,
 	{
-		Udef_08D97734,
-		Udef_08D978E4 + 24,
-		Udef_08D978E4,
-		Udef_08D978E4 + 58,
+		Units_Ch1A_Initial,
+		Units_Ch1A_InitialHard,
+		Units_Ch1A_InitialHector,
+		Units_Ch1A_InitialHectorHard,
 	},
 	{
-		Udef_08D97584,
-		Udef_08D97664,
-		Udef_08D97584,
-		Udef_08D97664,
+		Units_Ch1A_Player,
+		Units_Ch1A_PlayerHard,
+		Units_Ch1A_Player,
+		Units_Ch1A_PlayerHard,
 	},
-	EventScr_080D7BE38,
-	EventScr_080D7C3BC,
+	EventScr_Ch1A_Beginning,
+	EventScr_Ch1A_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1B_Turn[] = {
-	TURN(0, EventScr_080D7CF14, 1, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D99120, 4, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9906C, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9910C, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D99080, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D990F8, 10, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D990BC, 12, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D99120, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9906C, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9910C, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D990F8, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9910C, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D99094, 7, 8, FACTION_BLUE, 2),
-	TURN(0, 0x08D990F8, 10, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D990D0, 11, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08D99120, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D9906C, 5, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9910C, 6, 7, FACTION_BLUE, 5),
-	TURN(0, 0x08D990F8, 9, 10, FACTION_BLUE, 5),
-	TURN(0, 0x08D99080, 6, 7, FACTION_BLUE, 3),
-	TURN(0, 0x08D990BC, 11, 12, FACTION_BLUE, 3),
-	TURN(0, 0x08D990A8, 6, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D990E4, 10, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08D990F8, 7, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D9910C, 8, 9, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1B_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1B_Turn_2, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_3, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_4, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_5, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_6, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_7, 12, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1B_Turn_2, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_3, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_4, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_6, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_4, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_8, 7, 8, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_6, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_9, 11, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1B_Turn_2, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1B_Turn_3, 5, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1B_Turn_4, 6, 7, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1B_Turn_6, 9, 10, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1B_Turn_5, 6, 7, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1B_Turn_7, 11, 12, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1B_Turn_10, 6, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1B_Turn_11, 10, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1B_Turn_6, 7, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1B_Turn_4, 8, 9, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -2134,27 +2135,27 @@ EventListScr CONST_DATA EvList_Ch1B_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch1B_Location[] = {
-	VILL(0x9, EventScr_080D7D178, 17, 11, 0xE),
+	VILL(0x9, EventScr_Ch1B_Location_1, 17, 11, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 17, 10, 0x1D),
-	VILL(0xA, EventScr_080D7D1B8, 1, 9, 0xE),
+	VILL(0xA, EventScr_Ch1B_Location_2, 1, 9, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 1, 8, 0x1D),
-	VILL(0xB, EventScr_080D7D1F8, 19, 1, 0xE),
+	VILL(0xB, EventScr_Ch1B_Location_3, 19, 1, 0xE),
 	LOCA(0xB, EVENT_NOSCRIPT, 19, 0, 0x1D),
-	VILL(0xC, EventScr_080D7D238, 3, 6, 0xE),
+	VILL(0xC, EventScr_Ch1B_Location_4, 3, 6, 0xE),
 	LOCA(0xC, EVENT_NOSCRIPT, 3, 5, 0x1D),
-	LOCA(0, EventScr_080D7D2E0, 11, 11, 0xE),
-	LOCA(0, EventScr_080D7D278, 7, 2, 0xE),
-	SHOP(0, ShopList_08D6F288, 11, 1, 0x13),
-	SHOP(0, ShopList_08D6F292, 7, 6, 0x13),
-	SHOP(0, ShopList_08D6F2A0, 15, 1, 0x14),
-	SHOP(0, ShopList_08D6F2AA, 7, 12, 0x14),
+	LOCA(0, EventScr_Ch1B_Location_5, 11, 11, 0xE),
+	LOCA(0, EventScr_Ch1B_Location_6, 7, 2, 0xE),
+	SHOP(0, ShopList_Ch1B_Armory1, 11, 1, 0x13),
+	SHOP(0, ShopList_Ch1B_Armory2, 7, 6, 0x13),
+	SHOP(0, ShopList_Ch1B_Vendor1, 15, 1, 0x14),
+	SHOP(0, ShopList_Ch1B_Vendor2, 7, 12, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1B_Misc[] = {
-	AFEV(0, EventScr_080D7D34C, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0x8, EventScr_080D7D0E8, 21, 0, 25, 14),
+	AFEV(0, EventScr_Ch1B_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0x8, EventScr_Ch1B_Misc_1, 21, 0, 25, 14),
 	EVLIST_END
 };
 
@@ -2163,80 +2164,80 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1B = {
 	EvList_Ch1B_Character,
 	EvList_Ch1B_Location,
 	EvList_Ch1B_Misc,
-	&Traps_Ch1B,
-	&Traps_Ch1B_Hector,
+	Traps_Ch1B,
+	Traps_Ch1B_Hector,
 	{
-		Udef_08D98748 + 9,
-		Udef_08D98748 + 45,
-		Udef_08D98748 + 28,
-		Udef_08D98748 + 72,
+		Units_Ch1B_Initial,
+		Units_Ch1B_InitialHard,
+		Units_Ch1B_InitialHector,
+		Units_Ch1B_InitialHectorHard,
 	},
 	{
-		Udef_08D98698,
-		Udef_08D98748,
-		Udef_08D98698,
-		Udef_08D98748,
+		Units_Ch1B_Player,
+		Units_Ch1B_PlayerHard,
+		Units_Ch1B_Player,
+		Units_Ch1B_PlayerHard,
 	},
-	EventScr_080D7CDF0,
-	EventScr_080D7D34C,
+	EventScr_Ch1B_Beginning,
+	EventScr_Ch1B_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1C_Turn[] = {
-	TURN(0, EventScr_080D7D70C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7D7E4, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7D804, 12, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9A180, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A0A4, 4, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A0F4, 4, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A11C, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A1A8, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A0F4, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A144, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A11C, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A0CC, 8, 9, FACTION_BLUE, 1),
-	TURN(0, 0x08D9A194, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A0B8, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A108, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A130, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A1BC, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A108, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A16C, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A130, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A0CC, 8, 9, FACTION_BLUE, 2),
-	TURN(0, 0x08D9A0A4, 2, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9A0E0, 8, 9, FACTION_BLUE, 5),
-	TURN(0, 0x08D9A0A4, 3, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A0F4, 3, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A0F4, 7, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A11C, 4, 5, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A11C, 8, 9, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A158, 7, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A180, 2, 3, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A1D0, 4, 5, FACTION_BLUE, 3),
-	TURN(0, 0x08D9A0B8, 3, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A108, 3, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A108, 7, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A130, 4, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A130, 8, 9, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A16C, 7, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A194, 2, 3, FACTION_BLUE, 4),
-	TURN(0, 0x08D9A1E4, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1C_Turn_2, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1C_Turn_3, 12, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1C_Turn_4, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_5, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_6, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_7, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_8, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_6, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_9, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_7, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_10, 8, 9, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1C_Turn_11, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_12, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_13, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_14, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_15, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_13, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_16, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_14, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_10, 8, 9, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1C_Turn_5, 2, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1C_Turn_17, 8, 9, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1C_Turn_5, 3, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_6, 3, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_6, 7, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_7, 4, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_7, 8, 9, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_18, 7, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_4, 2, 3, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_19, 4, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1C_Turn_12, 3, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_13, 3, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_13, 7, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_14, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_14, 8, 9, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_16, 7, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_11, 2, 3, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1C_Turn_20, 4, 5, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1C_Character[] = {
-	CHAR(0x7, EventScr_080D7D8AC, CHARACTER_LYN, CHARACTER_RATH, 0, 0),
-	CHAR(0x8, EventScr_080D7D8D4, CHARACTER_ELIWOOD, CHARACTER_HEATH, 0, 0),
-	CHAR(0x8, EventScr_080D7D8FC, CHARACTER_HECTOR, CHARACTER_HEATH, 0, 0),
-	CHAR(0x8, EventScr_080D7D924, CHARACTER_LYN, CHARACTER_HEATH, 0, 0),
-	CHAR(0x8, EventScr_080D7D948, CHARACTER_NINIAN, CHARACTER_HEATH, 0, 0),
+	CHAR(0x7, EventScr_Ch1C_Character_1, CHARACTER_LYN, CHARACTER_RATH, 0, 0),
+	CHAR(0x8, EventScr_Ch1C_Character_2, CHARACTER_ELIWOOD, CHARACTER_HEATH, 0, 0),
+	CHAR(0x8, EventScr_Ch1C_Character_3, CHARACTER_HECTOR, CHARACTER_HEATH, 0, 0),
+	CHAR(0x8, EventScr_Ch1C_Character_4, CHARACTER_LYN, CHARACTER_HEATH, 0, 0),
+	CHAR(0x8, EventScr_Ch1C_Character_5, CHARACTER_NINIAN, CHARACTER_HEATH, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1C_Location[] = {
 	CHES(0xA, ITEM_GOLD, 10000, 4, 17, 0x12),
 	CHES(0xB, ITEM_AXE_BRAVE, 0, 5, 18, 0x12),
-	SHOP(0, ShopList_08D6F2B8, 2, 2, 0x15),
+	SHOP(0, ShopList_Ch1C_Secret, 2, 2, 0x15),
 	DOOR(0, EVENT_NOSCRIPT, 17, 9, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 4, 9, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 4, 15, 0x10),
@@ -2246,8 +2247,8 @@ EventListScr CONST_DATA EvList_Ch1C_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch1C_Misc[] = {
-	AFEV(0, EventScr_080D7D830, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch1C_Misc_1, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2256,72 +2257,72 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1C = {
 	EvList_Ch1C_Character,
 	EvList_Ch1C_Location,
 	EvList_Ch1C_Misc,
-	&Traps_Ch1C,
-	&Traps_Ch1C_Hector,
+	Traps_Ch1C,
+	Traps_Ch1C_Hector,
 	{
-		Udef_08D99274 + 12,
-		Udef_08D99274 + 42,
-		Udef_08D99274 + 26,
-		Udef_08D99274 + 64,
+		Units_Ch1C_Initial,
+		Units_Ch1C_InitialHard,
+		Units_Ch1C_InitialHector,
+		Units_Ch1C_InitialHectorHard,
 	},
 	{
-		Udef_08D99184,
-		Udef_08D99274,
-		Udef_08D99184,
-		Udef_08D99274,
+		Units_Ch1C_Player,
+		Units_Ch1C_PlayerHard,
+		Units_Ch1C_Player,
+		Units_Ch1C_PlayerHard,
 	},
-	EventScr_080D7D468,
-	EventScr_080D7D96C,
+	EventScr_Ch1C_Beginning,
+	EventScr_Ch1C_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1D_Turn[] = {
-	TURN(0, EventScr_080D7DDA8, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D7DE70, 2, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D7DE70, 2, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9B004, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9B018, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9B054, 5, 6, FACTION_BLUE, 1),
-	TURN(0, 0x08D9B068, 7, 8, FACTION_BLUE, 1),
-	TURN(0, 0x08D9B004, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9B018, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9B054, 5, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08D9B068, 7, 8, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D7DF14, 1, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D7DE70, 2, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D7DECC, 2, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9B004, 2, 3, FACTION_BLUE, 5),
-	TURN(0, 0x08D9B018, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D9B054, 4, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D9B068, 6, 8, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1D_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1D_Turn_2, 2, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1D_Turn_2, 2, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1D_Turn_3, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1D_Turn_4, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1D_Turn_5, 5, 6, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1D_Turn_6, 7, 8, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1D_Turn_3, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1D_Turn_4, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1D_Turn_5, 5, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1D_Turn_6, 7, 8, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1D_Turn_7, 1, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1D_Turn_2, 2, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1D_Turn_8, 2, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1D_Turn_3, 2, 3, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1D_Turn_4, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1D_Turn_5, 4, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1D_Turn_6, 6, 8, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1D_Character[] = {
-	CHAR(0x7, EventScr_080D7DF2C, CHARACTER_ELIWOOD, CHARACTER_HAWKEYE, 1, 0),
-	CHAR(0x7, EventScr_080D7DF2C, CHARACTER_HAWKEYE, CHARACTER_ELIWOOD, 1, 0),
-	CHAR(0x7, EventScr_080D7DF54, CHARACTER_HECTOR, CHARACTER_HAWKEYE, 2, 0),
-	CHAR(0x7, EventScr_080D7DF54, CHARACTER_HAWKEYE, CHARACTER_HECTOR, 2, 0),
-	CHAR(0x8, EventScr_080D7DF7C, CHARACTER_ELIWOOD, CHARACTER_PENT, 1, 0),
-	CHAR(0x8, EventScr_080D7DF7C, CHARACTER_PENT, CHARACTER_ELIWOOD, 1, 0),
-	CHAR(0x8, EventScr_080D7DF98, CHARACTER_HECTOR, CHARACTER_PENT, 2, 0),
-	CHAR(0x8, EventScr_080D7DF98, CHARACTER_PENT, CHARACTER_HECTOR, 2, 0),
+	CHAR(0x7, EventScr_Ch1D_Character_1, CHARACTER_ELIWOOD, CHARACTER_HAWKEYE, 1, 0),
+	CHAR(0x7, EventScr_Ch1D_Character_1, CHARACTER_HAWKEYE, CHARACTER_ELIWOOD, 1, 0),
+	CHAR(0x7, EventScr_Ch1D_Character_2, CHARACTER_HECTOR, CHARACTER_HAWKEYE, 2, 0),
+	CHAR(0x7, EventScr_Ch1D_Character_2, CHARACTER_HAWKEYE, CHARACTER_HECTOR, 2, 0),
+	CHAR(0x8, EventScr_Ch1D_Character_3, CHARACTER_ELIWOOD, CHARACTER_PENT, 1, 0),
+	CHAR(0x8, EventScr_Ch1D_Character_3, CHARACTER_PENT, CHARACTER_ELIWOOD, 1, 0),
+	CHAR(0x8, EventScr_Ch1D_Character_4, CHARACTER_HECTOR, CHARACTER_PENT, 2, 0),
+	CHAR(0x8, EventScr_Ch1D_Character_4, CHARACTER_PENT, CHARACTER_HECTOR, 2, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1D_Location[] = {
-	LOCA(0, EventScr_080D7DFEC, 12, 13, 0xE),
+	LOCA(0, EventScr_Ch1D_Location_1, 12, 13, 0xE),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1D_Misc[] = {
-	ASME(0, EventScr_080D7E1C8, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0x9, EventScr_080D7E048, 0, 4, 1, 5),
-	AREA(0xA, EventScr_080D7E088, 3, 4, 4, 5),
-	AREA(0xB, EventScr_080D7E0C8, 5, 8, 7, 9),
-	AREA(0xC, EventScr_080D7E108, 6, 7, 8, 8),
-	AREA(0xD, EventScr_080D7E148, 18, 14, 19, 15),
-	AREA(0xE, EventScr_080D7E188, 4, 12, 5, 13),
+	ASME(0, EventScr_Ch1D_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0x9, EventScr_Ch1D_Misc_1, 0, 4, 1, 5),
+	AREA(0xA, EventScr_Ch1D_Misc_2, 3, 4, 4, 5),
+	AREA(0xB, EventScr_Ch1D_Misc_3, 5, 8, 7, 9),
+	AREA(0xC, EventScr_Ch1D_Misc_4, 6, 7, 8, 8),
+	AREA(0xD, EventScr_Ch1D_Misc_5, 18, 14, 19, 15),
+	AREA(0xE, EventScr_Ch1D_Misc_6, 4, 12, 5, 13),
 	EVLIST_END
 };
 
@@ -2330,28 +2331,28 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1D = {
 	EvList_Ch1D_Character,
 	EvList_Ch1D_Location,
 	EvList_Ch1D_Misc,
-	&Traps_Ch1D,
-	&Traps_Ch1D_Hector,
+	Traps_Ch1D,
+	Traps_Ch1D_Hector,
 	{
-		Udef_08D9A59C,
-		Udef_08D9A83C,
-		Udef_08D9A6EC,
-		Udef_08D9A9FC,
+		Units_Ch1D_Initial,
+		Units_Ch1D_InitialHard,
+		Units_Ch1D_InitialHector,
+		Units_Ch1D_InitialHectorHard,
 	},
 	{
-		Udef_08D9A2FC,
-		Udef_08D9A3BC,
-		Udef_08D9A44C,
-		Udef_08D9A50C,
+		Units_Ch1D_Player,
+		Units_Ch1D_PlayerHard,
+		Units_Ch1D_PlayerHector,
+		Units_Ch1D_PlayerHectorHard,
 	},
-	EventScr_080D7DB60,
-	EventScr_080D7E1C8,
+	EventScr_Ch1D_Beginning,
+	EventScr_Ch1D_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1E_Turn[] = {
-	TURN(0, EventScr_080D7E720, 1, 0, FACTION_BLUE, 0),
-	TURN(0x9, EventScr_080D7E82C, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9B8D4, 6, 10, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1E_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0x9, EventScr_Ch1E_Turn_2, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1E_Turn_3, 6, 10, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -2373,10 +2374,10 @@ EventListScr CONST_DATA EvList_Ch1E_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch1E_Misc[] = {
-	ASME(0, EventScr_080D7E9FC, sub_807AA5C),
-	AFEV(0x9, EventScr_080D7E974, 0x8),
-	AFEV(0x9, EventScr_080D7E9DC, 0xA),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch1E_Ending, sub_807AA5C),
+	AFEV(0x9, EventScr_Ch1E_Misc_1, 0x8),
+	AFEV(0x9, EventScr_Ch1E_Misc_2, 0xA),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2385,96 +2386,96 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1E = {
 	EvList_Ch1E_Character,
 	EvList_Ch1E_Location,
 	EvList_Ch1E_Misc,
-	&Traps_Ch1E,
-	&Traps_Ch1E_Hector,
+	Traps_Ch1E,
+	Traps_Ch1E_Hector,
 	{
-		Udef_08D9B230,
-		Udef_08D9B330 + 16,
-		Udef_08D9B330,
-		Udef_08D9B330 + 36,
+		Units_Ch1E_Initial,
+		Units_Ch1E_InitialHard,
+		Units_Ch1E_InitialHector,
+		Units_Ch1E_InitialHectorHard,
 	},
 	{
-		Udef_08D9B0E0,
-		Udef_08D9B1A0,
-		Udef_08D9B0E0,
-		Udef_08D9B1A0,
+		Units_Ch1E_Player,
+		Units_Ch1E_PlayerHard,
+		Units_Ch1E_Player,
+		Units_Ch1E_PlayerHard,
 	},
-	EventScr_080D7E580,
-	EventScr_080D7E9FC,
+	EventScr_Ch1E_Beginning,
+	EventScr_Ch1E_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch1F_Turn[] = {
-	TURN(0, EventScr_080D7EE30, 1, 0, FACTION_BLUE, 0),
-	TURN(0xB, EventScr_080D7EF28, 2, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9C510, 4, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C510, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C54C, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C560, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C59C, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C5C4, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C5C4, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9C524, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C524, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C54C, 4, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C560, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C59C, 8, 9, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C5C4, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C5C4, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C560, 10, 11, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C574, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C5B0, 8, 9, FACTION_BLUE, 2),
-	TURN(0, 0x08D9C510, 2, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C510, 6, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C510, 10, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C5C4, 3, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C5C4, 5, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C5C4, 7, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C5C4, 9, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C560, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C538, 3, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C574, 4, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C59C, 7, 8, FACTION_BLUE, 5),
-	TURN(0, 0x08D9C510, 3, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D9C510, 7, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08D9C54C, 5, 6, FACTION_BLUE, 3),
-	TURN(0, 0x08D9C524, 3, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C524, 7, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C54C, 3, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C560, 9, 11, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C574, 6, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C59C, 9, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9C5B0, 7, 9, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0xB, EventScr_Ch1F_Turn_2, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch1F_Turn_3, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_3, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_4, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_5, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_6, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_7, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_7, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch1F_Turn_8, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_8, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_4, 4, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_5, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_6, 8, 9, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_7, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_7, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_5, 10, 11, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_9, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_10, 8, 9, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch1F_Turn_3, 2, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_3, 6, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_3, 10, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_7, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_7, 5, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_7, 7, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_7, 9, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_5, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_11, 3, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_9, 4, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_6, 7, 8, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch1F_Turn_3, 3, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1F_Turn_3, 7, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1F_Turn_4, 5, 6, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch1F_Turn_8, 3, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_8, 7, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_4, 3, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_5, 9, 11, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_9, 6, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_6, 9, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch1F_Turn_10, 7, 9, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1F_Character[] = {
-	CHAR(0x7, EventScr_080D7EF74, CHARACTER_LYN, CHARACTER_WALLACE, 0, 0),
-	CHAR(0x7, EventScr_080D7EF9C, CHARACTER_WIL, CHARACTER_WALLACE, 0, 0),
-	CHAR(0x7, EventScr_080D7EFC4, CHARACTER_KENT, CHARACTER_WALLACE, 0, 0),
-	CHAR(0x7, EventScr_080D7EFEC, CHARACTER_SAIN, CHARACTER_WALLACE, 0, 0),
-	CHAR(0x7, EventScr_080D7F014, CHARACTER_FLORINA, CHARACTER_WALLACE, 0, 0),
+	CHAR(0x7, EventScr_Ch1F_Character_1, CHARACTER_LYN, CHARACTER_WALLACE, 0, 0),
+	CHAR(0x7, EventScr_Ch1F_Character_2, CHARACTER_WIL, CHARACTER_WALLACE, 0, 0),
+	CHAR(0x7, EventScr_Ch1F_Character_3, CHARACTER_KENT, CHARACTER_WALLACE, 0, 0),
+	CHAR(0x7, EventScr_Ch1F_Character_4, CHARACTER_SAIN, CHARACTER_WALLACE, 0, 0),
+	CHAR(0x7, EventScr_Ch1F_Character_5, CHARACTER_FLORINA, CHARACTER_WALLACE, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1F_Location[] = {
-	VILL(0x8, EventScr_080D7F120, 13, 15, 0xE),
+	VILL(0x8, EventScr_Ch1F_Location_1, 13, 15, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 13, 14, 0x1D),
-	VILL(0x9, EventScr_080D7F160, 17, 2, 0xE),
+	VILL(0x9, EventScr_Ch1F_Location_2, 17, 2, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 17, 1, 0x1D),
-	LOCA(0, EventScr_080D7F03C, 17, 14, 0xE),
-	LOCA(0, EventScr_080D7F0C0, 5, 10, 0xE),
-	LOCA(0, EventScr_080D7F0F0, 2, 15, 0xE),
-	SHOP(0, ShopList_08D6F2C8, 13, 22, 0x13),
-	SHOP(0, ShopList_08D6F2D8, 14, 22, 0x13),
-	SHOP(0, ShopList_08D6F2E6, 16, 24, 0x14),
-	SHOP(0, ShopList_08D6F2F2, 17, 23, 0x14),
-	SHOP(0, ShopList_08D6F2FC, 5, 6, 0x15),
+	LOCA(0, EventScr_Ch1F_Location_3, 17, 14, 0xE),
+	LOCA(0, EventScr_Ch1F_Location_4, 5, 10, 0xE),
+	LOCA(0, EventScr_Ch1F_Location_5, 2, 15, 0xE),
+	SHOP(0, ShopList_Ch1F_Armory1, 13, 22, 0x13),
+	SHOP(0, ShopList_Ch1F_Armory2, 14, 22, 0x13),
+	SHOP(0, ShopList_Ch1F_Vendor1, 16, 24, 0x14),
+	SHOP(0, ShopList_Ch1F_Vendor2, 17, 23, 0x14),
+	SHOP(0, ShopList_Ch1F_Secret, 5, 6, 0x15),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch1F_Misc[] = {
-	AFEV(0, EventScr_080D7F1A0, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch1F_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2483,88 +2484,88 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1F = {
 	EvList_Ch1F_Character,
 	EvList_Ch1F_Location,
 	EvList_Ch1F_Misc,
-	&Traps_Ch1F,
-	&Traps_Ch1F_Hector,
+	Traps_Ch1F,
+	Traps_Ch1F_Hector,
 	{
-		Udef_08D9BA18 + 13,
-		Udef_08D9BA18 + 52,
-		Udef_08D9BA18 + 32,
-		Udef_08D9BA18 + 81,
+		Units_Ch1F_Initial,
+		Units_Ch1F_InitialHard,
+		Units_Ch1F_InitialHector,
+		Units_Ch1F_InitialHectorHard,
 	},
 	{
-		Udef_08D9B938,
-		Udef_08D9BA18,
-		Udef_08D9B938,
-		Udef_08D9BA18,
+		Units_Ch1F_Player,
+		Units_Ch1F_PlayerHard,
+		Units_Ch1F_Player,
+		Units_Ch1F_PlayerHard,
 	},
-	EventScr_080D7EAF8,
-	EventScr_080D7F1A0,
+	EventScr_Ch1F_Beginning,
+	EventScr_Ch1F_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch20_Turn[] = {
-	TURN(0, EventScr_080D7F894, 1, 0, FACTION_BLUE, 0),
-	TURN(0xC, EventScr_080D7F9E8, 2, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9D414, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D414, 12, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D414, 16, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D428, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D43C, 10, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D43C, 14, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D43C, 18, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D450, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D464, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9D414, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D414, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D414, 12, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D414, 16, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D428, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D43C, 10, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D43C, 14, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D43C, 18, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D450, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D464, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9D414, 5, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D414, 11, 12, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D414, 15, 16, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D428, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D43C, 9, 10, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D43C, 13, 14, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D43C, 17, 18, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D450, 5, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D464, 5, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08D9D414, 4, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9D414, 8, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9D43C, 4, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9D43C, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch20_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0xC, EventScr_Ch20_Turn_2, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch20_Turn_3, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_3, 12, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_3, 16, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_4, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_5, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_5, 14, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_5, 18, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_6, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_7, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch20_Turn_3, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_3, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_3, 12, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_3, 16, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_4, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_5, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_5, 14, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_5, 18, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_6, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_7, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch20_Turn_3, 5, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_3, 11, 12, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_3, 15, 16, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_4, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_5, 9, 10, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_5, 13, 14, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_5, 17, 18, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_6, 5, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_7, 5, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch20_Turn_3, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch20_Turn_3, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch20_Turn_5, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch20_Turn_5, 8, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch20_Character[] = {
-	CHAR(0x7, EventScr_080D7FA34, CHARACTER_DART, CHARACTER_GEITZ, 0, 0),
+	CHAR(0x7, EventScr_Ch20_Character_1, CHARACTER_DART, CHARACTER_GEITZ, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch20_Location[] = {
-	VILL(0x8, EventScr_080D7FB40, 1, 1, 0xE),
+	VILL(0x8, EventScr_Ch20_Location_1, 1, 1, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 1, 0, 0x1D),
-	VILL(0x9, EventScr_080D7FB80, 3, 4, 0xE),
+	VILL(0x9, EventScr_Ch20_Location_2, 3, 4, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 3, 3, 0x1D),
-	VILL(0xA, EventScr_080D7FBC0, 24, 15, 0xE),
+	VILL(0xA, EventScr_Ch20_Location_3, 24, 15, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 24, 14, 0x1D),
-	LOCA(0, EventScr_080D7FA5C, 1, 11, 0xE),
-	LOCA(0, EventScr_080D7FAE0, 1, 4, 0xE),
-	LOCA(0, EventScr_080D7FB10, 11, 1, 0xE),
-	SHOP(0, ShopList_08D6F30A, 6, 1, 0x13),
-	SHOP(0, ShopList_08D6F31A, 4, 8, 0x13),
-	SHOP(0, ShopList_08D6F328, 4, 12, 0x14),
-	SHOP(0, ShopList_08D6F332, 7, 8, 0x14),
-	SHOP(0, ShopList_08D6F33E, 23, 8, 0x15),
+	LOCA(0, EventScr_Ch20_Location_4, 1, 11, 0xE),
+	LOCA(0, EventScr_Ch20_Location_5, 1, 4, 0xE),
+	LOCA(0, EventScr_Ch20_Location_6, 11, 1, 0xE),
+	SHOP(0, ShopList_Ch20_Armory1, 6, 1, 0x13),
+	SHOP(0, ShopList_Ch20_Armory2, 4, 8, 0x13),
+	SHOP(0, ShopList_Ch20_Vendor1, 4, 12, 0x14),
+	SHOP(0, ShopList_Ch20_Vendor2, 7, 8, 0x14),
+	SHOP(0, ShopList_Ch20_Secret, 23, 8, 0x15),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch20_Misc[] = {
-	AFEV(0, EventScr_080D7FC00, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch20_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2573,69 +2574,69 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch20 = {
 	EvList_Ch20_Character,
 	EvList_Ch20_Location,
 	EvList_Ch20_Misc,
-	&Traps_Ch20,
-	&Traps_Ch20_Hector,
+	Traps_Ch20,
+	Traps_Ch20_Hector,
 	{
-		Udef_08D9C70C + 13,
-		Udef_08D9C70C + 65,
-		Udef_08D9C70C + 40,
-		Udef_08D9C70C + 102,
+		Units_Ch20_Initial,
+		Units_Ch20_InitialHard,
+		Units_Ch20_InitialHector,
+		Units_Ch20_InitialHectorHard,
 	},
 	{
-		Udef_08D9C63C,
-		Udef_08D9C70C,
-		Udef_08D9C63C,
-		Udef_08D9C70C,
+		Units_Ch20_Player,
+		Units_Ch20_PlayerHard,
+		Units_Ch20_Player,
+		Units_Ch20_PlayerHard,
 	},
-	EventScr_080D7F4C4,
-	EventScr_080D7FC00,
+	EventScr_Ch20_Beginning,
+	EventScr_Ch20_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch21_Turn[] = {
-	TURN(0, EventScr_080D7FFB0, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D80040, 5, 0, FACTION_BLUE, 0),
-	TURN(0x20, EventScr_080D800C4, 1, 99, FACTION_BLUE, 0),
-	TURN(0x21, EventScr_080D80168, 1, 99, FACTION_BLUE, 0),
-	TURN(0x22, EventScr_080D8020C, 1, 99, FACTION_BLUE, 0),
-	AFEV(0xB, EventScr_080D80014, 0x7),
-	AFEV(0xD, EventScr_080D80028, 0xC),
-	TURN(0, 0x08D9DE7C, 5, 7, FACTION_BLUE, 2),
-	TURN(0, 0x08D9DEA4, 9, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08D9DECC, 2, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08D9DF08, 2, 3, FACTION_BLUE, 2),
-	TURN(0, 0x08D9DE7C, 5, 7, FACTION_BLUE, 5),
-	TURN(0, 0x08D9DEA4, 9, 12, FACTION_BLUE, 5),
-	TURN(0, 0x08D9DECC, 2, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08D9DF08, 2, 3, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch21_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch21_Turn_2, 5, 0, FACTION_BLUE, 0),
+	TURN(0x20, EventScr_Ch21_Turn_3, 1, 99, FACTION_BLUE, 0),
+	TURN(0x21, EventScr_Ch21_Turn_4, 1, 99, FACTION_BLUE, 0),
+	TURN(0x22, EventScr_Ch21_Turn_5, 1, 99, FACTION_BLUE, 0),
+	AFEV(0xB, EventScr_Ch21_Turn_6, 0x7),
+	AFEV(0xD, EventScr_Ch21_Turn_7, 0xC),
+	TURN(0, EventScr_Ch21_Turn_8, 5, 7, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch21_Turn_9, 9, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch21_Turn_10, 2, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch21_Turn_11, 2, 3, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch21_Turn_8, 5, 7, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch21_Turn_9, 9, 12, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch21_Turn_10, 2, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch21_Turn_11, 2, 3, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch21_Character[] = {
-	CHAR(0x7, EventScr_080D80478, CHARACTER_FARINA, CHARACTER_HECTOR, 0, 0),
-	CHAR_ASM(0x8, EventScr_080D80560, CHARACTER_HECTOR, CHARACTER_FARINA, sub_807E0A0),
-	CHAR(0x9, EventScr_080D80630, CHARACTER_FLORINA, CHARACTER_FARINA, 3, 0xD),
-	CHAR(0x9, EventScr_080D80630, CHARACTER_FARINA, CHARACTER_FLORINA, 3, 0xD),
-	CHAR(0xA, EventScr_080D8064C, CHARACTER_FIORA, CHARACTER_FARINA, 3, 0xD),
-	CHAR(0xA, EventScr_080D8064C, CHARACTER_FARINA, CHARACTER_FIORA, 3, 0xD),
+	CHAR(0x7, EventScr_Ch21_Character_1, CHARACTER_FARINA, CHARACTER_HECTOR, 0, 0),
+	CHAR_ASM(0x8, EventScr_Ch21_Character_2, CHARACTER_HECTOR, CHARACTER_FARINA, sub_807E0A0),
+	CHAR(0x9, EventScr_Ch21_Character_3, CHARACTER_FLORINA, CHARACTER_FARINA, 3, 0xD),
+	CHAR(0x9, EventScr_Ch21_Character_3, CHARACTER_FARINA, CHARACTER_FLORINA, 3, 0xD),
+	CHAR(0xA, EventScr_Ch21_Character_4, CHARACTER_FIORA, CHARACTER_FARINA, 3, 0xD),
+	CHAR(0xA, EventScr_Ch21_Character_4, CHARACTER_FARINA, CHARACTER_FIORA, 3, 0xD),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch21_Location[] = {
-	VILL(0xE, EventScr_080D80668, 22, 9, 0xE),
+	VILL(0xE, EventScr_Ch21_Location_1, 22, 9, 0xE),
 	LOCA(0xE, EVENT_NOSCRIPT, 22, 8, 0x1D),
-	SHOP(0, ShopList_08D6F34E, 22, 15, 0x13),
-	SHOP(0, ShopList_08D6F358, 21, 15, 0x14),
+	SHOP(0, ShopList_Ch21_Armory, 22, 15, 0x13),
+	SHOP(0, ShopList_Ch21_Vendor, 21, 15, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch21_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0xF, EventScr_080D80064, 16, 0, 24, 11),
-	AREA(0x13, EventScr_080D80084, 0, 0, 10, 10),
-	AREA(0x17, EventScr_080D800A4, 0, 13, 8, 20),
-	AREA(0x1B, EventScr_080D803DC, 4, 3, 4, 3),
-	AREA(0x1C, EventScr_080D80410, 2, 17, 2, 17),
-	AREA(0x1D, EventScr_080D80444, 21, 4, 21, 4),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0xF, EventScr_Ch21_Misc_1, 16, 0, 24, 11),
+	AREA(0x13, EventScr_Ch21_Misc_2, 0, 0, 10, 10),
+	AREA(0x17, EventScr_Ch21_Misc_3, 0, 13, 8, 20),
+	AREA(0x1B, EventScr_Ch21_Misc_4, 4, 3, 4, 3),
+	AREA(0x1C, EventScr_Ch21_Misc_5, 2, 17, 2, 17),
+	AREA(0x1D, EventScr_Ch21_Misc_6, 21, 4, 21, 4),
 	EVLIST_END
 };
 
@@ -2644,43 +2645,43 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch21 = {
 	EvList_Ch21_Character,
 	EvList_Ch21_Location,
 	EvList_Ch21_Misc,
-	&Traps_Ch21,
-	&Traps_Ch21_Hector,
+	Traps_Ch21,
+	Traps_Ch21_Hector,
 	{
-		Udef_08D9D6E0,
-		Udef_08D9D6E0,
-		Udef_08D9D6E0,
-		Udef_08D9D6E0,
+		Units_Ch21_Initial,
+		Units_Ch21_Initial,
+		Units_Ch21_Initial,
+		Units_Ch21_Initial,
 	},
 	{
-		Udef_08D9D540,
-		Udef_08D9D540 + 14,
-		Udef_08D9D540,
-		Udef_08D9D540 + 14,
+		Units_Ch21_Player,
+		Units_Ch21_PlayerHard,
+		Units_Ch21_Player,
+		Units_Ch21_PlayerHard,
 	},
-	EventScr_080D7FE88,
-	EventScr_080D806A8,
+	EventScr_Ch21_Beginning,
+	EventScr_Ch21_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch22_Turn[] = {
-	TURN(0, EventScr_080D80AF4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D80D3C, 12, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9EDFC, 7, 8, FACTION_BLUE, 1),
-	TURN(0, 0x08D9EE24, 4, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08D9EE4C, 7, 10, FACTION_BLUE, 2),
-	TURN(0, 0x08D9EE74, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9EE88, 2, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9EDFC, 6, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08D9EE24, 8, 10, FACTION_BLUE, 3),
-	TURN(0, 0x08D9EDE8, 3, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08D9EE60, 2, 3, FACTION_BLUE, 3),
-	TURN(0, 0x08D9EE24, 4, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EE4C, 7, 10, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EE74, 3, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EE88, 2, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EDE8, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EDFC, 9, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08D9EE60, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch22_Ending, 12, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch22_Turn_2, 7, 8, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch22_Turn_3, 4, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch22_Turn_4, 7, 10, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch22_Turn_5, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch22_Turn_6, 2, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch22_Turn_2, 6, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch22_Turn_3, 8, 10, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch22_Turn_7, 3, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch22_Turn_8, 2, 3, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch22_Turn_3, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_4, 7, 10, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_5, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_6, 2, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_7, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_2, 9, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch22_Turn_8, 4, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -2689,17 +2690,17 @@ EventListScr CONST_DATA EvList_Ch22_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch22_Location[] = {
-	VILL(0x8, EventScr_080D80CE4, 1, 23, 0xE),
+	VILL(0x8, EventScr_Ch22_Location_1, 1, 23, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 1, 22, 0x1D),
-	LOCA(0, EventScr_080D80C3C, 17, 16, 0xE),
-	LOCA(0, EventScr_080D80C78, 18, 16, 0xE),
-	SHOP(0, ShopList_08D6F362, 19, 4, 0x13),
-	SHOP(0, ShopList_08D6F370, 20, 4, 0x14),
+	LOCA(0, EventScr_Ch22_Location_2, 17, 16, 0xE),
+	LOCA(0, EventScr_Ch22_Location_3, 18, 16, 0xE),
+	SHOP(0, ShopList_Ch22_Armory, 19, 4, 0x13),
+	SHOP(0, ShopList_Ch22_Vendor, 20, 4, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch22_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2708,79 +2709,79 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch22 = {
 	EvList_Ch22_Character,
 	EvList_Ch22_Location,
 	EvList_Ch22_Misc,
-	&Traps_Ch22,
-	&Traps_Ch22_Hector,
+	Traps_Ch22,
+	Traps_Ch22_Hector,
 	{
-		Udef_08D9E030 + 15,
-		Udef_08D9E030 + 64,
-		Udef_08D9E030 + 39,
-		Udef_08D9E030 + 99,
+		Units_Ch22_Initial,
+		Units_Ch22_InitialHard,
+		Units_Ch22_InitialHector,
+		Units_Ch22_InitialHectorHard,
 	},
 	{
-		Udef_08D9DF30,
-		Udef_08D9E030,
-		Udef_08D9DF30,
-		Udef_08D9E030,
+		Units_Ch22_Player,
+		Units_Ch22_PlayerHard,
+		Units_Ch22_Player,
+		Units_Ch22_PlayerHard,
 	},
-	EventScr_080D8074C,
-	EventScr_080D80D3C,
+	EventScr_Ch22_Beginning,
+	EventScr_Ch22_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch23_Turn[] = {
-	TURN(0, EventScr_080D81500, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81798, 4, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817E0, 5, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817BC, 9, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817EC, 10, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817E0, 15, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817EC, 20, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817E0, 25, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D817EC, 30, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D815E8, 10, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08DA1010, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1060, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1088, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA10D8, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1100, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1114, 3, 4, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1128, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA1024, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1074, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA109C, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA10EC, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1128, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1100, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1114, 3, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1128, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA1100, 6, 7, FACTION_BLUE, 5),
-	TURN(0, 0x08DA1114, 2, 4, FACTION_BLUE, 5),
-	TURN(0, 0x08DA1128, 8, 9, FACTION_BLUE, 5),
-	TURN(0, 0x08DA1010, 6, 7, FACTION_BLUE, 3),
-	TURN(0, 0x08DA1060, 8, 9, FACTION_BLUE, 3),
-	TURN(0, 0x08DA1088, 4, 5, FACTION_BLUE, 3),
-	TURN(0, 0x08DA10D8, 6, 7, FACTION_BLUE, 3),
-	TURN(0, 0x08DA1128, 4, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08DA109C, 4, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08DA1114, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA10B0, 6, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA1024, 6, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08DA10EC, 6, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08DA1038, 8, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA1100, 8, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA1074, 8, 9, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_2, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_3, 5, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_4, 9, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_5, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_3, 15, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_5, 20, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_3, 25, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_5, 30, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_6, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch23_Turn_7, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_8, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_9, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_10, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_11, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_12, 3, 4, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_13, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch23_Turn_14, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_15, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_16, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_17, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_13, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_11, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_12, 3, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_13, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch23_Turn_11, 6, 7, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch23_Turn_12, 2, 4, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch23_Turn_13, 8, 9, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch23_Turn_7, 6, 7, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch23_Turn_8, 8, 9, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch23_Turn_9, 4, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch23_Turn_10, 6, 7, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch23_Turn_13, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_16, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_12, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_18, 6, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_14, 6, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_17, 6, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_19, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_11, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch23_Turn_15, 8, 9, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch23_Character[] = {
-	CHAR(0x7, EventScr_080D81654, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
-	CHAR(0x7, EventScr_080D81654, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
-	CHAR(0x7, EventScr_080D81680, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
-	CHAR(0x8, EventScr_080D816A8, CHARACTER_ELIWOOD, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D816D0, CHARACTER_HECTOR, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D816F8, CHARACTER_OSWIN, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D81720, CHARACTER_LOWEN, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D81748, CHARACTER_MARCUS, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D81770, CHARACTER_ISADORA, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x7, EventScr_Ch23_Character_1, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
+	CHAR(0x7, EventScr_Ch23_Character_1, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
+	CHAR(0x7, EventScr_Ch23_Character_2, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_3, CHARACTER_ELIWOOD, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_4, CHARACTER_HECTOR, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_5, CHARACTER_OSWIN, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_6, CHARACTER_LOWEN, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_7, CHARACTER_MARCUS, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch23_Character_8, CHARACTER_ISADORA, CHARACTER_HARKEN, 0, 0),
 	EVLIST_END
 };
 
@@ -2797,7 +2798,7 @@ EventListScr CONST_DATA EvList_Ch23_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch23_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2806,72 +2807,72 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch23 = {
 	EvList_Ch23_Character,
 	EvList_Ch23_Location,
 	EvList_Ch23_Misc,
-	&Traps_Ch23,
-	&Traps_Ch23_Hector,
+	Traps_Ch23,
+	Traps_Ch23_Hector,
 	{
-		Udef_08DA01B8 + 13,
-		Udef_08DA01B8 + 64,
-		Udef_08DA01B8 + 39,
-		Udef_08DA01B8 + 99,
+		Units_Ch23_Initial,
+		Units_Ch23_InitialHard,
+		Units_Ch23_InitialHector,
+		Units_Ch23_InitialHectorHard,
 	},
 	{
-		Udef_08DA00D8,
-		Udef_08DA01B8,
-		Udef_08DA00D8,
-		Udef_08DA01B8,
+		Units_Ch23_Player,
+		Units_Ch23_PlayerHard,
+		Units_Ch23_Player,
+		Units_Ch23_PlayerHard,
 	},
-	EventScr_080D80FC8,
-	EventScr_080D817F8,
+	EventScr_Ch23_Beginning,
+	EventScr_Ch23_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch24_Turn[] = {
-	TURN(0, EventScr_080D81DB8, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81F00, 10, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EA0, 2, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EE8, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EC4, 6, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EF4, 7, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EE8, 10, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EF4, 14, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EE8, 17, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EF4, 21, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EE8, 24, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EF4, 28, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D81EE8, 31, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08D9FFE8, 4, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9FFE8, 10, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA0024, 14, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA0024, 19, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9FFFC, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA0010, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA0010, 15, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08D9FFE8, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9FFE8, 10, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA0024, 14, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA0024, 19, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9FFFC, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA0010, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA0010, 15, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08D9FFE8, 3, 4, FACTION_BLUE, 5),
-	TURN(0, 0x08D9FFE8, 9, 10, FACTION_BLUE, 5),
-	TURN(0, 0x08DA0024, 13, 14, FACTION_BLUE, 5),
-	TURN(0, 0x08DA0024, 18, 19, FACTION_BLUE, 5),
-	TURN(0, 0x08D9FFFC, 6, 8, FACTION_BLUE, 5),
-	TURN(0, 0x08DA0010, 7, 8, FACTION_BLUE, 5),
-	TURN(0, 0x08DA0010, 14, 15, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_2, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_3, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_4, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_5, 6, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_6, 7, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_4, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_6, 14, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_4, 17, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_6, 21, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_4, 24, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_6, 28, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_4, 31, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch24_Turn_7, 4, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_7, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_8, 14, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_8, 19, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_9, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_10, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_10, 15, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch24_Turn_7, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_7, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_8, 14, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_8, 19, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_9, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_10, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_10, 15, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch24_Turn_7, 3, 4, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_7, 9, 10, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_8, 13, 14, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_8, 18, 19, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_9, 6, 8, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_10, 7, 8, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch24_Turn_10, 14, 15, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch24_Character[] = {
-	CHAR(0x7, EventScr_080D81F64, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
-	CHAR(0x7, EventScr_080D81F64, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
-	CHAR(0x7, EventScr_080D81F90, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
-	CHAR(0x8, EventScr_080D81FB8, CHARACTER_ELIWOOD, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D81FE0, CHARACTER_HECTOR, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D82008, CHARACTER_OSWIN, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D82030, CHARACTER_LOWEN, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D82058, CHARACTER_MARCUS, CHARACTER_HARKEN, 0, 0),
-	CHAR(0x8, EventScr_080D82080, CHARACTER_ISADORA, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x7, EventScr_Ch24_Character_1, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
+	CHAR(0x7, EventScr_Ch24_Character_1, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
+	CHAR(0x7, EventScr_Ch24_Character_2, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_3, CHARACTER_ELIWOOD, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_4, CHARACTER_HECTOR, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_5, CHARACTER_OSWIN, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_6, CHARACTER_LOWEN, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_7, CHARACTER_MARCUS, CHARACTER_HARKEN, 0, 0),
+	CHAR(0x8, EventScr_Ch24_Character_8, CHARACTER_ISADORA, CHARACTER_HARKEN, 0, 0),
 	EVLIST_END
 };
 
@@ -2893,8 +2894,8 @@ EventListScr CONST_DATA EvList_Ch24_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch24_Misc[] = {
-	ASME(0, EventScr_080D820A8, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch24_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -2903,76 +2904,76 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch24 = {
 	EvList_Ch24_Character,
 	EvList_Ch24_Location,
 	EvList_Ch24_Misc,
-	&Traps_Ch24,
-	&Traps_Ch24_Hector,
+	Traps_Ch24,
+	Traps_Ch24_Hector,
 	{
-		Udef_08D9F040 + 13,
-		Udef_08D9F040 + 91,
-		Udef_08D9F040 + 52,
-		Udef_08D9F040 + 138,
+		Units_Ch24_Initial,
+		Units_Ch24_InitialHard,
+		Units_Ch24_InitialHector,
+		Units_Ch24_InitialHectorHard,
 	},
 	{
-		Udef_08D9EF50,
-		Udef_08D9F040,
-		Udef_08D9EF50,
-		Udef_08D9F040,
+		Units_Ch24_Player,
+		Units_Ch24_PlayerHard,
+		Units_Ch24_Player,
+		Units_Ch24_PlayerHard,
 	},
-	EventScr_080D818DC,
-	EventScr_080D820A8,
+	EventScr_Ch24_Beginning,
+	EventScr_Ch24_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch25_Turn[] = {
-	TURN(0, EventScr_080D82564, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D8263C, 1, 0, FACTION_GREEN, 0),
-	TURN(0, EventScr_080D82908, 16, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08DA20DC, 2, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA20F0, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2118, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2118, 9, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA212C, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2154, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2168, 5, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D827B4, 12, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2118, 12, 14, FACTION_BLUE, 1),
-	TURN(0, 0x08DA2118, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2118, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA212C, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2154, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2168, 5, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D827B4, 12, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2118, 12, 14, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2118, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2140, 4, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2140, 7, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D82824, 3, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D82868, 9, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA2104, 2, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08DA217C, 4, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08DA212C, 5, 6, FACTION_BLUE, 5),
-	TURN(0, 0x08DA2118, 5, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08DA2154, 7, 8, FACTION_BLUE, 5),
-	TURN(0, 0x08DA2118, 8, 9, FACTION_BLUE, 5),
-	TURN(0, 0x08DA2118, 11, 14, FACTION_BLUE, 5),
-	TURN(0, EventScr_080D827B4, 12, 0, FACTION_BLUE, 5),
-	TURN(0, 0x08DA20F0, 2, 3, FACTION_BLUE, 3),
-	TURN(0, 0x08DA2104, 2, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08DA2140, 4, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA2118, 6, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08DA2140, 7, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D82824, 3, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D82868, 9, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D828C4, 13, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch25_Turn_2, 1, 0, FACTION_GREEN, 0),
+	TURN(0, EventScr_Ch25_Ending, 16, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch25_Turn_3, 2, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_4, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_5, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_5, 9, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_6, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_7, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_8, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_9, 12, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_5, 12, 14, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch25_Turn_5, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_5, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_6, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_7, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_8, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_9, 12, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_5, 12, 14, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_5, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_10, 4, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_10, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_11, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_12, 9, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_13, 2, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch25_Turn_14, 4, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_6, 5, 6, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_5, 5, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_7, 7, 8, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_5, 8, 9, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_5, 11, 14, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_9, 12, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch25_Turn_4, 2, 3, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch25_Turn_13, 2, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_10, 4, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_5, 6, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_10, 7, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_11, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_12, 9, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch25_Turn_15, 13, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch25_Character[] = {
-	CHAR(0x7, EventScr_080D82688, CHARACTER_ELIWOOD, CHARACTER_NINO, 1, 0),
-	CHAR(0x7, EventScr_080D82688, CHARACTER_HECTOR, CHARACTER_NINO, 2, 0),
-	CHAR(0x7, EventScr_080D826E8, CHARACTER_LYN, CHARACTER_NINO, 0, 0),
-	CHAR(0x8, EventScr_080D82740, CHARACTER_NINO, CHARACTER_JAFFAR, 0, 0),
-	CHAR(0xA, EventScr_080D8275C, CHARACTER_ELIWOOD, CHARACTER_ZEPHIEL, 0, 0),
-	CHAR(0xA, EventScr_080D82778, CHARACTER_HECTOR, CHARACTER_ZEPHIEL, 0, 0),
-	CHAR(0xA, EventScr_080D82794, CHARACTER_LYN, CHARACTER_ZEPHIEL, 0, 0),
+	CHAR(0x7, EventScr_Ch25_Character_1, CHARACTER_ELIWOOD, CHARACTER_NINO, 1, 0),
+	CHAR(0x7, EventScr_Ch25_Character_1, CHARACTER_HECTOR, CHARACTER_NINO, 2, 0),
+	CHAR(0x7, EventScr_Ch25_Character_2, CHARACTER_LYN, CHARACTER_NINO, 0, 0),
+	CHAR(0x8, EventScr_Ch25_Character_3, CHARACTER_NINO, CHARACTER_JAFFAR, 0, 0),
+	CHAR(0xA, EventScr_Ch25_Character_4, CHARACTER_ELIWOOD, CHARACTER_ZEPHIEL, 0, 0),
+	CHAR(0xA, EventScr_Ch25_Character_5, CHARACTER_HECTOR, CHARACTER_ZEPHIEL, 0, 0),
+	CHAR(0xA, EventScr_Ch25_Character_6, CHARACTER_LYN, CHARACTER_ZEPHIEL, 0, 0),
 	EVLIST_END
 };
 
@@ -2991,7 +2992,7 @@ EventListScr CONST_DATA EvList_Ch25_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch25_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -3000,89 +3001,89 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch25 = {
 	EvList_Ch25_Character,
 	EvList_Ch25_Location,
 	EvList_Ch25_Misc,
-	&Traps_Ch25,
-	&Traps_Ch25_Hector,
+	Traps_Ch25,
+	Traps_Ch25_Hector,
 	{
-		Udef_08DA131C + 11,
-		Udef_08DA131C + 75,
-		Udef_08DA131C + 40,
-		Udef_08DA131C + 110,
+		Units_Ch25_Initial,
+		Units_Ch25_InitialHard,
+		Units_Ch25_InitialHector,
+		Units_Ch25_InitialHectorHard,
 	},
 	{
-		Udef_08DA122C,
-		Udef_08DA131C,
-		Udef_08DA122C,
-		Udef_08DA131C,
+		Units_Ch25_Player,
+		Units_Ch25_PlayerHard,
+		Units_Ch25_Player,
+		Units_Ch25_PlayerHard,
 	},
-	EventScr_080D82178,
-	EventScr_080D82908,
+	EventScr_Ch25_Beginning,
+	EventScr_Ch25_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch26_Turn[] = {
-	TURN(0, EventScr_080D83404, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D8343C, 8, 0, FACTION_RED, 0),
-	TURN(0, EventScr_080D83568, 22, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D8355C, 30, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D83480, 2, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D8348C, 3, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D83498, 5, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D834B0, 7, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D834C0, 8, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D834DC, 10, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D834F0, 12, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D83518, 15, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D83534, 16, 0, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D83540, 20, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA3370, 2, 3, FACTION_BLUE, 1),
-	TURN(0, 0x08DA32F8, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA3384, 8, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA330C, 8, 10, FACTION_BLUE, 1),
-	TURN(0, 0x08DA3370, 10, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA3348, 10, 11, FACTION_BLUE, 1),
-	TURN(0, 0x08DA3334, 12, 13, FACTION_BLUE, 1),
-	TURN(0, 0x08DA335C, 12, 13, FACTION_BLUE, 1),
-	TURN(0, EventScr_080D835A0, 5, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D835B4, 10, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D835E8, 15, 0, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D835F8, 20, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA3398, 12, 14, FACTION_BLUE, 2),
-	TURN(0, 0x08DA33D4, 14, 16, FACTION_BLUE, 2),
-	TURN(0, 0x08DA33FC, 2, 3, FACTION_BLUE, 2),
-	TURN(0, 0x08DA33AC, 4, 6, FACTION_BLUE, 2),
-	TURN(0, 0x08DA33C0, 5, 8, FACTION_BLUE, 2),
-	TURN(0, 0x08DA3410, 14, 16, FACTION_BLUE, 2),
-	TURN(0, 0x08DA3424, 12, 14, FACTION_BLUE, 2),
-	TURN(0, 0x08DA3438, 11, 16, FACTION_BLUE, 2),
-	TURN(0, EventScr_080D83480, 2, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D8348C, 3, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D83498, 5, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D834B0, 7, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D834C0, 8, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D834DC, 10, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D834F0, 12, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D83518, 15, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D83534, 16, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D83540, 20, 0, FACTION_BLUE, 3),
-	TURN(0, EventScr_080D835A0, 5, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D835B4, 10, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D835E8, 15, 0, FACTION_BLUE, 4),
-	TURN(0, EventScr_080D835F8, 20, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA32F8, 2, 3, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3370, 2, 4, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3384, 8, 9, FACTION_BLUE, 3),
-	TURN(0, 0x08DA330C, 8, 11, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3370, 10, 11, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3348, 10, 12, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3334, 12, 14, FACTION_BLUE, 3),
-	TURN(0, 0x08DA335C, 12, 14, FACTION_BLUE, 3),
-	TURN(0, 0x08DA3398, 11, 14, FACTION_BLUE, 4),
-	TURN(0, 0x08DA33AC, 3, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08DA33C0, 4, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08DA33E8, 13, 16, FACTION_BLUE, 4),
-	TURN(0, 0x08DA33FC, 2, 4, FACTION_BLUE, 4),
-	TURN(0, 0x08DA3410, 13, 16, FACTION_BLUE, 4),
-	TURN(0, 0x08DA3424, 11, 14, FACTION_BLUE, 4),
-	TURN(0, 0x08DA3438, 10, 16, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch26_Turn_2, 8, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch26_Turn_3, 22, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch26_Turn_4, 30, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch26_Turn_5, 2, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_6, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_7, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_8, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_9, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_10, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_11, 12, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_12, 15, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_13, 16, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_14, 20, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_15, 2, 3, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_16, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_17, 8, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_18, 8, 10, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_15, 10, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_19, 10, 11, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_20, 12, 13, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_21, 12, 13, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch26_Turn_22, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_23, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_24, 15, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_25, 20, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_26, 12, 14, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_27, 14, 16, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_28, 2, 3, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_29, 4, 6, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_30, 5, 8, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_31, 14, 16, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_32, 12, 14, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_33, 11, 16, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch26_Turn_5, 2, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_6, 3, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_7, 5, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_8, 7, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_9, 8, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_10, 10, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_11, 12, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_12, 15, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_13, 16, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_14, 20, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_22, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_23, 10, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_24, 15, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_25, 20, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_16, 2, 3, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_15, 2, 4, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_17, 8, 9, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_18, 8, 11, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_15, 10, 11, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_19, 10, 12, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_20, 12, 14, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_21, 12, 14, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch26_Turn_26, 11, 14, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_29, 3, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_30, 4, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_34, 13, 16, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_28, 2, 4, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_31, 13, 16, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_32, 11, 14, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch26_Turn_33, 10, 16, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
@@ -3100,7 +3101,7 @@ EventListScr CONST_DATA EvList_Ch26_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch26_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -3109,58 +3110,58 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch26 = {
 	EvList_Ch26_Character,
 	EvList_Ch26_Location,
 	EvList_Ch26_Misc,
-	&Traps_Ch26,
-	&Traps_Ch26_Hector,
+	Traps_Ch26,
+	Traps_Ch26_Hector,
 	{
-		Udef_08DA2444,
-		Udef_08DA2824,
-		Udef_08DA2614,
-		Udef_08DA2A74,
+		Units_Ch26_Initial,
+		Units_Ch26_InitialHard,
+		Units_Ch26_InitialHector,
+		Units_Ch26_InitialHectorHard,
 	},
 	{
-		Udef_08DA2294,
-		Udef_08DA2384,
-		Udef_08DA2294,
-		Udef_08DA2384,
+		Units_Ch26_Player,
+		Units_Ch26_PlayerHard,
+		Units_Ch26_Player,
+		Units_Ch26_PlayerHard,
 	},
-	EventScr_080D82D5C,
-	EventScr_080D8364C,
+	EventScr_Ch26_Beginning,
+	EventScr_Ch26_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch27_Turn[] = {
-	TURN(0, EventScr_080D83B24, 1, 0, FACTION_BLUE, 0),
-	TURN(0x1B, EventScr_080D83F0C, 1, 99, FACTION_BLUE, 0),
-	TURN(0x1C, EventScr_080D83FAC, 1, 99, FACTION_BLUE, 0),
-	TURN(0x1D, EventScr_080D8404C, 1, 99, FACTION_BLUE, 0),
-	TURN(0x1E, EventScr_080D840EC, 1, 99, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch27_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0x1B, EventScr_Ch27_Turn_2, 1, 99, FACTION_BLUE, 0),
+	TURN(0x1C, EventScr_Ch27_Turn_3, 1, 99, FACTION_BLUE, 0),
+	TURN(0x1D, EventScr_Ch27_Turn_4, 1, 99, FACTION_BLUE, 0),
+	TURN(0x1E, EventScr_Ch27_Turn_5, 1, 99, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch27_Character[] = {
-	CHAR(0x7, EventScr_080D8422C, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 1, 0),
-	CHAR(0x7, EventScr_080D8422C, CHARACTER_HECTOR, CHARACTER_VAIDA, 2, 0),
-	CHAR(0x8, EventScr_080D84258, CHARACTER_PENT, CHARACTER_LOUISE, 0, 0),
-	CHAR(0x8, EventScr_080D84258, CHARACTER_LOUISE, CHARACTER_PENT, 0, 0),
-	CHAR(0x9, EventScr_080D84280, CHARACTER_NINO, CHARACTER_LLOYD_65, 0, 0),
+	CHAR(0x7, EventScr_Ch27_Character_1, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 1, 0),
+	CHAR(0x7, EventScr_Ch27_Character_1, CHARACTER_HECTOR, CHARACTER_VAIDA, 2, 0),
+	CHAR(0x8, EventScr_Ch27_Character_2, CHARACTER_PENT, CHARACTER_LOUISE, 0, 0),
+	CHAR(0x8, EventScr_Ch27_Character_2, CHARACTER_LOUISE, CHARACTER_PENT, 0, 0),
+	CHAR(0x9, EventScr_Ch27_Character_3, CHARACTER_NINO, CHARACTER_LLOYD_65, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch27_Location[] = {
-	SHOP(0, ShopList_08D6F37C, 7, 26, 0x13),
-	SHOP(0, ShopList_08D6F38E, 8, 26, 0x14),
-	VILL(0xA, EventScr_080D842A8, 3, 23, 0xE),
+	SHOP(0, ShopList_Ch27_Armory, 7, 26, 0x13),
+	SHOP(0, ShopList_Ch27_Vendor, 8, 26, 0x14),
+	VILL(0xA, EventScr_Ch27_Location_1, 3, 23, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 3, 22, 0x1D),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch27_Misc[] = {
-	AFEV(0x1F, EventScr_080D842E8, 0x2),
-	ASME(0, EventScr_080D8430C, sub_807AA5C),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0xB, EventScr_080D83E1C, 24, 11, 28, 17),
-	AREA(0xF, EventScr_080D83E58, 17, 16, 23, 21),
-	AREA(0x13, EventScr_080D83E94, 12, 23, 19, 26),
-	AREA(0x17, EventScr_080D83ED0, 0, 0, 15, 15),
+	AFEV(0x1F, EventScr_Ch27_Misc_1, 0x2),
+	ASME(0, EventScr_Ch27_Ending, sub_807AA5C),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0xB, EventScr_Ch27_Misc_2, 24, 11, 28, 17),
+	AREA(0xF, EventScr_Ch27_Misc_3, 17, 16, 23, 21),
+	AREA(0x13, EventScr_Ch27_Misc_4, 12, 23, 19, 26),
+	AREA(0x17, EventScr_Ch27_Misc_5, 0, 0, 15, 15),
 	EVLIST_END
 };
 
@@ -3169,31 +3170,31 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch27 = {
 	EvList_Ch27_Character,
 	EvList_Ch27_Location,
 	EvList_Ch27_Misc,
-	&Traps_Ch27,
-	&Traps_Ch27_Hector,
+	Traps_Ch27,
+	Traps_Ch27_Hector,
 	{
-		Udef_08DA3600 + 11,
-		Udef_08DA3600 + 97,
-		Udef_08DA3600 + 54,
-		Udef_08DA3600 + 140,
+		Units_Ch27_Initial,
+		Units_Ch27_InitialHard,
+		Units_Ch27_InitialHector,
+		Units_Ch27_InitialHectorHard,
 	},
 	{
-		Udef_08DA3500,
-		Udef_08DA3600,
-		Udef_08DA3500,
-		Udef_08DA3600,
+		Units_Ch27_Player,
+		Units_Ch27_PlayerHard,
+		Units_Ch27_Player,
+		Units_Ch27_PlayerHard,
 	},
 	EventScr_Ch27_Beginning,
-	EventScr_080D8430C,
+	EventScr_Ch27_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch28_Turn[] = {
-	TURN(0, EventScr_080D84C9C, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch28_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch28_Character[] = {
-	CHAR(0x7, EventScr_080D84D2C, CHARACTER_NINO, CHARACTER_LINUS_64, 3, 0x6F),
+	CHAR(0x7, EventScr_Ch28_Character_1, CHARACTER_NINO, CHARACTER_LINUS_64, 3, 0x6F),
 	EVLIST_END
 };
 
@@ -3202,8 +3203,8 @@ EventListScr CONST_DATA EvList_Ch28_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch28_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0, EventScr_080D84CFC, 8, 3, 8, 3),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0, EventScr_Ch28_Misc_1, 8, 3, 8, 3),
 	EVLIST_END
 };
 
@@ -3212,27 +3213,27 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch28 = {
 	EvList_Ch28_Character,
 	EvList_Ch28_Location,
 	EvList_Ch28_Misc,
-	&Traps_Ch28,
-	&Traps_Ch28_Hector,
+	Traps_Ch28,
+	Traps_Ch28_Hector,
 	{
-		Udef_08DA4C60 + 4,
-		Udef_08DA4C60 + 32,
-		Udef_08DA4C60 + 31,
-		Udef_08DA4C60 + 4,
+		Units_Ch28_Initial,
+		Units_Ch28_InitialHard,
+		Units_Ch28_InitialHector,
+		Units_Ch28_Initial,
 	},
 	{
-		Udef_08DA4C00,
-		Udef_08DA4C60,
-		Udef_08DA4C00,
-		Udef_08DA4C60,
+		Units_Ch28_Player,
+		Units_Ch28_PlayerHard,
+		Units_Ch28_Player,
+		Units_Ch28_PlayerHard,
 	},
-	EventScr_080D84B4C,
-	EventScr_080D84D60,
+	EventScr_Ch28_Beginning,
+	EventScr_Ch28_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch29_Turn[] = {
-	TURN(0, EventScr_080D856A0, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D85740, 10, 0, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch29_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch29_Turn_2, 10, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
@@ -3248,8 +3249,8 @@ EventListScr CONST_DATA EvList_Ch29_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch29_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0, EventScr_080D856F8, 4, 1, 4, 1),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0, EventScr_Ch29_Misc_1, 4, 1, 4, 1),
 	EVLIST_END
 };
 
@@ -3258,75 +3259,75 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch29 = {
 	EvList_Ch29_Character,
 	EvList_Ch29_Location,
 	EvList_Ch29_Misc,
-	&Traps_Ch29,
-	&Traps_Ch29_Hector,
+	Traps_Ch29,
+	Traps_Ch29_Hector,
 	{
-		Udef_08DA52E0 + 7,
-		Udef_08DA52E0 + 7,
-		Udef_08DA52E0 + 7,
-		Udef_08DA52E0 + 30,
+		Units_Ch29_Initial,
+		Units_Ch29_Initial,
+		Units_Ch29_Initial,
+		Units_Ch29_InitialHectorHard,
 	},
 	{
-		Udef_08DA52E0,
-		Udef_08DA52E0 + 4,
-		Udef_08DA52E0,
-		Udef_08DA52E0 + 4,
+		Units_Ch29_Player,
+		Units_Ch29_PlayerHard,
+		Units_Ch29_Player,
+		Units_Ch29_PlayerHard,
 	},
-	EventScr_080D85668,
-	EventScr_080D8582C,
+	EventScr_Ch29_Beginning,
+	EventScr_Ch29_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2A_Turn[] = {
-	TURN(0, EventScr_080D85D80, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D85F48, 12, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08DA697C, 3, 5, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6AE4, 7, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA69CC, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6A44, 6, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6A08, 3, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6A08, 5, 0, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6A80, 6, 9, FACTION_BLUE, 1),
-	TURN(0, 0x08DA6A08, 10, 11, FACTION_BLUE, 1),
-	TURN(0, 0x08DA697C, 2, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6AE4, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA69A4, 3, 8, FACTION_BLUE, 2),
-	TURN(0, 0x08DA69E0, 5, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6A58, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6A94, 2, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6ABC, 3, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6ABC, 6, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6A1C, 7, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6A94, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA6A1C, 10, 11, FACTION_BLUE, 2),
-	TURN(0, 0x08DA697C, 2, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08DA6AE4, 6, 7, FACTION_BLUE, 5),
-	TURN(0, 0x08DA6990, 2, 8, FACTION_BLUE, 3),
-	TURN(0, 0x08DA6A08, 3, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08DA69CC, 4, 5, FACTION_BLUE, 3),
-	TURN(0, 0x08DA6A08, 5, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08DA6A44, 6, 0, FACTION_BLUE, 3),
-	TURN(0, 0x08DA6A80, 6, 9, FACTION_BLUE, 3),
-	TURN(0, 0x08DA6A08, 10, 11, FACTION_BLUE, 3),
-	TURN(0, 0x08DA69B8, 2, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08DA69F4, 4, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6A6C, 5, 6, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6A30, 9, 11, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6AA8, 2, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6AD0, 3, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6AA8, 5, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6AD0, 6, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6A30, 7, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA6AA8, 8, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2A_Ending, 12, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2A_Turn_2, 3, 5, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_3, 7, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_4, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_5, 6, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_6, 3, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_6, 5, 0, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_7, 6, 9, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_6, 10, 11, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2A_Turn_2, 2, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_3, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_8, 3, 8, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_9, 5, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_10, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_11, 2, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_12, 3, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_12, 6, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_13, 7, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_11, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_13, 10, 11, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2A_Turn_2, 2, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2A_Turn_3, 6, 7, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2A_Turn_14, 2, 8, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_6, 3, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_4, 4, 5, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_6, 5, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_5, 6, 0, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_7, 6, 9, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_6, 10, 11, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2A_Turn_15, 2, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_16, 4, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_17, 5, 6, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_18, 9, 11, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_19, 2, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_20, 3, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_19, 5, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_20, 6, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_18, 7, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2A_Turn_19, 8, 0, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2A_Character[] = {
-	CHAR(0x7, EventScr_080D85F00, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 0, 0),
+	CHAR(0x7, EventScr_Ch2A_Character_1, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 0, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2A_Location[] = {
-	SHOP(0, ShopList_08D6F3A0, 6, 27, 0x15),
+	SHOP(0, ShopList_Ch2A_Secret, 6, 27, 0x15),
 	CHES(0x8, ITEM_WHITEGEM, 0, 4, 12, 0x12),
 	CHES(0x9, ITEM_BOOSTER_DEF, 0, 3, 12, 0x12),
 	CHES(0xA, ITEM_BOOSTER_CON, 0, 3, 23, 0x12),
@@ -3337,8 +3338,8 @@ EventListScr CONST_DATA EvList_Ch2A_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch2A_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AREA(0, EventScr_080D85F14, 6, 2, 6, 2),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AREA(0, EventScr_Ch2A_Misc_1, 6, 2, 6, 2),
 	EVLIST_END
 };
 
@@ -3347,55 +3348,55 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2A = {
 	EvList_Ch2A_Character,
 	EvList_Ch2A_Location,
 	EvList_Ch2A_Misc,
-	&Traps_Ch2A,
-	&Traps_Ch2A_Hector,
+	Traps_Ch2A,
+	Traps_Ch2A_Hector,
 	{
-		Udef_08DA58D8 + 16,
-		Udef_08DA58D8 + 73,
-		Udef_08DA58D8 + 45,
-		Udef_08DA58D8 + 109,
+		Units_Ch2A_Initial,
+		Units_Ch2A_InitialHard,
+		Units_Ch2A_InitialHector,
+		Units_Ch2A_InitialHectorHard,
 	},
 	{
-		Udef_08DA57A8,
-		Udef_08DA58D8,
-		Udef_08DA57A8,
-		Udef_08DA58D8,
+		Units_Ch2A_Player,
+		Units_Ch2A_PlayerHard,
+		Units_Ch2A_Player,
+		Units_Ch2A_PlayerHard,
 	},
-	EventScr_080D85A08,
-	EventScr_080D85F48,
+	EventScr_Ch2A_Beginning,
+	EventScr_Ch2A_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2B_Turn[] = {
-	TURN(0, EventScr_080D8630C, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D8664C, 6, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2B_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2B_Ending, 6, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2B_Character[] = {
-	CHAR_ASM(0x6, EventScr_080D863DC, CHARACTER_HECTOR, CHARACTER_LYN, sub_807AC6C),
-	CHAR_ASM(0x6, EventScr_080D863DC, CHARACTER_LYN, CHARACTER_HECTOR, sub_807AC6C),
-	CHAR(0x7, EventScr_080D863FC, CHARACTER_HECTOR, CHARACTER_MATTHEW, 2, 0),
-	CHAR(0x7, EventScr_080D863FC, CHARACTER_MATTHEW, CHARACTER_HECTOR, 2, 0),
-	CHAR(0x8, EventScr_080D86418, CHARACTER_HECTOR, CHARACTER_SERRA, 2, 0),
-	CHAR(0x8, EventScr_080D86418, CHARACTER_SERRA, CHARACTER_HECTOR, 2, 0),
-	CHAR(0x9, EventScr_080D86440, CHARACTER_BARTRE, CHARACTER_KARLA, 2, 0),
+	CHAR_ASM(0x6, EventScr_Ch2B_Character_1, CHARACTER_HECTOR, CHARACTER_LYN, sub_807AC6C),
+	CHAR_ASM(0x6, EventScr_Ch2B_Character_1, CHARACTER_LYN, CHARACTER_HECTOR, sub_807AC6C),
+	CHAR(0x7, EventScr_Ch2B_Character_2, CHARACTER_HECTOR, CHARACTER_MATTHEW, 2, 0),
+	CHAR(0x7, EventScr_Ch2B_Character_2, CHARACTER_MATTHEW, CHARACTER_HECTOR, 2, 0),
+	CHAR(0x8, EventScr_Ch2B_Character_3, CHARACTER_HECTOR, CHARACTER_SERRA, 2, 0),
+	CHAR(0x8, EventScr_Ch2B_Character_3, CHARACTER_SERRA, CHARACTER_HECTOR, 2, 0),
+	CHAR(0x9, EventScr_Ch2B_Character_4, CHARACTER_BARTRE, CHARACTER_KARLA, 2, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2B_Location[] = {
-	LOCA(0, EventScr_080D86500, 13, 8, 0xE),
-	SHOP(0, ShopList_08D6F3AC, 7, 3, 0x13),
-	SHOP(0, ShopList_08D6F3BA, 10, 2, 0x13),
-	SHOP(0, ShopList_08D6F3CA, 13, 2, 0x13),
-	SHOP(0, ShopList_08D6F3D8, 10, 8, 0x13),
-	SHOP(0, ShopList_08D6F3E6, 1, 4, 0x14),
-	SHOP(0, ShopList_08D6F3F6, 12, 5, 0x14),
+	LOCA(0, EventScr_Ch2B_Location_1, 13, 8, 0xE),
+	SHOP(0, ShopList_Ch2B_Armory1, 7, 3, 0x13),
+	SHOP(0, ShopList_Ch2B_Armory2, 10, 2, 0x13),
+	SHOP(0, ShopList_Ch2B_Armory3, 13, 2, 0x13),
+	SHOP(0, ShopList_Ch2B_Armory4, 10, 8, 0x13),
+	SHOP(0, ShopList_Ch2B_Vendor1, 1, 4, 0x14),
+	SHOP(0, ShopList_Ch2B_Vendor2, 12, 5, 0x14),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2B_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0xA, EventScr_080D8656C, 0x9),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0xA, EventScr_Ch2B_Misc_1, 0x9),
 	EVLIST_END
 };
 
@@ -3404,107 +3405,107 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2B = {
 	EvList_Ch2B_Character,
 	EvList_Ch2B_Location,
 	EvList_Ch2B_Misc,
-	&Traps_Ch2B,
-	&Traps_Ch2B_Hector,
+	Traps_Ch2B,
+	Traps_Ch2B_Hector,
 	{
-		Udef_08DA6BFC + 11,
-		Udef_08DA6BFC + 11,
-		Udef_08DA6BFC + 11,
-		Udef_08DA6BFC + 11,
+		Units_Ch2B_Initial,
+		Units_Ch2B_Initial,
+		Units_Ch2B_Initial,
+		Units_Ch2B_Initial,
 	},
 	{
-		Udef_08DA6BFC,
-		Udef_08DA6BFC,
-		Udef_08DA6BFC,
-		Udef_08DA6BFC,
+		Units_Ch2B_Player,
+		Units_Ch2B_Player,
+		Units_Ch2B_Player,
+		Units_Ch2B_Player,
 	},
-	EventScr_080D86218,
-	EventScr_080D8664C,
+	EventScr_Ch2B_Beginning,
+	EventScr_Ch2B_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2C_Turn[] = {
-	TURN(0, EventScr_080D86C40, 1, 0, FACTION_BLUE, 0),
-	TURN(0xF, EventScr_080D86E88, 12, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08DA86D4, 15, 16, FACTION_BLUE, 1),
-	TURN(0, 0x08DA86E8, 15, 16, FACTION_BLUE, 1),
-	TURN(0, 0x08DA860C, 8, 9, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8634, 9, 10, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8670, 11, 12, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8698, 11, 12, FACTION_BLUE, 1),
-	TURN(0, 0x08DA87EC, 6, 7, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8800, 9, 10, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8864, 25, 35, FACTION_BLUE, 1),
-	TURN(0, 0x08DA8878, 25, 35, FACTION_BLUE, 1),
-	TURN(0, 0x08DA88A0, 25, 35, FACTION_BLUE, 1),
-	TURN(0, 0x08DA88B4, 25, 35, FACTION_BLUE, 1),
-	TURN(0, 0x08DA86E8, 15, 16, FACTION_BLUE, 2),
-	TURN(0, 0x08DA860C, 10, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8648, 8, 10, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8670, 10, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8698, 10, 12, FACTION_BLUE, 2),
-	TURN(0, 0x08DA87EC, 3, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8800, 5, 7, FACTION_BLUE, 2),
-	TURN(0, 0x08DA86FC, 8, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA86E8, 10, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA86FC, 12, 0, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8864, 25, 35, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8878, 25, 35, FACTION_BLUE, 2),
-	TURN(0, 0x08DA88A0, 25, 35, FACTION_BLUE, 2),
-	TURN(0, 0x08DA88B4, 25, 35, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8864, 20, 35, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8878, 20, 35, FACTION_BLUE, 5),
-	TURN(0, 0x08DA88A0, 20, 35, FACTION_BLUE, 5),
-	TURN(0, 0x08DA88B4, 20, 35, FACTION_BLUE, 5),
-	TURN(0, 0x08DA85F8, 12, 14, FACTION_BLUE, 5),
-	TURN(0, 0x08DA86D4, 14, 16, FACTION_BLUE, 3),
-	TURN(0, 0x08DA86E8, 15, 16, FACTION_BLUE, 3),
-	TURN(0, 0x08DA860C, 7, 9, FACTION_BLUE, 3),
-	TURN(0, 0x08DA8634, 8, 10, FACTION_BLUE, 3),
-	TURN(0, 0x08DA8670, 10, 12, FACTION_BLUE, 3),
-	TURN(0, 0x08DA8698, 10, 12, FACTION_BLUE, 3),
-	TURN(0, 0x08DA87EC, 5, 7, FACTION_BLUE, 3),
-	TURN(0, 0x08DA8800, 8, 10, FACTION_BLUE, 3),
-	TURN(0, 0x08DA87EC, 2, 5, FACTION_BLUE, 4),
-	TURN(0, 0x08DA8800, 4, 7, FACTION_BLUE, 4),
-	TURN(0, 0x08DA8738, 7, 8, FACTION_BLUE, 4),
-	TURN(0, 0x08DA865C, 7, 10, FACTION_BLUE, 4),
-	TURN(0, 0x08DA86E8, 9, 10, FACTION_BLUE, 4),
-	TURN(0, 0x08DA860C, 9, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08DA8684, 9, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08DA86C0, 9, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08DA86FC, 11, 12, FACTION_BLUE, 4),
-	TURN(0, 0x08DA86D4, 13, 0, FACTION_BLUE, 4),
-	TURN(0, 0x08DA8738, 14, 16, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0xF, EventScr_Ch2C_Turn_2, 12, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2C_Turn_3, 15, 16, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_4, 15, 16, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_5, 8, 9, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_6, 9, 10, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_7, 11, 12, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_8, 11, 12, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_9, 6, 7, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_10, 9, 10, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_11, 25, 35, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_12, 25, 35, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_13, 25, 35, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_14, 25, 35, FACTION_BLUE, 1),
+	TURN(0, EventScr_Ch2C_Turn_4, 15, 16, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_5, 10, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_15, 8, 10, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_7, 10, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_8, 10, 12, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_9, 3, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_10, 5, 7, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_16, 8, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_4, 10, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_16, 12, 0, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_11, 25, 35, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_12, 25, 35, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_13, 25, 35, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_14, 25, 35, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2C_Turn_11, 20, 35, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2C_Turn_12, 20, 35, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2C_Turn_13, 20, 35, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2C_Turn_14, 20, 35, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2C_Turn_17, 12, 14, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2C_Turn_3, 14, 16, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_4, 15, 16, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_5, 7, 9, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_6, 8, 10, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_7, 10, 12, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_8, 10, 12, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_9, 5, 7, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_10, 8, 10, FACTION_BLUE, 3),
+	TURN(0, EventScr_Ch2C_Turn_9, 2, 5, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_10, 4, 7, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_18, 7, 8, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_19, 7, 10, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_4, 9, 10, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_5, 9, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_20, 9, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_21, 9, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_16, 11, 12, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_3, 13, 0, FACTION_BLUE, 4),
+	TURN(0, EventScr_Ch2C_Turn_18, 14, 16, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2C_Character[] = {
-	CHAR(0x6, EventScr_080D86D0C, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8A),
-	CHAR(0x6, EventScr_080D86D0C, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8A),
-	CHAR(0x7, EventScr_080D86D34, CHARACTER_ELIWOOD, CHARACTER_OSWIN, 2, 0),
-	CHAR(0x7, EventScr_080D86D34, CHARACTER_OSWIN, CHARACTER_ELIWOOD, 2, 0),
+	CHAR(0x6, EventScr_Ch2C_Character_1, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8A),
+	CHAR(0x6, EventScr_Ch2C_Character_1, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8A),
+	CHAR(0x7, EventScr_Ch2C_Character_2, CHARACTER_ELIWOOD, CHARACTER_OSWIN, 2, 0),
+	CHAR(0x7, EventScr_Ch2C_Character_2, CHARACTER_OSWIN, CHARACTER_ELIWOOD, 2, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2C_Location[] = {
-	VILL(0x8, EventScr_080D86E60, 5, 2, 0xE),
+	VILL(0x8, EventScr_Ch2C_Location_1, 5, 2, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 5, 1, 0x1D),
-	VILL(0x9, EventScr_080D86EE0, 11, 9, 0xE),
+	VILL(0x9, EventScr_Ch2C_Location_2, 11, 9, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 11, 8, 0x1D),
-	VILL(0xA, EventScr_080D86F70, 23, 26, 0xE),
+	VILL(0xA, EventScr_Ch2C_Location_3, 23, 26, 0xE),
 	LOCA(0xA, EVENT_NOSCRIPT, 23, 25, 0x1D),
 	LOCA(0x3, EVENT_NOSCRIPT, 24, 3, 0xF),
-	SHOP(0, ShopList_08D6F408, 26, 0, 0x15),
+	SHOP(0, ShopList_Ch2C_Secret, 26, 0, 0x15),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2C_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	ASME(0xF, EventScr_080D86E88, sub_807E908),
-	AREA(0xB, EventScr_080D86D50, 13, 0, 27, 13),
-	AREA(0xC, EventScr_080D86D94, 5, 14, 13, 21),
-	AREA(0xD, EventScr_080D86DD8, 14, 16, 27, 29),
-	AREA(0xE, EventScr_080D86E1C, 0, 6, 7, 18),
+	AFEV(0, gEvent_GameOver, 0x65),
+	ASME(0xF, EventScr_Ch2C_Turn_2, sub_807E908),
+	AREA(0xB, EventScr_Ch2C_Misc_1, 13, 0, 27, 13),
+	AREA(0xC, EventScr_Ch2C_Misc_2, 5, 14, 13, 21),
+	AREA(0xD, EventScr_Ch2C_Misc_3, 14, 16, 27, 29),
+	AREA(0xE, EventScr_Ch2C_Misc_4, 0, 6, 7, 18),
 	EVLIST_END
 };
 
@@ -3513,38 +3514,38 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2C = {
 	EvList_Ch2C_Character,
 	EvList_Ch2C_Location,
 	EvList_Ch2C_Misc,
-	&Traps_Ch2C,
-	&Traps_Ch2C_Hector,
+	Traps_Ch2C,
+	Traps_Ch2C_Hector,
 	{
-		Udef_08DA7040,
-		Udef_08DA7040 + 59,
-		Udef_08DA7040 + 26,
-		Udef_08DA7040 + 96,
+		Units_Ch2C_Initial,
+		Units_Ch2C_InitialHard,
+		Units_Ch2C_InitialHector,
+		Units_Ch2C_InitialHectorHard,
 	},
 	{
-		Udef_08DA6E30,
-		Udef_08DA6F40,
-		Udef_08DA6E30,
-		Udef_08DA6F40,
+		Units_Ch2C_Player,
+		Units_Ch2C_PlayerHard,
+		Units_Ch2C_Player,
+		Units_Ch2C_PlayerHard,
 	},
-	EventScr_080D86820,
-	EventScr_080D86FC8,
+	EventScr_Ch2C_Beginning,
+	EventScr_Ch2C_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2D_Turn[] = {
-	TURN(0, EventScr_080D872DC, 1, 0, FACTION_BLUE, 0),
-	AFEV(0xD, EventScr_080D87350, 0x9),
-	TURN(0, 0x08DA8F04, 2, 4, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8F18, 3, 5, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8F2C, 7, 9, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8F68, 12, 17, FACTION_BLUE, 2),
-	TURN(0, 0x08DA8F7C, 2, 4, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8F90, 3, 5, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8FA4, 7, 9, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8FE0, 12, 17, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8F7C, 12, 17, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8F90, 12, 17, FACTION_BLUE, 5),
-	TURN(0, 0x08DA8FA4, 12, 17, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_1, 1, 0, FACTION_BLUE, 0),
+	AFEV(0xD, EventScr_Ch2D_Turn_2, 0x9),
+	TURN(0, EventScr_Ch2D_Turn_3, 2, 4, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2D_Turn_4, 3, 5, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2D_Turn_5, 7, 9, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2D_Turn_6, 12, 17, FACTION_BLUE, 2),
+	TURN(0, EventScr_Ch2D_Turn_7, 2, 4, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_8, 3, 5, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_9, 7, 9, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_10, 12, 17, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_7, 12, 17, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_8, 12, 17, FACTION_BLUE, 5),
+	TURN(0, EventScr_Ch2D_Turn_9, 12, 17, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
@@ -3560,10 +3561,10 @@ EventListScr CONST_DATA EvList_Ch2D_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch2D_Misc[] = {
-	AFEV(0, EventScr_080D87430, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
-	AFEV(0x9, EventScr_080D87334, 0x8),
-	ASME(0x9, EventScr_080D873F8, sub_807E950),
+	AFEV(0, EventScr_Ch2D_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
+	AFEV(0x9, EventScr_Ch2D_Misc_1, 0x8),
+	ASME(0x9, EventScr_Ch2D_Misc_2, sub_807E950),
 	EVLIST_END
 };
 
@@ -3572,38 +3573,38 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2D = {
 	EvList_Ch2D_Character,
 	EvList_Ch2D_Location,
 	EvList_Ch2D_Misc,
-	&Traps_Ch2D,
-	&Traps_Ch2D_Hector,
+	Traps_Ch2D,
+	Traps_Ch2D_Hector,
 	{
-		Udef_08DA8A3C,
-		Udef_08DA8A3C,
-		Udef_08DA8A3C,
-		Udef_08DA8A3C + 18,
+		Units_Ch2D_Initial,
+		Units_Ch2D_Initial,
+		Units_Ch2D_Initial,
+		Units_Ch2D_InitialHectorHard,
 	},
 	{
-		Udef_08DA897C,
-		Udef_08DA897C + 6,
-		Udef_08DA897C,
-		Udef_08DA897C + 6,
+		Units_Ch2D_Player,
+		Units_Ch2D_PlayerHard,
+		Units_Ch2D_Player,
+		Units_Ch2D_PlayerHard,
 	},
-	EventScr_080D871C0,
-	EventScr_080D87430,
+	EventScr_Ch2D_Beginning,
+	EventScr_Ch2D_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2E_Turn[] = {
-	TURN(0, EventScr_080D877B4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D87B94, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_080D87BB8, 5, 0, FACTION_BLUE, 0),
-	TURN(0x2A, EventScr_080D87BFC, 5, 99, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2E_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2E_Turn_2, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2E_Turn_3, 5, 0, FACTION_BLUE, 0),
+	TURN(0x2A, EventScr_Ch2E_Turn_4, 5, 99, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2E_Character[] = {
-	CHAR(0x7, EventScr_080D87C5C, CHARACTER_ELIWOOD, CHARACTER_LYN, 2, 0),
-	CHAR(0x7, EventScr_080D87C5C, CHARACTER_LYN, CHARACTER_ELIWOOD, 2, 0),
-	CHAR_ASM(0x8, EventScr_080D87C78, CHARACTER_LYN, CHARACTER_HECTOR, sub_807EB9C),
-	CHAR(0x9, EventScr_080D87C94, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 2, 0),
-	CHAR(0xA, EventScr_080D87CB4, CHARACTER_HECTOR, CHARACTER_OSWIN, 2, 0),
+	CHAR(0x7, EventScr_Ch2E_Character_1, CHARACTER_ELIWOOD, CHARACTER_LYN, 2, 0),
+	CHAR(0x7, EventScr_Ch2E_Character_1, CHARACTER_LYN, CHARACTER_ELIWOOD, 2, 0),
+	CHAR_ASM(0x8, EventScr_Ch2E_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, sub_807EB9C),
+	CHAR(0x9, EventScr_Ch2E_Character_3, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 2, 0),
+	CHAR(0xA, EventScr_Ch2E_Character_4, CHARACTER_HECTOR, CHARACTER_OSWIN, 2, 0),
 	EVLIST_END
 };
 
@@ -3622,9 +3623,9 @@ EventListScr CONST_DATA EvList_Ch2E_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch2E_Misc[] = {
-	ASME(0x29, EventScr_080D87BE4, sub_807A528),
-	AFEV(0, EventScr_080D87CF0, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0x29, EventScr_Ch2E_Misc_1, sub_807A528),
+	AFEV(0, EventScr_Ch2E_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -3633,32 +3634,32 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2E = {
 	EvList_Ch2E_Character,
 	EvList_Ch2E_Location,
 	EvList_Ch2E_Misc,
-	&Traps_Ch2E,
-	&Traps_Ch2E_Hector,
+	Traps_Ch2E,
+	Traps_Ch2E_Hector,
 	{
-		Udef_08DA91BC,
-		Udef_08DA91BC,
-		Udef_08DA91BC,
-		Udef_08DA91BC,
+		Units_Ch2E_Initial,
+		Units_Ch2E_Initial,
+		Units_Ch2E_Initial,
+		Units_Ch2E_Initial,
 	},
 	{
-		Udef_08DA8E8C + 25,
-		Udef_08DA8E8C + 38,
-		Udef_08DA8E8C + 25,
-		Udef_08DA8E8C + 25,
+		Units_Ch2E_Player,
+		Units_Ch2E_PlayerHard,
+		Units_Ch2E_Player,
+		Units_Ch2E_Player,
 	},
-	EventScr_080D87518,
-	EventScr_080D87CF0,
+	EventScr_Ch2E_Beginning,
+	EventScr_Ch2E_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch2F_Turn[] = {
-	TURN(0, EventScr_080D87F80, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch2F_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch2F_Character[] = {
-	CHAR(0x7, EventScr_080D8867C, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8B),
-	CHAR(0x7, EventScr_080D8867C, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8B),
+	CHAR(0x7, EventScr_Ch2F_Character_1, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8B),
+	CHAR(0x7, EventScr_Ch2F_Character_1, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8B),
 	EVLIST_END
 };
 
@@ -3669,8 +3670,8 @@ EventListScr CONST_DATA EvList_Ch2F_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch2F_Misc[] = {
-	AFEV(0, EventScr_080D886A8, 0x2),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, EventScr_Ch2F_Ending, 0x2),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -3679,26 +3680,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2F = {
 	EvList_Ch2F_Character,
 	EvList_Ch2F_Location,
 	EvList_Ch2F_Misc,
-	&Traps_Ch2F,
-	&Traps_Ch2F_Hector,
+	Traps_Ch2F,
+	Traps_Ch2F_Hector,
 	{
-		Udef_08DA9D98,
-		Udef_08DA9D98,
-		Udef_08DA9D98,
-		Udef_08DA9D98,
+		Units_Ch2F_Initial,
+		Units_Ch2F_Initial,
+		Units_Ch2F_Initial,
+		Units_Ch2F_Initial,
 	},
 	{
-		gUnk_08DA9BB8,
-		gUnk_08DA9BB8 + 11,
-		gUnk_08DA9BB8,
-		gUnk_08DA9BB8,
+		Units_Ch2F_Player,
+		Units_Ch2F_PlayerHard,
+		Units_Ch2F_Player,
+		Units_Ch2F_Player,
 	},
-	EventScr_080D87F80,
-	EventScr_080D886A8,
+	EventScr_Ch2F_Beginning,
+	EventScr_Ch2F_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch31_Turn[] = {
-	TURN(0, EventScr_080D88708, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch31_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3719,26 +3720,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch31 = {
 	EvList_Ch31_Character,
 	EvList_Ch31_Location,
 	EvList_Ch31_Misc,
-	&Traps_Ch31,
-	&Traps_Ch31_Hector,
+	Traps_Ch31,
+	Traps_Ch31_Hector,
 	{
-		Udef_08DA9F68 + 2,
-		Udef_08DA9F68 + 2,
-		Udef_08DA9F68 + 2,
-		Udef_08DA9F68 + 2,
+		Units_Ch31_Initial,
+		Units_Ch31_Initial,
+		Units_Ch31_Initial,
+		Units_Ch31_Initial,
 	},
 	{
-		Udef_08DA9F68,
-		Udef_08DA9F68,
-		Udef_08DA9F68,
-		Udef_08DA9F68,
+		Units_Ch31_Player,
+		Units_Ch31_Player,
+		Units_Ch31_Player,
+		Units_Ch31_Player,
 	},
-	EventScr_080D88708,
-	EventScr_080D8871C,
+	EventScr_Ch31_Beginning,
+	EventScr_Ch31_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch32_Turn[] = {
-	TURN(0, EventScr_080D88724, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch32_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3759,26 +3760,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch32 = {
 	EvList_Ch32_Character,
 	EvList_Ch32_Location,
 	EvList_Ch32_Misc,
-	&Traps_Ch32,
-	&Traps_Ch32_Hector,
+	Traps_Ch32,
+	Traps_Ch32_Hector,
 	{
-		Udef_08DA9FC8 + 2,
-		Udef_08DA9FC8 + 2,
-		Udef_08DA9FC8 + 2,
-		Udef_08DA9FC8 + 2,
+		Units_Ch32_Initial,
+		Units_Ch32_Initial,
+		Units_Ch32_Initial,
+		Units_Ch32_Initial,
 	},
 	{
-		Udef_08DA9FC8,
-		Udef_08DA9FC8,
-		Udef_08DA9FC8,
-		Udef_08DA9FC8,
+		Units_Ch32_Player,
+		Units_Ch32_Player,
+		Units_Ch32_Player,
+		Units_Ch32_Player,
 	},
-	EventScr_080D88724,
-	EventScr_080D88738,
+	EventScr_Ch32_Beginning,
+	EventScr_Ch32_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch33_Turn[] = {
-	TURN(0, EventScr_080D88740, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch33_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3799,26 +3800,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch33 = {
 	EvList_Ch33_Character,
 	EvList_Ch33_Location,
 	EvList_Ch33_Misc,
-	&Traps_Ch33,
-	&Traps_Ch33_Hector,
+	Traps_Ch33,
+	Traps_Ch33_Hector,
 	{
-		Udef_08DAA028 + 2,
-		Udef_08DAA028 + 2,
-		Udef_08DAA028 + 2,
-		Udef_08DAA028 + 2,
+		Units_Ch33_Initial,
+		Units_Ch33_Initial,
+		Units_Ch33_Initial,
+		Units_Ch33_Initial,
 	},
 	{
-		Udef_08DAA028,
-		Udef_08DAA028,
-		Udef_08DAA028,
-		Udef_08DAA028,
+		Units_Ch33_Player,
+		Units_Ch33_Player,
+		Units_Ch33_Player,
+		Units_Ch33_Player,
 	},
-	EventScr_080D88740,
-	EventScr_080D88754,
+	EventScr_Ch33_Beginning,
+	EventScr_Ch33_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch34_Turn[] = {
-	TURN(0, EventScr_080D8875C, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch34_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3839,26 +3840,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch34 = {
 	EvList_Ch34_Character,
 	EvList_Ch34_Location,
 	EvList_Ch34_Misc,
-	&Traps_Ch34,
-	&Traps_Ch34_Hector,
+	Traps_Ch34,
+	Traps_Ch34_Hector,
 	{
-		Udef_08DAA088 + 2,
-		Udef_08DAA088 + 2,
-		Udef_08DAA088 + 2,
-		Udef_08DAA088 + 2,
+		Units_Ch34_Initial,
+		Units_Ch34_Initial,
+		Units_Ch34_Initial,
+		Units_Ch34_Initial,
 	},
 	{
-		Udef_08DAA088,
-		Udef_08DAA088,
-		Udef_08DAA088,
-		Udef_08DAA088,
+		Units_Ch34_Player,
+		Units_Ch34_Player,
+		Units_Ch34_Player,
+		Units_Ch34_Player,
 	},
-	EventScr_080D8875C,
-	EventScr_080D88770,
+	EventScr_Ch34_Beginning,
+	EventScr_Ch34_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch35_Turn[] = {
-	TURN(0, EventScr_080D88778, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch35_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3879,26 +3880,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch35 = {
 	EvList_Ch35_Character,
 	EvList_Ch35_Location,
 	EvList_Ch35_Misc,
-	&Traps_Ch35,
-	&Traps_Ch35_Hector,
+	Traps_Ch35,
+	Traps_Ch35_Hector,
 	{
-		Udef_08DAA0E8 + 2,
-		Udef_08DAA0E8 + 2,
-		Udef_08DAA0E8 + 2,
-		Udef_08DAA0E8 + 2,
+		Units_Ch35_Initial,
+		Units_Ch35_Initial,
+		Units_Ch35_Initial,
+		Units_Ch35_Initial,
 	},
 	{
-		Udef_08DAA0E8,
-		Udef_08DAA0E8,
-		Udef_08DAA0E8,
-		Udef_08DAA0E8,
+		Units_Ch35_Player,
+		Units_Ch35_Player,
+		Units_Ch35_Player,
+		Units_Ch35_Player,
 	},
-	EventScr_080D88778,
-	EventScr_080D8878C,
+	EventScr_Ch35_Beginning,
+	EventScr_Ch35_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch36_Turn[] = {
-	TURN(0, EventScr_080D88794, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch36_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3919,26 +3920,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch36 = {
 	EvList_Ch36_Character,
 	EvList_Ch36_Location,
 	EvList_Ch36_Misc,
-	&Traps_Ch36,
-	&Traps_Ch36_Hector,
+	Traps_Ch36,
+	Traps_Ch36_Hector,
 	{
-		Udef_08DAA148 + 2,
-		Udef_08DAA148 + 2,
-		Udef_08DAA148 + 2,
-		Udef_08DAA148 + 2,
+		Units_Ch36_Initial,
+		Units_Ch36_Initial,
+		Units_Ch36_Initial,
+		Units_Ch36_Initial,
 	},
 	{
-		Udef_08DAA148,
-		Udef_08DAA148,
-		Udef_08DAA148,
-		Udef_08DAA148,
+		Units_Ch36_Player,
+		Units_Ch36_Player,
+		Units_Ch36_Player,
+		Units_Ch36_Player,
 	},
-	EventScr_080D88794,
-	EventScr_080D887A8,
+	EventScr_Ch36_Beginning,
+	EventScr_Ch36_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch37_Turn[] = {
-	TURN(0, EventScr_080D887B0, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch37_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3959,26 +3960,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch37 = {
 	EvList_Ch37_Character,
 	EvList_Ch37_Location,
 	EvList_Ch37_Misc,
-	&Traps_Ch37,
-	&Traps_Ch37_Hector,
+	Traps_Ch37,
+	Traps_Ch37_Hector,
 	{
-		Udef_08DAA1A8 + 2,
-		Udef_08DAA1A8 + 2,
-		Udef_08DAA1A8 + 2,
-		Udef_08DAA1A8 + 2,
+		Units_Ch37_Initial,
+		Units_Ch37_Initial,
+		Units_Ch37_Initial,
+		Units_Ch37_Initial,
 	},
 	{
-		Udef_08DAA1A8,
-		Udef_08DAA1A8,
-		Udef_08DAA1A8,
-		Udef_08DAA1A8,
+		Units_Ch37_Player,
+		Units_Ch37_Player,
+		Units_Ch37_Player,
+		Units_Ch37_Player,
 	},
-	EventScr_080D887B0,
-	EventScr_080D887C4,
+	EventScr_Ch37_Beginning,
+	EventScr_Ch37_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch38_Turn[] = {
-	TURN(0, EventScr_080D887CC, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch38_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -3999,26 +4000,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch38 = {
 	EvList_Ch38_Character,
 	EvList_Ch38_Location,
 	EvList_Ch38_Misc,
-	&Traps_Ch38,
-	&Traps_Ch38_Hector,
+	Traps_Ch38,
+	Traps_Ch38_Hector,
 	{
-		Udef_08DAA208 + 2,
-		Udef_08DAA208 + 2,
-		Udef_08DAA208 + 2,
-		Udef_08DAA208 + 2,
+		Units_Ch38_Initial,
+		Units_Ch38_Initial,
+		Units_Ch38_Initial,
+		Units_Ch38_Initial,
 	},
 	{
-		Udef_08DAA208,
-		Udef_08DAA208,
-		Udef_08DAA208,
-		Udef_08DAA208,
+		Units_Ch38_Player,
+		Units_Ch38_Player,
+		Units_Ch38_Player,
+		Units_Ch38_Player,
 	},
-	EventScr_080D887CC,
-	EventScr_080D887E0,
+	EventScr_Ch38_Beginning,
+	EventScr_Ch38_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch39_Turn[] = {
-	TURN(0, EventScr_080D887E8, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch39_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4039,26 +4040,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch39 = {
 	EvList_Ch39_Character,
 	EvList_Ch39_Location,
 	EvList_Ch39_Misc,
-	&Traps_Ch39,
-	&Traps_Ch39_Hector,
+	Traps_Ch39,
+	Traps_Ch39_Hector,
 	{
-		Udef_08DAA268 + 2,
-		Udef_08DAA268 + 2,
-		Udef_08DAA268 + 2,
-		Udef_08DAA268 + 2,
+		Units_Ch39_Initial,
+		Units_Ch39_Initial,
+		Units_Ch39_Initial,
+		Units_Ch39_Initial,
 	},
 	{
-		Udef_08DAA268,
-		Udef_08DAA268,
-		Udef_08DAA268,
-		Udef_08DAA268,
+		Units_Ch39_Player,
+		Units_Ch39_Player,
+		Units_Ch39_Player,
+		Units_Ch39_Player,
 	},
-	EventScr_080D887E8,
-	EventScr_080D887FC,
+	EventScr_Ch39_Beginning,
+	EventScr_Ch39_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3A_Turn[] = {
-	TURN(0, EventScr_080D88804, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3A_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4079,26 +4080,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3A = {
 	EvList_Ch3A_Character,
 	EvList_Ch3A_Location,
 	EvList_Ch3A_Misc,
-	&Traps_Ch3A,
-	&Traps_Ch3A_Hector,
+	Traps_Ch3A,
+	Traps_Ch3A_Hector,
 	{
-		Udef_08DAA2C8 + 2,
-		Udef_08DAA2C8 + 2,
-		Udef_08DAA2C8 + 2,
-		Udef_08DAA2C8 + 2,
+		Units_Ch3A_Initial,
+		Units_Ch3A_Initial,
+		Units_Ch3A_Initial,
+		Units_Ch3A_Initial,
 	},
 	{
-		Udef_08DAA2C8,
-		Udef_08DAA2C8,
-		Udef_08DAA2C8,
-		Udef_08DAA2C8,
+		Units_Ch3A_Player,
+		Units_Ch3A_Player,
+		Units_Ch3A_Player,
+		Units_Ch3A_Player,
 	},
-	EventScr_080D88804,
-	EventScr_080D88818,
+	EventScr_Ch3A_Beginning,
+	EventScr_Ch3A_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3B_Turn[] = {
-	TURN(0, EventScr_080D88820, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3B_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4119,26 +4120,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3B = {
 	EvList_Ch3B_Character,
 	EvList_Ch3B_Location,
 	EvList_Ch3B_Misc,
-	&Traps_Ch3B,
-	&Traps_Ch3B_Hector,
+	Traps_Ch3B,
+	Traps_Ch3B_Hector,
 	{
-		Udef_08DAA328 + 2,
-		Udef_08DAA328 + 2,
-		Udef_08DAA328 + 2,
-		Udef_08DAA328 + 2,
+		Units_Ch3B_Initial,
+		Units_Ch3B_Initial,
+		Units_Ch3B_Initial,
+		Units_Ch3B_Initial,
 	},
 	{
-		Udef_08DAA328,
-		Udef_08DAA328,
-		Udef_08DAA328,
-		Udef_08DAA328,
+		Units_Ch3B_Player,
+		Units_Ch3B_Player,
+		Units_Ch3B_Player,
+		Units_Ch3B_Player,
 	},
-	EventScr_080D88820,
-	EventScr_080D88834,
+	EventScr_Ch3B_Beginning,
+	EventScr_Ch3B_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3C_Turn[] = {
-	TURN(0, EventScr_080D8883C, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3C_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4159,26 +4160,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3C = {
 	EvList_Ch3C_Character,
 	EvList_Ch3C_Location,
 	EvList_Ch3C_Misc,
-	&Traps_Ch3C,
-	&Traps_Ch3C_Hector,
+	Traps_Ch3C,
+	Traps_Ch3C_Hector,
 	{
-		Udef_08DAA388 + 2,
-		Udef_08DAA388 + 2,
-		Udef_08DAA388 + 2,
-		Udef_08DAA388 + 2,
+		Units_Ch3C_Initial,
+		Units_Ch3C_Initial,
+		Units_Ch3C_Initial,
+		Units_Ch3C_Initial,
 	},
 	{
-		Udef_08DAA388,
-		Udef_08DAA388,
-		Udef_08DAA388,
-		Udef_08DAA388,
+		Units_Ch3C_Player,
+		Units_Ch3C_Player,
+		Units_Ch3C_Player,
+		Units_Ch3C_Player,
 	},
-	EventScr_080D8883C,
-	EventScr_080D88850,
+	EventScr_Ch3C_Beginning,
+	EventScr_Ch3C_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3D_Turn[] = {
-	TURN(0, EventScr_080D88874, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3D_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4199,26 +4200,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3D = {
 	EvList_Ch3D_Character,
 	EvList_Ch3D_Location,
 	EvList_Ch3D_Misc,
-	&Traps_Ch3D,
-	&Traps_Ch3D_Hector,
+	Traps_Ch3D,
+	Traps_Ch3D_Hector,
 	{
-		Udef_08DAA3E8 + 2,
-		Udef_08DAA3E8 + 2,
-		Udef_08DAA3E8 + 2,
-		Udef_08DAA3E8 + 2,
+		Units_Ch3D_Initial,
+		Units_Ch3D_Initial,
+		Units_Ch3D_Initial,
+		Units_Ch3D_Initial,
 	},
 	{
-		Udef_08DAA3E8,
-		Udef_08DAA3E8,
-		Udef_08DAA3E8,
-		Udef_08DAA3E8,
+		Units_Ch3D_Player,
+		Units_Ch3D_Player,
+		Units_Ch3D_Player,
+		Units_Ch3D_Player,
 	},
-	EventScr_080D88874,
-	EventScr_080D88888,
+	EventScr_Ch3D_Beginning,
+	EventScr_Ch3D_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3E_Turn[] = {
-	TURN(0, EventScr_080D88858, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3E_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4239,26 +4240,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3E = {
 	EvList_Ch3E_Character,
 	EvList_Ch3E_Location,
 	EvList_Ch3E_Misc,
-	&Traps_Ch3E,
-	&Traps_Ch3E_Hector,
+	Traps_Ch3E,
+	Traps_Ch3E_Hector,
 	{
-		Udef_08DAA448 + 2,
-		Udef_08DAA448 + 2,
-		Udef_08DAA448 + 2,
-		Udef_08DAA448 + 2,
+		Units_Ch3E_Initial,
+		Units_Ch3E_Initial,
+		Units_Ch3E_Initial,
+		Units_Ch3E_Initial,
 	},
 	{
-		Udef_08DAA448,
-		Udef_08DAA448,
-		Udef_08DAA448,
-		Udef_08DAA448,
+		Units_Ch3E_Player,
+		Units_Ch3E_Player,
+		Units_Ch3E_Player,
+		Units_Ch3E_Player,
 	},
-	EventScr_080D88858,
-	EventScr_080D8886C,
+	EventScr_Ch3E_Beginning,
+	EventScr_Ch3E_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch3F_Turn[] = {
-	TURN(0, EventScr_080D88890, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch3F_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4279,26 +4280,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3F = {
 	EvList_Ch3F_Character,
 	EvList_Ch3F_Location,
 	EvList_Ch3F_Misc,
-	&Traps_Ch3F,
-	&Traps_Ch3F_Hector,
+	Traps_Ch3F,
+	Traps_Ch3F_Hector,
 	{
-		Udef_08DAA4A8 + 2,
-		Udef_08DAA4A8 + 2,
-		Udef_08DAA4A8 + 2,
-		Udef_08DAA4A8 + 2,
+		Units_Ch3F_Initial,
+		Units_Ch3F_Initial,
+		Units_Ch3F_Initial,
+		Units_Ch3F_Initial,
 	},
 	{
-		Udef_08DAA4A8,
-		Udef_08DAA4A8,
-		Udef_08DAA4A8,
-		Udef_08DAA4A8,
+		Units_Ch3F_Player,
+		Units_Ch3F_Player,
+		Units_Ch3F_Player,
+		Units_Ch3F_Player,
 	},
-	EventScr_080D88890,
-	EventScr_080D888A4,
+	EventScr_Ch3F_Beginning,
+	EventScr_Ch3F_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch40_Turn[] = {
-	TURN(0, EventScr_080D888AC, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch40_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4319,26 +4320,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch40 = {
 	EvList_Ch40_Character,
 	EvList_Ch40_Location,
 	EvList_Ch40_Misc,
-	&Traps_Ch40,
-	&Traps_Ch40_Hector,
+	Traps_Ch40,
+	Traps_Ch40_Hector,
 	{
-		Udef_08DAA508 + 2,
-		Udef_08DAA508 + 2,
-		Udef_08DAA508 + 2,
-		Udef_08DAA508 + 2,
+		Units_Ch40_Initial,
+		Units_Ch40_Initial,
+		Units_Ch40_Initial,
+		Units_Ch40_Initial,
 	},
 	{
-		Udef_08DAA508,
-		Udef_08DAA508,
-		Udef_08DAA508,
-		Udef_08DAA508,
+		Units_Ch40_Player,
+		Units_Ch40_Player,
+		Units_Ch40_Player,
+		Units_Ch40_Player,
 	},
-	EventScr_080D888AC,
-	EventScr_080D888C0,
+	EventScr_Ch40_Beginning,
+	EventScr_Ch40_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch41_Turn[] = {
-	TURN(0, EventScr_080D888C8, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch41_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4359,30 +4360,30 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch41 = {
 	EvList_Ch41_Character,
 	EvList_Ch41_Location,
 	EvList_Ch41_Misc,
-	&Traps_Ch41,
-	&Traps_Ch41_Hector,
+	Traps_Ch41,
+	Traps_Ch41_Hector,
 	{
-		Udef_08DAA568 + 2,
-		Udef_08DAA568 + 2,
-		Udef_08DAA568 + 2,
-		Udef_08DAA568 + 2,
+		Units_Ch41_Initial,
+		Units_Ch41_Initial,
+		Units_Ch41_Initial,
+		Units_Ch41_Initial,
 	},
 	{
-		Udef_08DAA568,
-		Udef_08DAA568,
-		Udef_08DAA568,
-		Udef_08DAA568,
+		Units_Ch41_Player,
+		Units_Ch41_Player,
+		Units_Ch41_Player,
+		Units_Ch41_Player,
 	},
-	EventScr_080D888C8,
-	EventScr_080D888DC,
+	EventScr_Ch41_Beginning,
+	EventScr_Ch41_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch30_Turn[] = {
-	TURN(0, EventScr_080D888E4, 1, 0, FACTION_BLUE, 0),
-	TURN(0, 0x08DAA958, 5, 0, FACTION_RED, 0),
-	TURN(0, 0x08DAA96C, 10, 0, FACTION_RED, 0),
-	TURN(0, 0x08DAA980, 15, 0, FACTION_RED, 0),
-	TURN(0, 0x08DAA994, 20, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch30_Beginning, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch30_Turn_1, 5, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch30_Turn_2, 10, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch30_Turn_3, 15, 0, FACTION_RED, 0),
+	TURN(0, EventScr_Ch30_Turn_4, 20, 0, FACTION_RED, 0),
 	EVLIST_END
 };
 
@@ -4395,7 +4396,7 @@ EventListScr CONST_DATA EvList_Ch30_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch30_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -4404,26 +4405,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch30 = {
 	EvList_Ch30_Character,
 	EvList_Ch30_Location,
 	EvList_Ch30_Misc,
-	&Traps_Ch30,
-	&Traps_Ch30_Hector,
+	Traps_Ch30,
+	Traps_Ch30_Hector,
 	{
-		Udef_08DAA568 + 17,
-		Udef_08DAA568 + 17,
-		Udef_08DAA568 + 17,
-		Udef_08DAA568 + 17,
+		Units_Ch30_Initial,
+		Units_Ch30_Initial,
+		Units_Ch30_Initial,
+		Units_Ch30_Initial,
 	},
 	{
-		Udef_08DAA568 + 6,
-		Udef_08DAA568 + 6,
-		Udef_08DAA568 + 6,
-		Udef_08DAA568 + 6,
+		Units_Ch30_Player,
+		Units_Ch30_Player,
+		Units_Ch30_Player,
+		Units_Ch30_Player,
 	},
-	EventScr_080D888E4,
-	EventScr_080D888EC,
+	EventScr_Ch30_Beginning,
+	EventScr_Ch30_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch43_Turn[] = {
-	TURN(0, EventScr_080D88914, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch43_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4436,8 +4437,8 @@ EventListScr CONST_DATA EvList_Ch43_Location[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch43_Misc[] = {
-	ASME(0, EventScr_080D88A68, sub_807AAEC),
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	ASME(0, EventScr_Ch43_Ending, sub_807AAEC),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -4446,26 +4447,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch43 = {
 	EvList_Ch43_Character,
 	EvList_Ch43_Location,
 	EvList_Ch43_Misc,
-	&Traps_Ch43,
-	&Traps_Ch43_Hector,
+	Traps_Ch43,
+	Traps_Ch43_Hector,
 	{
-		Udef_08DAA9A8 + 2,
-		Udef_08DAA9A8 + 2,
-		Udef_08DAA9A8 + 2,
-		Udef_08DAA9A8 + 2,
+		Units_Ch43_Initial,
+		Units_Ch43_Initial,
+		Units_Ch43_Initial,
+		Units_Ch43_Initial,
 	},
 	{
-		Udef_08DAA9A8,
-		Udef_08DAA9A8,
-		Udef_08DAA9A8,
-		Udef_08DAA9A8,
+		Units_Ch43_Player,
+		Units_Ch43_Player,
+		Units_Ch43_Player,
+		Units_Ch43_Player,
 	},
-	EventScr_080D88914,
-	EventScr_080D88A68,
+	EventScr_Ch43_Beginning,
+	EventScr_Ch43_Ending,
 };
 
 EventListScr CONST_DATA EvList_Ch44_Turn[] = {
-	TURN(0, EventScr_080D88A94, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch44_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
@@ -4474,28 +4475,28 @@ EventListScr CONST_DATA EvList_Ch44_Character[] = {
 };
 
 EventListScr CONST_DATA EvList_Ch44_Location[] = {
-	SHOP(0, ShopList_08D6F416, 11, 2, 0x13),
-	SHOP(0, ShopList_08D6F41C, 12, 2, 0x14),
-	LOCA(0, EventScr_080D88BF0, 7, 0, 0xE),
-	LOCA(0, EventScr_080D88BF8, 8, 0, 0xE),
-	LOCA(0, EventScr_080D88C00, 9, 0, 0xE),
-	LOCA(0, EventScr_080D88C08, 10, 0, 0xE),
-	LOCA(0, EventScr_080D88C10, 7, 1, 0xE),
-	LOCA(0, EventScr_080D88C18, 8, 1, 0xE),
-	LOCA(0, EventScr_080D88C20, 9, 1, 0xE),
-	LOCA(0, EventScr_080D88C30, 7, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 8, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 9, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 10, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 11, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 12, 2, 0xE),
-	LOCA(0, EventScr_080D88C38, 7, 5, 0xE),
+	SHOP(0, ShopList_Ch44_Armory, 11, 2, 0x13),
+	SHOP(0, ShopList_Ch44_Vendor, 12, 2, 0x14),
+	LOCA(0, EventScr_Ch44_Location_1, 7, 0, 0xE),
+	LOCA(0, EventScr_Ch44_Location_2, 8, 0, 0xE),
+	LOCA(0, EventScr_Ch44_Location_3, 9, 0, 0xE),
+	LOCA(0, EventScr_Ch44_Location_4, 10, 0, 0xE),
+	LOCA(0, EventScr_Ch44_Location_5, 7, 1, 0xE),
+	LOCA(0, EventScr_Ch44_Location_6, 8, 1, 0xE),
+	LOCA(0, EventScr_Ch44_Location_7, 9, 1, 0xE),
+	LOCA(0, EventScr_Ch44_Location_8, 7, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 8, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 9, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 10, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 11, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 12, 2, 0xE),
+	LOCA(0, EventScr_Ch44_Location_9, 7, 5, 0xE),
 	LOCA(0x3, EVENT_NOSCRIPT, 13, 4, 0xF),
 	EVLIST_END
 };
 
 EventListScr CONST_DATA EvList_Ch44_Misc[] = {
-	AFEV(0, gUnk_08D6F71C, 0x65),
+	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
@@ -4504,932 +4505,894 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch44 = {
 	EvList_Ch44_Character,
 	EvList_Ch44_Location,
 	EvList_Ch44_Misc,
-	&Traps_Ch44,
-	&Traps_Ch44_Hector,
+	Traps_Ch44,
+	Traps_Ch44_Hector,
 	{
-		Udef_08DAAA08 + 17,
-		Udef_08DAAA08 + 17,
-		Udef_08DAAA08 + 17,
-		Udef_08DAAA08 + 17,
+		Units_Ch44_Initial,
+		Units_Ch44_Initial,
+		Units_Ch44_Initial,
+		Units_Ch44_Initial,
 	},
 	{
-		Udef_08DAAA08,
-		Udef_08DAAA08,
-		Udef_08DAAA08,
-		Udef_08DAAA08,
+		Units_Ch44_Player,
+		Units_Ch44_Player,
+		Units_Ch44_Player,
+		Units_Ch44_Player,
 	},
-	EventScr_080D88A94,
-	EventScr_080D88C60,
+	EventScr_Ch44_Beginning,
+	EventScr_Ch44_Ending,
 };
 
-CONST_DATA u16 ShopList_08D6F1AC[] = {
+CONST_DATA u16 ShopList_Ch03_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1B2[] = {
+CONST_DATA u16 ShopList_Ch05_Armory[] = {
 	ITEM_LANCE_JAVELIN, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1BA[] = {
+CONST_DATA u16 ShopList_Ch07_Vendor[] = {
 	ITEM_VULNERARY, ITEM_STAFF_HEAL, ITEM_ANIMA_FIRE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1C2[] = {
+CONST_DATA u16 ShopList_Ch09_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_AXE_IRON, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1CC[] = {
+CONST_DATA u16 ShopList_Ch0B_Armory[] = {
 	ITEM_BOW_STEEL, ITEM_SWORD_ARMORSLAYER, ITEM_LANCE_HEAVYSPEAR, ITEM_AXE_HAMMER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1D6[] = {
+CONST_DATA u16 ShopList_Ch0B_Vendor[] = {
 	ITEM_VULNERARY, ITEM_STAFF_HEAL, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1E2[] = {
+CONST_DATA u16 ShopList_Ch0C_Vendor[] = {
 	ITEM_VULNERARY, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1E6[] = {
+CONST_DATA u16 ShopList_Ch0E_Vendor[] = {
 	ITEM_VULNERARY, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1EA[] = {
+CONST_DATA u16 ShopList_Ch0E_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_AXE_IRON, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1F4[] = {
+CONST_DATA u16 ShopList_Ch0F_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_JAVELIN, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F1FE[] = {
+CONST_DATA u16 ShopList_Ch0F_Vendor[] = {
 	ITEM_VULNERARY, ITEM_STAFF_HEAL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F204[] = {
+CONST_DATA u16 ShopList_Ch11_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_AXE_IRON, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F20E[] = {
+CONST_DATA u16 ShopList_Ch11_Vendor[] = {
 	ITEM_VULNERARY, ITEM_STAFF_HEAL, ITEM_ANIMA_FIRE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F216[] = {
+CONST_DATA u16 ShopList_Ch13_Armory1[] = {
 	ITEM_SWORD_SLIM, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, ITEM_AXE_IRON, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F224[] = {
+CONST_DATA u16 ShopList_Ch13_Armory2[] = {
 	ITEM_LANCE_SLIM, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, ITEM_LANCE_JAVELIN, ITEM_BOW_IRON, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F232[] = {
+CONST_DATA u16 ShopList_Ch13_Vendor[] = {
 	ITEM_VULNERARY, ITEM_DOORKEY, ITEM_STAFF_HEAL, ITEM_ANIMA_FIRE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F23C[] = {
+CONST_DATA u16 ShopList_Ch15_Vendor[] = {
 	ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F248[] = {
+CONST_DATA u16 ShopList_Ch16_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_LANCE_JAVELIN, ITEM_AXE_STEEL, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F25A[] = {
+CONST_DATA u16 ShopList_Ch16_Vendor[] = {
 	ITEM_VULNERARY, ITEM_DOORKEY, ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F26C[] = {
+CONST_DATA u16 ShopList_Ch1A_Secret1[] = {
 	ITEM_SWORD_KILLER, ITEM_LANCE_KILLER, ITEM_AXE_KILLER, ITEM_BOW_KILLER, ITEM_ELIXIR, ITEM_CHESTKEY_BUNDLE, ITEM_LOCKPICK, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F27C[] = {
+CONST_DATA u16 ShopList_Ch1A_Secret2[] = {
 	ITEM_BLADE_IRON, ITEM_BLADE_STEEL, ITEM_BLADE_SILVER, ITEM_STAFF_PHYSIC, ITEM_STAFF_UNLOCK, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F288[] = {
+CONST_DATA u16 ShopList_Ch1B_Armory1[] = {
 	ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_AXE_STEEL, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F292[] = {
+CONST_DATA u16 ShopList_Ch1B_Armory2[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2A0[] = {
+CONST_DATA u16 ShopList_Ch1B_Vendor1[] = {
 	ITEM_VULNERARY, ITEM_DOORKEY, ITEM_PUREWATER, ITEM_ANTITOXIN, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2AA[] = {
+CONST_DATA u16 ShopList_Ch1B_Vendor2[] = {
 	ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2B8[] = {
+CONST_DATA u16 ShopList_Ch1C_Secret[] = {
 	ITEM_ELIXIR, ITEM_CHESTKEY_BUNDLE, ITEM_LOCKPICK, ITEM_STAFF_PHYSIC, ITEM_STAFF_TORCH, ITEM_STAFF_UNLOCK, ITEM_STAFF_BARRIER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2C8[] = {
+CONST_DATA u16 ShopList_Ch1F_Armory1[] = {
 	ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_LANCE_STEEL, ITEM_LANCE_AXEREAVER, ITEM_AXE_STEEL, ITEM_AXE_SWORDREAVER, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2D8[] = {
+CONST_DATA u16 ShopList_Ch1F_Armory2[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2E6[] = {
+CONST_DATA u16 ShopList_Ch1F_Vendor1[] = {
 	ITEM_VULNERARY, ITEM_ANTITOXIN, ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_STAFF_RESTORE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2F2[] = {
+CONST_DATA u16 ShopList_Ch1F_Vendor2[] = {
 	ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F2FC[] = {
+CONST_DATA u16 ShopList_Ch1F_Secret[] = {
 	ITEM_SWORD_ARMORSLAYER, ITEM_SWORD_ZANBATO, ITEM_LANCE_HEAVYSPEAR, ITEM_LANCE_HORSESLAYER, ITEM_AXE_HAMMER, ITEM_AXE_HALBERD, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F30A[] = {
+CONST_DATA u16 ShopList_Ch20_Armory1[] = {
 	ITEM_SWORD_STEEL, ITEM_SWORD_LANCEREAVER, ITEM_LANCE_STEEL, ITEM_LANCE_AXEREAVER, ITEM_AXE_STEEL, ITEM_AXE_SWORDREAVER, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F31A[] = {
+CONST_DATA u16 ShopList_Ch20_Armory2[] = {
 	ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_LANCE_JAVELIN, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_BOW_IRON, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F328[] = {
+CONST_DATA u16 ShopList_Ch20_Vendor1[] = {
 	ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F332[] = {
+CONST_DATA u16 ShopList_Ch20_Vendor2[] = {
 	ITEM_VULNERARY, ITEM_ANTITOXIN, ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_STAFF_RESTORE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F33E[] = {
+CONST_DATA u16 ShopList_Ch20_Secret[] = {
 	ITEM_SWORD_ARMORSLAYER, ITEM_SWORD_ZANBATO, ITEM_LANCE_HEAVYSPEAR, ITEM_LANCE_HORSESLAYER, ITEM_AXE_HAMMER, ITEM_AXE_HALBERD, ITEM_OCEANSEAL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F34E[] = {
+CONST_DATA u16 ShopList_Ch21_Armory[] = {
 	ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_AXE_STEEL, ITEM_BOW_STEEL, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F358[] = {
+CONST_DATA u16 ShopList_Ch21_Vendor[] = {
 	ITEM_STAFF_MEND, ITEM_ANIMA_THUNDER, ITEM_LIGHT_LIGHTNING, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F362[] = {
+CONST_DATA u16 ShopList_Ch22_Armory[] = {
 	ITEM_SWORD_KILLER, ITEM_LANCE_KILLER, ITEM_LANCE_JAVELIN, ITEM_AXE_KILLER, ITEM_AXE_HANDAXE, ITEM_BOW_KILLER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F370[] = {
+CONST_DATA u16 ShopList_Ch22_Vendor[] = {
 	ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_ANIMA_ELFIRE, ITEM_LIGHT_SHINE, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F37C[] = {
+CONST_DATA u16 ShopList_Ch27_Armory[] = {
 	ITEM_SWORD_IRON, ITEM_SWORD_SILVER, ITEM_LANCE_IRON, ITEM_LANCE_SILVER, ITEM_AXE_IRON, ITEM_AXE_SILVER, ITEM_BOW_IRON, ITEM_BOW_SILVER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F38E[] = {
+CONST_DATA u16 ShopList_Ch27_Vendor[] = {
 	ITEM_DOORKEY, ITEM_STAFF_HEAL, ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_ANIMA_ELFIRE, ITEM_LIGHT_LIGHTNING, ITEM_LIGHT_SHINE, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3A0[] = {
+CONST_DATA u16 ShopList_Ch2A_Secret[] = {
 	ITEM_HEROCREST, ITEM_KNIGHTCREST, ITEM_ELYSIANWHIP, ITEM_ORIONSBOLT, ITEM_GUIDINGRING, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3AC[] = {
+CONST_DATA u16 ShopList_Ch2B_Armory1[] = {
 	ITEM_SWORD_SLIM, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, ITEM_SWORD_SILVER, ITEM_SWORD_KILLER, ITEM_SWORD_LANCEREAVER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3BA[] = {
+CONST_DATA u16 ShopList_Ch2B_Armory2[] = {
 	ITEM_LANCE_SLIM, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, ITEM_LANCE_SILVER, ITEM_LANCE_KILLER, ITEM_LANCE_AXEREAVER, ITEM_LANCE_JAVELIN, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3CA[] = {
+CONST_DATA u16 ShopList_Ch2B_Armory3[] = {
 	ITEM_AXE_IRON, ITEM_AXE_STEEL, ITEM_AXE_SILVER, ITEM_AXE_KILLER, ITEM_AXE_SWORDREAVER, ITEM_AXE_HANDAXE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3D8[] = {
+CONST_DATA u16 ShopList_Ch2B_Armory4[] = {
 	ITEM_BOW_IRON, ITEM_BOW_STEEL, ITEM_BOW_SILVER, ITEM_BOW_KILLER, ITEM_BOW_SHORTBOW, ITEM_BOW_LONGBOW, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3E6[] = {
+CONST_DATA u16 ShopList_Ch2B_Vendor1[] = {
 	ITEM_ANIMA_FIRE, ITEM_ANIMA_THUNDER, ITEM_ANIMA_ELFIRE, ITEM_LIGHT_LIGHTNING, ITEM_LIGHT_SHINE, ITEM_LIGHT_DIVINE, ITEM_DARK_FLUX, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F3F6[] = {
+CONST_DATA u16 ShopList_Ch2B_Vendor2[] = {
 	ITEM_VULNERARY, ITEM_ELIXIR, ITEM_PUREWATER, ITEM_DOORKEY, ITEM_STAFF_HEAL, ITEM_STAFF_MEND, ITEM_STAFF_RECOVER, ITEM_STAFF_RESTORE, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F408[] = {
+CONST_DATA u16 ShopList_Ch2C_Secret[] = {
 	ITEM_EARTH_SEAL, ITEM_FELL_CONTRACT, ITEM_OCEANSEAL, ITEM_STAFF_PHYSIC, ITEM_STAFF_UNLOCK, ITEM_STAFF_BARRIER, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F416[] = {
+CONST_DATA u16 ShopList_Ch44_Armory[] = {
 	ITEM_LANCE_IRON, ITEM_LANCE_SLIM, ITEM_NONE
 };
 
-CONST_DATA u16 ShopList_08D6F41C[] = {
+CONST_DATA u16 ShopList_Ch44_Vendor[] = {
 	ITEM_VULNERARY, ITEM_VULNERARY, ITEM_NONE
 };
 
 CONST_DATA u8 gUnk_08D6F422[2] = { 0, 0 };
 
-CONST_DATA TrapList0 Traps_Ch00 = {
-	0
+CONST_DATA u8 Traps_Ch00[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch01 = {
-	0
+CONST_DATA u8 Traps_Ch01[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch02 = {
-	0
+CONST_DATA u8 Traps_Ch02[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch03 = {
-	0
+CONST_DATA u8 Traps_Ch03[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch04 = {
-	0
+CONST_DATA u8 Traps_Ch04[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch05 = {
-	0
+CONST_DATA u8 Traps_Ch05[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch06 = {
-	0
+CONST_DATA u8 Traps_Ch06[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch07 = {
-	0
+CONST_DATA u8 Traps_Ch07[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch08 = {
-	0
+CONST_DATA u8 Traps_Ch08[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList1 Traps_Ch09 = {
-	{
-		TRAP(1, 9, 8, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch09[] = {
+	TRAP(TRAP_BALLISTA, 9, 8, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0A = {
-	0
+CONST_DATA u8 Traps_Ch0A[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0B = {
-	0
+CONST_DATA u8 Traps_Ch0B[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0C = {
-	0
+CONST_DATA u8 Traps_Ch0C[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0D = {
-	0
+CONST_DATA u8 Traps_Ch0D[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0E = {
-	0
+CONST_DATA u8 Traps_Ch0E[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0F = {
-	0
+CONST_DATA u8 Traps_Ch0F[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch10 = {
-	0
+CONST_DATA u8 Traps_Ch10[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch11 = {
-	0
+CONST_DATA u8 Traps_Ch11[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch12 = {
-	0
+CONST_DATA u8 Traps_Ch12[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch13 = {
-	0
+CONST_DATA u8 Traps_Ch13[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch14 = {
-	0
+CONST_DATA u8 Traps_Ch14[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch15 = {
-	0
+CONST_DATA u8 Traps_Ch15[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch16 = {
-	0
+CONST_DATA u8 Traps_Ch16[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch17 = {
-	0
+CONST_DATA u8 Traps_Ch17[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch18 = {
-	0
+CONST_DATA u8 Traps_Ch18[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch19 = {
-	0
+CONST_DATA u8 Traps_Ch19[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1A = {
-	0
+CONST_DATA u8 Traps_Ch1A[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList2 Traps_Ch1B = {
-	{
-		TRAP(1, 13, 12, 52, 0, 0),
-		TRAP(1, 18, 3, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1B[] = {
+	TRAP(TRAP_BALLISTA, 13, 12, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 18, 3, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList4 Traps_Ch1C = {
-	{
-		TRAP(1, 1, 15, 52, 0, 0),
-		TRAP(1, 8, 14, 52, 0, 0),
-		TRAP(1, 20, 16, 52, 0, 0),
-		TRAP(1, 13, 14, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1C[] = {
+	TRAP(TRAP_BALLISTA, 1, 15, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 8, 14, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 20, 16, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 13, 14, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1D = {
-	0
+CONST_DATA u8 Traps_Ch1D[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1E = {
-	0
+CONST_DATA u8 Traps_Ch1E[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList3 Traps_Ch1F = {
-	{
-		TRAP(1, 8, 10, 52, 0, 0),
-		TRAP(1, 15, 17, 52, 0, 0),
-		TRAP(1, 11, 1, 53, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1F[] = {
+	TRAP(TRAP_BALLISTA, 8, 10, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 15, 17, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 11, 1, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList2 Traps_Ch20 = {
-	{
-		TRAP(1, 15, 6, 52, 0, 0),
-		TRAP(1, 24, 3, 53, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch20[] = {
+	TRAP(TRAP_BALLISTA, 15, 6, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 24, 3, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch21 = {
-	0
+CONST_DATA u8 Traps_Ch21[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch22 = {
-	0
+CONST_DATA u8 Traps_Ch22[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch23 = {
-	0
+CONST_DATA u8 Traps_Ch23[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch24 = {
-	0
+CONST_DATA u8 Traps_Ch24[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch25 = {
-	0
+CONST_DATA u8 Traps_Ch25[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch26 = {
-	0
+CONST_DATA u8 Traps_Ch26[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList4 Traps_Ch27 = {
-	{
-		TRAP(1, 10, 18, 52, 0, 0),
-		TRAP(1, 8, 20, 52, 0, 0),
-		TRAP(1, 12, 7, 52, 0, 0),
-		TRAP(1, 2, 7, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch27[] = {
+	TRAP(TRAP_BALLISTA, 10, 18, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 8, 20, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 12, 7, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 2, 7, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList25 Traps_Ch28 = {
-	{
-		TRAP(4, 11, 12, 0, 1, 1),
-		TRAP(4, 10, 13, 0, 1, 1),
-		TRAP(4, 9, 14, 0, 1, 1),
-		TRAP(4, 11, 14, 0, 1, 1),
-		TRAP(4, 16, 14, 0, 1, 1),
-		TRAP(4, 16, 13, 0, 1, 1),
-		TRAP(4, 16, 16, 0, 1, 1),
-		TRAP(4, 16, 17, 0, 1, 1),
-		TRAP(4, 14, 16, 0, 1, 1),
-		TRAP(4, 16, 19, 0, 1, 1),
-		TRAP(4, 15, 25, 0, 1, 1),
-		TRAP(4, 8, 21, 0, 1, 1),
-		TRAP(4, 9, 20, 0, 1, 1),
-		TRAP(4, 9, 18, 0, 1, 1),
-		TRAP(4, 5, 18, 0, 1, 1),
-		TRAP(4, 5, 20, 0, 1, 1),
-		TRAP(4, 4, 21, 0, 1, 1),
-		TRAP(4, 0, 16, 0, 1, 1),
-		TRAP(4, 0, 14, 0, 1, 1),
-		TRAP(4, 4, 14, 0, 1, 1),
-		TRAP(4, 3, 12, 0, 1, 1),
-		TRAP(4, 7, 12, 0, 1, 1),
-		TRAP(4, 3, 10, 0, 1, 1),
-		TRAP(4, 3, 8, 0, 1, 1),
-		TRAP(4, 13, 8, 0, 1, 1),
-	},
-	0
+CONST_DATA u8 Traps_Ch28[] = {
+	TRAP(TRAP_FIRETILE, 11, 12, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 10, 13, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 9, 14, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 11, 14, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 16, 14, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 16, 13, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 16, 16, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 16, 17, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 14, 16, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 16, 19, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 15, 25, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 8, 21, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 9, 20, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 9, 18, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 5, 18, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 5, 20, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 4, 21, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 0, 16, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 0, 14, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 4, 14, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 3, 12, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 7, 12, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 3, 10, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 3, 8, 0, 1, 1),
+	TRAP(TRAP_FIRETILE, 13, 8, 0, 1, 1),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch29 = {
-	0
+CONST_DATA u8 Traps_Ch29[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2A = {
-	0
+CONST_DATA u8 Traps_Ch2A[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2B = {
-	0
+CONST_DATA u8 Traps_Ch2B[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList7 Traps_Ch2C = {
-	{
-		TRAP(1, 16, 11, 54, 0, 0),
-		TRAP(1, 3, 11, 53, 0, 0),
-		TRAP(1, 19, 28, 53, 0, 0),
-		TRAP(1, 4, 25, 52, 0, 0),
-		TRAP(1, 11, 17, 53, 0, 0),
-		TRAP(1, 17, 1, 54, 0, 0),
-		TRAP(1, 26, 9, 54, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch2C[] = {
+	TRAP(TRAP_BALLISTA, 16, 11, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP(TRAP_BALLISTA, 3, 11, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 19, 28, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 4, 25, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 11, 17, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 17, 1, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP(TRAP_BALLISTA, 26, 9, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2D = {
-	0
+CONST_DATA u8 Traps_Ch2D[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2E = {
-	0
+CONST_DATA u8 Traps_Ch2E[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2F = {
-	0
+CONST_DATA u8 Traps_Ch2F[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch30 = {
-	0
+CONST_DATA u8 Traps_Ch30[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch31 = {
-	0
+CONST_DATA u8 Traps_Ch31[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch32 = {
-	0
+CONST_DATA u8 Traps_Ch32[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch33 = {
-	0
+CONST_DATA u8 Traps_Ch33[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch34 = {
-	0
+CONST_DATA u8 Traps_Ch34[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch35 = {
-	0
+CONST_DATA u8 Traps_Ch35[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch36 = {
-	0
+CONST_DATA u8 Traps_Ch36[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch37 = {
-	0
+CONST_DATA u8 Traps_Ch37[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch38 = {
-	0
+CONST_DATA u8 Traps_Ch38[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch39 = {
-	0
+CONST_DATA u8 Traps_Ch39[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3A = {
-	0
+CONST_DATA u8 Traps_Ch3A[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3B = {
-	0
+CONST_DATA u8 Traps_Ch3B[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3C = {
-	0
+CONST_DATA u8 Traps_Ch3C[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3D = {
-	0
+CONST_DATA u8 Traps_Ch3D[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3E = {
-	0
+CONST_DATA u8 Traps_Ch3E[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3F = {
-	0
+CONST_DATA u8 Traps_Ch3F[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch40 = {
-	0
+CONST_DATA u8 Traps_Ch40[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch41 = {
-	0
+CONST_DATA u8 Traps_Ch41[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch43 = {
-	0
+CONST_DATA u8 Traps_Ch43[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch44 = {
-	0
+CONST_DATA u8 Traps_Ch44[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch00_Hector = {
-	0
+CONST_DATA u8 Traps_Ch00_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch01_Hector = {
-	0
+CONST_DATA u8 Traps_Ch01_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch02_Hector = {
-	0
+CONST_DATA u8 Traps_Ch02_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch03_Hector = {
-	0
+CONST_DATA u8 Traps_Ch03_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch04_Hector = {
-	0
+CONST_DATA u8 Traps_Ch04_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch05_Hector = {
-	0
+CONST_DATA u8 Traps_Ch05_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch06_Hector = {
-	0
+CONST_DATA u8 Traps_Ch06_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch07_Hector = {
-	0
+CONST_DATA u8 Traps_Ch07_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch08_Hector = {
-	0
+CONST_DATA u8 Traps_Ch08_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch09_Hector = {
-	0
+CONST_DATA u8 Traps_Ch09_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0A_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0A_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0B_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0B_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0C_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0C_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0D_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0D_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0E_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0E_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch0F_Hector = {
-	0
+CONST_DATA u8 Traps_Ch0F_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch10_Hector = {
-	0
+CONST_DATA u8 Traps_Ch10_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch11_Hector = {
-	0
+CONST_DATA u8 Traps_Ch11_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch12_Hector = {
-	0
+CONST_DATA u8 Traps_Ch12_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList2 Traps_Ch13_Hector = {
-	{
-		TRAP(1, 18, 5, 52, 0, 0),
-		TRAP(1, 22, 9, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch13_Hector[] = {
+	TRAP(TRAP_BALLISTA, 18, 5, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 22, 9, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch14_Hector = {
-	0
+CONST_DATA u8 Traps_Ch14_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch15_Hector = {
-	0
+CONST_DATA u8 Traps_Ch15_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch16_Hector = {
-	0
+CONST_DATA u8 Traps_Ch16_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch17_Hector = {
-	0
+CONST_DATA u8 Traps_Ch17_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch18_Hector = {
-	0
+CONST_DATA u8 Traps_Ch18_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList2 Traps_Ch19_Hector = {
-	{
-		TRAP(1, 1, 11, 52, 0, 0),
-		TRAP(1, 12, 11, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch19_Hector[] = {
+	TRAP(TRAP_BALLISTA, 1, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 12, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1A_Hector = {
-	0
+CONST_DATA u8 Traps_Ch1A_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList3 Traps_Ch1B_Hector = {
-	{
-		TRAP(1, 13, 3, 52, 0, 0),
-		TRAP(1, 13, 7, 52, 0, 0),
-		TRAP(1, 13, 11, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1B_Hector[] = {
+	TRAP(TRAP_BALLISTA, 13, 3, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 13, 7, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 13, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList4 Traps_Ch1C_Hector = {
-	{
-		TRAP(1, 16, 21, 52, 0, 0),
-		TRAP(1, 20, 18, 52, 0, 0),
-		TRAP(1, 10, 14, 52, 0, 0),
-		TRAP(1, 11, 14, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1C_Hector[] = {
+	TRAP(TRAP_BALLISTA, 16, 21, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 20, 18, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 10, 14, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 11, 14, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1D_Hector = {
-	0
+CONST_DATA u8 Traps_Ch1D_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch1E_Hector = {
-	0
+CONST_DATA u8 Traps_Ch1E_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList4 Traps_Ch1F_Hector = {
-	{
-		TRAP(1, 7, 11, 52, 0, 0),
-		TRAP(1, 8, 5, 53, 0, 0),
-		TRAP(1, 15, 21, 52, 0, 0),
-		TRAP(1, 16, 11, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch1F_Hector[] = {
+	TRAP(TRAP_BALLISTA, 7, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 8, 5, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 15, 21, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 16, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList5 Traps_Ch20_Hector = {
-	{
-		TRAP(1, 10, 13, 52, 0, 0),
-		TRAP(1, 20, 15, 52, 0, 0),
-		TRAP(1, 9, 6, 52, 0, 0),
-		TRAP(1, 4, 1, 53, 0, 0),
-		TRAP(1, 14, 15, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch20_Hector[] = {
+	TRAP(TRAP_BALLISTA, 10, 13, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 20, 15, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 9, 6, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 4, 1, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 14, 15, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList5 Traps_Ch21_Hector = {
-	{
-		TRAP(1, 10, 3, 52, 0, 0),
-		TRAP(1, 9, 3, 52, 0, 0),
-		TRAP(1, 14, 15, 52, 0, 0),
-		TRAP(1, 10, 11, 52, 0, 0),
-		TRAP(1, 12, 4, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch21_Hector[] = {
+	TRAP(TRAP_BALLISTA, 10, 3, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 9, 3, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 14, 15, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 10, 11, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 12, 4, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList3 Traps_Ch22_Hector = {
-	{
-		TRAP(1, 8, 16, 52, 0, 0),
-		TRAP(1, 10, 16, 52, 0, 0),
-		TRAP(1, 19, 14, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch22_Hector[] = {
+	TRAP(TRAP_BALLISTA, 8, 16, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 10, 16, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 19, 14, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch23_Hector = {
-	0
+CONST_DATA u8 Traps_Ch23_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch24_Hector = {
-	0
+CONST_DATA u8 Traps_Ch24_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch25_Hector = {
-	0
+CONST_DATA u8 Traps_Ch25_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList5 Traps_Ch26_Hector = {
-	{
-		TRAP(1, 7, 9, 52, 0, 0),
-		TRAP(1, 11, 6, 52, 0, 0),
-		TRAP(1, 12, 6, 52, 0, 0),
-		TRAP(1, 25, 0, 52, 0, 0),
-		TRAP(1, 23, 2, 52, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch26_Hector[] = {
+	TRAP(TRAP_BALLISTA, 7, 9, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 11, 6, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 12, 6, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 25, 0, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 23, 2, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch27_Hector = {
-	0
+CONST_DATA u8 Traps_Ch27_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch28_Hector = {
-	0
+CONST_DATA u8 Traps_Ch28_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList14 Traps_Ch29_Hector = {
-	{
-		TRAP(5, 2, 12, 1, 1, 1),
-		TRAP(5, 8, 15, 3, 1, 1),
-		TRAP(5, 15, 7, 3, 1, 1),
-		TRAP(5, 9, 10, 1, 1, 1),
-		TRAP(5, 20, 4, 1, 1, 1),
-		TRAP(5, 9, 12, 2, 1, 1),
-		TRAP(5, 8, 8, 0, 1, 1),
-		TRAP(5, 13, 14, 3, 1, 1),
-		TRAP(5, 21, 15, 3, 1, 1),
-		TRAP(5, 20, 11, 2, 1, 1),
-		TRAP(5, 16, 8, 2, 1, 1),
-		TRAP(5, 17, 6, 3, 1, 1),
-		TRAP(5, 27, 5, 2, 1, 1),
-		TRAP(5, 25, 9, 0, 1, 1),
-	},
-	0
+CONST_DATA u8 Traps_Ch29_Hector[] = {
+	TRAP(TRAP_GAS, 2, 12, FACING_RIGHT, 1, 1),
+	TRAP(TRAP_GAS, 8, 15, FACING_UP, 1, 1),
+	TRAP(TRAP_GAS, 15, 7, FACING_UP, 1, 1),
+	TRAP(TRAP_GAS, 9, 10, FACING_RIGHT, 1, 1),
+	TRAP(TRAP_GAS, 20, 4, FACING_RIGHT, 1, 1),
+	TRAP(TRAP_GAS, 9, 12, FACING_DOWN, 1, 1),
+	TRAP(TRAP_GAS, 8, 8, FACING_LEFT, 1, 1),
+	TRAP(TRAP_GAS, 13, 14, FACING_UP, 1, 1),
+	TRAP(TRAP_GAS, 21, 15, FACING_UP, 1, 1),
+	TRAP(TRAP_GAS, 20, 11, FACING_DOWN, 1, 1),
+	TRAP(TRAP_GAS, 16, 8, FACING_DOWN, 1, 1),
+	TRAP(TRAP_GAS, 17, 6, FACING_UP, 1, 1),
+	TRAP(TRAP_GAS, 27, 5, FACING_DOWN, 1, 1),
+	TRAP(TRAP_GAS, 25, 9, FACING_LEFT, 1, 1),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2A_Hector = {
-	0
+CONST_DATA u8 Traps_Ch2A_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2B_Hector = {
-	0
+CONST_DATA u8 Traps_Ch2B_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList9 Traps_Ch2C_Hector = {
-	{
-		TRAP(1, 10, 16, 52, 0, 0),
-		TRAP(1, 9, 20, 52, 0, 0),
-		TRAP(1, 13, 18, 52, 0, 0),
-		TRAP(1, 21, 9, 54, 0, 0),
-		TRAP(1, 22, 10, 54, 0, 0),
-		TRAP(1, 19, 4, 53, 0, 0),
-		TRAP(1, 26, 11, 53, 0, 0),
-		TRAP(1, 14, 0, 54, 0, 0),
-		TRAP(1, 22, 2, 53, 0, 0),
-	},
-	0
+CONST_DATA u8 Traps_Ch2C_Hector[] = {
+	TRAP(TRAP_BALLISTA, 10, 16, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 9, 20, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 13, 18, ITEM_BALLISTA_REGULAR, 0, 0),
+	TRAP(TRAP_BALLISTA, 21, 9, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP(TRAP_BALLISTA, 22, 10, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP(TRAP_BALLISTA, 19, 4, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 26, 11, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP(TRAP_BALLISTA, 14, 0, ITEM_BALLISTA_KILLER, 0, 0),
+	TRAP(TRAP_BALLISTA, 22, 2, ITEM_BALLISTA_LONG, 0, 0),
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2D_Hector = {
-	0
+CONST_DATA u8 Traps_Ch2D_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2E_Hector = {
-	0
+CONST_DATA u8 Traps_Ch2E_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch2F_Hector = {
-	0
+CONST_DATA u8 Traps_Ch2F_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch30_Hector = {
-	0
+CONST_DATA u8 Traps_Ch30_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch31_Hector = {
-	0
+CONST_DATA u8 Traps_Ch31_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch32_Hector = {
-	0
+CONST_DATA u8 Traps_Ch32_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch33_Hector = {
-	0
+CONST_DATA u8 Traps_Ch33_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch34_Hector = {
-	0
+CONST_DATA u8 Traps_Ch34_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch35_Hector = {
-	0
+CONST_DATA u8 Traps_Ch35_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch36_Hector = {
-	0
+CONST_DATA u8 Traps_Ch36_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch37_Hector = {
-	0
+CONST_DATA u8 Traps_Ch37_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch38_Hector = {
-	0
+CONST_DATA u8 Traps_Ch38_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch39_Hector = {
-	0
+CONST_DATA u8 Traps_Ch39_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3A_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3A_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3B_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3B_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3C_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3C_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3D_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3D_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3E_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3E_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch3F_Hector = {
-	0
+CONST_DATA u8 Traps_Ch3F_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch40_Hector = {
-	0
+CONST_DATA u8 Traps_Ch40_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch41_Hector = {
-	0
+CONST_DATA u8 Traps_Ch41_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch43_Hector = {
-	0
+CONST_DATA u8 Traps_Ch43_Hector[] = {
+	TRAP_NONE
 };
 
-CONST_DATA TrapList0 Traps_Ch44_Hector = {
-	0
+CONST_DATA u8 Traps_Ch44_Hector[] = {
+	TRAP_NONE
 };
 
-EventScr const CONST_DATA gUnk_08D6F71C[] = {
+EventScr const CONST_DATA gEvent_GameOver[] = {
 	EvtNoSkipTalk
 	EvtSleep(0x1E)
 	EvtAsmc(sub_807AEC8)
 	EvtSleep(0xA)
-	EvtAsmc(0x080144C5)
+	EvtAsmc(StartSlowFadeFromBlack)
 	EvtSleep(0x50)
 	EvtAsmc(EndAllMus)
 	EvtGotoIfyFunc(0x1, sub_807AEF0)
-	EvtAsmc(0x080208E1)
+	EvtAsmc(sub_80208E0)
 	EvtLabel(0x1)
-	EvtAsmc(0x080B3DB9)
+	EvtAsmc(sub_80B3DB8)
 	EvtClearSkip
 	EvtEndA
 };

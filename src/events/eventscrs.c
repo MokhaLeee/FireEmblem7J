@@ -2,7 +2,7 @@
 
 EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnits(Udef_08D8E104)
+	EvtLoadUnits(Units_Ch00_Initial)
 	EvtWaitForMovement
 	EvtAsmc(sub_807B3AC)
 	EvtAsmc(sub_807B448)
@@ -30,7 +30,7 @@ EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtFadeBgmOut(4)
 	EvtClearTalk
 	EvtSleep(0x20)
-	EvtLoadUnits(Udef_08D8E0E4)
+	EvtLoadUnits(Units_Ch00_Player)
 	EvtWaitForMovement
 	EvtSleep(0x40)
 	EvtMovePid(CHARACTER_LYN_TUTORIAL, 14, 9)
@@ -44,14 +44,14 @@ EventScr CONST_DATA EventScr_Prologue_Beginning[] = {
 	EvtPlayBgm(SONG_32)
 	EvtTalk(MSG_836)
 	EvtClearTalk
-	EvtLoadUnits(Udef_08D8E0E4)
+	EvtLoadUnits(Units_Ch00_Player)
 	EvtWaitForMovement
 	EvtLoadUnit(CHARACTER_TACTICIAN, CLASS_PRINCE_51, 14, 9)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FDC4[] = {
+EventScr CONST_DATA EventScr_Ch00_Turn_1[] = {
 	EvtEnterMap
 	EvtMovePid(CHARACTER_TACTICIAN, 14, 7)
 	EvtWaitForMovement
@@ -75,7 +75,7 @@ EventScr CONST_DATA EventScr_080D6FDC4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FE50[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialD_1[] = {
 	EvtTalk(MSG_83F)
 	EvtClearTalk
 	EvtGotoIfnTutorial(0x32)
@@ -91,7 +91,7 @@ EventScr CONST_DATA EventScr_080D6FE50[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FEA8[] = {
+EventScr CONST_DATA EventScr_Ch00_Turn_2[] = {
 	EvtGotoIfyDifficulty(1, 0x63)
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D6FC90)
@@ -100,7 +100,7 @@ EventScr CONST_DATA EventScr_080D6FEA8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FECC[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialD_2[] = {
 	EvtGotoIfyDifficulty(1, 0x63)
 	EvtSilentSkip
 	EvtTalk(MSG_847)
@@ -116,7 +116,7 @@ EventScr CONST_DATA EventScr_080D6FECC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FF24[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialD_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D6FCA0)
@@ -128,7 +128,7 @@ EventScr CONST_DATA EventScr_080D6FF24[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FF5C[] = {
+EventScr CONST_DATA EventScr_Ch00_Turn_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D6FCB0)
@@ -137,7 +137,7 @@ EventScr CONST_DATA EventScr_080D6FF5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FF80[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialD_4[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtTalk(MSG_84F)
@@ -147,7 +147,7 @@ EventScr CONST_DATA EventScr_080D6FF80[] = {
 	EvtBoxTalk(0x1, 60, 32, MSG_850)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(AreaList_08D68620)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSleep(64)
@@ -157,7 +157,7 @@ EventScr CONST_DATA EventScr_080D6FF80[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D6FFF0[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_839)
@@ -167,7 +167,7 @@ EventScr CONST_DATA EventScr_080D6FFF0[] = {
 	EvtBoxTalk(0x1, 16, 16, MSG_83A)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(AreaList_08D685EC)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB1)
 	EvtGotoIfnTutorial(0x33)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_83B)
@@ -180,7 +180,7 @@ EventScr CONST_DATA EventScr_080D6FFF0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70084[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
@@ -199,9 +199,9 @@ EventScr CONST_DATA EventScr_080D70084[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D700F4[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialA_3[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68608)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_849)
 	EvtAsmcWait2(sub_8083B80)
@@ -219,9 +219,9 @@ EventScr CONST_DATA EventScr_080D700F4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70170[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialA_4[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68610)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB4)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -231,9 +231,9 @@ EventScr CONST_DATA EventScr_080D70170[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D701A8[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialA_5[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68620)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -243,9 +243,9 @@ EventScr CONST_DATA EventScr_080D701A8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D701E0[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D685EC)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_83C)
 	EvtAsmcWait2(sub_8083B80)
@@ -255,7 +255,7 @@ EventScr CONST_DATA EventScr_080D701E0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70218[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialB_2[] = {
 	EvtSilentSkip
 	EvtTutorialCursorsTargetMove
 	EvtSleep(8)
@@ -272,9 +272,9 @@ EventScr CONST_DATA EventScr_080D70218[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70274[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialB_3[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68608)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB3)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0xE)
@@ -282,9 +282,9 @@ EventScr CONST_DATA EventScr_080D70274[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70298[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialB_4[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68610)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB4)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0xF)
@@ -292,9 +292,9 @@ EventScr CONST_DATA EventScr_080D70298[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D702BC[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialB_5[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68620)
+	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x10)
@@ -302,7 +302,7 @@ EventScr CONST_DATA EventScr_080D702BC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D702E0[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialC_1[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -313,7 +313,7 @@ EventScr CONST_DATA EventScr_080D702E0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70314[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialC_2[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -330,7 +330,7 @@ EventScr CONST_DATA EventScr_080D70314[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70378[] = {
+EventScr CONST_DATA EventScr_Ch00_TutorialC_3[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -346,7 +346,7 @@ EventScr CONST_DATA EventScr_080D70378[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D703D4[] = {
+EventScr CONST_DATA EventScr_Ch00_Misc_1[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_83E)
@@ -356,7 +356,7 @@ EventScr CONST_DATA EventScr_080D703D4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D703F8[] = {
+EventScr CONST_DATA EventScr_Ch00_Misc_2[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -364,7 +364,7 @@ EventScr CONST_DATA EventScr_080D703F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70410[] = {
+EventScr CONST_DATA EventScr_Ch00_Misc_3[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -372,7 +372,7 @@ EventScr CONST_DATA EventScr_080D70410[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70428[] = {
+EventScr CONST_DATA EventScr_Ch00_Misc_4[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_84E)
@@ -382,7 +382,7 @@ EventScr CONST_DATA EventScr_080D70428[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7044C[] = {
+EventScr CONST_DATA EventScr_Ch00_Misc_5[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -390,7 +390,7 @@ EventScr CONST_DATA EventScr_080D7044C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70464[] = {
+EventScr CONST_DATA EventScr_Ch00_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtTalk(MSG_853)
@@ -452,14 +452,14 @@ EventScr CONST_DATA EventScr_080D70580[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70588[] = {
+EventScr CONST_DATA EventScr_Ch01_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeFromOpening
 	EvtSleep(64)
 	EvtFlashCursorPosition(1, 0)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtLoadUnitsParty(Udef_08D8E164)
+	EvtLoadUnitsParty(Units_Ch01_Player)
 	EvtWaitForMovement
 	EvtBackground(0x30)
 	EvtFadeFromBlack(0x10)
@@ -482,7 +482,7 @@ EventScr CONST_DATA EventScr_080D70588[] = {
 	EvtExitMap
 	EvtLoadUnits(Udef_08D8E1F4)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D8E184)
+	EvtLoadUnits(Units_Ch01_Initial)
 	EvtWaitForMovement
 	EvtBackground(0x22)
 	EvtFadeFromBlack(0x10)
@@ -494,7 +494,7 @@ EventScr CONST_DATA EventScr_080D70588[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70648[] = {
+EventScr CONST_DATA EventScr_Ch01_Turn_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtFadeBgmOut(0x2)
@@ -516,7 +516,7 @@ EventScr CONST_DATA EventScr_080D70648[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D706C0[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialD_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtPlayBgm(0x30)
@@ -530,7 +530,7 @@ EventScr CONST_DATA EventScr_080D706C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70700[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialD_2[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
 	EvtTalk(MSG_87E)
@@ -547,7 +547,7 @@ EventScr CONST_DATA EventScr_080D70700[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7075C[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x18)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -559,7 +559,7 @@ EventScr CONST_DATA EventScr_080D7075C[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D687D8)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_861, MSG_862)
 	EvtAsmcWait2(sub_8083B80)
@@ -572,9 +572,9 @@ EventScr CONST_DATA EventScr_080D7075C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70804[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D687D8)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_863, MSG_864)
 	EvtAsmcWait2(sub_8083B80)
@@ -590,14 +590,14 @@ CONST_DATA struct BattleHit const BattleScr_08D70840[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D7084C[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_1[] = {
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D70840)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70860[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_1[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -622,7 +622,7 @@ EventScr CONST_DATA EventScr_080D70860[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D708EC[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x17)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -634,7 +634,7 @@ EventScr CONST_DATA EventScr_080D708EC[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D687E0)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB2)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -646,9 +646,9 @@ EventScr CONST_DATA EventScr_080D708EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70980[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_2[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D687E0)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB2)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x12)
@@ -662,7 +662,7 @@ CONST_DATA struct BattleHit const BattleScr_08D709A4[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D709B0[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_2[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -675,7 +675,7 @@ EventScr CONST_DATA EventScr_080D709B0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D709F4[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_2[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_86A)
@@ -686,7 +686,7 @@ EventScr CONST_DATA EventScr_080D709F4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70A20[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtSetKeyIgnore(0x3F3)
@@ -712,16 +712,16 @@ CONST_DATA struct BattleHit const BattleScr_08D70A94[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D70AA4[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_3[] = {
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D70A94)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70AB8[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_3[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D687E8)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_86C)
 	EvtAsmcWait2(sub_8083B80)
@@ -731,7 +731,7 @@ EventScr CONST_DATA EventScr_080D70AB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70AF0[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_3[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -739,7 +739,7 @@ EventScr CONST_DATA EventScr_080D70AF0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70B08[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_4[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x18)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -760,9 +760,9 @@ EventScr CONST_DATA EventScr_080D70B08[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70B8C[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_4[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D687F0)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB4)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 112, 80, MSG_872)
 	EvtAsmcWait2(sub_8083B80)
@@ -778,7 +778,7 @@ CONST_DATA struct BattleHit const BattleScr_08D70BC4[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D70BD0[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_4[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -790,7 +790,7 @@ EventScr CONST_DATA EventScr_080D70BD0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70C10[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_4[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -811,7 +811,7 @@ EventScr CONST_DATA EventScr_080D70C10[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70C84[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_5[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x17)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -832,9 +832,9 @@ EventScr CONST_DATA EventScr_080D70C84[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70D04[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_5[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D687F8)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB5)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_879)
 	EvtAsmcWait2(sub_8083B80)
@@ -850,7 +850,7 @@ CONST_DATA struct BattleHit const BattleScr_08D70D3C[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D70D48[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_5[] = {
 	EvtSilentSkip
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
@@ -862,7 +862,7 @@ EventScr CONST_DATA EventScr_080D70D48[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70D84[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_5[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -874,7 +874,7 @@ EventScr CONST_DATA EventScr_080D70D84[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70DB8[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_6[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtSetKeyIgnore(0x3F3)
@@ -885,7 +885,7 @@ EventScr CONST_DATA EventScr_080D70DB8[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_87C)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(AreaList_08D68800)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB6)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSleep(8)
@@ -899,9 +899,9 @@ EventScr CONST_DATA EventScr_080D70DB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70E58[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_6[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68800)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB6)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x16)
@@ -909,7 +909,7 @@ EventScr CONST_DATA EventScr_080D70E58[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70E7C[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_6[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -917,7 +917,7 @@ EventScr CONST_DATA EventScr_080D70E7C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70E94[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialA_7[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x18)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -934,7 +934,7 @@ EventScr CONST_DATA EventScr_080D70E94[] = {
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_880, MSG_881)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(AreaList_08D68808)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB7)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -946,9 +946,9 @@ EventScr CONST_DATA EventScr_080D70E94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70F54[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialB_7[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68808)
+	EvtTutorialCursors(AreaList_Ch01_TutorialB7)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_884, MSG_885)
 	EvtAsmcWait2(sub_8083B80)
@@ -964,7 +964,7 @@ EventScr CONST_DATA EventScr_080D70F54[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D70FC0[] = {
+EventScr CONST_DATA EventScr_Ch01_TutorialC_6[] = {
 	EvtSilentSkip
 	EvtGotoIfyFlag(0x5, 0x25)
 	EvtGotoIfnTutorial(0x32)
@@ -1007,7 +1007,7 @@ EventScr CONST_DATA EventScr_080D70FC0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D710E8[] = {
+EventScr CONST_DATA EventScr_Ch01_Misc_7[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtSetFlag(0x10)
@@ -1049,7 +1049,7 @@ EventScr CONST_DATA EventScr_080D711B8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D711D8[] = {
+EventScr CONST_DATA EventScr_Ch01_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -1138,7 +1138,7 @@ CONST_DATA u8 const gUnk_08D712D1[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D712D4[] = {
+EventScr CONST_DATA EventScr_Ch02_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtLoadUnits(Udef_08D8E35C)
@@ -1146,7 +1146,7 @@ EventScr CONST_DATA EventScr_080D712D4[] = {
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E27C)
+	EvtLoadUnits(Units_Ch02_Player)
 	EvtWaitForMovement
 	EvtMovePid(0x3, 2, 3)
 	EvtMovePid(0x18, 1, 4)
@@ -1233,7 +1233,7 @@ EventScr CONST_DATA EventScr_080D712D4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71510[] = {
+EventScr CONST_DATA EventScr_Ch02_Turn_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtPlayBgm(0x30)
 	EvtGotoIfnTutorial(0x32)
@@ -1252,7 +1252,7 @@ EventScr CONST_DATA EventScr_080D71510[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71574[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialD_1[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtFlashCursorPosition(2, 2)
 	EvtSilentSkip
@@ -1264,7 +1264,7 @@ EventScr CONST_DATA EventScr_080D71574[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D715B0[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialD_2[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtSilentSkip
 	EvtSleep(8)
@@ -1275,7 +1275,7 @@ EventScr CONST_DATA EventScr_080D715B0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D715E4[] = {
+EventScr CONST_DATA EventScr_Ch02_Location_1[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
@@ -1290,7 +1290,7 @@ EventScr CONST_DATA EventScr_080D715E4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7161C[] = {
+EventScr CONST_DATA EventScr_Ch02_Location_2[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
@@ -1305,7 +1305,7 @@ EventScr CONST_DATA EventScr_080D7161C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71654[] = {
+EventScr CONST_DATA EventScr_Ch02_Location_3[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
@@ -1320,7 +1320,7 @@ EventScr CONST_DATA EventScr_080D71654[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7168C[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -1332,7 +1332,7 @@ EventScr CONST_DATA EventScr_080D7168C[] = {
 	EvtClearFlag(0x7)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D68A2C)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 56, 56, MSG_8A0)
 	EvtAsmcWait2(sub_8083B80)
@@ -1346,7 +1346,7 @@ EventScr CONST_DATA EventScr_080D7168C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71730[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x18)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -1358,7 +1358,7 @@ EventScr CONST_DATA EventScr_080D71730[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D68A34)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 52, 56, MSG_8A7, MSG_8A8)
 	EvtAsmcWait2(sub_8083B80)
@@ -1374,7 +1374,7 @@ EventScr CONST_DATA EventScr_080D71730[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D717EC[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0xA, 0x17)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -1393,14 +1393,14 @@ EventScr CONST_DATA EventScr_080D717EC[] = {
 	EvtGoto(0x9)
 	EvtLabel(0xA)
 	EvtGotoIfyFlag(0xF, 0x77)
-	EvtTutorialCursors(AreaList_08D68A3C)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8B1)
 	EvtAsmcWait2(sub_8083B80)
 	EvtSetFlag(0xD)
 	EvtGoto(0x10)
 	EvtLabel(0xF)
-	EvtTutorialCursors(AreaList_08D68A34)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8A9)
 	EvtAsmcWait2(sub_8083B80)
@@ -1418,9 +1418,9 @@ EventScr CONST_DATA EventScr_080D717EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7191C[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68A2C)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8A1)
 	EvtAsmcWait2(sub_8083B80)
@@ -1431,9 +1431,9 @@ EventScr CONST_DATA EventScr_080D7191C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71958[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialB_2[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68A34)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 48, 56, MSG_8AA, MSG_8AB)
 	EvtAsmcWait2(sub_8083B80)
@@ -1444,16 +1444,16 @@ EventScr CONST_DATA EventScr_080D71958[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71998[] = {
+EventScr CONST_DATA EventScr_Ch02_TutorialB_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyFlag(0x5, 0x77)
-	EvtTutorialCursors(AreaList_08D68A3C)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8B2)
 	EvtAsmcWait2(sub_8083B80)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
-	EvtTutorialCursors(AreaList_08D68A34)
+	EvtTutorialCursors(AreaList_Ch02_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8AC)
 	EvtAsmcWait2(sub_8083B80)
@@ -1465,7 +1465,7 @@ EventScr CONST_DATA EventScr_080D71998[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71A18[] = {
+EventScr CONST_DATA EventScr_Ch02_Misc_1[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -1497,7 +1497,7 @@ EventScr CONST_DATA EventScr_080D71A18[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71AF0[] = {
+EventScr CONST_DATA EventScr_Ch02_Misc_2[] = {
 	EvtSilentSkip
 	EvtClearMenuOverrides
 	EvtGotoIfnTutorial(0x32)
@@ -1510,7 +1510,7 @@ EventScr CONST_DATA EventScr_080D71AF0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71B2C[] = {
+EventScr CONST_DATA EventScr_Ch02_Misc_3[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtGotoIfyFlag(0x63, 0x76)
@@ -1527,7 +1527,7 @@ EventScr CONST_DATA EventScr_080D71B2C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71B90[] = {
+EventScr CONST_DATA EventScr_Ch02_Misc_4[] = {
 	EvtSilentSkip
 	EvtClearMenuOverrides
 	EvtGotoIfyFlag(0x32, 0x16)
@@ -1540,7 +1540,7 @@ EventScr CONST_DATA EventScr_080D71B90[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71BD4[] = {
+EventScr CONST_DATA EventScr_Ch02_Misc_5[] = {
 	EvtSilentSkip
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
@@ -1551,7 +1551,7 @@ EventScr CONST_DATA EventScr_080D71BD4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D71C08[] = {
+EventScr CONST_DATA EventScr_Ch02_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -1759,11 +1759,11 @@ CONST_DATA u8 const gUnk_08D71E69[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D71E6C[] = {
+EventScr CONST_DATA EventScr_Ch03_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E41C)
+	EvtLoadUnits(Units_Ch03_Player)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x3, 12, 3, 0x10)
 	EvtSleep(10)
@@ -1855,7 +1855,7 @@ EventScr CONST_DATA EventScr_080D71E6C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D720F8[] = {
+EventScr CONST_DATA EventScr_Ch03_Turn_1[] = {
 	EvtPlayBgm(0x30)
 	EvtTalkByTactGender(MSG_8CA, MSG_8CB)
 	EvtClearTalk
@@ -1874,7 +1874,7 @@ EventScr CONST_DATA EventScr_080D720F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72160[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialD_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtPlayBgm(0x30)
 	EvtTalk(MSG_8E2)
@@ -1889,7 +1889,7 @@ EventScr CONST_DATA EventScr_080D72160[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D721AC[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialD_2[] = {
 	EvtTalk(MSG_8DC)
 	EvtClearTalk
 	EvtLoadUnits(Udef_08D8E54C)
@@ -1915,7 +1915,7 @@ CONST_DATA struct BattleHit const BattleScr_08D721F4[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D721FC[] = {
+EventScr CONST_DATA EventScr_Ch03_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1938,7 +1938,7 @@ EventScr CONST_DATA EventScr_080D721FC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7226C[] = {
+EventScr CONST_DATA EventScr_Ch03_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1962,7 +1962,7 @@ EventScr CONST_DATA EventScr_080D7226C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D722DC[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -1977,7 +1977,7 @@ EventScr CONST_DATA EventScr_080D722DC[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8CE)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(AreaList_08D68BCC)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB1)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -1989,7 +1989,7 @@ EventScr CONST_DATA EventScr_080D722DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72384[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0xD)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -2004,7 +2004,7 @@ EventScr CONST_DATA EventScr_080D72384[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8D2)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(AreaList_08D68BD4)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB2)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2016,7 +2016,7 @@ EventScr CONST_DATA EventScr_080D72384[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7242C[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x1D)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -2031,7 +2031,7 @@ EventScr CONST_DATA EventScr_080D7242C[] = {
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 16, 16, MSG_8D7, MSG_8D8)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(AreaList_08D68BDC)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB3)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2043,9 +2043,9 @@ EventScr CONST_DATA EventScr_080D7242C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D724DC[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68BCC)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8CF)
 	EvtAsmcWait2(sub_8083B80)
@@ -2056,9 +2056,9 @@ EventScr CONST_DATA EventScr_080D724DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72518[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialB_2[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68BD4)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB2)
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8D3)
@@ -2070,9 +2070,9 @@ EventScr CONST_DATA EventScr_080D72518[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72560[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialB_3[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68BDC)
+	EvtTutorialCursors(AreaList_Ch03_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 16, 16, MSG_8D9, MSG_8DA)
 	EvtAsmcWait2(sub_8083B80)
@@ -2083,7 +2083,7 @@ EventScr CONST_DATA EventScr_080D72560[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D725A0[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialC_1[] = {
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D721F4)
 	EvtYesSkip
@@ -2091,14 +2091,14 @@ EventScr CONST_DATA EventScr_080D725A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D725B8[] = {
+EventScr CONST_DATA EventScr_Ch03_TutorialC_2[] = {
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D721E4)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D725CC[] = {
+EventScr CONST_DATA EventScr_Ch03_Misc_1[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtPlayBgm(0x30)
@@ -2113,7 +2113,7 @@ EventScr CONST_DATA EventScr_080D725CC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72618[] = {
+EventScr CONST_DATA EventScr_Ch03_Misc_2[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -2128,7 +2128,7 @@ EventScr CONST_DATA EventScr_080D72618[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72668[] = {
+EventScr CONST_DATA EventScr_Ch03_Misc_3[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -2142,7 +2142,7 @@ EventScr CONST_DATA EventScr_080D72668[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D726B0[] = {
+EventScr CONST_DATA EventScr_Ch03_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -2249,13 +2249,13 @@ CONST_DATA struct BattleHit const BattleScr_08D72770[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D72778[] = {
+EventScr CONST_DATA EventScr_Ch04_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtLoadUnit(0xDB, 0x48, 0x7, 0x3)
 	EvtFadeFromOpening
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E5EC)
+	EvtLoadUnits(Units_Ch04_Player)
 	EvtMovePidSpeed(0x18, 13, 5, 0x10)
 	EvtMovePidSpeed(0xD, 12, 4, 0x10)
 	EvtWaitForMovement
@@ -2295,7 +2295,7 @@ EventScr CONST_DATA EventScr_080D72778[] = {
 	EvtSleep(64)
 	EvtCameraPosition(14, 13)
 	EvtSleep(64)
-	EvtLoadUnits(Udef_08D8E66C)
+	EvtLoadUnits(Units_Ch04_Initial)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x8)
 	EvtSleep(64)
@@ -2382,7 +2382,7 @@ EventScr CONST_DATA EventScr_080D72778[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72B10[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSetFlag(0x8)
 	EvtClearMenuOverrides
@@ -2392,7 +2392,7 @@ EventScr CONST_DATA EventScr_080D72B10[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72B38[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_2[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSetFightScriptOverride(BattleScr_08D72768)
 	EvtLabel(0x63)
@@ -2400,7 +2400,7 @@ EventScr CONST_DATA EventScr_080D72B38[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72B58[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtTalk(MSG_90A)
 	EvtClearTalk
@@ -2424,7 +2424,7 @@ EventScr CONST_DATA EventScr_080D72B58[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72BD4[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_4[] = {
 	EvtGotoIfnFlag(0x2, 0x2)
 	EvtPlayBgm(0xC)
 	EvtLoadUnits(Udef_08D8E7CC)
@@ -2437,7 +2437,7 @@ EventScr CONST_DATA EventScr_080D72BD4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72C14[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_5[] = {
 	EvtGotoIfyFlag(0x1, 0x2)
 	EvtPlayBgm(0xC)
 	EvtCameraPid(0x94)
@@ -2450,13 +2450,13 @@ EventScr CONST_DATA EventScr_080D72C14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72C54[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_6[] = {
 	EvtLoadUnits(Udef_08D8E77C)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72C64[] = {
+EventScr CONST_DATA EventScr_Ch04_Character_1[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_90E)
@@ -2473,7 +2473,7 @@ EventScr CONST_DATA EventScr_080D72C64[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72CC0[] = {
+EventScr CONST_DATA EventScr_Ch04_Character_2[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_915)
 	EvtClearTalk
@@ -2483,10 +2483,10 @@ EventScr CONST_DATA EventScr_080D72CC0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72CE8[] = {
+EventScr CONST_DATA EventScr_Ch04_Turn_7[] = {
 	EvtGotoIfnFunc(0x5, sub_807D9FC)
 	EvtPlayBgm(0x8)
-	EvtJump(EventScr_080D72CC0)
+	EvtJump(EventScr_Ch04_Character_2)
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtClearFlag(0x7)
@@ -2495,12 +2495,12 @@ EventScr CONST_DATA EventScr_080D72CE8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72D24[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
 	EvtFlashCursorPid(0x3)
-	EvtTutorialCursors(AreaList_08D68DA8)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB1)
 	EvtTalk(MSG_907)
 	EvtClearTalk
 	EvtAsmcWait2(sub_807B228)
@@ -2509,7 +2509,7 @@ EventScr CONST_DATA EventScr_080D72D24[] = {
 	EvtClearFlag(0xA)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D68DA8)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB1)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2522,7 +2522,7 @@ EventScr CONST_DATA EventScr_080D72D24[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72DC8[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtClearMenuOverrides
 	EvtMenuOverrideHide(0x5F)
@@ -2535,7 +2535,7 @@ EventScr CONST_DATA EventScr_080D72DC8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72DF8[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -2559,7 +2559,7 @@ EventScr CONST_DATA EventScr_080D72DF8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72E88[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialA_4[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x8)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -2577,7 +2577,7 @@ EventScr CONST_DATA EventScr_080D72E88[] = {
 	EvtBoxTalk(0x5, 0, 0, MSG_911)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(AreaList_08D68DC0)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB4)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2593,9 +2593,9 @@ EventScr CONST_DATA EventScr_080D72E88[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72F60[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68DA8)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_908)
 	EvtAsmcWait2(sub_8083B80)
@@ -2606,7 +2606,7 @@ EventScr CONST_DATA EventScr_080D72F60[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72F9C[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialB_2[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 40, 104, MSG_909)
@@ -2617,10 +2617,10 @@ EventScr CONST_DATA EventScr_080D72F9C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D72FCC[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialB_3[] = {
 	EvtSilentSkip
 	EvtCameraPosition(12, 5)
-	EvtTutorialCursors(AreaList_08D68DB8)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_90D)
 	EvtAsmcWait2(sub_8083B80)
@@ -2631,10 +2631,10 @@ EventScr CONST_DATA EventScr_080D72FCC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7300C[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialB_4[] = {
 	EvtSilentSkip
 	EvtCameraPosition(12, 3)
-	EvtTutorialCursors(AreaList_08D68DC0)
+	EvtTutorialCursors(AreaList_Ch04_TutorialB4)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x12)
@@ -2642,14 +2642,14 @@ EventScr CONST_DATA EventScr_080D7300C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73034[] = {
+EventScr CONST_DATA EventScr_Ch04_TutorialC_1[] = {
 	EvtSilentSkip
 	EvtSetFightScriptOverride(BattleScr_08D72770)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73048[] = {
+EventScr CONST_DATA EventScr_Ch04_Misc_2[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -2658,7 +2658,7 @@ EventScr CONST_DATA EventScr_080D73048[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73068[] = {
+EventScr CONST_DATA EventScr_Ch04_Misc_3[] = {
 	EvtSilentSkip
 	EvtClearMenuOverrides
 	EvtGotoIfyFunc(0x5, sub_807DA28)
@@ -2669,7 +2669,7 @@ EventScr CONST_DATA EventScr_080D73068[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73098[] = {
+EventScr CONST_DATA EventScr_Ch04_Misc_4[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -2683,7 +2683,7 @@ EventScr CONST_DATA EventScr_080D73098[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D730E0[] = {
+EventScr CONST_DATA EventScr_Ch04_Misc_1[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtNoSkipTalk
@@ -2692,10 +2692,10 @@ EventScr CONST_DATA EventScr_080D730E0[] = {
 	EvtEnterMap
 	EvtTalk(MSG_924)
 	EvtClearTalk
-	EvtJump(gUnk_08D6F71C)
+	EvtJump(gEvent_GameOver)
 };
 
-EventScr CONST_DATA EventScr_080D7310C[] = {
+EventScr CONST_DATA EventScr_Ch04_Ending[] = {
 	EvtClearMenuOverrides
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
@@ -2934,10 +2934,10 @@ CONST_DATA struct BattleHit const BattleScr_08D73330[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D73340[] = {
+EventScr CONST_DATA EventScr_Ch05_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
-	EvtLoadUnits(Udef_08D8E894)
+	EvtLoadUnits(Units_Ch05_Player)
 	EvtWaitForMovement
 	EvtMovePidSpeed(0x3, 4, 5, 0x10)
 	EvtMovePidScript(0x17, MoveScr_08D732E2)
@@ -2954,7 +2954,7 @@ EventScr CONST_DATA EventScr_080D73340[] = {
 	EvtTalk(MSG_925)
 	EvtClearTalk
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnits(Udef_08D8E924)
+	EvtLoadUnits(Units_Ch05_Initial)
 	EvtWaitForMovement
 	EvtMovePositionScript(0xC, 0x2, MoveScr_08D732E8)
 	EvtMovePositionScript(0xD, 0x3, MoveScr_08D732E8)
@@ -2991,7 +2991,7 @@ EventScr CONST_DATA EventScr_080D73340[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73500[] = {
+EventScr CONST_DATA EventScr_Ch05_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
 	EvtLoadUnits(Udef_08D8E9C4)
 	EvtWaitForMovement
@@ -3046,7 +3046,7 @@ EventScr CONST_DATA EventScr_080D73500[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73660[] = {
+EventScr CONST_DATA EventScr_Ch05_Character_1[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtOverrideBgm(0x42)
 	EvtGotoIfnFunc(0x5, sub_807ABD0)
@@ -3073,7 +3073,7 @@ EventScr CONST_DATA EventScr_080D73660[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73714[] = {
+EventScr CONST_DATA EventScr_Ch05_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3087,7 +3087,7 @@ EventScr CONST_DATA EventScr_080D73714[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73744[] = {
+EventScr CONST_DATA EventScr_Ch05_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3101,7 +3101,7 @@ EventScr CONST_DATA EventScr_080D73744[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73774[] = {
+EventScr CONST_DATA EventScr_Ch05_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3115,7 +3115,7 @@ EventScr CONST_DATA EventScr_080D73774[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D737A4[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3127,7 +3127,7 @@ EventScr CONST_DATA EventScr_080D737A4[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D68F60)
+	EvtTutorialCursors(AreaList_Ch05_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 80, 64, MSG_92C)
 	EvtAsmcWait2(sub_8083B80)
@@ -3142,7 +3142,7 @@ EventScr CONST_DATA EventScr_080D737A4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73854[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x11)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3169,7 +3169,7 @@ EventScr CONST_DATA EventScr_080D73854[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73908[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x13)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3198,9 +3198,9 @@ EventScr CONST_DATA EventScr_080D73908[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D739C4[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialB_1[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68F60)
+	EvtTutorialCursors(AreaList_Ch05_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_92D)
 	EvtAsmcWait2(sub_8083B80)
@@ -3211,9 +3211,9 @@ EventScr CONST_DATA EventScr_080D739C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73A00[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialB_2[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(AreaList_08D68F68)
+	EvtTutorialCursors(AreaList_Ch05_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_932)
 	EvtAsmcWait2(sub_8083B80)
@@ -3224,7 +3224,7 @@ EventScr CONST_DATA EventScr_080D73A00[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73A3C[] = {
+EventScr CONST_DATA EventScr_Ch05_TutorialB_3[] = {
 	EvtSilentSkip
 	EvtTutorialCursorsTargetMove
 	EvtSleep(50)
@@ -3234,7 +3234,7 @@ EventScr CONST_DATA EventScr_080D73A3C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73A5C[] = {
+EventScr CONST_DATA EventScr_Ch05_Misc_1[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -3253,7 +3253,7 @@ EventScr CONST_DATA EventScr_080D73A5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73AC4[] = {
+EventScr CONST_DATA EventScr_Ch05_Misc_2[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -3271,7 +3271,7 @@ EventScr CONST_DATA EventScr_080D73AC4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73B24[] = {
+EventScr CONST_DATA EventScr_Ch05_Misc_3[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtClearMenuOverrides
@@ -3279,7 +3279,7 @@ EventScr CONST_DATA EventScr_080D73B24[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D73B3C[] = {
+EventScr CONST_DATA EventScr_Ch05_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -3551,7 +3551,7 @@ CONST_DATA struct BattleHit const BattleScr_08D73D88[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D73D90[] = {
+EventScr CONST_DATA EventScr_Ch06_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtLoadUnits(Udef_08D8EB34)
@@ -3610,7 +3610,7 @@ EventScr CONST_DATA EventScr_080D73D90[] = {
 	EvtCameraPosition(17, 9)
 	EvtSleep(64)
 	EvtLoadUnits(Udef_08D8EB94)
-	EvtLoadUnits(Udef_08D8EC44)
+	EvtLoadUnits(Units_Ch06_Initial)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3691,7 +3691,7 @@ EventScr CONST_DATA EventScr_080D73D90[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74168[] = {
+EventScr CONST_DATA EventScr_Ch06_Turn_1[] = {
 	EvtPlayBgm(0x30)
 	EvtTalk(MSG_953)
 	EvtClearTalk
@@ -3710,7 +3710,7 @@ EventScr CONST_DATA EventScr_080D74168[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D741CC[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialD_1[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtCameraPosition(12, 6)
 	EvtFlashCursorPosition(12, 6)
@@ -3728,7 +3728,7 @@ EventScr CONST_DATA EventScr_080D741CC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7422C[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialD_2[] = {
 	EvtCameraPosition(4, 2)
 	EvtLoadUnits(Udef_08D8ED44)
 	EvtWaitForMovement
@@ -3741,7 +3741,7 @@ EventScr CONST_DATA EventScr_080D7422C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7425C[] = {
+EventScr CONST_DATA EventScr_Ch06_Character_1[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_991)
 	EvtClearTalk
@@ -3750,7 +3750,7 @@ EventScr CONST_DATA EventScr_080D7425C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74278[] = {
+EventScr CONST_DATA EventScr_Ch06_Location_1[] = {
 	EvtSetKeyIgnore(0x0)
 	EvtOverrideBgm(0x42)
 	EvtFadeToBlack(0x10)
@@ -3780,7 +3780,7 @@ EventScr CONST_DATA EventScr_080D74278[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74320[] = {
+EventScr CONST_DATA EventScr_Ch06_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3797,7 +3797,7 @@ EventScr CONST_DATA EventScr_080D74320[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74360[] = {
+EventScr CONST_DATA EventScr_Ch06_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3811,7 +3811,7 @@ EventScr CONST_DATA EventScr_080D74360[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74390[] = {
+EventScr CONST_DATA EventScr_Ch06_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3825,7 +3825,7 @@ EventScr CONST_DATA EventScr_080D74390[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D743C0[] = {
+EventScr CONST_DATA EventScr_Ch06_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -3839,7 +3839,7 @@ EventScr CONST_DATA EventScr_080D743C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D743F0[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3852,7 +3852,7 @@ EventScr CONST_DATA EventScr_080D743F0[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x1)
 	EvtCameraPosition(4, 1)
-	EvtTutorialCursors(AreaList_08D69174)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB1)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3864,7 +3864,7 @@ EventScr CONST_DATA EventScr_080D743F0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74484[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x23)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3877,7 +3877,7 @@ EventScr CONST_DATA EventScr_080D74484[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x1)
 	EvtCameraPosition(8, 1)
-	EvtTutorialCursors(AreaList_08D6917C)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB2)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3889,7 +3889,7 @@ EventScr CONST_DATA EventScr_080D74484[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74518[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialA_3[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x1C)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3901,7 +3901,7 @@ EventScr CONST_DATA EventScr_080D74518[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D69184)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB3)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3912,7 +3912,7 @@ EventScr CONST_DATA EventScr_080D74518[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D745A0[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialA_4[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x23)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -3924,7 +3924,7 @@ EventScr CONST_DATA EventScr_080D745A0[] = {
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D6918C)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB4)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 96, MSG_964)
 	EvtAsmcWait2(sub_8083B80)
@@ -3937,10 +3937,10 @@ EventScr CONST_DATA EventScr_080D745A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74640[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialB_1[] = {
 	EvtSilentSkip
 	EvtCameraPosition(4, 1)
-	EvtTutorialCursors(AreaList_08D69174)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 48, 48, MSG_956)
 	EvtAsmcWait2(sub_8083B80)
@@ -3951,10 +3951,10 @@ EventScr CONST_DATA EventScr_080D74640[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74680[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialB_2[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x23)
-	EvtTutorialCursors(AreaList_08D6917C)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 80, MSG_95C)
 	EvtAsmcWait2(sub_8083B80)
@@ -3965,10 +3965,10 @@ EventScr CONST_DATA EventScr_080D74680[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D746C0[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialB_3[] = {
 	EvtSilentSkip
 	EvtCameraPosition(8, 0)
-	EvtTutorialCursors(AreaList_08D69184)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 32, MSG_95F)
 	EvtAsmcWait2(sub_8083B80)
@@ -3979,10 +3979,10 @@ EventScr CONST_DATA EventScr_080D746C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74700[] = {
+EventScr CONST_DATA EventScr_Ch06_TutorialB_4[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x23)
-	EvtTutorialCursors(AreaList_08D6918C)
+	EvtTutorialCursors(AreaList_Ch06_TutorialB4)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 96, MSG_965)
 	EvtAsmcWait2(sub_8083B80)
@@ -3993,7 +3993,7 @@ EventScr CONST_DATA EventScr_080D74700[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74740[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_2[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_95A)
@@ -4004,7 +4004,7 @@ EventScr CONST_DATA EventScr_080D74740[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7476C[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_3[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtGotoIfnTutorial(0x32)
@@ -4020,7 +4020,7 @@ EventScr CONST_DATA EventScr_080D7476C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D747C0[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_4[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_998)
@@ -4035,7 +4035,7 @@ EventScr CONST_DATA EventScr_080D747C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7480C[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_1[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtTalk(MSG_99A)
 	EvtClearTalk
@@ -4058,7 +4058,7 @@ CONST_DATA u32 const gUnk_08D74884[] = {
 	0x97D, 0x97E, 0x97F, 0x980, 0x981, 0x982,
 };
 
-EventScr CONST_DATA EventScr_080D748BC[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_5[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0x10)
 	EvtGoto(0x63)
@@ -4086,7 +4086,7 @@ EventScr CONST_DATA EventScr_080D748BC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74960[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_6[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0x11)
 	EvtGoto(0x63)
@@ -4113,7 +4113,7 @@ CONST_DATA u32 const gUnk_08D749DC[] = {
 	0x98B, 0x98C, 0x98D, 0x98E, 0x98F, 0x990,
 };
 
-EventScr CONST_DATA EventScr_080D74A14[] = {
+EventScr CONST_DATA EventScr_Ch06_Misc_7[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0x12)
 	EvtGoto(0x9)
@@ -4124,13 +4124,13 @@ EventScr CONST_DATA EventScr_080D74A14[] = {
 	EvtMapChange(0xC)
 	EvtTalkByFunc(sub_807A8A0, MSG_992, MSG_993)
 	EvtClearTalk
-	EvtJump(EventScr_080D74A74)
+	EvtJump(EventScr_Ch06_Ending)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74A74[] = {
+EventScr CONST_DATA EventScr_Ch06_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -4228,7 +4228,7 @@ CONST_DATA u8 const gUnk_08D74BF1[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D74BF4[] = {
+EventScr CONST_DATA EventScr_Ch07_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtCameraPosition(0, 0)
@@ -4316,8 +4316,8 @@ EventScr CONST_DATA EventScr_080D74BF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74D9C[] = {
-	EvtLoadUnitsParty(Udef_08D8EFA4)
+EventScr CONST_DATA EventScr_Ch07_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch07_Player)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08D8F184)
 	EvtWaitForMovement
@@ -4355,7 +4355,7 @@ EventScr CONST_DATA EventScr_080D74D9C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74E64[] = {
+EventScr CONST_DATA EventScr_Ch07_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -4369,7 +4369,7 @@ EventScr CONST_DATA EventScr_080D74E64[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74E94[] = {
+EventScr CONST_DATA EventScr_Ch07_Location_2[] = {
 	EvtOverrideBgm(0x52)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -4388,7 +4388,7 @@ EventScr CONST_DATA EventScr_080D74E94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74EF0[] = {
+EventScr CONST_DATA EventScr_Ch07_Location_3[] = {
 	EvtGotoIfyActive(0x0, 0x2, 0x23)
 	EvtGotoIfyFlag(0x2, 0xE)
 	EvtOverrideBgm(0x3E)
@@ -4422,7 +4422,7 @@ EventScr CONST_DATA EventScr_080D74EF0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74FA8[] = {
+EventScr CONST_DATA EventScr_Ch07_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -4439,7 +4439,7 @@ EventScr CONST_DATA EventScr_080D74FA8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D74FE8[] = {
+EventScr CONST_DATA EventScr_Ch07_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x10)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -4451,7 +4451,7 @@ EventScr CONST_DATA EventScr_080D74FE8[] = {
 	EvtClearFlag(0x7)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D69304)
+	EvtTutorialCursors(AreaList_Ch07_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 40, 16, MSG_9AF)
 	EvtAsmcWait2(sub_8083B80)
@@ -4468,7 +4468,7 @@ EventScr CONST_DATA EventScr_080D74FE8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D750A4[] = {
+EventScr CONST_DATA EventScr_Ch07_TutorialA_2[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x26)
 	EvtAsmc(HideMoveRangeGraphics)
@@ -4480,7 +4480,7 @@ EventScr CONST_DATA EventScr_080D750A4[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(AreaList_08D6930C)
+	EvtTutorialCursors(AreaList_Ch07_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 60, 48, MSG_9B4)
 	EvtAsmcWait2(sub_8083B80)
@@ -4495,10 +4495,10 @@ EventScr CONST_DATA EventScr_080D750A4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75150[] = {
+EventScr CONST_DATA EventScr_Ch07_TutorialB_1[] = {
 	EvtSilentSkip
 	EvtCameraPosition(0, 0)
-	EvtTutorialCursors(AreaList_08D69304)
+	EvtTutorialCursors(AreaList_Ch07_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 40, 16, MSG_9B0)
 	EvtAsmcWait2(sub_8083B80)
@@ -4509,10 +4509,10 @@ EventScr CONST_DATA EventScr_080D75150[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75190[] = {
+EventScr CONST_DATA EventScr_Ch07_TutorialB_2[] = {
 	EvtSilentSkip
 	EvtCameraPosition(0, 0)
-	EvtTutorialCursors(AreaList_08D6930C)
+	EvtTutorialCursors(AreaList_Ch07_TutorialB2)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 60, 48, MSG_9B5)
 	EvtAsmcWait2(sub_8083B80)
@@ -4523,7 +4523,7 @@ EventScr CONST_DATA EventScr_080D75190[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D751D0[] = {
+EventScr CONST_DATA EventScr_Ch07_Misc_1[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -4542,7 +4542,7 @@ EventScr CONST_DATA EventScr_080D751D0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75238[] = {
+EventScr CONST_DATA EventScr_Ch07_Misc_2[] = {
 	EvtSilentSkip
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSetKeyIgnore(0x0)
@@ -4558,7 +4558,7 @@ EventScr CONST_DATA EventScr_080D75238[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7528C[] = {
+EventScr CONST_DATA EventScr_Ch07_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
@@ -4658,12 +4658,12 @@ EventScr CONST_DATA EventScr_080D75468[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75478[] = {
+EventScr CONST_DATA EventScr_Ch08_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtCameraPosition(0, 0)
 	EvtLoadUnits(Udef_08D8F32C)
-	EvtLoadUnits(Udef_08D8F4AC)
+	EvtLoadUnits(Units_Ch08_Initial)
 	EvtWaitForMovement
 	EvtMapChange(0x1)
 	EvtMovePidInstant(0xAD, 9, 3)
@@ -4729,15 +4729,15 @@ EventScr CONST_DATA EventScr_080D75478[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7560C[] = {
-	EvtLoadUnitsParty(Udef_08D8F34C)
+EventScr CONST_DATA EventScr_Ch08_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch08_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75624[] = {
+EventScr CONST_DATA EventScr_Ch08_Turn_2[] = {
 	EvtCameraPid(0xAD)
 	EvtFlashCursorPid(0xAD)
 	EvtTalk(MSG_9CE)
@@ -4748,7 +4748,7 @@ EventScr CONST_DATA EventScr_080D75624[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75650[] = {
+EventScr CONST_DATA EventScr_Ch08_Ending[] = {
 	EvtClearMenuOverrides
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
@@ -4786,7 +4786,7 @@ CONST_DATA struct BattleHit const BattleScr_08D756CC[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D756D4[] = {
+EventScr CONST_DATA EventScr_Ch09_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtLoadUnits(Udef_08D8F74C)
@@ -4834,8 +4834,8 @@ EventScr CONST_DATA EventScr_080D756D4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D757D8[] = {
-	EvtLoadUnitsParty(Udef_08D8F76C)
+EventScr CONST_DATA EventScr_Ch09_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch09_Player)
 	EvtWaitForMovement
 	EvtSetState(0xB9, 0x800)
 	EvtFadeFromOpening
@@ -4850,21 +4850,21 @@ EventScr CONST_DATA EventScr_080D757D8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7582C[] = {
+EventScr CONST_DATA EventScr_Ch09_Turn_3[] = {
 	EvtLoadUnits(Udef_08D8F99C)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75840[] = {
+EventScr CONST_DATA EventScr_Ch09_Turn_2[] = {
 	EvtPlayBgm(0xC)
 	EvtTalk(MSG_9DB)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75854[] = {
+EventScr CONST_DATA EventScr_Ch09_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -4895,7 +4895,7 @@ EventScr CONST_DATA EventScr_080D758A4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D758B4[] = {
+EventScr CONST_DATA EventScr_Ch09_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -4956,7 +4956,7 @@ CONST_DATA u8 const gUnk_08D7593E[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D75940[] = {
+EventScr CONST_DATA EventScr_Ch0A_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtCameraPosition(0, 0)
@@ -5008,8 +5008,8 @@ EventScr CONST_DATA EventScr_080D75940[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75A78[] = {
-	EvtLoadUnitsParty(Udef_08D8FA4C)
+EventScr CONST_DATA EventScr_Ch0A_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch0A_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
@@ -5056,42 +5056,42 @@ EventScr CONST_DATA EventScr_080D75A78[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75B7C[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_3[] = {
 	EvtLoadUnits(Udef_08D8FC9C)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75B90[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_4[] = {
 	EvtLoadUnits(Udef_08D8FCBC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75BA4[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_5[] = {
 	EvtLoadUnits(Udef_08D8FCDC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75BB8[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_6[] = {
 	EvtLoadUnits(Udef_08D8FCFC)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75BCC[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_7[] = {
 	EvtLoadUnits(Udef_08D8FD1C)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75BE0[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_8[] = {
 	EvtLoadUnits(Udef_08D8FD3C)
 	EvtWaitForMovement
 	EvtClearSkip
@@ -5113,7 +5113,7 @@ EventScr CONST_DATA EventScr_080D75BF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75C38[] = {
+EventScr CONST_DATA EventScr_Ch0A_Turn_2[] = {
 	EvtSetFlag(0x4)
 	EvtSetVision(0x3)
 	EvtPlayBgm(0x7)
@@ -5158,7 +5158,7 @@ EventScr CONST_DATA EventScr_080D75CB0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75CF4[] = {
+EventScr CONST_DATA EventScr_Ch0A_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5172,7 +5172,7 @@ EventScr CONST_DATA EventScr_080D75CF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75D24[] = {
+EventScr CONST_DATA EventScr_Ch0A_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5189,12 +5189,12 @@ EventScr CONST_DATA EventScr_080D75D24[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75D64[] = {
+EventScr CONST_DATA EventScr_Ch0A_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, 0x2C)
 	EvtAsmc(HideMoveRangeGraphics)
 	EvtCameraPid(0x2C)
-	EvtTutorialCursors(AreaList_08D69618)
+	EvtTutorialCursors(AreaList_Ch0A_TutorialB)
 	EvtTalk(MSG_9E9)
 	EvtClearTalk
 	EvtAsmcWait2(sub_807B228)
@@ -5221,10 +5221,10 @@ EventScr CONST_DATA EventScr_080D75D64[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75E34[] = {
+EventScr CONST_DATA EventScr_Ch0A_TutorialB_1[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x2C)
-	EvtTutorialCursors(AreaList_08D69618)
+	EvtTutorialCursors(AreaList_Ch0A_TutorialB)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 48, MSG_9EB)
 	EvtAsmcWait2(sub_8083B80)
@@ -5235,7 +5235,7 @@ EventScr CONST_DATA EventScr_080D75E34[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75E74[] = {
+EventScr CONST_DATA EventScr_Ch0A_Misc_1[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_9EC)
@@ -5245,7 +5245,7 @@ EventScr CONST_DATA EventScr_080D75E74[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D75E98[] = {
+EventScr CONST_DATA EventScr_Ch0A_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
@@ -5339,12 +5339,12 @@ CONST_DATA u8 const MoveScr_08D75F84[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D75F88[] = {
+EventScr CONST_DATA EventScr_Ch0B_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtLoadUnits(Udef_08D8FE74)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D900C4)
+	EvtLoadUnits(Units_Ch0B_Initial)
 	EvtWaitForMovement
 	EvtCameraPosition(0, 0)
 	EvtFadeFromOpening
@@ -5375,49 +5375,49 @@ EventScr CONST_DATA EventScr_080D75F88[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7607C[] = {
-	EvtLoadUnitsParty(Udef_08D8FF04)
+EventScr CONST_DATA EventScr_Ch0B_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch0B_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D76094[] = {
+EventScr CONST_DATA EventScr_Ch0B_Turn_3[] = {
 	EvtTalk(MSG_9F9)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D760A8[] = {
+EventScr CONST_DATA EventScr_Ch0B_Turn_5[] = {
 	EvtTalk(MSG_9FB)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D760BC[] = {
+EventScr CONST_DATA EventScr_Ch0B_Turn_7[] = {
 	EvtTalk(MSG_9FA)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D760D0[] = {
+EventScr CONST_DATA EventScr_Ch0B_Turn_4[] = {
 	EvtPlaySe(0x3A2)
 	EvtSetWeatherWithFade(0x4)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D760E0[] = {
+EventScr CONST_DATA EventScr_Ch0B_Turn_6[] = {
 	EvtSetWeatherWithFade(0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D760EC[] = {
+EventScr CONST_DATA EventScr_Ch0B_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5431,7 +5431,7 @@ EventScr CONST_DATA EventScr_080D760EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7611C[] = {
+EventScr CONST_DATA EventScr_Ch0B_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5445,7 +5445,7 @@ EventScr CONST_DATA EventScr_080D7611C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7614C[] = {
+EventScr CONST_DATA EventScr_Ch0B_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5459,7 +5459,7 @@ EventScr CONST_DATA EventScr_080D7614C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7617C[] = {
+EventScr CONST_DATA EventScr_Ch0B_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5476,7 +5476,7 @@ EventScr CONST_DATA EventScr_080D7617C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D761BC[] = {
+EventScr CONST_DATA EventScr_Ch0B_Ending[] = {
 	EvtClearMenuOverrides
 	EvtFadeBgmOut(0x2)
 	EvtSleep(30)
@@ -5580,16 +5580,16 @@ CONST_DATA u8 const gUnk_08D7633D[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D76340[] = {
+EventScr CONST_DATA EventScr_Ch0C_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_807DA64)
 	EvtLoadUnits(Udef_08D90484)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90254)
+	EvtLoadUnits(Units_Ch0C_Player)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08D90274)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90354)
+	EvtLoadUnits(Units_Ch0C_Initial)
 	EvtWaitForMovement
 	EvtTalk(MSG_A12)
 	EvtClearTalk
@@ -5712,7 +5712,7 @@ EventScr CONST_DATA EventScr_080D76340[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7665C[] = {
+EventScr CONST_DATA EventScr_Ch0C_Turn_1[] = {
 	EvtLoadUnits(Udef_08D902D4)
 	EvtWaitForMovement
 	EvtOverrideBgm(0x42)
@@ -5723,7 +5723,7 @@ EventScr CONST_DATA EventScr_080D7665C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D76684[] = {
+EventScr CONST_DATA EventScr_Ch0C_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5737,7 +5737,7 @@ EventScr CONST_DATA EventScr_080D76684[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D766BC[] = {
+EventScr CONST_DATA EventScr_Ch0C_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5751,7 +5751,7 @@ EventScr CONST_DATA EventScr_080D766BC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D766EC[] = {
+EventScr CONST_DATA EventScr_Ch0C_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -5773,7 +5773,7 @@ EventScr CONST_DATA EventScr_080D766EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D76758[] = {
+EventScr CONST_DATA EventScr_Ch0C_Ending[] = {
 	EvtAsmc(sub_807DA74)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
@@ -5878,7 +5878,7 @@ CONST_DATA struct EventSpriteAnimConf const EventSpriteAnimConf_SpawnThief[] = {
 	},
 };
 
-EventScr CONST_DATA EventScr_080D76920[] = {
+EventScr CONST_DATA EventScr_Ch0D_Beginning[] = {
 	EvtUnitCameraOff
 	EvtPaletteFadeToBlack(0x0)
 	EvtExitMap
@@ -5993,9 +5993,9 @@ EventScr CONST_DATA EventScr_080D76920[] = {
 	EvtSetMap(0xD, 0x0, 0x0)
 	EvtHidePid(0x2)
 	EvtHidePid(0x23)
-	EvtLoadUnits(Udef_08D906F8)
+	EvtLoadUnits(Units_Ch0D_Player)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08D90728)
+	EvtLoadUnits(Units_Ch0D_Initial)
 	EvtWaitForMovement
 	EvtLoadUnitsFiltered(0x3, 0x1, Udef_08D907C8)
 	EvtClearSkip
@@ -6017,7 +6017,7 @@ EventScr CONST_DATA EventScr_080D76C54[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D76C5C[] = {
+EventScr CONST_DATA EventScr_Ch0D_Ending[] = {
 	EvtFadeBgmOut(0x4)
 	EvtAsmc(sub_807DA84)
 	EvtFadeToBlack(0x4)
@@ -6087,7 +6087,7 @@ CONST_DATA u8 const gUnk_08D76D12[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D76D14[] = {
+EventScr CONST_DATA EventScr_Ch0E_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyHectorMode(0x1E)
 	EvtSetMap(0x34, 0x0, 0x0)
@@ -6110,7 +6110,7 @@ EventScr CONST_DATA EventScr_080D76D14[] = {
 	EvtExitMap
 	EvtSleep(32)
 	EvtSetMap(0xE, 0x0, 0x0)
-	EvtLoadUnitsPartyIfScenario(0x2, Udef_08D908C8)
+	EvtLoadUnitsPartyIfScenario(0x2, Units_Ch0E_Player)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x1, 9, 15)
 	EvtMovePidInstant(0x1A, 11, 15)
@@ -6191,7 +6191,7 @@ EventScr CONST_DATA EventScr_080D76D14[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1C)
-	EvtLoadUnits(Udef_08D90948)
+	EvtLoadUnits(Units_Ch0E_InitialHector)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtGotoIfnFunc(0x14, sub_807A830)
@@ -6214,7 +6214,7 @@ EventScr CONST_DATA EventScr_080D76D14[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1C)
-	EvtLoadUnits(Udef_08D908C8)
+	EvtLoadUnits(Units_Ch0E_Player)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtTalk(MSG_A42)
@@ -6246,7 +6246,7 @@ EventScr CONST_DATA EventScr_080D76D14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77124[] = {
+EventScr CONST_DATA EventScr_Ch0E_Turn_1[] = {
 	EvtCameraPid(0x1)
 	EvtFlashCursorPid(0x1)
 	EvtTalk(MSG_A3D)
@@ -6295,7 +6295,7 @@ EventScr CONST_DATA EventScr_080D77124[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77228[] = {
+EventScr CONST_DATA EventScr_Ch0E_Turn_2[] = {
 	EvtGotoIfyHectorMode(0x1)
 	EvtPlayBgm(0xC)
 	EvtCameraPid(0x3F)
@@ -6328,7 +6328,7 @@ EventScr CONST_DATA EventScr_080D77228[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77350[] = {
+EventScr CONST_DATA EventScr_Ch0E_Character_1[] = {
 	EvtGotoIfyHectorMode(0x1)
 	EvtOverrideBgm(0x3D)
 	EvtGoto(0x2)
@@ -6342,7 +6342,7 @@ EventScr CONST_DATA EventScr_080D77350[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77390[] = {
+EventScr CONST_DATA EventScr_Ch0E_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6356,7 +6356,7 @@ EventScr CONST_DATA EventScr_080D77390[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D773C0[] = {
+EventScr CONST_DATA EventScr_Ch0E_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6370,7 +6370,7 @@ EventScr CONST_DATA EventScr_080D773C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D773F0[] = {
+EventScr CONST_DATA EventScr_Ch0E_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6384,7 +6384,7 @@ EventScr CONST_DATA EventScr_080D773F0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77420[] = {
+EventScr CONST_DATA EventScr_Ch0E_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6401,7 +6401,7 @@ EventScr CONST_DATA EventScr_080D77420[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77460[] = {
+EventScr CONST_DATA EventScr_Ch0E_Ending[] = {
 	EvtAsmc(sub_807DA94)
 	EvtPlayBgm(0x3E)
 	EvtSleep(60)
@@ -6510,7 +6510,7 @@ CONST_DATA u8 const gUnk_08D77632[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D77634[] = {
+EventScr CONST_DATA EventScr_Ch0F_Beginning[] = {
 	EvtUnitCameraOff
 	EvtBrownTextBox(0x5E4, 0x8C, 0xC)
 	EvtSleep(100)
@@ -6529,7 +6529,7 @@ EventScr CONST_DATA EventScr_080D77634[] = {
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
 	EvtLoadUnit(0xCD, 0x51, 0x9, 0x3)
 	EvtGotoIfyHectorMode(0xB)
-	EvtLoadUnitsPartyIfScenario(0x2, Udef_08D90D90)
+	EvtLoadUnitsPartyIfScenario(0x2, Units_Ch0F_Player)
 	EvtWaitForMovement
 	EvtCameraPosition(17, 0)
 	EvtMovePidSpeed(0x2, 9, 5, 0x10)
@@ -6593,7 +6593,7 @@ EventScr CONST_DATA EventScr_080D77634[] = {
 	EvtLabel(0x7)
 	EvtGoto(0xC)
 	EvtLabel(0xB)
-	EvtLoadUnitsPartyIfScenario(0x3, Udef_08D90E40)
+	EvtLoadUnitsPartyIfScenario(0x3, Units_Ch0F_PlayerHector)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x1, 10, 4)
 	EvtCameraPosition(17, 0)
@@ -6619,7 +6619,7 @@ EventScr CONST_DATA EventScr_080D77634[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtRemovePid(0x40)
-	EvtLoadUnits(Udef_08D90FF0)
+	EvtLoadUnits(Units_Ch0F_InitialHector)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -6706,7 +6706,7 @@ EventScr CONST_DATA EventScr_080D77A54[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77A68[] = {
+EventScr CONST_DATA EventScr_Ch0F_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_A5D)
 	EvtClearTalk
@@ -6716,13 +6716,13 @@ EventScr CONST_DATA EventScr_080D77A68[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77A90[] = {
+EventScr CONST_DATA EventScr_Ch0F_Turn_5[] = {
 	EvtSetAiPid(0x6, 0x0, 0x0, 0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77AA4[] = {
+EventScr CONST_DATA EventScr_Ch0F_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6736,7 +6736,7 @@ EventScr CONST_DATA EventScr_080D77AA4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77AD4[] = {
+EventScr CONST_DATA EventScr_Ch0F_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6754,7 +6754,7 @@ CONST_DATA u32 const gUnk_08D77B04[] = {
 	0x80C, 0x80D, 0x80E,
 };
 
-EventScr CONST_DATA EventScr_080D77B10[] = {
+EventScr CONST_DATA EventScr_Ch0F_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6775,7 +6775,7 @@ EventScr CONST_DATA EventScr_080D77B10[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77B7C[] = {
+EventScr CONST_DATA EventScr_Ch0F_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6797,7 +6797,7 @@ CONST_DATA u32 const gUnk_08D77BBC[] = {
 	0xA67, 0xA68, 0xA69, 0xA6A, 0xA6B, 0xA6C,
 };
 
-EventScr CONST_DATA EventScr_080D77BF4[] = {
+EventScr CONST_DATA EventScr_Ch0F_Location_5[] = {
 	EvtOverrideBgm(0x4C)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6814,7 +6814,7 @@ EventScr CONST_DATA EventScr_080D77BF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77C34[] = {
+EventScr CONST_DATA EventScr_Ch0F_Ending[] = {
 	EvtAsmc(sub_807DAA8)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
@@ -6878,12 +6878,12 @@ EventScr CONST_DATA EventScr_080D77D30[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77D44[] = {
+EventScr CONST_DATA EventScr_Ch10_Beginning[] = {
 	EvtUnitCameraOff
-	EvtLoadUnitsParty(Udef_08D91354)
+	EvtLoadUnitsParty(Units_Ch10_Player)
 	EvtLoadUnits(Udef_08D91744)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D91414)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D914F4)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch10_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch10_InitialHector)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6915,7 +6915,7 @@ EventScr CONST_DATA EventScr_080D77D44[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77E14[] = {
+EventScr CONST_DATA EventScr_Ch10_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -6932,7 +6932,7 @@ EventScr CONST_DATA EventScr_080D77E14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D77E54[] = {
+EventScr CONST_DATA EventScr_Ch10_Ending[] = {
 	EvtAsmc(sub_807DAC4)
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
@@ -6998,7 +6998,7 @@ CONST_DATA u8 const MoveScr_08D77EE4[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D77EF4[] = {
+EventScr CONST_DATA EventScr_Ch11_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFlashCursorPosition(1, 6)
 	EvtFadeToBlack(0x10)
@@ -7129,8 +7129,8 @@ EventScr CONST_DATA EventScr_080D77EF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D781D8[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D91854, Udef_08D91854, Udef_08D91854, Udef_08D91854)
+EventScr CONST_DATA EventScr_Ch11_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch11_Player, Units_Ch11_Player, Units_Ch11_Player, Units_Ch11_Player)
 	EvtFadeFromOpening
 	EvtSleep(60)
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -7178,7 +7178,7 @@ EventScr CONST_DATA EventScr_080D781D8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D782F8[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_2[] = {
 	EvtGotoIfyHectorMode(0x0)
 	EvtPlayBgm(0x1)
 	EvtGoto(0x1)
@@ -7200,7 +7200,7 @@ EventScr CONST_DATA EventScr_080D782F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7835C[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_3[] = {
 	EvtGotoIfnFunc(0x9, sub_807AB20)
 	EvtPlayBgm(0xD)
 	EvtCameraPid(0x45)
@@ -7225,7 +7225,7 @@ EventScr CONST_DATA EventScr_080D7835C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D783D0[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_9[] = {
 	EvtPlayBgm(0xD)
 	EvtTalk(MSG_A92)
 	EvtClearTalk
@@ -7233,7 +7233,7 @@ EventScr CONST_DATA EventScr_080D783D0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D783E8[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_4[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_A93)
 	EvtClearTalk
@@ -7242,7 +7242,7 @@ EventScr CONST_DATA EventScr_080D783E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7840C[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_6[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_A94)
 	EvtClearTalk
@@ -7251,20 +7251,20 @@ EventScr CONST_DATA EventScr_080D7840C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78430[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_5[] = {
 	EvtPlaySe(0x3A2)
 	EvtSetWeatherWithFade(0x4)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78440[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_7[] = {
 	EvtSetWeatherWithFade(0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7844C[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_12[] = {
 	EvtSetAiPosition(0x0, 0x8, 0x0, 0x0, 0x0)
 	EvtSetAiPosition(0x0, 0x9, 0x0, 0x0, 0x0)
 	EvtSetAiPosition(0x0, 0xA, 0x0, 0x0, 0x0)
@@ -7277,7 +7277,7 @@ EventScr CONST_DATA EventScr_080D7844C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D784B4[] = {
+EventScr CONST_DATA EventScr_Ch11_Turn_14[] = {
 	EvtSetAiPosition(0x3, 0x4, 0x0, 0x0, 0x0)
 	EvtSetAiPosition(0x4, 0x6, 0x0, 0x0, 0x0)
 	EvtSetAiPosition(0x4, 0x8, 0x0, 0x0, 0x0)
@@ -7286,7 +7286,7 @@ EventScr CONST_DATA EventScr_080D784B4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D784EC[] = {
+EventScr CONST_DATA EventScr_Ch11_Character_1[] = {
 	EvtPlayBgm(0x41)
 	EvtTalk(MSG_A95)
 	EvtClearTalk
@@ -7295,7 +7295,7 @@ EventScr CONST_DATA EventScr_080D784EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78510[] = {
+EventScr CONST_DATA EventScr_Ch11_Character_2[] = {
 	EvtGotoIfyFlag(0x1, 0x7)
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_A96)
@@ -7314,7 +7314,7 @@ EventScr CONST_DATA EventScr_080D78510[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78574[] = {
+EventScr CONST_DATA EventScr_Ch11_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_A97)
 	EvtClearTalk
@@ -7323,7 +7323,7 @@ EventScr CONST_DATA EventScr_080D78574[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78590[] = {
+EventScr CONST_DATA EventScr_Ch11_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7337,7 +7337,7 @@ EventScr CONST_DATA EventScr_080D78590[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D785C0[] = {
+EventScr CONST_DATA EventScr_Ch11_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7351,7 +7351,7 @@ EventScr CONST_DATA EventScr_080D785C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D785F0[] = {
+EventScr CONST_DATA EventScr_Ch11_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7372,7 +7372,7 @@ EventScr CONST_DATA EventScr_080D78620[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78630[] = {
+EventScr CONST_DATA EventScr_Ch11_Location_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtGotoIfyActive(0x1, 0x1, 0x13)
 	EvtFadeToBlack(0x10)
@@ -7401,7 +7401,7 @@ EventScr CONST_DATA EventScr_080D78630[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D786C4[] = {
+EventScr CONST_DATA EventScr_Ch11_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7418,7 +7418,7 @@ EventScr CONST_DATA EventScr_080D786C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78704[] = {
+EventScr CONST_DATA EventScr_Ch11_Ending[] = {
 	EvtClearMenuOverrides
 	EvtFadeBgmOut(0x2)
 	EvtAsmc(sub_807DAD4)
@@ -7489,11 +7489,11 @@ EventScr CONST_DATA EventScr_080D78854[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78864[] = {
+EventScr CONST_DATA EventScr_Ch12_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D9272C)
 	EvtLoadUnitsAlive(Udef_08D9277C)
-	EvtLoadUnits(Udef_08D924AC)
+	EvtLoadUnits(Units_Ch12_Initial)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7517,9 +7517,9 @@ EventScr CONST_DATA EventScr_080D78864[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D788F4[] = {
+EventScr CONST_DATA EventScr_Ch12_Turn_1[] = {
 	EvtPlayBgm(0xD)
-	EvtLoadUnitsParty(Udef_08D9236C)
+	EvtLoadUnitsParty(Units_Ch12_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(60)
@@ -7541,7 +7541,7 @@ EventScr CONST_DATA EventScr_080D788F4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78970[] = {
+EventScr CONST_DATA EventScr_Ch12_Misc_1[] = {
 	EvtGotoIfnFunc(0x9, sub_807AD78)
 	EvtTalk(MSG_AAB)
 	EvtClearTalk
@@ -7552,7 +7552,7 @@ EventScr CONST_DATA EventScr_080D78970[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D789A4[] = {
+EventScr CONST_DATA EventScr_Ch12_Ending[] = {
 	EvtAsmc(sub_807DB20)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -7605,7 +7605,7 @@ CONST_DATA u8 const gUnk_08D78A23[] = {
 	0x00,
 };
 
-EventScr CONST_DATA EventScr_080D78A24[] = {
+EventScr CONST_DATA EventScr_Ch13_Beginning[] = {
 	EvtUnitCameraOff
 	EvtSetMap(0x35, 0x0, 0x0)
 	EvtFadeFromBlack(0x4)
@@ -7634,8 +7634,8 @@ EventScr CONST_DATA EventScr_080D78A24[] = {
 	EvtSetMap(0x13, 0x0, 0x0)
 	EvtCameraPosition(23, 0)
 	EvtSleep(64)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D92A44)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D92B84)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch13_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch13_InitialHector)
 	EvtWaitForMovement
 	EvtMovePidInstant(0x47, 15, 5)
 	EvtGotoIfyDifficulty(0x1, 0x37)
@@ -7773,8 +7773,8 @@ EventScr CONST_DATA EventScr_080D78A24[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78E6C[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D928F4, Udef_08D929B4, Udef_08D928F4, Udef_08D929B4)
+EventScr CONST_DATA EventScr_Ch13_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch13_Player, Units_Ch13_PlayerHard, Units_Ch13_Player, Units_Ch13_PlayerHard)
 	EvtGotoIfyDifficulty(0x1, 0x37)
 	EvtLoadUnits(Udef_08D92FA4)
 	EvtGoto(0x38)
@@ -7819,7 +7819,7 @@ EventScr CONST_DATA EventScr_080D78F70[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78F78[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_1[] = {
 	EvtOverrideBgm(0x3F)
 	EvtTalk(MSG_AD5)
 	EvtClearTalk
@@ -7828,7 +7828,7 @@ EventScr CONST_DATA EventScr_080D78F78[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78F94[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_2[] = {
 	EvtOverrideBgm(0x3F)
 	EvtTalk(MSG_AD6)
 	EvtClearTalk
@@ -7837,7 +7837,7 @@ EventScr CONST_DATA EventScr_080D78F94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78FB0[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AD7)
 	EvtClearTalk
@@ -7846,7 +7846,7 @@ EventScr CONST_DATA EventScr_080D78FB0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78FCC[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_ADC)
 	EvtClearTalk
@@ -7855,7 +7855,7 @@ EventScr CONST_DATA EventScr_080D78FCC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D78FE8[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_5[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AD8)
 	EvtClearTalk
@@ -7864,7 +7864,7 @@ EventScr CONST_DATA EventScr_080D78FE8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79004[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_6[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AD9)
 	EvtClearTalk
@@ -7873,7 +7873,7 @@ EventScr CONST_DATA EventScr_080D79004[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79020[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_7[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_ADA)
 	EvtClearTalk
@@ -7882,7 +7882,7 @@ EventScr CONST_DATA EventScr_080D79020[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7903C[] = {
+EventScr CONST_DATA EventScr_Ch13_Character_8[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_ADB)
 	EvtClearTalk
@@ -7891,7 +7891,7 @@ EventScr CONST_DATA EventScr_080D7903C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79058[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7905,7 +7905,7 @@ EventScr CONST_DATA EventScr_080D79058[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79088[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7919,7 +7919,7 @@ EventScr CONST_DATA EventScr_080D79088[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D790B8[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_6[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7937,7 +7937,7 @@ CONST_DATA u32 const gUnk_08D790E8[] = {
 	0x810, 0x811, 0x813,
 };
 
-EventScr CONST_DATA EventScr_080D790F4[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7958,7 +7958,7 @@ EventScr CONST_DATA EventScr_080D790F4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79160[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -7984,7 +7984,7 @@ EventScr CONST_DATA EventScr_080D79160[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D791F0[] = {
+EventScr CONST_DATA EventScr_Ch13_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8010,7 +8010,7 @@ EventScr CONST_DATA EventScr_080D791F0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79280[] = {
+EventScr CONST_DATA EventScr_Ch13_Ending[] = {
 	EvtAsmc(sub_807DBB0)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -8110,7 +8110,7 @@ CONST_DATA u8 const gUnk_08D7942B[] = {
 	0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7942C[] = {
+EventScr CONST_DATA EventScr_Ch14_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8151,8 +8151,8 @@ EventScr CONST_DATA EventScr_080D7942C[] = {
 	EvtAsmc(sub_807B32C)
 	EvtSetMapId(0x14)
 	EvtSetMap(0x14, 0xB, 0x1A)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93520)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D936B0)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch14_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch14_InitialHector)
 	EvtWaitForMovement
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93BD0)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93C10)
@@ -8205,8 +8205,8 @@ EventScr CONST_DATA EventScr_080D7942C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D796D8[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D933B0, Udef_08D93470, Udef_08D933B0, Udef_08D93470)
+EventScr CONST_DATA EventScr_Ch14_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch14_Player, Units_Ch14_PlayerHard, Units_Ch14_Player, Units_Ch14_PlayerHard)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93BF0)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D93C10)
 	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D93C50)
@@ -8229,7 +8229,7 @@ EventScr CONST_DATA EventScr_080D796D8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79784[] = {
+EventScr CONST_DATA EventScr_Ch14_Turn_2[] = {
 	EvtPlayBgm(0xD)
 	EvtUnitCameraOff
 	EvtMovePid(0x75, 14, 8)
@@ -8266,7 +8266,7 @@ EventScr CONST_DATA EventScr_080D79784[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79858[] = {
+EventScr CONST_DATA EventScr_Ch14_Misc_1[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1B)
@@ -8317,7 +8317,7 @@ EventScr CONST_DATA EventScr_080D79858[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7998C[] = {
+EventScr CONST_DATA EventScr_Ch14_Turn_3[] = {
 	EvtPlayBgm(0x8)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8372,7 +8372,7 @@ EventScr CONST_DATA EventScr_080D799C8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79AB8[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_B01)
 	EvtClearTalk
@@ -8382,7 +8382,7 @@ EventScr CONST_DATA EventScr_080D79AB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79AE0[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_B02)
 	EvtClearTalk
@@ -8392,7 +8392,7 @@ EventScr CONST_DATA EventScr_080D79AE0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79B08[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtGotoIfnFunc(0x5, sub_807DC80)
 	EvtTalk(MSG_B03)
@@ -8406,7 +8406,7 @@ EventScr CONST_DATA EventScr_080D79B08[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79B50[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AFC)
 	EvtClearTalk
@@ -8415,7 +8415,7 @@ EventScr CONST_DATA EventScr_080D79B50[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79B6C[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_5[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AFD)
 	EvtClearTalk
@@ -8424,7 +8424,7 @@ EventScr CONST_DATA EventScr_080D79B6C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79B88[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_6[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AFE)
 	EvtClearTalk
@@ -8433,7 +8433,7 @@ EventScr CONST_DATA EventScr_080D79B88[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79BA4[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_7[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_AFF)
 	EvtClearTalk
@@ -8442,7 +8442,7 @@ EventScr CONST_DATA EventScr_080D79BA4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79BC0[] = {
+EventScr CONST_DATA EventScr_Ch14_Character_8[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_B00)
 	EvtClearTalk
@@ -8451,13 +8451,13 @@ EventScr CONST_DATA EventScr_080D79BC0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79BDC[] = {
+EventScr CONST_DATA EventScr_Ch14_Turn_8[] = {
 	EvtSetAiPid(0x4, 0x0, 0x0, 0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79BF0[] = {
+EventScr CONST_DATA EventScr_Ch14_Ending[] = {
 	EvtAsmc(sub_807DC9C)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x39)
@@ -8565,7 +8565,7 @@ EventScr CONST_DATA EventScr_080D79E08[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D79E18[] = {
+EventScr CONST_DATA EventScr_Ch15_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D94814)
 	EvtLoadUnitsAlive(Udef_08D94844)
@@ -8615,8 +8615,8 @@ EventScr CONST_DATA EventScr_080D79E18[] = {
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtUnitCameraOff
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D942B4)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D943A4)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch15_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch15_InitialHector)
 	EvtLoadUnits(Udef_08D948D4)
 	EvtWaitForMovement
 	EvtWaitForMovement
@@ -8651,8 +8651,8 @@ EventScr CONST_DATA EventScr_080D79E18[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A040[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D941A4, Udef_08D94244, Udef_08D941A4, Udef_08D94244)
+EventScr CONST_DATA EventScr_Ch15_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch15_Player, Units_Ch15_PlayerHard, Units_Ch15_Player, Units_Ch15_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfyHectorMode(0x5)
@@ -8677,7 +8677,7 @@ EventScr CONST_DATA EventScr_080D7A040[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A0E8[] = {
+EventScr CONST_DATA EventScr_Ch15_Turn_2[] = {
 	EvtPlayBgm(0x12)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D94774)
 	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D947C4)
@@ -8687,9 +8687,9 @@ EventScr CONST_DATA EventScr_080D7A0E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A118[] = {
+EventScr CONST_DATA EventScr_Ch15_Turn_3[] = {
 	EvtGotoIfnFunc(0x5, sub_807DD54)
-	EvtJump(EventScr_080D7A418)
+	EvtJump(EventScr_Ch15_Ending)
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtClearFlag(0x10)
@@ -8698,7 +8698,7 @@ EventScr CONST_DATA EventScr_080D7A118[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A150[] = {
+EventScr CONST_DATA EventScr_Ch15_Misc_1[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
@@ -8729,14 +8729,14 @@ EventScr CONST_DATA EventScr_080D7A150[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A260[] = {
+EventScr CONST_DATA EventScr_Ch15_Misc_2[] = {
 	EvtSkipNIfnFunc(0x1, sub_807AD64)
-	EvtJump(EventScr_080D7A418)
+	EvtJump(EventScr_Ch15_Ending)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A278[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8753,7 +8753,7 @@ EventScr CONST_DATA EventScr_080D7A278[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A2B8[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8770,7 +8770,7 @@ EventScr CONST_DATA EventScr_080D7A2B8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A2F8[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8787,7 +8787,7 @@ EventScr CONST_DATA EventScr_080D7A2F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A338[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_4[] = {
 	EvtOverrideBgm(0x42)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8803,7 +8803,7 @@ EventScr CONST_DATA EventScr_080D7A338[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A374[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8820,7 +8820,7 @@ EventScr CONST_DATA EventScr_080D7A374[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A3B4[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_6[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8835,7 +8835,7 @@ EventScr CONST_DATA EventScr_080D7A3B4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A3E8[] = {
+EventScr CONST_DATA EventScr_Ch15_Location_7[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -8849,7 +8849,7 @@ EventScr CONST_DATA EventScr_080D7A3E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A418[] = {
+EventScr CONST_DATA EventScr_Ch15_Ending[] = {
 	EvtAsmc(sub_807DD84)
 	EvtAsmc(sub_807A5D0)
 	EvtGotoIfyFlag(0x5, 0xE)
@@ -8948,7 +8948,7 @@ CONST_DATA u8 const gUnk_08D7A50E[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7A510[] = {
+EventScr CONST_DATA EventScr_Ch16_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyHectorMode(0xA)
 	EvtLoadUnits(Udef_08D95240)
@@ -9142,8 +9142,8 @@ EventScr CONST_DATA EventScr_080D7A510[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7A9EC[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D94A00, Udef_08D94AC0, Udef_08D94A00, Udef_08D94AC0)
+EventScr CONST_DATA EventScr_Ch16_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch16_Player, Units_Ch16_PlayerHard, Units_Ch16_Player, Units_Ch16_PlayerHard)
 	EvtFadeFromOpening
 	EvtSleep(30)
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -9188,7 +9188,7 @@ EventScr CONST_DATA EventScr_080D7A9EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7AB18[] = {
+EventScr CONST_DATA EventScr_Ch16_Turn_2[] = {
 	EvtPlayBgm(0xD)
 	EvtTalk(MSG_B43)
 	EvtClearTalk
@@ -9231,7 +9231,7 @@ EventScr CONST_DATA EventScr_080D7AB74[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7AB8C[] = {
+EventScr CONST_DATA EventScr_Ch16_Ending[] = {
 	EvtAsmc(sub_807DDAC)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x8)
@@ -9357,7 +9357,7 @@ CONST_DATA u8 const gUnk_08D7AD62[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7AD64[] = {
+EventScr CONST_DATA EventScr_Ch17_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -9529,9 +9529,9 @@ EventScr CONST_DATA EventScr_080D7AD64[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B144[] = {
+EventScr CONST_DATA EventScr_Ch17_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnitsPartyByMode(Udef_08D9574C, Udef_08D9581C, Udef_08D9574C, Udef_08D9581C)
+	EvtLoadUnitsPartyByMode(Units_Ch17_Player, Units_Ch17_PlayerHard, Units_Ch17_Player, Units_Ch17_PlayerHard)
 	EvtGotoIfyFlag(0x2, 0x88)
 	EvtLoadUnits(Udef_08D95FAC)
 	EvtWaitForMovement
@@ -9574,7 +9574,7 @@ EventScr CONST_DATA EventScr_080D7B144[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B280[] = {
+EventScr CONST_DATA EventScr_Ch17_Turn_2[] = {
 	EvtPlayBgm(0x8)
 	EvtLoadUnitsByMode(Udef_08D95FCC, Udef_08D95FEC, Udef_08D95FCC, Udef_08D95FEC)
 	EvtTalk(MSG_B62)
@@ -9583,7 +9583,7 @@ EventScr CONST_DATA EventScr_080D7B280[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B2AC[] = {
+EventScr CONST_DATA EventScr_Ch17_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_B63)
 	EvtClearTalk
@@ -9593,7 +9593,7 @@ EventScr CONST_DATA EventScr_080D7B2AC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B2D4[] = {
+EventScr CONST_DATA EventScr_Ch17_Ending[] = {
 	EvtAsmc(sub_807DDBC)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x39)
@@ -9660,7 +9660,7 @@ CONST_DATA u8 const MoveScr_08D7B3F8[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D7B3FC[] = {
+EventScr CONST_DATA EventScr_Ch18_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(20, 10)
 	EvtLoadUnits(Udef_08D96B48)
@@ -9761,8 +9761,8 @@ EventScr CONST_DATA EventScr_080D7B3FC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B65C[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D962C8, Udef_08D96398, Udef_08D962C8, Udef_08D96398)
+EventScr CONST_DATA EventScr_Ch18_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch18_Player, Units_Ch18_PlayerHard, Units_Ch18_Player, Units_Ch18_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0x7, 0x1E)
@@ -9777,7 +9777,7 @@ EventScr CONST_DATA EventScr_080D7B65C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B6BC[] = {
+EventScr CONST_DATA EventScr_Ch18_Turn_2[] = {
 	EvtLoadUnits(Udef_08D96A78)
 	EvtWaitForMovement
 	EvtAsmc(RenderMap)
@@ -9796,16 +9796,16 @@ EventScr CONST_DATA EventScr_080D7B6BC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B71C[] = {
+EventScr CONST_DATA EventScr_Ch18_Misc_1[] = {
 	EvtGotoIfyFlag(0x9, 0x9)
 	EvtSetFlag(0x9)
-	EvtJump(EventScr_080D7B6BC)
+	EvtJump(EventScr_Ch18_Turn_2)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B744[] = {
+EventScr CONST_DATA EventScr_Ch18_Turn_3[] = {
 	EvtGotoIfnFunc(0x5, sub_807AB30)
 	EvtCameraPid(0x3B)
 	EvtTalk(MSG_B79)
@@ -9830,7 +9830,7 @@ CONST_DATA u32 const gUnk_08D7B7CC[] = {
 	0xB84, 0xB85, 0xB86, 0xB87, 0xB88, 0xB89,
 };
 
-EventScr CONST_DATA EventScr_080D7B804[] = {
+EventScr CONST_DATA EventScr_Ch18_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -9847,7 +9847,7 @@ EventScr CONST_DATA EventScr_080D7B804[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7B844[] = {
+EventScr CONST_DATA EventScr_Ch18_Ending[] = {
 	EvtAsmc(sub_807DDCC)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -9911,7 +9911,7 @@ CONST_DATA u8 const gUnk_08D7B93A[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7B93C[] = {
+EventScr CONST_DATA EventScr_Ch19_Beginning[] = {
 	EvtAsmc(sub_807B4E8)
 	EvtSetVisionInstant(0x0)
 	EvtSetMap(0x36, 0x0, 0xE)
@@ -10010,8 +10010,8 @@ EventScr CONST_DATA EventScr_080D7B93C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7BC24[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D96D28, Udef_08D96DE8, Udef_08D96D28, Udef_08D96DE8)
+EventScr CONST_DATA EventScr_Ch19_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch19_Player, Units_Ch19_PlayerHard, Units_Ch19_Player, Units_Ch19_PlayerHard)
 	EvtFadeFromOpening
 	EvtClearSkip
 	EvtEndA
@@ -10022,7 +10022,7 @@ EventScr CONST_DATA EventScr_080D7BC44[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7BC4C[] = {
+EventScr CONST_DATA EventScr_Ch19_Ending[] = {
 	EvtFadeBgmOut(0x6)
 	EvtAsmc(nullsub_69)
 	EvtAsmc(sub_807A5D0)
@@ -10112,7 +10112,7 @@ CONST_DATA u8 const MoveScr_08D7BE36[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D7BE38[] = {
+EventScr CONST_DATA EventScr_Ch1A_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(0, 21)
 	EvtLoadUnits(Udef_08D98284)
@@ -10160,8 +10160,8 @@ EventScr CONST_DATA EventScr_080D7BE38[] = {
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D97734)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D978E4)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1A_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1A_InitialHector)
 	EvtBackground(0x46)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -10240,8 +10240,8 @@ EventScr CONST_DATA EventScr_080D7BE38[] = {
 	EvtSetMap(0x1A, 0xA, 0x7)
 	EvtLoadUnits(Udef_08D98284)
 	EvtLoadUnitsAlive(Udef_08D982E4)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D97734)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D978E4)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1A_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1A_InitialHector)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -10265,9 +10265,9 @@ EventScr CONST_DATA EventScr_080D7BE38[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7C1DC[] = {
+EventScr CONST_DATA EventScr_Ch1A_Turn_1[] = {
 	EvtUnitCameraOff
-	EvtLoadUnitsPartyByMode(Udef_08D97584, Udef_08D97664, Udef_08D97584, Udef_08D97664)
+	EvtLoadUnitsPartyByMode(Units_Ch1A_Player, Units_Ch1A_PlayerHard, Units_Ch1A_Player, Units_Ch1A_PlayerHard)
 	EvtGotoIfyEliwoodMode(0x1)
 	EvtLoadUnits(Udef_08D980B4)
 	EvtWaitForMovement
@@ -10297,7 +10297,7 @@ EventScr CONST_DATA EventScr_080D7C1DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7C2AC[] = {
+EventScr CONST_DATA EventScr_Ch1A_Turn_2[] = {
 	EvtSleep(60)
 	EvtGotoIfyHectorMode(0x1)
 	EvtLoadUnits(Udef_08D98014)
@@ -10321,7 +10321,7 @@ EventScr CONST_DATA EventScr_080D7C2AC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7C32C[] = {
+EventScr CONST_DATA EventScr_Ch1A_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalkByMode(MSG_BB0, MSG_BB1)
 	EvtClearTalk
@@ -10331,7 +10331,7 @@ EventScr CONST_DATA EventScr_080D7C32C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7C358[] = {
+EventScr CONST_DATA EventScr_Ch1A_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_BB2)
 	EvtClearTalk
@@ -10407,7 +10407,7 @@ CONST_DATA struct EventSpriteAnimConf const EventSpriteAnimConf_SpawnAssassin[] 
 	},
 };
 
-EventScr CONST_DATA EventScr_080D7C3BC[] = {
+EventScr CONST_DATA EventScr_Ch1A_Ending[] = {
 	EvtAsmc(sub_807DE0C)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x0)
@@ -10831,7 +10831,7 @@ CONST_DATA struct BattleHit const BattleScr_08D7CDE8[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D7CDF0[] = {
+EventScr CONST_DATA EventScr_Ch1B_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -10889,9 +10889,9 @@ EventScr CONST_DATA EventScr_080D7CDF0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7CF14[] = {
+EventScr CONST_DATA EventScr_Ch1B_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnitsPartyByMode(Udef_08D98698, Udef_08D98748, Udef_08D98698, Udef_08D98748)
+	EvtLoadUnitsPartyByMode(Units_Ch1B_Player, Units_Ch1B_PlayerHard, Units_Ch1B_Player, Units_Ch1B_PlayerHard)
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D98FB8)
 	EvtWaitForMovement
@@ -10965,7 +10965,7 @@ EventScr CONST_DATA EventScr_080D7CF14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D0E8[] = {
+EventScr CONST_DATA EventScr_Ch1B_Misc_1[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
@@ -10984,7 +10984,7 @@ EventScr CONST_DATA EventScr_080D7D0E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D178[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11001,7 +11001,7 @@ EventScr CONST_DATA EventScr_080D7D178[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D1B8[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11018,7 +11018,7 @@ EventScr CONST_DATA EventScr_080D7D1B8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D1F8[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11035,7 +11035,7 @@ EventScr CONST_DATA EventScr_080D7D1F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D238[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11052,7 +11052,7 @@ EventScr CONST_DATA EventScr_080D7D238[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D278[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_6[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11075,7 +11075,7 @@ CONST_DATA u32 const gUnk_08D7D2D4[] = {
 	0x814, 0x815, 0x816,
 };
 
-EventScr CONST_DATA EventScr_080D7D2E0[] = {
+EventScr CONST_DATA EventScr_Ch1B_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11096,7 +11096,7 @@ EventScr CONST_DATA EventScr_080D7D2E0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D34C[] = {
+EventScr CONST_DATA EventScr_Ch1B_Ending[] = {
 	EvtAsmc(sub_807DE80)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x39)
@@ -11176,7 +11176,7 @@ CONST_DATA u8 const MoveScr_08D7D45D[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D7D468[] = {
+EventScr CONST_DATA EventScr_Ch1C_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11294,8 +11294,8 @@ EventScr CONST_DATA EventScr_080D7D468[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D70C[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D99184, Udef_08D99274, Udef_08D99184, Udef_08D99274)
+EventScr CONST_DATA EventScr_Ch1C_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch1C_Player, Units_Ch1C_PlayerHard, Units_Ch1C_Player, Units_Ch1C_PlayerHard)
 	EvtLoadUnits(Udef_08D99E54)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08D998F4)
@@ -11328,7 +11328,7 @@ EventScr CONST_DATA EventScr_080D7D70C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D7E4[] = {
+EventScr CONST_DATA EventScr_Ch1C_Turn_2[] = {
 	EvtLoadUnits(Udef_08D998B4)
 	EvtWaitForMovement
 	EvtTalk(MSG_BFC)
@@ -11337,18 +11337,18 @@ EventScr CONST_DATA EventScr_080D7D7E4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D804[] = {
+EventScr CONST_DATA EventScr_Ch1C_Turn_3[] = {
 	EvtPlayBgm(0xD)
 	EvtCameraPid(0x50)
 	EvtFlashCursorPid(0x50)
 	EvtTalk(MSG_C04)
 	EvtClearTalk
-	EvtJump(EventScr_080D7D96C)
+	EvtJump(EventScr_Ch1C_Ending)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D830[] = {
+EventScr CONST_DATA EventScr_Ch1C_Misc_1[] = {
 	EvtPlayBgm(0xD)
 	EvtGotoIfyFunc(0x2, sub_807AB90)
 	EvtAsmc(EventApplyPlayerUnitMove)
@@ -11365,12 +11365,12 @@ EventScr CONST_DATA EventScr_080D7D830[] = {
 	EvtTalk(MSG_C06)
 	EvtLabel(0x9)
 	EvtClearTalk
-	EvtJump(EventScr_080D7D96C)
+	EvtJump(EventScr_Ch1C_Ending)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D8AC[] = {
+EventScr CONST_DATA EventScr_Ch1C_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_BFF)
 	EvtClearTalk
@@ -11380,7 +11380,7 @@ EventScr CONST_DATA EventScr_080D7D8AC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D8D4[] = {
+EventScr CONST_DATA EventScr_Ch1C_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C00)
 	EvtClearTalk
@@ -11390,7 +11390,7 @@ EventScr CONST_DATA EventScr_080D7D8D4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D8FC[] = {
+EventScr CONST_DATA EventScr_Ch1C_Character_3[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C01)
 	EvtClearTalk
@@ -11400,7 +11400,7 @@ EventScr CONST_DATA EventScr_080D7D8FC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D924[] = {
+EventScr CONST_DATA EventScr_Ch1C_Character_4[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C02)
 	EvtRestoreBgm(0x6)
@@ -11409,7 +11409,7 @@ EventScr CONST_DATA EventScr_080D7D924[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D948[] = {
+EventScr CONST_DATA EventScr_Ch1C_Character_5[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C03)
 	EvtRestoreBgm(0x6)
@@ -11418,7 +11418,7 @@ EventScr CONST_DATA EventScr_080D7D948[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7D96C[] = {
+EventScr CONST_DATA EventScr_Ch1C_Ending[] = {
 	EvtAsmc(sub_807DEA4)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -11497,7 +11497,7 @@ EventScr CONST_DATA EventScr_080D7DB58[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DB60[] = {
+EventScr CONST_DATA EventScr_Ch1D_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D9AD9C)
 	EvtSkipNIfnFunc(0x1, sub_807AE2C)
@@ -11547,7 +11547,7 @@ EventScr CONST_DATA EventScr_080D7DB60[] = {
 	EvtFadeBgmOut(0x4)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtLoadUnitsByMode(Udef_08D9A59C, Udef_08D9A6EC, Udef_08D9A83C, Udef_08D9A9FC)
+	EvtLoadUnitsByMode(Units_Ch1D_Initial, Units_Ch1D_InitialHector, Units_Ch1D_InitialHard, Units_Ch1D_InitialHectorHard)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9ABFC)
 	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC1C)
 	EvtWaitForMovement
@@ -11595,8 +11595,8 @@ EventScr CONST_DATA EventScr_080D7DB60[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DDA8[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D9A2FC, Udef_08D9A3BC, Udef_08D9A44C, Udef_08D9A50C)
+EventScr CONST_DATA EventScr_Ch1D_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch1D_Player, Units_Ch1D_PlayerHard, Units_Ch1D_PlayerHector, Units_Ch1D_PlayerHectorHard)
 	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9ABFC)
 	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9AC1C)
 	EvtAsmc(sub_807DF0C)
@@ -11624,7 +11624,7 @@ EventScr CONST_DATA EventScr_080D7DDA8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DE70[] = {
+EventScr CONST_DATA EventScr_Ch1D_Turn_2[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(21, 15)
 	EvtPlaySe(0x3AF)
@@ -11644,7 +11644,7 @@ EventScr CONST_DATA EventScr_080D7DE70[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DECC[] = {
+EventScr CONST_DATA EventScr_Ch1D_Turn_8[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(21, 15)
 	EvtPlaySe(0x3AF)
@@ -11663,7 +11663,7 @@ EventScr CONST_DATA EventScr_080D7DF04[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DF14[] = {
+EventScr CONST_DATA EventScr_Ch1D_Turn_7[] = {
 	EvtNoSkip
 	EvtSetVision(0x3)
 	EvtSetWeatherWithFade(0x6)
@@ -11672,7 +11672,7 @@ EventScr CONST_DATA EventScr_080D7DF14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DF2C[] = {
+EventScr CONST_DATA EventScr_Ch1D_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C1E)
 	EvtClearTalk
@@ -11682,7 +11682,7 @@ EventScr CONST_DATA EventScr_080D7DF2C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DF54[] = {
+EventScr CONST_DATA EventScr_Ch1D_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C1F)
 	EvtClearTalk
@@ -11692,7 +11692,7 @@ EventScr CONST_DATA EventScr_080D7DF54[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DF7C[] = {
+EventScr CONST_DATA EventScr_Ch1D_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_C20)
 	EvtClearTalk
@@ -11701,7 +11701,7 @@ EventScr CONST_DATA EventScr_080D7DF7C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7DF98[] = {
+EventScr CONST_DATA EventScr_Ch1D_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_C21)
 	EvtClearTalk
@@ -11715,7 +11715,7 @@ CONST_DATA u32 const gUnk_08D7DFB4[] = {
 	0xC2A, 0xC2B, 0xC2C, 0xC2D, 0xC2E, 0xC2F,
 };
 
-EventScr CONST_DATA EventScr_080D7DFEC[] = {
+EventScr CONST_DATA EventScr_Ch1D_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -11734,7 +11734,7 @@ EventScr CONST_DATA EventScr_080D7DFEC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E048[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_1[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
@@ -11747,7 +11747,7 @@ EventScr CONST_DATA EventScr_080D7E048[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E088[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_2[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0xA)
 	EvtGoto(0x9)
@@ -11760,7 +11760,7 @@ EventScr CONST_DATA EventScr_080D7E088[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E0C8[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_3[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
@@ -11773,7 +11773,7 @@ EventScr CONST_DATA EventScr_080D7E0C8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E108[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_4[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0xC)
 	EvtGoto(0x9)
@@ -11786,7 +11786,7 @@ EventScr CONST_DATA EventScr_080D7E108[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E148[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_5[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
@@ -11799,7 +11799,7 @@ EventScr CONST_DATA EventScr_080D7E148[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E188[] = {
+EventScr CONST_DATA EventScr_Ch1D_Misc_6[] = {
 	EvtGotoIfyFunc(0x1, sub_807DEC0)
 	EvtClearFlag(0xE)
 	EvtGoto(0x9)
@@ -11812,7 +11812,7 @@ EventScr CONST_DATA EventScr_080D7E188[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E1C8[] = {
+EventScr CONST_DATA EventScr_Ch1D_Ending[] = {
 	EvtFadeBgmOut(0x2)
 	EvtAsmc(sub_807DEFC)
 	EvtAsmc(sub_807A5D0)
@@ -11991,7 +11991,7 @@ EventScr CONST_DATA EventScr_080D7E388[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E580[] = {
+EventScr CONST_DATA EventScr_Ch1E_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyHectorMode(0x14)
 	EvtLoadUnits(Udef_08D9B7E0)
@@ -12043,8 +12043,8 @@ EventScr CONST_DATA EventScr_080D7E580[] = {
 	EvtFadeBgmOut(0x2)
 	EvtFadeToWhite(0x10)
 	EvtExitMap
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08D9B230)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08D9B330)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch1E_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch1E_InitialHector)
 	EvtWaitForMovement
 	EvtFadeFromWhite(0x4)
 	EvtEnterMap
@@ -12064,9 +12064,9 @@ EventScr CONST_DATA EventScr_080D7E580[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E720[] = {
+EventScr CONST_DATA EventScr_Ch1E_Turn_1[] = {
 	EvtFadeBgmOut(0x4)
-	EvtLoadUnitsPartyByMode(Udef_08D9B0E0, Udef_08D9B1A0, Udef_08D9B0E0, Udef_08D9B1A0)
+	EvtLoadUnitsPartyByMode(Units_Ch1E_Player, Units_Ch1E_PlayerHard, Units_Ch1E_Player, Units_Ch1E_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfyHectorMode(0xA)
 	EvtCameraPid(0x1)
@@ -12122,7 +12122,7 @@ EventScr CONST_DATA EventScr_080D7E814[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E82C[] = {
+EventScr CONST_DATA EventScr_Ch1E_Turn_2[] = {
 	EvtGotoIfnFunc(0x5, sub_807AB30)
 	EvtWarp(0x3B, 0x0)
 	EvtRemovePid(0x3B)
@@ -12174,7 +12174,7 @@ EventScr CONST_DATA EventScr_080D7E8A4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E974[] = {
+EventScr CONST_DATA EventScr_Ch1E_Misc_1[] = {
 	EvtCall(EventScr_080D7E8A4)
 	EvtClearOnSkipFunc
 	EvtMapChange(0x4)
@@ -12201,7 +12201,7 @@ EventScr CONST_DATA EventScr_080D7E974[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E9DC[] = {
+EventScr CONST_DATA EventScr_Ch1E_Misc_2[] = {
 	EvtCall(EventScr_080D7E8A4)
 	EvtClearOnSkipFunc
 	EvtLoadUnits(Udef_08D9B720)
@@ -12210,7 +12210,7 @@ EventScr CONST_DATA EventScr_080D7E9DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7E9FC[] = {
+EventScr CONST_DATA EventScr_Ch1E_Ending[] = {
 	EvtAsmc(sub_807E018)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x22)
@@ -12340,7 +12340,7 @@ CONST_DATA u8 const gUnk_08D7EAF5[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7EAF8[] = {
+EventScr CONST_DATA EventScr_Ch1F_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(12, 24)
 	EvtFadeFromOpening
@@ -12485,8 +12485,8 @@ EventScr CONST_DATA EventScr_080D7EAF8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EE30[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D9B938, Udef_08D9BA18, Udef_08D9B938, Udef_08D9BA18)
+EventScr CONST_DATA EventScr_Ch1F_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch1F_Player, Units_Ch1F_PlayerHard, Units_Ch1F_Player, Units_Ch1F_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfyHectorMode(0x5)
@@ -12524,7 +12524,7 @@ EventScr CONST_DATA EventScr_080D7EE30[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EF28[] = {
+EventScr CONST_DATA EventScr_Ch1F_Turn_2[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(17, 14)
 	EvtFlashCursorPosition(17, 14)
@@ -12543,7 +12543,7 @@ EventScr CONST_DATA EventScr_080D7EF28[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EF74[] = {
+EventScr CONST_DATA EventScr_Ch1F_Character_1[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_C6F)
 	EvtClearTalk
@@ -12553,7 +12553,7 @@ EventScr CONST_DATA EventScr_080D7EF74[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EF9C[] = {
+EventScr CONST_DATA EventScr_Ch1F_Character_2[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_C70)
 	EvtClearTalk
@@ -12563,7 +12563,7 @@ EventScr CONST_DATA EventScr_080D7EF9C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EFC4[] = {
+EventScr CONST_DATA EventScr_Ch1F_Character_3[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_C71)
 	EvtClearTalk
@@ -12573,7 +12573,7 @@ EventScr CONST_DATA EventScr_080D7EFC4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7EFEC[] = {
+EventScr CONST_DATA EventScr_Ch1F_Character_4[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_C72)
 	EvtClearTalk
@@ -12583,7 +12583,7 @@ EventScr CONST_DATA EventScr_080D7EFEC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F014[] = {
+EventScr CONST_DATA EventScr_Ch1F_Character_5[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_C73)
 	EvtClearTalk
@@ -12593,7 +12593,7 @@ EventScr CONST_DATA EventScr_080D7F014[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F03C[] = {
+EventScr CONST_DATA EventScr_Ch1F_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -12617,7 +12617,7 @@ EventScr CONST_DATA EventScr_080D7F03C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F0C0[] = {
+EventScr CONST_DATA EventScr_Ch1F_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -12631,7 +12631,7 @@ EventScr CONST_DATA EventScr_080D7F0C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F0F0[] = {
+EventScr CONST_DATA EventScr_Ch1F_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -12645,7 +12645,7 @@ EventScr CONST_DATA EventScr_080D7F0F0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F120[] = {
+EventScr CONST_DATA EventScr_Ch1F_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -12662,7 +12662,7 @@ EventScr CONST_DATA EventScr_080D7F120[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F160[] = {
+EventScr CONST_DATA EventScr_Ch1F_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -12679,7 +12679,7 @@ EventScr CONST_DATA EventScr_080D7F160[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F1A0[] = {
+EventScr CONST_DATA EventScr_Ch1F_Ending[] = {
 	EvtAsmc(sub_807E038)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x16)
@@ -12930,7 +12930,7 @@ CONST_DATA u8 const gUnk_08D7F4C1[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D7F4C4[] = {
+EventScr CONST_DATA EventScr_Ch20_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D9D11C)
 	EvtWaitForMovement
@@ -13094,14 +13094,14 @@ EventScr CONST_DATA EventScr_080D7F4C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F894[] = {
+EventScr CONST_DATA EventScr_Ch20_Turn_1[] = {
 	EvtGotoIfyHectorMode(0xA)
 	EvtPlayBgm(0x2)
 	EvtGoto(0xB)
 	EvtLabel(0xA)
 	EvtPlayBgm(0xA)
 	EvtLabel(0xB)
-	EvtLoadUnitsPartyByMode(Udef_08D9C63C, Udef_08D9C70C, Udef_08D9C63C, Udef_08D9C70C)
+	EvtLoadUnitsPartyByMode(Units_Ch20_Player, Units_Ch20_PlayerHard, Units_Ch20_Player, Units_Ch20_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfyHectorMode(0x5)
@@ -13145,7 +13145,7 @@ EventScr CONST_DATA EventScr_080D7F894[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7F9E8[] = {
+EventScr CONST_DATA EventScr_Ch20_Turn_2[] = {
 	EvtFadeBgmOut(0x4)
 	EvtCameraPosition(1, 11)
 	EvtFlashCursorPosition(1, 11)
@@ -13164,7 +13164,7 @@ EventScr CONST_DATA EventScr_080D7F9E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FA34[] = {
+EventScr CONST_DATA EventScr_Ch20_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_C99)
 	EvtClearTalk
@@ -13174,7 +13174,7 @@ EventScr CONST_DATA EventScr_080D7FA34[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FA5C[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_4[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13198,7 +13198,7 @@ EventScr CONST_DATA EventScr_080D7FA5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FAE0[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_5[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13212,7 +13212,7 @@ EventScr CONST_DATA EventScr_080D7FAE0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FB10[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_6[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13226,7 +13226,7 @@ EventScr CONST_DATA EventScr_080D7FB10[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FB40[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13243,7 +13243,7 @@ EventScr CONST_DATA EventScr_080D7FB40[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FB80[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13260,7 +13260,7 @@ EventScr CONST_DATA EventScr_080D7FB80[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FBC0[] = {
+EventScr CONST_DATA EventScr_Ch20_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13277,7 +13277,7 @@ EventScr CONST_DATA EventScr_080D7FBC0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FC00[] = {
+EventScr CONST_DATA EventScr_Ch20_Ending[] = {
 	EvtAsmc(sub_807E050)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x16)
@@ -13399,7 +13399,7 @@ EventScr CONST_DATA EventScr_080D7FE78[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FE88[] = {
+EventScr CONST_DATA EventScr_Ch21_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeFromOpening
 	EvtSleep(16)
@@ -13434,7 +13434,7 @@ EventScr CONST_DATA EventScr_080D7FE88[] = {
 	EvtClearTalk
 	EvtPlayBgm(0x32)
 	EvtUnitCameraOn
-	EvtLoadUnits(Udef_08D9D6E0)
+	EvtLoadUnits(Units_Ch21_Initial)
 	EvtWaitForMovement
 	EvtUnitCameraOff
 	EvtCameraPosition(0, 0)
@@ -13449,8 +13449,8 @@ EventScr CONST_DATA EventScr_080D7FE88[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D7FFB0[] = {
-	EvtLoadUnitsParty(Udef_08D9D540)
+EventScr CONST_DATA EventScr_Ch21_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch21_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -13467,20 +13467,20 @@ EventScr CONST_DATA EventScr_080D7FFB0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80014[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_6[] = {
 	EvtSetAiPid(0x1F, 0x3, 0x3, 0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80028[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_7[] = {
 	EvtSetFaction(0x1F, 0x0)
 	EvtSetFlag(0xD)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80040[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_2[] = {
 	EvtLoadUnits(Udef_08D9DB10)
 	EvtWaitForMovement
 	EvtPlayBgm(0x8)
@@ -13490,7 +13490,7 @@ EventScr CONST_DATA EventScr_080D80040[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80064[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_1[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0xF)
 	EvtLabel(0x9)
@@ -13498,7 +13498,7 @@ EventScr CONST_DATA EventScr_080D80064[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80084[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_2[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0x13)
 	EvtLabel(0x9)
@@ -13506,7 +13506,7 @@ EventScr CONST_DATA EventScr_080D80084[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D800A4[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_3[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0x17)
 	EvtLabel(0x9)
@@ -13514,7 +13514,7 @@ EventScr CONST_DATA EventScr_080D800A4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D800C4[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_3[] = {
 	EvtGotoIfnFlag(0x5, 0xF)
 	EvtLoadUnits(Udef_08D9DD00)
 	EvtWaitForMovement
@@ -13539,7 +13539,7 @@ EventScr CONST_DATA EventScr_080D800C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80168[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_4[] = {
 	EvtGotoIfnFlag(0x5, 0x13)
 	EvtLoadUnits(Udef_08D9DB30)
 	EvtWaitForMovement
@@ -13564,7 +13564,7 @@ EventScr CONST_DATA EventScr_080D80168[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8020C[] = {
+EventScr CONST_DATA EventScr_Ch21_Turn_5[] = {
 	EvtGotoIfnFlag(0x5, 0x17)
 	EvtLoadUnits(Udef_08D9DBA0)
 	EvtWaitForMovement
@@ -13620,14 +13620,14 @@ EventScr CONST_DATA EventScr_080D80358[] = {
 	EvtLabel(0x3)
 	EvtTalkGeneric(gUnk_08D80320)
 	EvtClearTalk
-	EvtJump(EventScr_080D806A8)
+	EvtJump(EventScr_Ch21_Ending)
 	EvtLabel(0x9)
 	EvtRestoreBgmVolume
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D803DC[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_4[] = {
 	EvtGotoIfyFunc(0x9, sub_807AEA8)
 	EvtGotoIfnFunc(0x9, sub_807AD64)
 	EvtJump(EventScr_080D80358)
@@ -13637,7 +13637,7 @@ EventScr CONST_DATA EventScr_080D803DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80410[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_5[] = {
 	EvtGotoIfyFunc(0x9, sub_807AEA8)
 	EvtGotoIfnFunc(0x9, sub_807AD64)
 	EvtJump(EventScr_080D80358)
@@ -13647,7 +13647,7 @@ EventScr CONST_DATA EventScr_080D80410[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80444[] = {
+EventScr CONST_DATA EventScr_Ch21_Misc_6[] = {
 	EvtGotoIfyFunc(0x9, sub_807AEA8)
 	EvtGotoIfnFunc(0x9, sub_807AD64)
 	EvtJump(EventScr_080D80358)
@@ -13657,7 +13657,7 @@ EventScr CONST_DATA EventScr_080D80444[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80478[] = {
+EventScr CONST_DATA EventScr_Ch21_Character_1[] = {
 	EvtNoSkipTalk
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CAD)
@@ -13694,7 +13694,7 @@ EventScr CONST_DATA EventScr_080D80478[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80560[] = {
+EventScr CONST_DATA EventScr_Ch21_Character_2[] = {
 	EvtNoSkipTalk
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CB3)
@@ -13727,7 +13727,7 @@ EventScr CONST_DATA EventScr_080D80560[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80630[] = {
+EventScr CONST_DATA EventScr_Ch21_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CB7)
 	EvtClearTalk
@@ -13736,7 +13736,7 @@ EventScr CONST_DATA EventScr_080D80630[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8064C[] = {
+EventScr CONST_DATA EventScr_Ch21_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CB8)
 	EvtClearTalk
@@ -13745,7 +13745,7 @@ EventScr CONST_DATA EventScr_080D8064C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80668[] = {
+EventScr CONST_DATA EventScr_Ch21_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -13762,7 +13762,7 @@ EventScr CONST_DATA EventScr_080D80668[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D806A8[] = {
+EventScr CONST_DATA EventScr_Ch21_Ending[] = {
 	EvtAsmc(sub_807E0C4)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -13871,7 +13871,7 @@ CONST_DATA u8 const gUnk_08D8074A[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D8074C[] = {
+EventScr CONST_DATA EventScr_Ch22_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D9EB60)
 	EvtWaitForMovement
@@ -14028,8 +14028,8 @@ EventScr CONST_DATA EventScr_080D8074C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80AF4[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D9DF30, Udef_08D9E030, Udef_08D9DF30, Udef_08D9E030)
+EventScr CONST_DATA EventScr_Ch22_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch22_Player, Units_Ch22_PlayerHard, Units_Ch22_Player, Units_Ch22_PlayerHard)
 	EvtGotoIfyHectorMode(0x1)
 	EvtLoadUnits(Udef_08D9E890)
 	EvtWaitForMovement
@@ -14089,7 +14089,7 @@ EventScr CONST_DATA EventScr_080D80C34[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80C3C[] = {
+EventScr CONST_DATA EventScr_Ch22_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -14107,7 +14107,7 @@ CONST_DATA u32 const gUnk_08D80C6C[] = {
 	0x818, 0x819, 0x81A,
 };
 
-EventScr CONST_DATA EventScr_080D80C78[] = {
+EventScr CONST_DATA EventScr_Ch22_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -14128,7 +14128,7 @@ EventScr CONST_DATA EventScr_080D80C78[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D80CE4[] = {
+EventScr CONST_DATA EventScr_Ch22_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -14157,7 +14157,7 @@ CONST_DATA u8 const gUnk_08D80D3A[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D80D3C[] = {
+EventScr CONST_DATA EventScr_Ch22_Ending[] = {
 	EvtAsmc(sub_807E178)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0xD)
@@ -14303,7 +14303,7 @@ CONST_DATA u8 const MoveScr_08D80FC3[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D80FC8[] = {
+EventScr CONST_DATA EventScr_Ch23_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08DA0D38)
 	EvtWaitForMovement
@@ -14484,8 +14484,8 @@ EventScr CONST_DATA EventScr_080D80FC8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81500[] = {
-	EvtLoadUnitsPartyByMode(Udef_08DA00D8, Udef_08DA01B8, Udef_08DA00D8, Udef_08DA01B8)
+EventScr CONST_DATA EventScr_Ch23_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch23_Player, Units_Ch23_PlayerHard, Units_Ch23_Player, Units_Ch23_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x11, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0xF, 0x2C)
@@ -14519,7 +14519,7 @@ EventScr CONST_DATA EventScr_080D81500[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D815E8[] = {
+EventScr CONST_DATA EventScr_Ch23_Turn_6[] = {
 	EvtGotoIfyFunc(0x5, sub_807E188)
 	EvtOverrideBgm(0x3A6)
 	EvtLoadUnits(Udef_08DA0A38)
@@ -14540,7 +14540,7 @@ EventScr CONST_DATA EventScr_080D815E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81654[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalkByMode(MSG_D1D, MSG_D1E)
 	EvtClearTalk
@@ -14550,7 +14550,7 @@ EventScr CONST_DATA EventScr_080D81654[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81680[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_D1F)
 	EvtClearTalk
@@ -14560,7 +14560,7 @@ EventScr CONST_DATA EventScr_080D81680[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D816A8[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_3[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D20)
 	EvtClearTalk
@@ -14570,7 +14570,7 @@ EventScr CONST_DATA EventScr_080D816A8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D816D0[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_4[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D21)
 	EvtClearTalk
@@ -14580,7 +14580,7 @@ EventScr CONST_DATA EventScr_080D816D0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D816F8[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_5[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D22)
 	EvtClearTalk
@@ -14590,7 +14590,7 @@ EventScr CONST_DATA EventScr_080D816F8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81720[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_6[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D23)
 	EvtClearTalk
@@ -14600,7 +14600,7 @@ EventScr CONST_DATA EventScr_080D81720[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81748[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_7[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D24)
 	EvtClearTalk
@@ -14610,7 +14610,7 @@ EventScr CONST_DATA EventScr_080D81748[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81770[] = {
+EventScr CONST_DATA EventScr_Ch23_Character_8[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D25)
 	EvtClearTalk
@@ -14620,7 +14620,7 @@ EventScr CONST_DATA EventScr_080D81770[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81798[] = {
+EventScr CONST_DATA EventScr_Ch23_Turn_2[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_D1C)
 	EvtClearTalk
@@ -14629,7 +14629,7 @@ EventScr CONST_DATA EventScr_080D81798[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D817BC[] = {
+EventScr CONST_DATA EventScr_Ch23_Turn_4[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_D1B)
 	EvtClearTalk
@@ -14638,19 +14638,19 @@ EventScr CONST_DATA EventScr_080D817BC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D817E0[] = {
+EventScr CONST_DATA EventScr_Ch23_Turn_3[] = {
 	EvtSetWeatherWithFade(0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D817EC[] = {
+EventScr CONST_DATA EventScr_Ch23_Turn_5[] = {
 	EvtSetWeatherWithFade(0x1)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D817F8[] = {
+EventScr CONST_DATA EventScr_Ch23_Ending[] = {
 	EvtAsmc(sub_807E1C4)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x38)
@@ -14715,7 +14715,7 @@ CONST_DATA u8 const gUnk_08D818D9[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D818DC[] = {
+EventScr CONST_DATA EventScr_Ch24_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Udef_08D9FDF0)
 	EvtWaitForMovement
@@ -14891,8 +14891,8 @@ EventScr CONST_DATA EventScr_080D818DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81DB8[] = {
-	EvtLoadUnitsPartyByMode(Udef_08D9EF50, Udef_08D9F040, Udef_08D9EF50, Udef_08D9F040)
+EventScr CONST_DATA EventScr_Ch24_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch24_Player, Units_Ch24_PlayerHard, Units_Ch24_Player, Units_Ch24_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x11, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0xF, 0x2C)
@@ -14926,7 +14926,7 @@ EventScr CONST_DATA EventScr_080D81DB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81EA0[] = {
+EventScr CONST_DATA EventScr_Ch24_Turn_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_D36)
 	EvtClearTalk
@@ -14935,7 +14935,7 @@ EventScr CONST_DATA EventScr_080D81EA0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81EC4[] = {
+EventScr CONST_DATA EventScr_Ch24_Turn_5[] = {
 	EvtGotoIfyDifficulty(0x1, 0x9)
 	EvtTalk(MSG_D37)
 	EvtClearTalk
@@ -14944,19 +14944,19 @@ EventScr CONST_DATA EventScr_080D81EC4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81EE8[] = {
+EventScr CONST_DATA EventScr_Ch24_Turn_4[] = {
 	EvtSetWeatherWithFade(0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81EF4[] = {
+EventScr CONST_DATA EventScr_Ch24_Turn_6[] = {
 	EvtSetWeatherWithFade(0x1)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81F00[] = {
+EventScr CONST_DATA EventScr_Ch24_Turn_2[] = {
 	EvtGotoIfyFunc(0x5, sub_807E1E8)
 	EvtOverrideBgm(0x3A6)
 	EvtLoadUnits(Udef_08D9FC50)
@@ -14975,7 +14975,7 @@ EventScr CONST_DATA EventScr_080D81F00[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81F64[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalkByMode(MSG_D38, MSG_D39)
 	EvtClearTalk
@@ -14985,7 +14985,7 @@ EventScr CONST_DATA EventScr_080D81F64[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81F90[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_2[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3A)
 	EvtClearTalk
@@ -14995,7 +14995,7 @@ EventScr CONST_DATA EventScr_080D81F90[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81FB8[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_3[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3B)
 	EvtClearTalk
@@ -15005,7 +15005,7 @@ EventScr CONST_DATA EventScr_080D81FB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D81FE0[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_4[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3C)
 	EvtClearTalk
@@ -15015,7 +15015,7 @@ EventScr CONST_DATA EventScr_080D81FE0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82008[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_5[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3D)
 	EvtClearTalk
@@ -15025,7 +15025,7 @@ EventScr CONST_DATA EventScr_080D82008[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82030[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_6[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3E)
 	EvtClearTalk
@@ -15035,7 +15035,7 @@ EventScr CONST_DATA EventScr_080D82030[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82058[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_7[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D3F)
 	EvtClearTalk
@@ -15045,7 +15045,7 @@ EventScr CONST_DATA EventScr_080D82058[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82080[] = {
+EventScr CONST_DATA EventScr_Ch24_Character_8[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalk(MSG_D40)
 	EvtClearTalk
@@ -15055,7 +15055,7 @@ EventScr CONST_DATA EventScr_080D82080[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D820A8[] = {
+EventScr CONST_DATA EventScr_Ch24_Ending[] = {
 	EvtAsmc(sub_807A5D0)
 	EvtAsmc(sub_807E27C)
 	EvtPlayBgm(0x38)
@@ -15114,7 +15114,7 @@ CONST_DATA u8 const MoveScr_08D82174[] = {
 	MOVE_CMD_HALT,
 };
 
-EventScr CONST_DATA EventScr_080D82178[] = {
+EventScr CONST_DATA EventScr_Ch25_Beginning[] = {
 	EvtUnitCameraOff
 	EvtSetVision(0x0)
 	EvtLoadUnits(Udef_08DA1EFC)
@@ -15273,8 +15273,8 @@ EventScr CONST_DATA EventScr_080D82178[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82564[] = {
-	EvtLoadUnitsPartyByMode(Udef_08DA122C, Udef_08DA131C, Udef_08DA122C, Udef_08DA131C)
+EventScr CONST_DATA EventScr_Ch25_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch25_Player, Units_Ch25_PlayerHard, Units_Ch25_Player, Units_Ch25_PlayerHard)
 	EvtLoadUnits(Udef_08DA1EBC)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08DA1E0C)
@@ -15305,7 +15305,7 @@ EventScr CONST_DATA EventScr_080D82564[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8263C[] = {
+EventScr CONST_DATA EventScr_Ch25_Turn_2[] = {
 	EvtPlayBgm(0x7)
 	EvtRemovePid(0x7A)
 	EvtLoadUnits(Udef_08DA1EDC)
@@ -15320,7 +15320,7 @@ EventScr CONST_DATA EventScr_080D8263C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82688[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalkByMode(MSG_D58, MSG_D5A)
 	EvtGotoIfySkip(0x63)
@@ -15339,7 +15339,7 @@ EventScr CONST_DATA EventScr_080D82688[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D826E8[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_2[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_D5C)
 	EvtGotoIfySkip(0x63)
@@ -15358,7 +15358,7 @@ EventScr CONST_DATA EventScr_080D826E8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82740[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_3[] = {
 	EvtOverrideBgm(0x21)
 	EvtTalk(MSG_D5E)
 	EvtClearTalk
@@ -15367,7 +15367,7 @@ EventScr CONST_DATA EventScr_080D82740[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8275C[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_D5F)
 	EvtClearTalk
@@ -15376,7 +15376,7 @@ EventScr CONST_DATA EventScr_080D8275C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82778[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_5[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_D60)
 	EvtClearTalk
@@ -15385,7 +15385,7 @@ EventScr CONST_DATA EventScr_080D82778[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82794[] = {
+EventScr CONST_DATA EventScr_Ch25_Character_6[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_D61)
 	EvtClearTalk
@@ -15395,7 +15395,7 @@ EventScr CONST_DATA EventScr_080D82794[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D827B4[] = {
+EventScr CONST_DATA EventScr_Ch25_Turn_9[] = {
 	EvtGotoIfyHectorMode(0x1)
 	EvtSetAiPosition(0x1, 0x11, 0x0, 0x11, 0x0)
 	EvtSetAiPosition(0x0, 0x12, 0x0, 0x11, 0x0)
@@ -15410,7 +15410,7 @@ EventScr CONST_DATA EventScr_080D827B4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82824[] = {
+EventScr CONST_DATA EventScr_Ch25_Turn_11[] = {
 	EvtSetAiPosition(0x1A, 0x3, 0x0, 0xF, 0x0)
 	EvtSetAiPosition(0x18, 0x4, 0x0, 0xF, 0x0)
 	EvtSetAiPosition(0x1C, 0x4, 0x0, 0xF, 0x0)
@@ -15420,7 +15420,7 @@ EventScr CONST_DATA EventScr_080D82824[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82868[] = {
+EventScr CONST_DATA EventScr_Ch25_Turn_12[] = {
 	EvtSetAiPosition(0x1B, 0x8, 0x0, 0x11, 0x0)
 	EvtSetAiPosition(0x15, 0x8, 0x0, 0x11, 0x0)
 	EvtSetAiPosition(0x14, 0xA, 0x0, 0x11, 0x0)
@@ -15432,7 +15432,7 @@ EventScr CONST_DATA EventScr_080D82868[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D828C4[] = {
+EventScr CONST_DATA EventScr_Ch25_Turn_15[] = {
 	EvtSetAiPosition(0x1C, 0x1A, 0x0, 0x11, 0x0)
 	EvtSetAiPosition(0x1D, 0x19, 0x0, 0x11, 0x0)
 	EvtSetAiPosition(0x1D, 0x1B, 0x0, 0x11, 0x0)
@@ -15442,7 +15442,7 @@ EventScr CONST_DATA EventScr_080D828C4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D82908[] = {
+EventScr CONST_DATA EventScr_Ch25_Ending[] = {
 	EvtAsmc(sub_807E2A0)
 	EvtAsmc(sub_807A5D0)
 	EvtFadeBgmOut(0x1)
@@ -15651,7 +15651,7 @@ CONST_DATA u8 const gUnk_08D82D5A[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D82D5C[] = {
+EventScr CONST_DATA EventScr_Ch26_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -15843,7 +15843,7 @@ EventScr CONST_DATA EventScr_080D82D5C[] = {
 	EvtMovePidInstant(0x24, 3, 8)
 	EvtMovePidInstant(0x14, 3, 9)
 	EvtRemovePid(0x5B)
-	EvtLoadUnitsByMode(Udef_08DA2444, Udef_08DA2824, Udef_08DA2614, Udef_08DA2A74)
+	EvtLoadUnitsByMode(Units_Ch26_Initial, Units_Ch26_InitialHard, Units_Ch26_InitialHector, Units_Ch26_InitialHectorHard)
 	EvtWaitForMovement
 	EvtGotoIfyEliwoodMode(0x12)
 	EvtMovePositionInstant(7, 9, 8, 10)
@@ -15916,8 +15916,8 @@ EventScr CONST_DATA EventScr_080D82D5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83404[] = {
-	EvtLoadUnitsPartyByMode(Udef_08DA2294, Udef_08DA2384, Udef_08DA2294, Udef_08DA2384)
+EventScr CONST_DATA EventScr_Ch26_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch26_Player, Units_Ch26_PlayerHard, Units_Ch26_Player, Units_Ch26_PlayerHard)
 	EvtLoadUnits(Udef_08DA2DA4)
 	EvtWaitForMovement
 	EvtClearState(0x24, 0x10000)
@@ -15926,7 +15926,7 @@ EventScr CONST_DATA EventScr_080D83404[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8343C[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_2[] = {
 	EvtSetAiPosition(0xF, 0x11, 0x0, 0xE, 0x0)
 	EvtSetAiPosition(0xF, 0x13, 0x0, 0xE, 0x0)
 	EvtSetAiPosition(0x10, 0x12, 0x0, 0xE, 0x0)
@@ -15936,19 +15936,19 @@ EventScr CONST_DATA EventScr_080D8343C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83480[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_5[] = {
 	EvtMapChangeWithAutoWaterShadows(0x5)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8348C[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_6[] = {
 	EvtMapChangeWithAutoWaterShadows(0x3)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83498[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_7[] = {
 	EvtMapChangeWithAutoWaterShadows(0x9)
 	EvtMapChangeWithAutoWaterShadows(0x11)
 	EvtMapChangeWithAutoWaterShadows(0x13)
@@ -15957,14 +15957,14 @@ EventScr CONST_DATA EventScr_080D83498[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D834B0[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_8[] = {
 	EvtMapChangeWithAutoWaterShadows(0x8000)
 	EvtMapChangeWithAutoWaterShadows(0x8004)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D834C0[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_9[] = {
 	EvtMapChangeWithAutoWaterShadows(0xB)
 	EvtMapChangeWithAutoWaterShadows(0xD)
 	EvtMapChangeWithAutoWaterShadows(0x15)
@@ -15974,7 +15974,7 @@ EventScr CONST_DATA EventScr_080D834C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D834DC[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_10[] = {
 	EvtMapChangeWithAutoWaterShadows(0xF)
 	EvtMapChangeWithAutoWaterShadows(0x19)
 	EvtMapChangeWithAutoWaterShadows(0x1B)
@@ -15982,7 +15982,7 @@ EventScr CONST_DATA EventScr_080D834DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D834F0[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_11[] = {
 	EvtMapChangeWithAutoWaterShadows(0x800A)
 	EvtMapChangeWithAutoWaterShadows(0x800C)
 	EvtMapChangeWithAutoWaterShadows(0x8008)
@@ -15995,7 +15995,7 @@ EventScr CONST_DATA EventScr_080D834F0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83518[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_12[] = {
 	EvtMapChangeWithAutoWaterShadows(0x8014)
 	EvtMapChangeWithAutoWaterShadows(0x8016)
 	EvtMapChangeWithAutoWaterShadows(0x800E)
@@ -16005,13 +16005,13 @@ EventScr CONST_DATA EventScr_080D83518[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83534[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_13[] = {
 	EvtMapChangeWithAutoWaterShadows(0x25)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83540[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_14[] = {
 	EvtMapChangeWithAutoWaterShadows(0x801C)
 	EvtClearSkip
 	EvtEndA
@@ -16024,13 +16024,13 @@ EventScr CONST_DATA EventScr_080D8354C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8355C[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_4[] = {
 	EvtMapChangeWithAutoWaterShadows(0x23)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83568[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_3[] = {
 	EvtMapChangeWithAutoWaterShadows(0x5)
 	EvtMapChangeWithAutoWaterShadows(0xF)
 	EvtMapChangeWithAutoWaterShadows(0x19)
@@ -16047,7 +16047,7 @@ EventScr CONST_DATA EventScr_080D83568[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D835A0[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_22[] = {
 	EvtMapChangeWithAutoWaterShadows(0x11)
 	EvtMapChangeWithAutoWaterShadows(0x19)
 	EvtMapChangeWithAutoWaterShadows(0x1B)
@@ -16055,7 +16055,7 @@ EventScr CONST_DATA EventScr_080D835A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D835B4[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_23[] = {
 	EvtMapChangeWithAutoWaterShadows(0x17)
 	EvtMapChangeWithAutoWaterShadows(0x9)
 	EvtMapChangeWithAutoWaterShadows(0xB)
@@ -16071,14 +16071,14 @@ EventScr CONST_DATA EventScr_080D835B4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D835E8[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_24[] = {
 	EvtMapChangeWithAutoWaterShadows(0x13)
 	EvtMapChangeWithAutoWaterShadows(0x25)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D835F8[] = {
+EventScr CONST_DATA EventScr_Ch26_Turn_25[] = {
 	EvtMapChangeWithAutoWaterShadows(0x8010)
 	EvtMapChangeWithAutoWaterShadows(0x8018)
 	EvtMapChangeWithAutoWaterShadows(0x801A)
@@ -16114,7 +16114,7 @@ EventScr CONST_DATA EventScr_080D83644[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8364C[] = {
+EventScr CONST_DATA EventScr_Ch26_Ending[] = {
 	EvtAsmc(sub_807E2CC)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x21)
@@ -16376,7 +16376,7 @@ EventScr CONST_DATA EventScr_Ch27_Beginning[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83B24[] = {
+EventScr CONST_DATA EventScr_Ch27_Turn_1[] = {
 	EvtGotoIfyFunc(0x2, sub_807AC00)
 	EvtGotoIfyFunc(0x2, sub_807AC10)
 	EvtGotoIfnFlag(0x1, 0x70)
@@ -16387,7 +16387,7 @@ EventScr CONST_DATA EventScr_080D83B24[] = {
 	EvtLoadUnits(gUnk_08DA41B0)
 	EvtWaitForMovement
 	EvtLabel(0x2)
-	EvtLoadUnitsPartyByMode(Udef_08DA3500, Udef_08DA3600, Udef_08DA3500, Udef_08DA3600)
+	EvtLoadUnitsPartyByMode(Units_Ch27_Player, Units_Ch27_PlayerHard, Units_Ch27_Player, Units_Ch27_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfyHectorMode(0x5)
@@ -16476,7 +16476,7 @@ EventScr CONST_DATA EventScr_080D83CF4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83E1C[] = {
+EventScr CONST_DATA EventScr_Ch27_Misc_2[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0xB)
 	EvtGoto(0x2)
@@ -16488,7 +16488,7 @@ EventScr CONST_DATA EventScr_080D83E1C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83E58[] = {
+EventScr CONST_DATA EventScr_Ch27_Misc_3[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0xF)
 	EvtGoto(0x2)
@@ -16500,7 +16500,7 @@ EventScr CONST_DATA EventScr_080D83E58[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83E94[] = {
+EventScr CONST_DATA EventScr_Ch27_Misc_4[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0x13)
 	EvtGoto(0x2)
@@ -16512,7 +16512,7 @@ EventScr CONST_DATA EventScr_080D83E94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83ED0[] = {
+EventScr CONST_DATA EventScr_Ch27_Misc_5[] = {
 	EvtGotoIfyFunc(0x9, sub_807AD64)
 	EvtClearFlag(0x17)
 	EvtGoto(0x2)
@@ -16524,7 +16524,7 @@ EventScr CONST_DATA EventScr_080D83ED0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83F0C[] = {
+EventScr CONST_DATA EventScr_Ch27_Turn_2[] = {
 	EvtGotoIfnFlag(0x5, 0xB)
 	EvtLoadUnitsByMode(Udef_08DA4220, Udef_08DA4260, Udef_08DA4220, Udef_08DA4300)
 	EvtGotoIfnFlag(0x1, 0xC)
@@ -16547,7 +16547,7 @@ EventScr CONST_DATA EventScr_080D83F0C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D83FAC[] = {
+EventScr CONST_DATA EventScr_Ch27_Turn_3[] = {
 	EvtGotoIfnFlag(0x5, 0xF)
 	EvtLoadUnitsByMode(Udef_08DA4350, Udef_08DA4390, Udef_08DA4350, Udef_08DA4430)
 	EvtGotoIfnFlag(0x1, 0x10)
@@ -16570,7 +16570,7 @@ EventScr CONST_DATA EventScr_080D83FAC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8404C[] = {
+EventScr CONST_DATA EventScr_Ch27_Turn_4[] = {
 	EvtGotoIfnFlag(0x5, 0x13)
 	EvtLoadUnitsByMode(Udef_08DA4490, Udef_08DA44D0, Udef_08DA4490, Udef_08DA4570)
 	EvtGotoIfnFlag(0x1, 0x14)
@@ -16593,7 +16593,7 @@ EventScr CONST_DATA EventScr_080D8404C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D840EC[] = {
+EventScr CONST_DATA EventScr_Ch27_Turn_5[] = {
 	EvtGotoIfnFlag(0x5, 0x17)
 	EvtGotoIfnFlag(0x1, 0x18)
 	EvtLoadUnitsByMode(Udef_08DA45D0, Udef_08DA4610, Udef_08DA45D0, Udef_08DA4610)
@@ -16636,7 +16636,7 @@ EventScr CONST_DATA EventScr_080D840EC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8422C[] = {
+EventScr CONST_DATA EventScr_Ch27_Character_1[] = {
 	EvtOverrideBgm(0x43)
 	EvtTalkByMode(MSG_DA5, MSG_DA6)
 	EvtRestoreBgm(0x6)
@@ -16646,7 +16646,7 @@ EventScr CONST_DATA EventScr_080D8422C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D84258[] = {
+EventScr CONST_DATA EventScr_Ch27_Character_2[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_DA7)
 	EvtClearTalk
@@ -16657,7 +16657,7 @@ EventScr CONST_DATA EventScr_080D84258[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D84280[] = {
+EventScr CONST_DATA EventScr_Ch27_Character_3[] = {
 	EvtOverrideBgm(0x21)
 	EvtTalk(MSG_DAB)
 	EvtClearTalk
@@ -16667,7 +16667,7 @@ EventScr CONST_DATA EventScr_080D84280[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D842A8[] = {
+EventScr CONST_DATA EventScr_Ch27_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -16684,22 +16684,22 @@ EventScr CONST_DATA EventScr_080D842A8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D842E8[] = {
+EventScr CONST_DATA EventScr_Ch27_Misc_1[] = {
 	EvtSkipNIfnFunc(0x1, sub_807E540)
 	EvtSetFlag(0x20)
 	EvtSkipNIfnFunc(0x1, sub_807AA5C)
-	EvtJump(EventScr_080D8430C)
+	EvtJump(EventScr_Ch27_Ending)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8430C[] = {
+EventScr CONST_DATA EventScr_Ch27_Ending[] = {
 	EvtAsmc(sub_807E574)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
 	EvtGotoIfyFlag(0x1E, 0x1F)
-	EvtCall(EventScr_080D842E8)
+	EvtCall(EventScr_Ch27_Misc_1)
 	EvtClearOnSkipFunc
 	EvtLabel(0x1E)
 	EvtCall(EventScr_DeathQuoteOnEnd)
@@ -17091,7 +17091,7 @@ CONST_DATA u8 const gUnk_08D84B49[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D84B4C[] = {
+EventScr CONST_DATA EventScr_Ch28_Beginning[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtAsmc(sub_807B32C)
@@ -17152,8 +17152,8 @@ EventScr CONST_DATA EventScr_080D84B4C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D84C9C[] = {
-	EvtLoadUnitsPartyByMode(Udef_08DA4C00, Udef_08DA4C60, Udef_08DA4C00, Udef_08DA4C60)
+EventScr CONST_DATA EventScr_Ch28_Turn_1[] = {
+	EvtLoadUnitsPartyByMode(Units_Ch28_Player, Units_Ch28_PlayerHard, Units_Ch28_Player, Units_Ch28_PlayerHard)
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
 	EvtGotoIfxDeployed(0x0, 0x7, 0x2)
@@ -17168,16 +17168,16 @@ EventScr CONST_DATA EventScr_080D84C9C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D84CFC[] = {
+EventScr CONST_DATA EventScr_Ch28_Misc_1[] = {
 	EvtGotoIfnFunc(0x9, sub_807AD64)
 	EvtGotoIfyActive(0x0, 0x9, 0x1)
-	EvtJump(EventScr_080D84D60)
+	EvtJump(EventScr_Ch28_Ending)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D84D2C[] = {
+EventScr CONST_DATA EventScr_Ch28_Character_1[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -17209,7 +17209,7 @@ CONST_DATA struct BattleHit const BattleScr_08D84D58[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D84D60[] = {
+EventScr CONST_DATA EventScr_Ch28_Ending[] = {
 	EvtAsmc(sub_807E5D4)
 	EvtAsmc(sub_807A5D0)
 	EvtUnitCameraOff
@@ -17591,7 +17591,7 @@ EventScr CONST_DATA EventScr_080D8506C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85668[] = {
+EventScr CONST_DATA EventScr_Ch29_Beginning[] = {
 	EvtLowerBgmVolume
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
@@ -17607,8 +17607,8 @@ EventScr CONST_DATA EventScr_080D85668[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D856A0[] = {
-	EvtLoadUnitsParty(Udef_08DA52E0)
+EventScr CONST_DATA EventScr_Ch29_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch29_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x7, sub_807AE2C)
@@ -17624,10 +17624,10 @@ EventScr CONST_DATA EventScr_080D856A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D856F8[] = {
+EventScr CONST_DATA EventScr_Ch29_Misc_1[] = {
 	EvtGotoIfnFunc(0x9, sub_807AD64)
 	EvtGotoIfyActive(0x0, 0x9, 0x2)
-	EvtJump(EventScr_080D8582C)
+	EvtJump(EventScr_Ch29_Ending)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -17648,7 +17648,7 @@ EventScr CONST_DATA EventScr_080D85738[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85740[] = {
+EventScr CONST_DATA EventScr_Ch29_Turn_2[] = {
 	EvtSetAiPosition(0xB, 0xD, 0x0, 0xF, 0x0)
 	EvtSetAiPosition(0x1A, 0x1, 0x0, 0xF, 0x0)
 	EvtSetAiPosition(0x10, 0x5, 0x0, 0xF, 0x0)
@@ -17672,7 +17672,7 @@ EventScr CONST_DATA EventScr_080D85740[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8582C[] = {
+EventScr CONST_DATA EventScr_Ch29_Ending[] = {
 	EvtFadeBgmOut(0x4)
 	EvtAsmc(sub_807E734)
 	EvtAsmc(sub_807A5D0)
@@ -17769,7 +17769,7 @@ EventScr CONST_DATA EventScr_080D85A00[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85A08[] = {
+EventScr CONST_DATA EventScr_Ch2A_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(15, 24)
 	EvtLoadUnits(Udef_08DA6678)
@@ -17903,9 +17903,9 @@ EventScr CONST_DATA EventScr_080D85A08[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85D80[] = {
+EventScr CONST_DATA EventScr_Ch2A_Turn_1[] = {
 	EvtPlayBgm(0xB)
-	EvtLoadUnitsPartyByMode(Udef_08DA57A8, Udef_08DA58D8, Udef_08DA57A8, Udef_08DA58D8)
+	EvtLoadUnitsPartyByMode(Units_Ch2A_Player, Units_Ch2A_PlayerHard, Units_Ch2A_Player, Units_Ch2A_PlayerHard)
 	EvtLoadUnits(Udef_08DA6208)
 	EvtWaitForMovement
 	EvtFadeFromOpening
@@ -17966,13 +17966,13 @@ EventScr CONST_DATA EventScr_080D85EF8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85F00[] = {
+EventScr CONST_DATA EventScr_Ch2A_Character_1[] = {
 	EvtSetFaction(0x21, 0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85F14[] = {
+EventScr CONST_DATA EventScr_Ch2A_Misc_1[] = {
 	EvtGotoIfnFunc(0x9, sub_807AD78)
 	EvtTalk(MSG_E16)
 	EvtClearTalk
@@ -17983,7 +17983,7 @@ EventScr CONST_DATA EventScr_080D85F14[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D85F48[] = {
+EventScr CONST_DATA EventScr_Ch2A_Ending[] = {
 	EvtAsmc(sub_807E750)
 	EvtAsmc(sub_807A5D0)
 	EvtCameraPosition(21, 27)
@@ -18132,7 +18132,7 @@ CONST_DATA u8 const gUnk_08D86216[] = {
 	0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D86218[] = {
+EventScr CONST_DATA EventScr_Ch2B_Beginning[] = {
 	EvtLoadUnits(Udef_08DA6CBC)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08DA6D0C)
@@ -18174,8 +18174,8 @@ EventScr CONST_DATA EventScr_080D86218[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8630C[] = {
-	EvtLoadUnitsParty(Udef_08DA6BFC)
+EventScr CONST_DATA EventScr_Ch2B_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch2B_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtFadeBgmOut(0x4)
@@ -18210,7 +18210,7 @@ EventScr CONST_DATA EventScr_080D8630C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D863DC[] = {
+EventScr CONST_DATA EventScr_Ch2B_Character_1[] = {
 	EvtOverrideBgm(0x6A)
 	EvtTalkByMode(MSG_E2F, MSG_E30)
 	EvtRestoreBgm(0x6)
@@ -18219,7 +18219,7 @@ EventScr CONST_DATA EventScr_080D863DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D863FC[] = {
+EventScr CONST_DATA EventScr_Ch2B_Character_2[] = {
 	EvtOverrideBgm(0x58)
 	EvtTalk(MSG_E31)
 	EvtClearTalk
@@ -18228,7 +18228,7 @@ EventScr CONST_DATA EventScr_080D863FC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86418[] = {
+EventScr CONST_DATA EventScr_Ch2B_Character_3[] = {
 	EvtOverrideBgm(0x41)
 	EvtTalk(MSG_E32)
 	EvtClearTalk
@@ -18243,7 +18243,7 @@ CONST_DATA struct BattleHit const BattleScr_08D86434[] = {
 	{ 0x0, 0x80, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D86440[] = {
+EventScr CONST_DATA EventScr_Ch2B_Character_4[] = {
 	EvtOverrideBgm(0x3AC)
 	EvtTalk(MSG_E2A)
 	EvtGotoIfnFunc(0x5, sub_807E7A4)
@@ -18273,7 +18273,7 @@ CONST_DATA u32 const gUnk_08D864F4[] = {
 	0x81C, 0x81D, 0x81E,
 };
 
-EventScr CONST_DATA EventScr_080D86500[] = {
+EventScr CONST_DATA EventScr_Ch2B_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -18294,7 +18294,7 @@ EventScr CONST_DATA EventScr_080D86500[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8656C[] = {
+EventScr CONST_DATA EventScr_Ch2B_Misc_1[] = {
 	EvtGotoIfyEliwoodMode(0x9)
 	EvtGotoIfyActive(0x0, 0x8, 0x9)
 	EvtGotoIfnFunc(0x5, sub_807E81C)
@@ -18326,7 +18326,7 @@ EventScr CONST_DATA EventScr_080D8656C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8664C[] = {
+EventScr CONST_DATA EventScr_Ch2B_Ending[] = {
 	EvtAsmc(nullsub_20)
 	EvtAsmc(sub_807A5D0)
 	EvtFadeToBlack(0x10)
@@ -18474,7 +18474,7 @@ CONST_DATA u8 const gUnk_08D8681D[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D86820[] = {
+EventScr CONST_DATA EventScr_Ch2C_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -18600,7 +18600,7 @@ EventScr CONST_DATA EventScr_080D86820[] = {
 	EvtTalk(MSG_E3E)
 	EvtFadeToWhite(0x10)
 	EvtExitMap
-	EvtLoadUnits(Udef_08DA7040)
+	EvtLoadUnits(Units_Ch2C_Initial)
 	EvtWaitForMovement
 	EvtRemovePosition(24, 3)
 	EvtSleep(8)
@@ -18632,9 +18632,9 @@ EventScr CONST_DATA EventScr_080D86820[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86C40[] = {
+EventScr CONST_DATA EventScr_Ch2C_Turn_1[] = {
 	EvtPlayBgm(0xB)
-	EvtLoadUnitsPartyByMode(Udef_08DA6E30, Udef_08DA6F40, Udef_08DA6E30, Udef_08DA6F40)
+	EvtLoadUnitsPartyByMode(Units_Ch2C_Player, Units_Ch2C_PlayerHard, Units_Ch2C_Player, Units_Ch2C_PlayerHard)
 	EvtFadeFromOpening
 	EvtSleep(60)
 	EvtCameraPosition(0, 29)
@@ -18664,7 +18664,7 @@ EventScr CONST_DATA EventScr_080D86C40[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86D0C[] = {
+EventScr CONST_DATA EventScr_Ch2C_Character_1[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_E48)
 	EvtClearTalk
@@ -18675,7 +18675,7 @@ EventScr CONST_DATA EventScr_080D86D0C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86D34[] = {
+EventScr CONST_DATA EventScr_Ch2C_Character_2[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_E49)
 	EvtClearTalk
@@ -18684,7 +18684,7 @@ EventScr CONST_DATA EventScr_080D86D34[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86D50[] = {
+EventScr CONST_DATA EventScr_Ch2C_Misc_1[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
@@ -18695,7 +18695,7 @@ EventScr CONST_DATA EventScr_080D86D50[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86D94[] = {
+EventScr CONST_DATA EventScr_Ch2C_Misc_2[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0xC)
 	EvtGoto(0x9)
@@ -18706,7 +18706,7 @@ EventScr CONST_DATA EventScr_080D86D94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86DD8[] = {
+EventScr CONST_DATA EventScr_Ch2C_Misc_3[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
@@ -18717,7 +18717,7 @@ EventScr CONST_DATA EventScr_080D86DD8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86E1C[] = {
+EventScr CONST_DATA EventScr_Ch2C_Misc_4[] = {
 	EvtGotoIfyFunc(0x1, sub_807AD64)
 	EvtClearFlag(0xE)
 	EvtGoto(0x9)
@@ -18728,7 +18728,7 @@ EventScr CONST_DATA EventScr_080D86E1C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86E60[] = {
+EventScr CONST_DATA EventScr_Ch2C_Location_1[] = {
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_E4A)
 	EvtClearTalk
@@ -18739,7 +18739,7 @@ EventScr CONST_DATA EventScr_080D86E60[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86E88[] = {
+EventScr CONST_DATA EventScr_Ch2C_Turn_2[] = {
 	EvtGotoIfyFlag(0x9, 0x8)
 	EvtCameraPosition(5, 2)
 	EvtFlashCursorPosition(5, 2)
@@ -18757,7 +18757,7 @@ EventScr CONST_DATA EventScr_080D86E88[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86EE0[] = {
+EventScr CONST_DATA EventScr_Ch2C_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtGotoIfyActive(0x0, 0x5, 0x26)
 	EvtTalk(MSG_E4B)
@@ -18779,7 +18779,7 @@ CONST_DATA u32 const gUnk_08D86F38[] = {
 	0xE56, 0xE57, 0xE58, 0xE59, 0xE5A, 0xE5B,
 };
 
-EventScr CONST_DATA EventScr_080D86F70[] = {
+EventScr CONST_DATA EventScr_Ch2C_Location_3[] = {
 	EvtLowerBgmVolume
 	EvtGotoIfyActive(0x0, 0x5, 0x22)
 	EvtTalk(MSG_E4D)
@@ -18796,7 +18796,7 @@ EventScr CONST_DATA EventScr_080D86F70[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D86FC8[] = {
+EventScr CONST_DATA EventScr_Ch2C_Ending[] = {
 	EvtAsmc(sub_807E934)
 	EvtAsmc(sub_807A5D0)
 	EvtPlayBgm(0x2)
@@ -18883,7 +18883,7 @@ EventScr CONST_DATA EventScr_080D871B0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D871C0[] = {
+EventScr CONST_DATA EventScr_Ch2D_Beginning[] = {
 	EvtUnitCameraOff
 	EvtCameraPosition(14, 12)
 	EvtFadeFromOpening
@@ -18904,9 +18904,9 @@ EventScr CONST_DATA EventScr_080D871C0[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtRemovePid(0x3B)
-	EvtLoadUnitsParty(Udef_08DA897C)
+	EvtLoadUnitsParty(Units_Ch2D_Player)
 	EvtWaitForMovement
-	EvtLoadUnits(Udef_08DA8A3C)
+	EvtLoadUnits(Units_Ch2D_Initial)
 	EvtWaitForMovement
 	EvtCameraPid(0x1)
 	EvtSleep(128)
@@ -18931,8 +18931,8 @@ EventScr CONST_DATA EventScr_080D871C0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D872DC[] = {
-	EvtLoadUnitsParty(Udef_08DA897C)
+EventScr CONST_DATA EventScr_Ch2D_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch2D_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtGotoIfnFunc(0x5, sub_807AE2C)
@@ -18948,13 +18948,13 @@ EventScr CONST_DATA EventScr_080D872DC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87334[] = {
+EventScr CONST_DATA EventScr_Ch2D_Misc_1[] = {
 	EvtLoadUnitsByMode(0, 0, Udef_08DA8CDC, Udef_08DA8DBC)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87350[] = {
+EventScr CONST_DATA EventScr_Ch2D_Turn_2[] = {
 	EvtGotoIfnFunc(0x7, sub_807AD64)
 	EvtGotoIfnFlag(0x2, 0xA)
 	EvtClearFlag(0xA)
@@ -18977,19 +18977,19 @@ EventScr CONST_DATA EventScr_080D87350[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D873F8[] = {
+EventScr CONST_DATA EventScr_Ch2D_Misc_2[] = {
 	EvtGotoIfyFlag(0x9, 0x8)
 	EvtMapChange(0x0)
 	EvtLoadUnits(Udef_08DA8E3C)
 	EvtWaitForMovement
 	EvtSetFlag(0x8)
-	EvtJump(EventScr_080D87334)
+	EvtJump(EventScr_Ch2D_Misc_1)
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87430[] = {
+EventScr CONST_DATA EventScr_Ch2D_Ending[] = {
 	EvtAsmc(sub_807A5D0)
 	EvtGotoIfnFlag(0x3, 0x6C)
 	EvtGotoIfnFlag(0x3, 0x6D)
@@ -19049,7 +19049,7 @@ CONST_DATA u8 const gUnk_08D87515[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D87518[] = {
+EventScr CONST_DATA EventScr_Ch2E_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_807B4E8)
 	EvtSetMap(0x1A, 0xF, 0x0)
@@ -19118,7 +19118,7 @@ CONST_DATA struct EventCallLookupEnt const gUnk_08D87684[] = {
 	{ 0x12, 0xEAF }, { 0x0, 0x0 },
 };
 
-EventScr CONST_DATA EventScr_080D877B4[] = {
+EventScr CONST_DATA EventScr_Ch2E_Turn_1[] = {
 	EvtAsmc(sub_807B4E8)
 	EvtSetMap(0x2E, 0x9, 0x12)
 	EvtAsmc(SetFlag_145)
@@ -19219,8 +19219,8 @@ EventScr CONST_DATA EventScr_080D877B4[] = {
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
 	EvtAsmc(sub_807B304)
-	EvtLoadUnitsFiltered(0x2, 0x0, Udef_08DA91BC)
-	EvtLoadUnitsFiltered(0x3, 0x0, Udef_08DA91BC)
+	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch2E_Initial)
+	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch2E_Initial)
 	EvtNoSkip
 	EvtYesSkip
 	EvtPlaySe(0x2E9)
@@ -19267,7 +19267,7 @@ EventScr CONST_DATA EventScr_080D877B4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87B94[] = {
+EventScr CONST_DATA EventScr_Ch2E_Turn_2[] = {
 	EvtCameraPosCentered(8, 16)
 	EvtSleep(30)
 	EvtPlaySe(0xB1)
@@ -19279,7 +19279,7 @@ EventScr CONST_DATA EventScr_080D87B94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87BB8[] = {
+EventScr CONST_DATA EventScr_Ch2E_Turn_3[] = {
 	EvtCameraPosition(13, 12)
 	EvtSleep(30)
 	EvtPlaySe(0xB1)
@@ -19293,7 +19293,7 @@ EventScr CONST_DATA EventScr_080D87BB8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87BE4[] = {
+EventScr CONST_DATA EventScr_Ch2E_Misc_1[] = {
 	EvtCameraPosCentered(8, 0)
 	EvtSleep(30)
 	EvtPlaySe(0xB8)
@@ -19302,7 +19302,7 @@ EventScr CONST_DATA EventScr_080D87BE4[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87BFC[] = {
+EventScr CONST_DATA EventScr_Ch2E_Turn_4[] = {
 	EvtGotoIfyFlag(0x1, 0x29)
 	EvtClearFlag(0x2A)
 	EvtGoto(0x9)
@@ -19320,7 +19320,7 @@ EventScr CONST_DATA EventScr_080D87BFC[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87C5C[] = {
+EventScr CONST_DATA EventScr_Ch2E_Character_1[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_EB2)
 	EvtRestoreBgmVolume
@@ -19329,7 +19329,7 @@ EventScr CONST_DATA EventScr_080D87C5C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87C78[] = {
+EventScr CONST_DATA EventScr_Ch2E_Character_2[] = {
 	EvtOverrideBgm(0x21)
 	EvtTalk(MSG_EB3)
 	EvtRestoreBgm(0x6)
@@ -19338,7 +19338,7 @@ EventScr CONST_DATA EventScr_080D87C78[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87C94[] = {
+EventScr CONST_DATA EventScr_Ch2E_Character_3[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_EB4)
 	EvtRestoreBgmVolume
@@ -19348,7 +19348,7 @@ EventScr CONST_DATA EventScr_080D87C94[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D87CB4[] = {
+EventScr CONST_DATA EventScr_Ch2E_Character_4[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_EB5)
 	EvtRestoreBgmVolume
@@ -19401,7 +19401,7 @@ CONST_DATA u8 const gUnk_08D87CEF[] = {
 	0x00,
 };
 
-EventScr CONST_DATA EventScr_080D87CF0[] = {
+EventScr CONST_DATA EventScr_Ch2E_Ending[] = {
 	EvtAsmc(sub_807EF5C)
 	EvtAsmc(sub_807A5D0)
 	EvtFadeBgmOut(0x6)
@@ -19582,7 +19582,7 @@ struct ProcCmd CONST_DATA ProcScr_08D87F68[] = {
 	PROC_END,
 };
 
-EventScr CONST_DATA EventScr_080D87F80[] = {
+EventScr CONST_DATA EventScr_Ch2F_Beginning[] = {
 	EvtAsmc(sub_807B448)
 	EvtUnitCameraOff
 	EvtAsmc(SetFlag_145)
@@ -19851,7 +19851,7 @@ EventScr CONST_DATA EventScr_080D87F80[] = {
 	EvtSleep(0)
 	EvtAsmc(sub_807B32C)
 	EvtAsmc(sub_807F104)
-	EvtLoadUnits(Udef_08DA9D98)
+	EvtLoadUnits(Units_Ch2F_Initial)
 	EvtAsmc(sub_807F198)
 	EvtAsmc(ClearFlag_145)
 	EvtSleep(60)
@@ -19869,7 +19869,7 @@ EventScr CONST_DATA EventScr_080D88674[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8867C[] = {
+EventScr CONST_DATA EventScr_Ch2F_Character_1[] = {
 	EvtTalk(MSG_EEB)
 	EvtAsmc(sub_807D96C)
 	EvtClearTalk
@@ -19887,7 +19887,7 @@ EventScr CONST_DATA EventScr_080D886A0[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D886A8[] = {
+EventScr CONST_DATA EventScr_Ch2F_Ending[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
 	EvtAsmc(ForceDisplayDragonSprite)
 	EvtAsmc(sub_807FB34)
@@ -19906,216 +19906,216 @@ EventScr CONST_DATA EventScr_080D886A8[] = {
 	EvtEndB
 };
 
-EventScr CONST_DATA EventScr_080D88708[] = {
-	EvtLoadUnits(Udef_08DA9F68)
+EventScr CONST_DATA EventScr_Ch31_Beginning[] = {
+	EvtLoadUnits(Units_Ch31_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8871C[] = {
+EventScr CONST_DATA EventScr_Ch31_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88724[] = {
-	EvtLoadUnits(Udef_08DA9FC8)
+EventScr CONST_DATA EventScr_Ch32_Beginning[] = {
+	EvtLoadUnits(Units_Ch32_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88738[] = {
+EventScr CONST_DATA EventScr_Ch32_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88740[] = {
-	EvtLoadUnits(Udef_08DAA028)
+EventScr CONST_DATA EventScr_Ch33_Beginning[] = {
+	EvtLoadUnits(Units_Ch33_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88754[] = {
+EventScr CONST_DATA EventScr_Ch33_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8875C[] = {
-	EvtLoadUnits(Udef_08DAA088)
+EventScr CONST_DATA EventScr_Ch34_Beginning[] = {
+	EvtLoadUnits(Units_Ch34_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88770[] = {
+EventScr CONST_DATA EventScr_Ch34_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88778[] = {
-	EvtLoadUnits(Udef_08DAA0E8)
+EventScr CONST_DATA EventScr_Ch35_Beginning[] = {
+	EvtLoadUnits(Units_Ch35_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8878C[] = {
+EventScr CONST_DATA EventScr_Ch35_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88794[] = {
-	EvtLoadUnits(Udef_08DAA148)
+EventScr CONST_DATA EventScr_Ch36_Beginning[] = {
+	EvtLoadUnits(Units_Ch36_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887A8[] = {
+EventScr CONST_DATA EventScr_Ch36_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887B0[] = {
-	EvtLoadUnits(Udef_08DAA1A8)
+EventScr CONST_DATA EventScr_Ch37_Beginning[] = {
+	EvtLoadUnits(Units_Ch37_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887C4[] = {
+EventScr CONST_DATA EventScr_Ch37_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887CC[] = {
-	EvtLoadUnits(Udef_08DAA208)
+EventScr CONST_DATA EventScr_Ch38_Beginning[] = {
+	EvtLoadUnits(Units_Ch38_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887E0[] = {
+EventScr CONST_DATA EventScr_Ch38_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887E8[] = {
-	EvtLoadUnits(Udef_08DAA268)
+EventScr CONST_DATA EventScr_Ch39_Beginning[] = {
+	EvtLoadUnits(Units_Ch39_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D887FC[] = {
+EventScr CONST_DATA EventScr_Ch39_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88804[] = {
-	EvtLoadUnits(Udef_08DAA2C8)
+EventScr CONST_DATA EventScr_Ch3A_Beginning[] = {
+	EvtLoadUnits(Units_Ch3A_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88818[] = {
+EventScr CONST_DATA EventScr_Ch3A_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88820[] = {
-	EvtLoadUnits(Udef_08DAA328)
+EventScr CONST_DATA EventScr_Ch3B_Beginning[] = {
+	EvtLoadUnits(Units_Ch3B_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88834[] = {
+EventScr CONST_DATA EventScr_Ch3B_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8883C[] = {
-	EvtLoadUnits(Udef_08DAA388)
+EventScr CONST_DATA EventScr_Ch3C_Beginning[] = {
+	EvtLoadUnits(Units_Ch3C_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88850[] = {
+EventScr CONST_DATA EventScr_Ch3C_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88858[] = {
-	EvtLoadUnits(Udef_08DAA448)
+EventScr CONST_DATA EventScr_Ch3E_Beginning[] = {
+	EvtLoadUnits(Units_Ch3E_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D8886C[] = {
+EventScr CONST_DATA EventScr_Ch3E_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88874[] = {
-	EvtLoadUnits(Udef_08DAA3E8)
+EventScr CONST_DATA EventScr_Ch3D_Beginning[] = {
+	EvtLoadUnits(Units_Ch3D_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88888[] = {
+EventScr CONST_DATA EventScr_Ch3D_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88890[] = {
-	EvtLoadUnits(Udef_08DAA4A8)
+EventScr CONST_DATA EventScr_Ch3F_Beginning[] = {
+	EvtLoadUnits(Units_Ch3F_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888A4[] = {
+EventScr CONST_DATA EventScr_Ch3F_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888AC[] = {
-	EvtLoadUnits(Udef_08DAA508)
+EventScr CONST_DATA EventScr_Ch40_Beginning[] = {
+	EvtLoadUnits(Units_Ch40_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888C0[] = {
+EventScr CONST_DATA EventScr_Ch40_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888C8[] = {
-	EvtLoadUnits(Udef_08DAA568)
+EventScr CONST_DATA EventScr_Ch41_Beginning[] = {
+	EvtLoadUnits(Units_Ch41_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888DC[] = {
+EventScr CONST_DATA EventScr_Ch41_Ending[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888E4[] = {
+EventScr CONST_DATA EventScr_Ch30_Beginning[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D888EC[] = {
+EventScr CONST_DATA EventScr_Ch30_Ending[] = {
 	EvtNextChapter(0x30)
 	EvtSleep(1)
 	EvtEndB
@@ -20137,10 +20137,10 @@ EventScr CONST_DATA EventScr_080D8890C[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88914[] = {
+EventScr CONST_DATA EventScr_Ch43_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(sub_800FC88)
-	EvtLoadUnits(Udef_08DAA9A8)
+	EvtLoadUnits(Units_Ch43_Player)
 	EvtTutorialLoadUnits(0x8D68480, 0x0)
 	EvtTutorialLoadUnits(0x8D68498, 0x1)
 	EvtTutorialLoadUnits(0x8D684B0, 0x2)
@@ -20207,7 +20207,7 @@ EventScr CONST_DATA EventScr_080D88A44[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88A68[] = {
+EventScr CONST_DATA EventScr_Ch43_Ending[] = {
 	EvtSleep(64)
 	EvtTalk(MSG_11A5)
 	EvtClearTalk
@@ -20232,11 +20232,11 @@ CONST_DATA u8 const gUnk_08D88A91[] = {
 	0x00, 0x00, 0x00,
 };
 
-EventScr CONST_DATA EventScr_080D88A94[] = {
+EventScr CONST_DATA EventScr_Ch44_Beginning[] = {
 	EvtUnitCameraOff
 	EvtGotoIfyFunc(0x1, IsStartButtonHeld)
 	EvtGotoIfyFunc(0x2, IsSelectButtonHeld)
-	EvtLoadUnits(Udef_08DAAA08)
+	EvtLoadUnits(Units_Ch44_Player)
 	EvtWaitForMovement
 	EvtLoadUnits(Udef_08DAAB28)
 	EvtWaitForMovement
@@ -20304,37 +20304,37 @@ EventScr CONST_DATA EventScr_080D88BC8[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88BF0[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_1[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88BF8[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C00[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_3[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C08[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_4[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C10[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_5[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C18[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_6[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C20[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_7[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -20344,12 +20344,12 @@ EventScr CONST_DATA EventScr_080D88C28[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C30[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_8[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C38[] = {
+EventScr CONST_DATA EventScr_Ch44_Location_9[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1)
@@ -20361,7 +20361,7 @@ EventScr CONST_DATA EventScr_080D88C38[] = {
 	EvtEndA
 };
 
-EventScr CONST_DATA EventScr_080D88C60[] = {
+EventScr CONST_DATA EventScr_Ch44_Ending[] = {
 	EvtPlayBgm(0x38)
 	EvtFadeToBlack(0x10)
 	EvtExitMap

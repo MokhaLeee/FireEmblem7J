@@ -1669,7 +1669,7 @@ void sub_807EF7C(void)
 
 void sub_807F104(void)
 {
-	struct UnitDefinition const *def = gUnk_08DA9BB8;
+	struct UnitDefinition const *def = Units_Ch2F_Player;
 	int i;
 
 	BmMapFill(gBmMapOther, 0);

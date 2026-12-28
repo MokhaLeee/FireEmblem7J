@@ -178,7 +178,7 @@ void ChapterIntro_SetFasten(struct ProcChapterIntrofx * proc);
 // sub_8020838
 // sub_8020870
 // sub_802089C
-// sub_80208E0
+void sub_80208E0(ProcPtr proc);
 // sub_8020904
 // sub_80209D0
 // sub_8020A48
