@@ -20,6 +20,14 @@
 #define CONST_DATA        SECTION(".data")
 #define EWRAM_OVERLAY(id) SECTION("ewram_overlay_" # id)
 
+// Event data sections, one per file.
+#define EVENT_DATA_LISTS      SECTION(".rodata.events.lists")
+#define EVENT_DATA_MAPCHGS    SECTION(".rodata.events.mapchgs")
+#define EVENT_DATA_SCRIPTS    SECTION(".rodata.events.scripts")
+#define EVENT_DATA_SHOPS      SECTION(".rodata.events.shops")
+#define EVENT_DATA_TRAPS      SECTION(".rodata.events.traps")
+#define EVENT_DATA_UNITS      SECTION(".rodata.events.units")
+
 #define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
 
 #define RED_VALUE(color) ((color) & 0x1F)
