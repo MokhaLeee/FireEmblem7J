@@ -682,7 +682,7 @@ static const EventScr EventScr_Ch05_Ending[] = {
 	EvtLabel(0x5)
 	EvtTalkMore(MSG_945)
 	EvtLabel(0x6)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtFadeBgmOut(0x6)
 	EvtFadeToBlack(0x4)

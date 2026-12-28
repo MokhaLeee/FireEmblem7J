@@ -1074,7 +1074,7 @@ static const EventScr EventScr_Ch06_Ending[] = {
 	EvtExitMap
 	EvtBackground(0x5B)
 	EvtSetMapId(0x6)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtNextChapter(0x7)
 	EvtSleep(1)

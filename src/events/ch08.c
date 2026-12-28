@@ -184,7 +184,7 @@ static const EventScr EventScr_080D75430[] = {
 	EvtLabel(0x6)
 	EvtTalk(MSG_9CA)
 	EvtLabel(0x7)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtNextChapter(0x9)
 	EvtSleep(1)
@@ -313,7 +313,7 @@ static const EventScr EventScr_Ch08_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtBackground(0x5B)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtNextChapter(0x9)
 	EvtSleep(1)

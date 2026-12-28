@@ -1077,7 +1077,7 @@ struct Offset4
 };
 
 extern struct Offset4 gUnk_0818F960;
-extern const EventScr EventScr_080D88EDC[];
+extern const EventScr EventScr_LynModeDeathQuoteOnEnd[];
 extern u8 const MoveScr_Ch0B_Kent[];
 extern u8 const MoveScr_Ch0B_Sain[];
 extern u8 const MoveScr_Ch0B_Florina[];

@@ -638,7 +638,7 @@ static const EventScr EventScr_Ch03_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtBackground(0x5B)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtNextChapter(0x4)
 	EvtSleep(1)

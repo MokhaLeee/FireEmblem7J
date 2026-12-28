@@ -16021,7 +16021,7 @@ const EventScr EventScr_080D88EC8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88EDC[] = {
+const EventScr EventScr_LynModeDeathQuoteOnEnd[] = {
 	EvtClearFlag(0x9D)
 	EvtGotoIfnDeadAndFlagOnce(0x5, CHARACTER_KENT_TUTORIAL, 0x76)
 	EvtLynModeDeathFadeToBlack(0x0)

@@ -597,7 +597,7 @@ static const EventScr EventScr_Ch07_Ending[] = {
 	EvtGotoIfnTalkYes(0x6)
 	EvtSleep(16)
 	EvtTalk(MSG_9C9)
-	EvtCall(EventScr_080D88EDC)
+	EvtCall(EventScr_LynModeDeathQuoteOnEnd)
 	EvtClearOnSkipFunc
 	EvtNextChapter(0x8)
 	EvtSleep(1)
