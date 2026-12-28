@@ -2052,11 +2052,6 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? gUnk_08D68480
 // ??? gUnk_08D68498
 // ??? gUnk_08D684B0
-// ??? gEvent_GameOver
-// ??? gUnk_08D6F770
-// ??? gUnk_08D6F798
-// ??? gUnk_08D6F7B4
-// ??? gUnk_08D6F7D4
 
 // eventcall.h
 // statscreen.h

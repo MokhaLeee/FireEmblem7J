@@ -2,7 +2,6 @@
 // Extracted from the event data region 0x08D68510..0x08D6F7EC.
 
 #include "gbafe.h"
-#include "gbafe/code_080AFE38.h"
 
 EventListScr CONST_DATA EvList_Ch00_Turn[] = {
 	TURN(0, EventScr_Prologue_Beginning, 1, 0, FACTION_BLUE, 0),
@@ -5379,46 +5378,4 @@ CONST_DATA u8 Traps_Ch43_Hector[] = {
 
 CONST_DATA u8 Traps_Ch44_Hector[] = {
 	TRAP_NONE
-};
-
-EventScr const CONST_DATA gEvent_GameOver[] = {
-	EvtNoSkipTalk
-	EvtSleep(0x1E)
-	EvtAsmc(sub_807AEC8)
-	EvtSleep(0xA)
-	EvtAsmc(StartSlowFadeFromBlack)
-	EvtSleep(0x50)
-	EvtAsmc(EndAllMus)
-	EvtGotoIfyFunc(0x1, sub_807AEF0)
-	EvtAsmc(sub_80208E0)
-	EvtLabel(0x1)
-	EvtAsmc(sub_80B3DB8)
-	EvtClearSkip
-	EvtEndA
-};
-
-struct ProcCmd CONST_DATA gUnk_08D6F770[] = {
-	PROC_SLEEP(0x1C),
-	PROC_CALL(sub_807AF30),
-	PROC_SLEEP(0x8),
-	PROC_CALL(sub_807AF24),
-	PROC_END,
-};
-
-u16 const CONST_DATA gUnk_08D6F798[] = {
-	0x0004, 0x0000, 0x01FF, 0x0000, 0x0000, 0x1008, 0x0000, 0x0009,
-	0x21FF, 0x0000, 0x0009, 0x3008, 0x0000, 0x0000,
-};
-
-struct ProcCmd CONST_DATA gUnk_08D6F7B4[] = {
-	PROC_CALL(sub_807AFA0),
-	PROC_SLEEP(0x1),
-	PROC_REPEAT(sub_807AFCC),
-	PROC_END,
-};
-
-struct ProcCmd CONST_DATA gUnk_08D6F7D4[] = {
-	PROC_CALL(sub_807B1D8),
-	PROC_REPEAT(sub_807B1E0),
-	PROC_END,
 };

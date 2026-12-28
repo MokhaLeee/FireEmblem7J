@@ -1,4 +1,5 @@
 #include "gbafe.h"
+#include "gbafe/code_080AFE38.h"
 
 void sub_80788D0(struct EventInfo *info)
 {
@@ -1326,6 +1327,23 @@ void DisplayDefeatTalkForPid(u8 pid)
 		break;
 	}
 }
+
+EventScr const CONST_DATA gEvent_GameOver[] = {
+	EvtNoSkipTalk
+	EvtSleep(0x1E)
+	EvtAsmc(sub_807AEC8)
+	EvtSleep(0xA)
+	EvtAsmc(StartSlowFadeFromBlack)
+	EvtSleep(0x50)
+	EvtAsmc(EndAllMus)
+	EvtGotoIfyFunc(0x1, sub_807AEF0)
+	EvtAsmc(sub_80208E0)
+	EvtLabel(0x1)
+	EvtAsmc(sub_80B3DB8)
+	EvtClearSkip
+	EvtEndA
+};
+
 void sub_8079ED4(void)
 {
 	SetFlag(0x65);
@@ -2639,9 +2657,17 @@ void sub_807AF30(void)
 	NewKeyStSetter(2);
 }
 
+struct ProcCmd CONST_DATA ProcScr_ForceAsyncButtonB[] = {
+	PROC_SLEEP(0x1C),
+	PROC_CALL(sub_807AF30),
+	PROC_SLEEP(0x8),
+	PROC_CALL(sub_807AF24),
+	PROC_END,
+};
+
 void sub_807AF3C(void)
 {
-	Proc_Start(gUnk_08D6F770, PROC_TREE_4);
+	Proc_Start(ProcScr_ForceAsyncButtonB, PROC_TREE_4);
 }
 
 void sub_807AF50(int lo, int hi, int cur)
@@ -2653,12 +2679,17 @@ void sub_807AF50(int lo, int hi, int cur)
 	EnablePalSync();
 }
 
+u16 const CONST_DATA Obj_EventShinningCursor[] = {
+	0x0004, 0x0000, 0x01FF, 0x0000, 0x0000, 0x1008, 0x0000, 0x0009,
+	0x21FF, 0x0000, 0x0009, 0x3008, 0x0000, 0x0000,
+};
+
 void sub_807AFA0(struct ProcTutorialCursor *proc)
 {
 	proc->timer = 0;
 	proc->fadeDir = 0;
 
-	Proc_EndEach(gUnk_08D6F7D4);
+	Proc_EndEach(ProcScr_TutorialCursorWatcher);
 	ApplyPaletteExt(gUnk_0843F164, 0x240, 0x20);
 }
 
@@ -2674,13 +2705,13 @@ void sub_807AFCC(struct ProcTutorialCursor *proc)
 			x = target->x * 16 - gBmSt.camera.x;
 			y = target->y * 16 - gBmSt.camera.y;
 
-			PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, gUnk_08D6F798, 0x2822);
+			PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, Obj_EventShinningCursor, 0x2822);
 		}
 	} else if (proc->list == (u8 const *)1) {
 		x = gActiveUnit->xPos * 16 - gBmSt.camera.x;
 		y = gActiveUnit->yPos * 16 - gBmSt.camera.y;
 
-		PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, gUnk_08D6F798, 0x2822);
+		PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, Obj_EventShinningCursor, 0x2822);
 	} else {
 		u8 const *list = proc->list;
 
@@ -2688,7 +2719,7 @@ void sub_807AFCC(struct ProcTutorialCursor *proc)
 			x = list[i * 4 + 0] * 16 - gBmSt.camera.x;
 			y = list[i * 4 + 1] * 16 - gBmSt.camera.y;
 
-			PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, gUnk_08D6F798, 0x2822);
+			PutOamHiRam((x + 0x200) & 0x1FF, (y + 0x100) & 0xFF, Obj_EventShinningCursor, 0x2822);
 		}
 	}
 
@@ -2711,6 +2742,13 @@ void sub_807AFCC(struct ProcTutorialCursor *proc)
 	}
 }
 
+struct ProcCmd CONST_DATA ProcScr_TutorialCursor[] = {
+	PROC_CALL(sub_807AFA0),
+	PROC_SLEEP(0x1),
+	PROC_REPEAT(sub_807AFCC),
+	PROC_END,
+};
+
 void sub_807B158(u8 const *list)
 {
 	struct ProcTutorialCursor *proc;
@@ -2721,7 +2759,7 @@ void sub_807B158(u8 const *list)
 
 	if (list == NULL) {
 		if (gSelectTargetCount != 0) {
-			proc = Proc_Start(gUnk_08D6F7B4, PROC_TREE_3);
+			proc = Proc_Start(ProcScr_TutorialCursor, PROC_TREE_3);
 			proc->list = list;
 
 			target = sub_804B95C(0);
@@ -2729,7 +2767,7 @@ void sub_807B158(u8 const *list)
 			SetMapCursorPosition(gActiveUnit->xPos, gActiveUnit->yPos);
 		}
 	} else {
-		proc = Proc_Start(gUnk_08D6F7B4, PROC_TREE_3);
+		proc = Proc_Start(ProcScr_TutorialCursor, PROC_TREE_3);
 		proc->list = list;
 
 		SetMapCursorPosition(gActiveUnit->xPos, gActiveUnit->yPos);
@@ -2744,17 +2782,23 @@ void sub_807B1D8(struct ProcTutorialCursor *proc)
 void sub_807B1E0(struct ProcTutorialCursor *proc)
 {
 	if (--proc->timer == 0 || (!sub_8083B80() && (gpKeySt->pressed & R_BUTTON))) {
-		Proc_EndEach(gUnk_08D6F7B4);
+		Proc_EndEach(ProcScr_TutorialCursor);
 		Proc_Break(proc);
 	}
 }
+
+struct ProcCmd CONST_DATA ProcScr_TutorialCursorWatcher[] = {
+	PROC_CALL(sub_807B1D8),
+	PROC_REPEAT(sub_807B1E0),
+	PROC_END,
+};
 
 bool sub_807B228(void)
 {
 	bool active = sub_8083B80();
 
 	if (!active)
-		Proc_Start(gUnk_08D6F7D4, PROC_TREE_3);
+		Proc_Start(ProcScr_TutorialCursorWatcher, PROC_TREE_3);
 
 	return active;
 }
