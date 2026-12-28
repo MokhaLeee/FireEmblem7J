@@ -342,7 +342,7 @@ void NilsEpilogueIntro_ReloadCg(void)
 	SetDispEnable(1, 1, 1, 1, 1);
 }
 
-extern struct ProcCmd ProcScr_NilsEpilogueIntro[];
+extern const struct ProcCmd ProcScr_NilsEpilogueIntro[];
 
 void StartNilsEpilogueIntro(ProcPtr proc)
 {
@@ -413,7 +413,7 @@ void NilsEpilogueOutro_FadeDragonsGateToBlack(ProcPtr proc)
 	sub_8013EF8(0x100, 0x100, 0x100, 0, 0, 0, 0x80, 2, proc);
 }
 
-extern struct ProcCmd ProcScr_NilsEpilogueOutro[];
+extern const struct ProcCmd ProcScr_NilsEpilogueOutro[];
 
 void StartNilsEpilogueOutro(ProcPtr proc)
 {

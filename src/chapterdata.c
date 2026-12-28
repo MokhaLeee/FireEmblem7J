@@ -26,12 +26,12 @@ const void *GetChapterMapChanges(u32 chIndex)
 	return gExtraMapInfo->map_change_info;
 }
 
-struct ChapterEventGroup *GetChapterEventInfo(u32 chIndex)
+struct ChapterEventGroup const *GetChapterEventInfo(u32 chIndex)
 {
 	if (chIndex != 0x30)
-		return (struct ChapterEventGroup *)gChapterDataAssetTable[GetChapterInfo(chIndex)->mapEventDataId];
+		return (struct ChapterEventGroup const *)gChapterDataAssetTable[GetChapterInfo(chIndex)->mapEventDataId];
 
-	return (struct ChapterEventGroup *)gExtraMapInfo->event_info;
+	return (struct ChapterEventGroup const *)gExtraMapInfo->event_info;
 }
 
 const char *GetChapterTitleName(u32 chIndex)

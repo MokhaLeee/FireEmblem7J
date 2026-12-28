@@ -227,7 +227,7 @@ void sub_8031994(struct Unit *unit);
 // GetChapterInfo
 // GetChapterMapPointer
 // GetChapterMapChanges
-struct ChapterEventGroup *GetChapterEventInfo(u32);
+struct ChapterEventGroup const *GetChapterEventInfo(u32);
 // GetChapterTitleName
 // IsChapterSakaba
 // IsDifficultMode

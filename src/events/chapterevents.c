@@ -3,7 +3,7 @@
 
 #include "gbafe.h"
 
-EventListScr CONST_DATA EvList_Ch00_Turn[] = {
+const EventListScr EvList_Ch00_Turn[] = {
 	TURN(0, EventScr_Prologue_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch00_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch00_Turn_2, 2, 0, FACTION_RED, 0),
@@ -11,7 +11,7 @@ EventListScr CONST_DATA EvList_Ch00_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_TutorialD[] = {
+const EventListScr EvList_Ch00_TutorialD[] = {
 	TURN(0, EventScr_Ch00_TutorialD_1, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch00_TutorialD_2, 3, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch00_TutorialD_3, 4, 0, FACTION_BLUE, 0),
@@ -19,16 +19,16 @@ EventListScr CONST_DATA EvList_Ch00_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_Character[] = {
+const EventListScr EvList_Ch00_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_Location[] = {
+const EventListScr EvList_Ch00_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 3, 2, 0xF),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_TutorialA[] = {
+const EventListScr EvList_Ch00_TutorialA[] = {
 	AFEV(0x7, EventScr_Ch00_TutorialA_1, 0x6),
 	AFEV(0x8, EventScr_Ch00_TutorialA_2, 0x7),
 	AFEV(0x9, EventScr_Ch00_TutorialA_3, 0x8),
@@ -37,12 +37,12 @@ EventListScr CONST_DATA EvList_Ch00_TutorialA[] = {
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch00_TutorialB1[][4] = {
+const u8 AreaList_Ch00_TutorialB1[][4] = {
 	{ 8, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch00_TutorialB2[][4] = {
+const u8 AreaList_Ch00_TutorialB2[][4] = {
 	{ 8, 6, 0, 0 },
 	{ 6, 6, 0, 0 },
 	{ 7, 5, 0, 0 },
@@ -50,24 +50,24 @@ CONST_DATA u8 AreaList_Ch00_TutorialB2[][4] = {
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch00_TutorialB3[][4] = {
+const u8 AreaList_Ch00_TutorialB3[][4] = {
 	{ 5, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch00_TutorialB4[][4] = {
+const u8 AreaList_Ch00_TutorialB4[][4] = {
 	{ 3, 3, 0, 0 },
 	{ 2, 2, 0, 0 },
 	{ 4, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch00_TutorialB5[][4] = {
+const u8 AreaList_Ch00_TutorialB5[][4] = {
 	{ 3, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch00_TutorialB[] = {
+const EventListScr EvList_Ch00_TutorialB[] = {
 	TUTORIAL_POS(0xC, AreaList_Ch00_TutorialB1, EventScr_Ch00_TutorialB_1, 0x7),
 	TUTORIAL_POS(0xD, AreaList_Ch00_TutorialB2, EventScr_Ch00_TutorialB_2, 0x8),
 	TUTORIAL_POS(0xE, AreaList_Ch00_TutorialB3, EventScr_Ch00_TutorialB_3, 0x9),
@@ -76,14 +76,14 @@ EventListScr CONST_DATA EvList_Ch00_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_TutorialC[] = {
+const EventListScr EvList_Ch00_TutorialC[] = {
 	AFEV(0x11, EventScr_Ch00_TutorialC_1, 0xC),
 	AFEV(0x12, EventScr_Ch00_TutorialC_2, 0xD),
 	AFEV(0x13, EventScr_Ch00_TutorialC_3, 0xE),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch00_Misc[] = {
+const EventListScr EvList_Ch00_Misc[] = {
 	AFEV(0x14, EventScr_Ch00_Misc_1, 0xC),
 	AFEV(0x15, EventScr_Ch00_Misc_2, 0xD),
 	AFEV(0x16, EventScr_Ch00_Misc_3, 0xE),
@@ -93,7 +93,7 @@ EventListScr CONST_DATA EvList_Ch00_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch00 = {
+const struct ChapterEventGroup ChapterEvents_Ch00 = {
 	EvList_Ch00_Turn,
 	EvList_Ch00_Character,
 	EvList_Ch00_Location,
@@ -116,27 +116,27 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch00 = {
 	EventScr_Ch00_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch01_Turn[] = {
+const EventListScr EvList_Ch01_Turn[] = {
 	TURN(0, EventScr_Ch01_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch01_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_TutorialD[] = {
+const EventListScr EvList_Ch01_TutorialD[] = {
 	TURN(0, EventScr_Ch01_TutorialD_1, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch01_TutorialD_2, 3, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_Character[] = {
+const EventListScr EvList_Ch01_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_Location[] = {
+const EventListScr EvList_Ch01_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_TutorialA[] = {
+const EventListScr EvList_Ch01_TutorialA[] = {
 	AFEV(0x8, EventScr_Ch01_TutorialA_1, 0x7),
 	AFEV(0x9, EventScr_Ch01_TutorialA_2, 0x8),
 	AFEV(0xA, EventScr_Ch01_TutorialA_3, 0x9),
@@ -147,43 +147,43 @@ EventListScr CONST_DATA EvList_Ch01_TutorialA[] = {
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB1[][4] = {
+const u8 AreaList_Ch01_TutorialB1[][4] = {
 	{ 4, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB2[][4] = {
+const u8 AreaList_Ch01_TutorialB2[][4] = {
 	{ 4, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB3[][4] = {
+const u8 AreaList_Ch01_TutorialB3[][4] = {
 	{ 3, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB4[][4] = {
+const u8 AreaList_Ch01_TutorialB4[][4] = {
 	{ 5, 9, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB5[][4] = {
+const u8 AreaList_Ch01_TutorialB5[][4] = {
 	{ 6, 8, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB6[][4] = {
+const u8 AreaList_Ch01_TutorialB6[][4] = {
 	{ 5, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch01_TutorialB7[][4] = {
+const u8 AreaList_Ch01_TutorialB7[][4] = {
 	{ 5, 5, 0, 0 },
 	{ 4, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch01_TutorialB[] = {
+const EventListScr EvList_Ch01_TutorialB[] = {
 	TUTORIAL_POS(0x11, AreaList_Ch01_TutorialB1, EventScr_Ch01_TutorialB_1, 0x8),
 	TUTORIAL_POS(0x12, AreaList_Ch01_TutorialB2, EventScr_Ch01_TutorialB_2, 0x9),
 	TUTORIAL_POS(0x13, AreaList_Ch01_TutorialB3, EventScr_Ch01_TutorialB_3, 0xA),
@@ -194,7 +194,7 @@ EventListScr CONST_DATA EvList_Ch01_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_TutorialC[] = {
+const EventListScr EvList_Ch01_TutorialC[] = {
 	AFEV(0x18, EventScr_Ch01_TutorialC_1, 0x8),
 	AFEV(0x19, EventScr_Ch01_TutorialC_2, 0x9),
 	AFEV(0x1A, EventScr_Ch01_TutorialC_3, 0xA),
@@ -204,7 +204,7 @@ EventListScr CONST_DATA EvList_Ch01_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch01_Misc[] = {
+const EventListScr EvList_Ch01_Misc[] = {
 	ASME(0, EventScr_Ch01_Ending, sub_807AA5C),
 	AFEV(0x1E, EventScr_Ch01_Misc_1, 0x8),
 	AFEV(0x1F, EventScr_Ch01_Misc_2, 0x9),
@@ -217,7 +217,7 @@ EventListScr CONST_DATA EvList_Ch01_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch01 = {
+const struct ChapterEventGroup ChapterEvents_Ch01 = {
 	EvList_Ch01_Turn,
 	EvList_Ch01_Character,
 	EvList_Ch01_Location,
@@ -240,23 +240,23 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch01 = {
 	EventScr_Ch01_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch02_Turn[] = {
+const EventListScr EvList_Ch02_Turn[] = {
 	TURN(0, EventScr_Ch02_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch02_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_TutorialD[] = {
+const EventListScr EvList_Ch02_TutorialD[] = {
 	TURN(0, EventScr_Ch02_TutorialD_1, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch02_TutorialD_2, 3, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_Character[] = {
+const EventListScr EvList_Ch02_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_Location[] = {
+const EventListScr EvList_Ch02_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 11, 1, 0xF),
 	LOCA(0, EventScr_Ch02_Location_1, 1, 7, 0xE),
 	LOCA(0, EventScr_Ch02_Location_2, 0, 9, 0xE),
@@ -264,29 +264,29 @@ EventListScr CONST_DATA EvList_Ch02_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_TutorialA[] = {
+const EventListScr EvList_Ch02_TutorialA[] = {
 	AFEV(0x7, EventScr_Ch02_TutorialA_1, 0x6),
 	AFEV(0x9, EventScr_Ch02_TutorialA_2, 0x8),
 	AFEV(0xB, EventScr_Ch02_TutorialA_3, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch02_TutorialB1[][4] = {
+const u8 AreaList_Ch02_TutorialB1[][4] = {
 	{ 0, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch02_TutorialB2[][4] = {
+const u8 AreaList_Ch02_TutorialB2[][4] = {
 	{ 1, 7, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch02_TutorialB3[][4] = {
+const u8 AreaList_Ch02_TutorialB3[][4] = {
 	{ 0, 9, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch02_TutorialB[] = {
+const EventListScr EvList_Ch02_TutorialB[] = {
 	TUTORIAL_POS(0xE, AreaList_Ch02_TutorialB1, EventScr_Ch02_TutorialB_1, 0x7),
 	TUTORIAL_POS(0xF, AreaList_Ch02_TutorialB2, EventScr_Ch02_TutorialB_2, 0x9),
 	TUTORIAL_POS(0x10, AreaList_Ch02_TutorialB2, EventScr_Ch02_TutorialB_3, 0xC),
@@ -294,11 +294,11 @@ EventListScr CONST_DATA EvList_Ch02_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_TutorialC[] = {
+const EventListScr EvList_Ch02_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch02_Misc[] = {
+const EventListScr EvList_Ch02_Misc[] = {
 	AFEV(0x11, EventScr_Ch02_Misc_1, 0x7),
 	AFEV(0x12, EventScr_Ch02_Misc_2, 0x9),
 	AFEV(0x13, EventScr_Ch02_Misc_3, 0x9),
@@ -308,7 +308,7 @@ EventListScr CONST_DATA EvList_Ch02_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch02 = {
+const struct ChapterEventGroup ChapterEvents_Ch02 = {
 	EvList_Ch02_Turn,
 	EvList_Ch02_Character,
 	EvList_Ch02_Location,
@@ -331,23 +331,23 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch02 = {
 	EventScr_Ch02_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch03_Turn[] = {
+const EventListScr EvList_Ch03_Turn[] = {
 	TURN(0, EventScr_Ch03_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch03_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_TutorialD[] = {
+const EventListScr EvList_Ch03_TutorialD[] = {
 	TURN(0, EventScr_Ch03_TutorialD_1, 2, 0, FACTION_BLUE, 0),
 	TURN(0x14, EventScr_Ch03_TutorialD_2, 3, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_Character[] = {
+const EventListScr EvList_Ch03_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_Location[] = {
+const EventListScr EvList_Ch03_Location[] = {
 	SHOP(0, ShopList_Ch03_Armory, 13, 7, 0x13),
 	VILL(0x14, EventScr_Ch03_Location_1, 3, 6, 0xE),
 	LOCA(0x14, EVENT_NOSCRIPT, 3, 5, 0x1D),
@@ -356,42 +356,42 @@ EventListScr CONST_DATA EvList_Ch03_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_TutorialA[] = {
+const EventListScr EvList_Ch03_TutorialA[] = {
 	AFEV(0x9, EventScr_Ch03_TutorialA_1, 0x8),
 	AFEV(0xA, EventScr_Ch03_TutorialA_2, 0x9),
 	AFEV(0xB, EventScr_Ch03_TutorialA_3, 0xA),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch03_TutorialB1[][4] = {
+const u8 AreaList_Ch03_TutorialB1[][4] = {
 	{ 3, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch03_TutorialB2[][4] = {
+const u8 AreaList_Ch03_TutorialB2[][4] = {
 	{ 5, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch03_TutorialB3[][4] = {
+const u8 AreaList_Ch03_TutorialB3[][4] = {
 	{ 4, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch03_TutorialB[] = {
+const EventListScr EvList_Ch03_TutorialB[] = {
 	TUTORIAL_POS(0xC, AreaList_Ch03_TutorialB1, EventScr_Ch03_TutorialB_1, 0x9),
 	TUTORIAL_POS(0xD, AreaList_Ch03_TutorialB2, EventScr_Ch03_TutorialB_2, 0xA),
 	TUTORIAL_POS(0xE, AreaList_Ch03_TutorialB3, EventScr_Ch03_TutorialB_3, 0xB),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_TutorialC[] = {
+const EventListScr EvList_Ch03_TutorialC[] = {
 	AFEV(0xF, EventScr_Ch03_TutorialC_1, 0xD),
 	AFEV(0x10, EventScr_Ch03_TutorialC_2, 0xE),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch03_Misc[] = {
+const EventListScr EvList_Ch03_Misc[] = {
 	ASME(0, EventScr_Ch03_Ending, sub_807AA5C),
 	AFEV(0x11, EventScr_Ch03_Misc_1, 0xC),
 	AFEV(0x12, EventScr_Ch03_Misc_2, 0xD),
@@ -400,7 +400,7 @@ EventListScr CONST_DATA EvList_Ch03_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch03 = {
+const struct ChapterEventGroup ChapterEvents_Ch03 = {
 	EvList_Ch03_Turn,
 	EvList_Ch03_Character,
 	EvList_Ch03_Location,
@@ -423,7 +423,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch03 = {
 	EventScr_Ch03_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch04_Turn[] = {
+const EventListScr EvList_Ch04_Turn[] = {
 	TURN(0, EventScr_Ch04_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch04_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch04_Turn_2, 1, 0, FACTION_RED, 0),
@@ -436,21 +436,21 @@ EventListScr CONST_DATA EvList_Ch04_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_TutorialD[] = {
+const EventListScr EvList_Ch04_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_Character[] = {
+const EventListScr EvList_Ch04_Character[] = {
 	CHAR(0x6, EventScr_Ch04_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_DORCAS, 0, 0),
 	CHAR(0x7, EventScr_Ch04_Character_2, CHARACTER_DORCAS, CHARACTER_NATALIE, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_Location[] = {
+const EventListScr EvList_Ch04_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_TutorialA[] = {
+const EventListScr EvList_Ch04_TutorialA[] = {
 	AFEV(0xA, EventScr_Ch04_TutorialA_1, 0x8),
 	AFEV(0xB, EventScr_Ch04_TutorialA_2, 0xA),
 	AFEV(0xD, EventScr_Ch04_TutorialA_3, 0x9),
@@ -458,22 +458,22 @@ EventListScr CONST_DATA EvList_Ch04_TutorialA[] = {
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch04_TutorialB1[][4] = {
+const u8 AreaList_Ch04_TutorialB1[][4] = {
 	{ 10, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch04_TutorialB2[][4] = {
+const u8 AreaList_Ch04_TutorialB2[][4] = {
 	{ 4, 2, 0, 0 },
 	{ 10, 9, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch04_TutorialB3[][4] = {
+const u8 AreaList_Ch04_TutorialB3[][4] = {
 	{ 11, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch04_TutorialB4[][4] = {
+const u8 AreaList_Ch04_TutorialB4[][4] = {
 	{ 12, 2, 0, 0 },
 	{ 13, 2, 0, 0 },
 	{ 10, 3, 0, 0 },
@@ -485,7 +485,7 @@ CONST_DATA u8 AreaList_Ch04_TutorialB4[][4] = {
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch04_TutorialB[] = {
+const EventListScr EvList_Ch04_TutorialB[] = {
 	TUTORIAL_POS(0xF, AreaList_Ch04_TutorialB1, EventScr_Ch04_TutorialB_1, 0xA),
 	TUTORIAL_AREA(0x10, AreaList_Ch04_TutorialB2, EventScr_Ch04_TutorialB_2, 0xC),
 	TUTORIAL_POS(0x11, AreaList_Ch04_TutorialB3, EventScr_Ch04_TutorialB_3, 0xD),
@@ -493,12 +493,12 @@ EventListScr CONST_DATA EvList_Ch04_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_TutorialC[] = {
+const EventListScr EvList_Ch04_TutorialC[] = {
 	AFEV(0x13, EventScr_Ch04_TutorialC_1, 0xE),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch04_Misc[] = {
+const EventListScr EvList_Ch04_Misc[] = {
 	AFEV(0, EventScr_Ch04_Misc_1, 0x17),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0x14, EventScr_Ch04_Misc_2, 0xA),
@@ -507,7 +507,7 @@ EventListScr CONST_DATA EvList_Ch04_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch04 = {
+const struct ChapterEventGroup ChapterEvents_Ch04 = {
 	EvList_Ch04_Turn,
 	EvList_Ch04_Character,
 	EvList_Ch04_Location,
@@ -530,23 +530,23 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch04 = {
 	EventScr_Ch04_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch05_Turn[] = {
+const EventListScr EvList_Ch05_Turn[] = {
 	TURN(0, EventScr_Ch05_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch05_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_TutorialD[] = {
+const EventListScr EvList_Ch05_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_Character[] = {
+const EventListScr EvList_Ch05_Character[] = {
 	CHAR(0x6, EventScr_Ch05_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_SERRA, 0, 0),
 	CHAR(0x6, EventScr_Ch05_Character_1, CHARACTER_LYN_TUTORIAL, CHARACTER_ERK, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_Location[] = {
+const EventListScr EvList_Ch05_Location[] = {
 	SHOP(0, ShopList_Ch05_Armory, 14, 3, 0x13),
 	LOCA(0, EventScr_Ch05_Location_1, 8, 3, 0xE),
 	LOCA(0, EventScr_Ch05_Location_2, 10, 7, 0xE),
@@ -554,24 +554,24 @@ EventListScr CONST_DATA EvList_Ch05_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_TutorialA[] = {
+const EventListScr EvList_Ch05_TutorialA[] = {
 	AFEV(0x8, EventScr_Ch05_TutorialA_1, 0x7),
 	AFEV(0x9, EventScr_Ch05_TutorialA_2, 0x8),
 	AFEV(0xA, EventScr_Ch05_TutorialA_3, 0x9),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch05_TutorialB1[][4] = {
+const u8 AreaList_Ch05_TutorialB1[][4] = {
 	{ 5, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch05_TutorialB2[][4] = {
+const u8 AreaList_Ch05_TutorialB2[][4] = {
 	{ 6, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch05_TutorialB3[][4] = {
+const u8 AreaList_Ch05_TutorialB3[][4] = {
 	{ 6, 4, 0, 0 },
 	{ 6, 5, 0, 0 },
 	{ 7, 5, 0, 0 },
@@ -580,18 +580,18 @@ CONST_DATA u8 AreaList_Ch05_TutorialB3[][4] = {
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch05_TutorialB[] = {
+const EventListScr EvList_Ch05_TutorialB[] = {
 	TUTORIAL_POS(0xB, AreaList_Ch05_TutorialB1, EventScr_Ch05_TutorialB_1, 0x8),
 	TUTORIAL_POS(0xC, AreaList_Ch05_TutorialB2, EventScr_Ch05_TutorialB_2, 0x9),
 	TUTORIAL_POS(0xD, AreaList_Ch05_TutorialB3, EventScr_Ch05_TutorialB_3, 0xA),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_TutorialC[] = {
+const EventListScr EvList_Ch05_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch05_Misc[] = {
+const EventListScr EvList_Ch05_Misc[] = {
 	ASME(0, EventScr_Ch05_Ending, sub_807AA5C),
 	AFEV(0xE, EventScr_Ch05_Misc_1, 0x8),
 	AFEV(0xF, EventScr_Ch05_Misc_2, 0x9),
@@ -600,7 +600,7 @@ EventListScr CONST_DATA EvList_Ch05_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch05 = {
+const struct ChapterEventGroup ChapterEvents_Ch05 = {
 	EvList_Ch05_Turn,
 	EvList_Ch05_Character,
 	EvList_Ch05_Location,
@@ -623,25 +623,25 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch05 = {
 	EventScr_Ch05_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch06_Turn[] = {
+const EventListScr EvList_Ch06_Turn[] = {
 	TURN(0, EventScr_Ch06_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch06_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_TutorialD[] = {
+const EventListScr EvList_Ch06_TutorialD[] = {
 	TURN(0, EventScr_Ch06_TutorialD_1, 2, 0, FACTION_BLUE, 0),
 	TURN(0x17, EventScr_Ch06_TutorialD_2, 3, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_Character[] = {
+const EventListScr EvList_Ch06_Character[] = {
 	CHAR(0x16, EventScr_Ch06_Character_1, CHARACTER_SERRA, CHARACTER_MATTHEW, 0, 0),
 	CHAR(0x16, EventScr_Ch06_Character_1, CHARACTER_MATTHEW, CHARACTER_SERRA, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_Location[] = {
+const EventListScr EvList_Ch06_Location[] = {
 	VILL(0x17, EventScr_Ch06_Location_1, 4, 2, 0xE),
 	LOCA(0x17, EVENT_NOSCRIPT, 4, 1, 0x1D),
 	VILL(0x18, EventScr_Ch06_Location_2, 7, 8, 0xE),
@@ -657,7 +657,7 @@ EventListScr CONST_DATA EvList_Ch06_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_TutorialA[] = {
+const EventListScr EvList_Ch06_TutorialA[] = {
 	AFEV(0x7, EventScr_Ch06_TutorialA_1, 0x6),
 	AFEV(0x8, EventScr_Ch06_TutorialA_2, 0x7),
 	AFEV(0x9, EventScr_Ch06_TutorialA_3, 0x8),
@@ -665,27 +665,27 @@ EventListScr CONST_DATA EvList_Ch06_TutorialA[] = {
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch06_TutorialB1[][4] = {
+const u8 AreaList_Ch06_TutorialB1[][4] = {
 	{ 4, 2, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch06_TutorialB2[][4] = {
+const u8 AreaList_Ch06_TutorialB2[][4] = {
 	{ 8, 4, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch06_TutorialB3[][4] = {
+const u8 AreaList_Ch06_TutorialB3[][4] = {
 	{ 8, 1, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch06_TutorialB4[][4] = {
+const u8 AreaList_Ch06_TutorialB4[][4] = {
 	{ 12, 6, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch06_TutorialB[] = {
+const EventListScr EvList_Ch06_TutorialB[] = {
 	TUTORIAL_POS(0xC, AreaList_Ch06_TutorialB1, EventScr_Ch06_TutorialB_1, 0x7),
 	TUTORIAL_POS(0xD, AreaList_Ch06_TutorialB2, EventScr_Ch06_TutorialB_2, 0x8),
 	TUTORIAL_POS(0xE, AreaList_Ch06_TutorialB3, EventScr_Ch06_TutorialB_3, 0x9),
@@ -693,11 +693,11 @@ EventListScr CONST_DATA EvList_Ch06_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_TutorialC[] = {
+const EventListScr EvList_Ch06_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch06_Misc[] = {
+const EventListScr EvList_Ch06_Misc[] = {
 	AFEV(0x1A, EventScr_Ch06_Misc_1, 0x19),
 	AFEV(0x13, EventScr_Ch06_Misc_2, 0x7),
 	AFEV(0x14, EventScr_Ch06_Misc_3, 0x8),
@@ -709,7 +709,7 @@ EventListScr CONST_DATA EvList_Ch06_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch06 = {
+const struct ChapterEventGroup ChapterEvents_Ch06 = {
 	EvList_Ch06_Turn,
 	EvList_Ch06_Character,
 	EvList_Ch06_Location,
@@ -732,20 +732,20 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch06 = {
 	EventScr_Ch06_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch07_Turn[] = {
+const EventListScr EvList_Ch07_Turn[] = {
 	TURN(0, EventScr_Ch07_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_TutorialD[] = {
+const EventListScr EvList_Ch07_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_Character[] = {
+const EventListScr EvList_Ch07_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_Location[] = {
+const EventListScr EvList_Ch07_Location[] = {
 	LOCA(0, EventScr_Ch07_Location_1, 3, 2, 0xE),
 	LOCA(0, EventScr_Ch07_Location_2, 4, 1, 0xE),
 	LOCA(0, EventScr_Ch07_Location_3, 17, 11, 0xE),
@@ -755,33 +755,33 @@ EventListScr CONST_DATA EvList_Ch07_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_TutorialA[] = {
+const EventListScr EvList_Ch07_TutorialA[] = {
 	AFEV(0x7, EventScr_Ch07_TutorialA_1, 0x6),
 	AFEV(0x8, EventScr_Ch07_TutorialA_2, 0x7),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch07_TutorialB1[][4] = {
+const u8 AreaList_Ch07_TutorialB1[][4] = {
 	{ 3, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-CONST_DATA u8 AreaList_Ch07_TutorialB2[][4] = {
+const u8 AreaList_Ch07_TutorialB2[][4] = {
 	{ 2, 5, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch07_TutorialB[] = {
+const EventListScr EvList_Ch07_TutorialB[] = {
 	TUTORIAL_POS(0x9, AreaList_Ch07_TutorialB1, EventScr_Ch07_TutorialB_1, 0x7),
 	TUTORIAL_POS(0xA, AreaList_Ch07_TutorialB2, EventScr_Ch07_TutorialB_2, 0x8),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_TutorialC[] = {
+const EventListScr EvList_Ch07_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch07_Misc[] = {
+const EventListScr EvList_Ch07_Misc[] = {
 	AFEV(0, EventScr_Ch07_Ending, 0x2),
 	AFEV(0xB, EventScr_Ch07_Misc_1, 0x9),
 	AFEV(0xC, EventScr_Ch07_Misc_2, 0xA),
@@ -789,7 +789,7 @@ EventListScr CONST_DATA EvList_Ch07_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch07 = {
+const struct ChapterEventGroup ChapterEvents_Ch07 = {
 	EvList_Ch07_Turn,
 	EvList_Ch07_Character,
 	EvList_Ch07_Location,
@@ -812,47 +812,47 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch07 = {
 	EventScr_Ch07_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch08_Turn[] = {
+const EventListScr EvList_Ch08_Turn[] = {
 	TURN(0, EventScr_Ch08_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch08_Turn_2, 3, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch08_Turn_3, 4, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_TutorialD[] = {
+const EventListScr EvList_Ch08_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_Character[] = {
+const EventListScr EvList_Ch08_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_Location[] = {
+const EventListScr EvList_Ch08_Location[] = {
 	DOOR(0, EVENT_NOSCRIPT, 2, 3, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 3, 5, 0x10),
 	CHES(0, ITEM_AXE_HAMMER, 0, 3, 9, 0x12),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_TutorialC[] = {
+const EventListScr EvList_Ch08_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_TutorialA[] = {
+const EventListScr EvList_Ch08_TutorialA[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_TutorialB[] = {
+const EventListScr EvList_Ch08_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch08_Misc[] = {
+const EventListScr EvList_Ch08_Misc[] = {
 	ASME(0, EventScr_Ch08_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch08 = {
+const struct ChapterEventGroup ChapterEvents_Ch08 = {
 	EvList_Ch08_Turn,
 	EvList_Ch08_Character,
 	EvList_Ch08_Location,
@@ -875,47 +875,47 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch08 = {
 	EventScr_Ch08_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch09_Turn[] = {
+const EventListScr EvList_Ch09_Turn[] = {
 	TURN(0, EventScr_Ch09_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch09_Turn_2, 2, 0, FACTION_RED, 0),
 	TURN(0, EventScr_Ch09_Turn_3, 3, 4, FACTION_RED, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_TutorialD[] = {
+const EventListScr EvList_Ch09_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_Character[] = {
+const EventListScr EvList_Ch09_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_Location[] = {
+const EventListScr EvList_Ch09_Location[] = {
 	VILL(0x6, EventScr_Ch09_Location_1, 13, 3, 0xE),
 	LOCA(0x6, EVENT_NOSCRIPT, 13, 2, 0x1D),
 	SHOP(0, ShopList_Ch09_Armory, 1, 3, 0x13),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_TutorialA[] = {
+const EventListScr EvList_Ch09_TutorialA[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_TutorialB[] = {
+const EventListScr EvList_Ch09_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_TutorialC[] = {
+const EventListScr EvList_Ch09_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch09_Misc[] = {
+const EventListScr EvList_Ch09_Misc[] = {
 	ASME(0, EventScr_Ch09_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch09 = {
+const struct ChapterEventGroup ChapterEvents_Ch09 = {
 	EvList_Ch09_Turn,
 	EvList_Ch09_Character,
 	EvList_Ch09_Location,
@@ -938,7 +938,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch09 = {
 	EventScr_Ch09_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0A_Turn[] = {
+const EventListScr EvList_Ch0A_Turn[] = {
 	TURN(0, EventScr_Ch0A_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0A_Turn_2, 3, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0A_Turn_3, 1, 4, FACTION_RED, 0),
@@ -950,15 +950,15 @@ EventListScr CONST_DATA EvList_Ch0A_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_TutorialD[] = {
+const EventListScr EvList_Ch0A_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_Character[] = {
+const EventListScr EvList_Ch0A_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_Location[] = {
+const EventListScr EvList_Ch0A_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 17, 13, 0xF),
 	VILL(0xE, EventScr_Ch0A_Location_1, 1, 5, 0xE),
 	LOCA(0xE, EVENT_NOSCRIPT, 1, 4, 0x1D),
@@ -966,32 +966,32 @@ EventListScr CONST_DATA EvList_Ch0A_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_TutorialA[] = {
+const EventListScr EvList_Ch0A_TutorialA[] = {
 	AFEV(0x7, EventScr_Ch0A_TutorialA_1, 0x6),
 	EVLIST_END
 };
 
-CONST_DATA u8 AreaList_Ch0A_TutorialB[][4] = {
+const u8 AreaList_Ch0A_TutorialB[][4] = {
 	{ 2, 8, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
-EventListScr CONST_DATA EvList_Ch0A_TutorialB[] = {
+const EventListScr EvList_Ch0A_TutorialB[] = {
 	TUTORIAL_POS(0x8, AreaList_Ch0A_TutorialB, EventScr_Ch0A_TutorialB_1, 0x7),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_TutorialC[] = {
+const EventListScr EvList_Ch0A_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0A_Misc[] = {
+const EventListScr EvList_Ch0A_Misc[] = {
 	AFEV(0x9, EventScr_Ch0A_Misc_1, 0x8),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0A = {
+const struct ChapterEventGroup ChapterEvents_Ch0A = {
 	EvList_Ch0A_Turn,
 	EvList_Ch0A_Character,
 	EvList_Ch0A_Location,
@@ -1014,7 +1014,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0A = {
 	EventScr_Ch0A_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0B_Turn[] = {
+const EventListScr EvList_Ch0B_Turn[] = {
 	TURN(0, EventScr_Ch0B_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0B_Turn_2, 5, 7, FACTION_RED, 0),
 	TURN(0, EventScr_Ch0B_Turn_2, 8, 9, FACTION_RED, 0),
@@ -1043,15 +1043,15 @@ EventListScr CONST_DATA EvList_Ch0B_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_TutorialD[] = {
+const EventListScr EvList_Ch0B_TutorialD[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_Character[] = {
+const EventListScr EvList_Ch0B_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_Location[] = {
+const EventListScr EvList_Ch0B_Location[] = {
 	VILL(0x9, EventScr_Ch0B_Location_1, 15, 12, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 15, 11, 0x1D),
 	LOCA(0, EventScr_Ch0B_Location_2, 3, 1, 0xE),
@@ -1063,24 +1063,24 @@ EventListScr CONST_DATA EvList_Ch0B_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_TutorialA[] = {
+const EventListScr EvList_Ch0B_TutorialA[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_TutorialB[] = {
+const EventListScr EvList_Ch0B_TutorialB[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_TutorialC[] = {
+const EventListScr EvList_Ch0B_TutorialC[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0B_Misc[] = {
+const EventListScr EvList_Ch0B_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0B = {
+const struct ChapterEventGroup ChapterEvents_Ch0B = {
 	EvList_Ch0B_Turn,
 	EvList_Ch0B_Character,
 	EvList_Ch0B_Location,
@@ -1103,17 +1103,17 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0B = {
 	EventScr_Ch0B_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0C_Turn[] = {
+const EventListScr EvList_Ch0C_Turn[] = {
 	TURN(0, EventScr_Ch0C_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0C_Turn_1, 2, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0C_Character[] = {
+const EventListScr EvList_Ch0C_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0C_Location[] = {
+const EventListScr EvList_Ch0C_Location[] = {
 	LOCA(0, EventScr_Ch0C_Location_1, 9, 2, 0xE),
 	LOCA(0, EventScr_Ch0C_Location_2, 10, 2, 0xE),
 	VILL(0x8, EventScr_Ch0C_Location_3, 16, 2, 0xE),
@@ -1123,12 +1123,12 @@ EventListScr CONST_DATA EvList_Ch0C_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0C_Misc[] = {
+const EventListScr EvList_Ch0C_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0C = {
+const struct ChapterEventGroup ChapterEvents_Ch0C = {
 	EvList_Ch0C_Turn,
 	EvList_Ch0C_Character,
 	EvList_Ch0C_Location,
@@ -1151,16 +1151,16 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0C = {
 	EventScr_Ch0C_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0D_Turn[] = {
+const EventListScr EvList_Ch0D_Turn[] = {
 	TURN(0, EventScr_Ch0D_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0D_Character[] = {
+const EventListScr EvList_Ch0D_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0D_Location[] = {
+const EventListScr EvList_Ch0D_Location[] = {
 	CHES(0x8, ITEM_REDGEM, 0, 11, 5, 0x12),
 	DOOR(0, EVENT_NOSCRIPT, 11, 3, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 1, 3, 0x10),
@@ -1170,13 +1170,13 @@ EventListScr CONST_DATA EvList_Ch0D_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0D_Misc[] = {
+const EventListScr EvList_Ch0D_Misc[] = {
 	AFEV(0, EventScr_Ch0D_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0D = {
+const struct ChapterEventGroup ChapterEvents_Ch0D = {
 	EvList_Ch0D_Turn,
 	EvList_Ch0D_Character,
 	EvList_Ch0D_Location,
@@ -1199,7 +1199,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0D = {
 	EventScr_Ch0D_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0E_Turn[] = {
+const EventListScr EvList_Ch0E_Turn[] = {
 	TURN(0, EventScr_Ch0E_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0E_Turn_1, 4, 0, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch0E_Turn_2, 3, 0, FACTION_RED, 1),
@@ -1210,13 +1210,13 @@ EventListScr CONST_DATA EvList_Ch0E_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0E_Character[] = {
+const EventListScr EvList_Ch0E_Character[] = {
 	CHAR(0x7, EventScr_Ch0E_Character_1, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 0, 0),
 	CHAR(0x7, EventScr_Ch0E_Character_1, CHARACTER_HECTOR, CHARACTER_ELIWOOD, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0E_Location[] = {
+const EventListScr EvList_Ch0E_Location[] = {
 	LOCA(0, EventScr_Ch0E_Location_1, 0, 13, 0xE),
 	LOCA(0, EventScr_Ch0E_Location_2, 7, 4, 0xE),
 	LOCA(0, EventScr_Ch0E_Location_3, 7, 15, 0xE),
@@ -1227,15 +1227,15 @@ EventListScr CONST_DATA EvList_Ch0E_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0E_Misc[] = {
+const EventListScr EvList_Ch0E_Misc[] = {
 	ASME(0, EventScr_Ch0E_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA u32 gUnk_08D69B80 = 0;
+const u32 gUnk_08D69B80 = 0;
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0E = {
+const struct ChapterEventGroup ChapterEvents_Ch0E = {
 	EvList_Ch0E_Turn,
 	EvList_Ch0E_Character,
 	EvList_Ch0E_Location,
@@ -1258,7 +1258,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0E = {
 	EventScr_Ch0E_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch0F_Turn[] = {
+const EventListScr EvList_Ch0F_Turn[] = {
 	TURN(0, EventScr_Ch0F_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch0F_Turn_1, 3, 4, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch0F_Turn_2, 5, 6, FACTION_BLUE, 1),
@@ -1277,12 +1277,12 @@ EventListScr CONST_DATA EvList_Ch0F_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0F_Character[] = {
+const EventListScr EvList_Ch0F_Character[] = {
 	CHAR(0x7, EventScr_Ch0F_Character_1, CHARACTER_MATTHEW, CHARACTER_GUY, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0F_Location[] = {
+const EventListScr EvList_Ch0F_Location[] = {
 	LOCA(0, EventScr_Ch0F_Location_1, 10, 6, 0xE),
 	LOCA(0, EventScr_Ch0F_Location_2, 15, 1, 0xE),
 	LOCA(0, EventScr_Ch0F_Location_3, 2, 15, 0xE),
@@ -1296,12 +1296,12 @@ EventListScr CONST_DATA EvList_Ch0F_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch0F_Misc[] = {
+const EventListScr EvList_Ch0F_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0F = {
+const struct ChapterEventGroup ChapterEvents_Ch0F = {
 	EvList_Ch0F_Turn,
 	EvList_Ch0F_Character,
 	EvList_Ch0F_Location,
@@ -1324,7 +1324,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch0F = {
 	EventScr_Ch0F_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch10_Turn[] = {
+const EventListScr EvList_Ch10_Turn[] = {
 	TURN(0, EventScr_Ch10_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch10_Ending, 8, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch10_Turn_1, 2, 0, FACTION_BLUE, 1),
@@ -1344,22 +1344,22 @@ EventListScr CONST_DATA EvList_Ch10_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch10_Character[] = {
+const EventListScr EvList_Ch10_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch10_Location[] = {
+const EventListScr EvList_Ch10_Location[] = {
 	VILL(0x8, EventScr_Ch10_Location_1, 14, 3, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 14, 2, 0x1D),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch10_Misc[] = {
+const EventListScr EvList_Ch10_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch10 = {
+const struct ChapterEventGroup ChapterEvents_Ch10 = {
 	EvList_Ch10_Turn,
 	EvList_Ch10_Character,
 	EvList_Ch10_Location,
@@ -1382,7 +1382,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch10 = {
 	EventScr_Ch10_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch11_Turn[] = {
+const EventListScr EvList_Ch11_Turn[] = {
 	TURN(0, EventScr_Ch11_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch11_Turn_2, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch11_Turn_3, 4, 0, FACTION_RED, 0),
@@ -1417,14 +1417,14 @@ EventListScr CONST_DATA EvList_Ch11_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch11_Character[] = {
+const EventListScr EvList_Ch11_Character[] = {
 	CHAR(0x7, EventScr_Ch11_Character_1, CHARACTER_SERRA, CHARACTER_ERK, 0, 0),
 	CHAR(0x8, EventScr_Ch11_Character_2, CHARACTER_PRISCILLA, CHARACTER_ERK, 0, 0),
 	CHAR(0x8, EventScr_Ch11_Character_3, CHARACTER_ERK, CHARACTER_PRISCILLA, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch11_Location[] = {
+const EventListScr EvList_Ch11_Location[] = {
 	VILL(0x9, EventScr_Ch11_Location_1, 6, 14, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 6, 13, 0x1D),
 	VILL(0xA, EventScr_Ch11_Location_2, 9, 2, 0xE),
@@ -1437,13 +1437,13 @@ EventListScr CONST_DATA EvList_Ch11_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch11_Misc[] = {
+const EventListScr EvList_Ch11_Misc[] = {
 	ASME(0, EventScr_Ch11_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch11 = {
+const struct ChapterEventGroup ChapterEvents_Ch11 = {
 	EvList_Ch11_Turn,
 	EvList_Ch11_Character,
 	EvList_Ch11_Location,
@@ -1466,7 +1466,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch11 = {
 	EventScr_Ch11_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch12_Turn[] = {
+const EventListScr EvList_Ch12_Turn[] = {
 	TURN(0, EventScr_Ch12_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch12_Ending, 8, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch12_Turn_2, 3, 0, FACTION_BLUE, 2),
@@ -1480,11 +1480,11 @@ EventListScr CONST_DATA EvList_Ch12_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch12_Character[] = {
+const EventListScr EvList_Ch12_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch12_Location[] = {
+const EventListScr EvList_Ch12_Location[] = {
 	DOOR(0, EVENT_NOSCRIPT, 9, 1, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 9, 4, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 1, 11, 0x10),
@@ -1493,13 +1493,13 @@ EventListScr CONST_DATA EvList_Ch12_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch12_Misc[] = {
+const EventListScr EvList_Ch12_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0, EventScr_Ch12_Misc_1, 5, 2, 5, 2),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch12 = {
+const struct ChapterEventGroup ChapterEvents_Ch12 = {
 	EvList_Ch12_Turn,
 	EvList_Ch12_Character,
 	EvList_Ch12_Location,
@@ -1522,7 +1522,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch12 = {
 	EventScr_Ch12_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch13_Turn[] = {
+const EventListScr EvList_Ch13_Turn[] = {
 	TURN(0, EventScr_Ch13_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch13_Turn_2, 3, 4, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch13_Turn_3, 6, 0, FACTION_BLUE, 1),
@@ -1543,7 +1543,7 @@ EventListScr CONST_DATA EvList_Ch13_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch13_Character[] = {
+const EventListScr EvList_Ch13_Character[] = {
 	CHAR(0x7, EventScr_Ch13_Character_1, CHARACTER_LYN, CHARACTER_ELIWOOD, 0, 0),
 	CHAR(0x7, EventScr_Ch13_Character_1, CHARACTER_ELIWOOD, CHARACTER_LYN, 0, 0),
 	CHAR(0x8, EventScr_Ch13_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, 0, 0),
@@ -1563,7 +1563,7 @@ EventListScr CONST_DATA EvList_Ch13_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch13_Location[] = {
+const EventListScr EvList_Ch13_Location[] = {
 	VILL(0xB, EventScr_Ch13_Location_1, 1, 11, 0xE),
 	LOCA(0xB, EVENT_NOSCRIPT, 1, 10, 0x1D),
 	VILL(0xC, EventScr_Ch13_Location_2, 12, 14, 0xE),
@@ -1579,14 +1579,14 @@ EventListScr CONST_DATA EvList_Ch13_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch13_Misc[] = {
+const EventListScr EvList_Ch13_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA u32 gUnk_08D6A600 = 0;
+const u32 gUnk_08D6A600 = 0;
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch13 = {
+const struct ChapterEventGroup ChapterEvents_Ch13 = {
 	EvList_Ch13_Turn,
 	EvList_Ch13_Character,
 	EvList_Ch13_Location,
@@ -1609,7 +1609,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch13 = {
 	EventScr_Ch13_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch14_Turn[] = {
+const EventListScr EvList_Ch14_Turn[] = {
 	TURN(0, EventScr_Ch14_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch14_Turn_2, 1, 0, FACTION_RED, 0),
 	TURN(0x12, EventScr_Ch14_Turn_3, 7, 0, FACTION_BLUE, 0),
@@ -1628,7 +1628,7 @@ EventListScr CONST_DATA EvList_Ch14_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch14_Character[] = {
+const EventListScr EvList_Ch14_Character[] = {
 	CHAR(0x7, EventScr_Ch14_Character_1, CHARACTER_PRISCILLA, CHARACTER_RAVEN, 0, 0),
 	CHAR(0x8, EventScr_Ch14_Character_2, CHARACTER_RAVEN, CHARACTER_LUCIUS, 0, 0),
 	CHAR(0x9, EventScr_Ch14_Character_3, CHARACTER_LYN, CHARACTER_LUCIUS, 0, 0),
@@ -1651,7 +1651,7 @@ EventListScr CONST_DATA EvList_Ch14_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch14_Location[] = {
+const EventListScr EvList_Ch14_Location[] = {
 	CHES(0xB, ITEM_KNIGHTCREST, 0, 2, 1, 0x12),
 	CHES(0xA, ITEM_SWORD_SILVER, 0, 4, 1, 0x12),
 	CHES(0xD, ITEM_STAFF_UNLOCK, 0, 1, 19, 0x12),
@@ -1664,13 +1664,13 @@ EventListScr CONST_DATA EvList_Ch14_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch14_Misc[] = {
+const EventListScr EvList_Ch14_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0x12, EventScr_Ch14_Misc_1, 0x11),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch14 = {
+const struct ChapterEventGroup ChapterEvents_Ch14 = {
 	EvList_Ch14_Turn,
 	EvList_Ch14_Character,
 	EvList_Ch14_Location,
@@ -1693,19 +1693,19 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch14 = {
 	EventScr_Ch14_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch15_Turn[] = {
+const EventListScr EvList_Ch15_Turn[] = {
 	TURN(0, EventScr_Ch15_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch15_Turn_2, 2, 0, FACTION_RED, 0),
 	TURN(0x10, EventScr_Ch15_Turn_3, 1, 99, FACTION_GREEN, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch15_Character[] = {
+const EventListScr EvList_Ch15_Character[] = {
 	CHAR(0, EventScr_Ch15_Ending, CHARACTER_NONE, CHARACTER_FARGUS, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch15_Location[] = {
+const EventListScr EvList_Ch15_Location[] = {
 	VILL(0x8, EventScr_Ch15_Location_1, 3, 1, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 3, 0, 0x1D),
 	VILL(0x9, EventScr_Ch15_Location_2, 8, 5, 0xE),
@@ -1722,14 +1722,14 @@ EventListScr CONST_DATA EvList_Ch15_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch15_Misc[] = {
+const EventListScr EvList_Ch15_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0xD, EventScr_Ch15_Misc_1, 0, 5, 14, 14),
 	AREA(0xF, EventScr_Ch15_Misc_2, 2, 8, 2, 8),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch15 = {
+const struct ChapterEventGroup ChapterEvents_Ch15 = {
 	EvList_Ch15_Turn,
 	EvList_Ch15_Character,
 	EvList_Ch15_Location,
@@ -1752,7 +1752,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch15 = {
 	EventScr_Ch15_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch16_Turn[] = {
+const EventListScr EvList_Ch16_Turn[] = {
 	TURN(0, EventScr_Ch16_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch16_Turn_2, 7, 0, FACTION_RED, 0),
 	TURN(0, EventScr_Ch16_Ending, 12, 0, FACTION_BLUE, 0),
@@ -1784,23 +1784,23 @@ EventListScr CONST_DATA EvList_Ch16_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch16_Character[] = {
+const EventListScr EvList_Ch16_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch16_Location[] = {
+const EventListScr EvList_Ch16_Location[] = {
 	SHOP(0, ShopList_Ch16_Armory, 9, 5, 0x13),
 	SHOP(0, ShopList_Ch16_Vendor, 10, 5, 0x14),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch16_Misc[] = {
+const EventListScr EvList_Ch16_Misc[] = {
 	AFEV(0, EventScr_Ch16_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch16 = {
+const struct ChapterEventGroup ChapterEvents_Ch16 = {
 	EvList_Ch16_Turn,
 	EvList_Ch16_Character,
 	EvList_Ch16_Location,
@@ -1823,7 +1823,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch16 = {
 	EventScr_Ch16_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch17_Turn[] = {
+const EventListScr EvList_Ch17_Turn[] = {
 	TURN(0, EventScr_Ch17_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch17_Turn_2, 4, 0, FACTION_GREEN, 0),
 	TURN(0, EventScr_Ch17_Turn_3, 3, 5, FACTION_BLUE, 1),
@@ -1837,22 +1837,22 @@ EventListScr CONST_DATA EvList_Ch17_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch17_Character[] = {
+const EventListScr EvList_Ch17_Character[] = {
 	CHAR(0x7, EventScr_Ch17_Character_1, CHARACTER_FLORINA, CHARACTER_FIORA, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch17_Location[] = {
+const EventListScr EvList_Ch17_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch17_Misc[] = {
+const EventListScr EvList_Ch17_Misc[] = {
 	AFEV(0, EventScr_Ch17_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch17 = {
+const struct ChapterEventGroup ChapterEvents_Ch17 = {
 	EvList_Ch17_Turn,
 	EvList_Ch17_Character,
 	EvList_Ch17_Location,
@@ -1875,7 +1875,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch17 = {
 	EventScr_Ch17_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch18_Turn[] = {
+const EventListScr EvList_Ch18_Turn[] = {
 	TURN(0, EventScr_Ch18_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0x9, EventScr_Ch18_Turn_2, 3, 0, FACTION_RED, 0),
 	AFEV(0xC, EventScr_Ch18_Turn_3, 0xB),
@@ -1891,24 +1891,24 @@ EventListScr CONST_DATA EvList_Ch18_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch18_Character[] = {
+const EventListScr EvList_Ch18_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch18_Location[] = {
+const EventListScr EvList_Ch18_Location[] = {
 	VILL(0x8, EventScr_Ch18_Location_1, 18, 14, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 18, 13, 0x1D),
 	LOCA(0x3, EVENT_NOSCRIPT, 2, 6, 0xF),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch18_Misc[] = {
+const EventListScr EvList_Ch18_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0, EventScr_Ch18_Misc_1, 0x2),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch18 = {
+const struct ChapterEventGroup ChapterEvents_Ch18 = {
 	EvList_Ch18_Turn,
 	EvList_Ch18_Character,
 	EvList_Ch18_Location,
@@ -1931,16 +1931,16 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch18 = {
 	EventScr_Ch18_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch19_Turn[] = {
+const EventListScr EvList_Ch19_Turn[] = {
 	TURN(0, EventScr_Ch19_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch19_Character[] = {
+const EventListScr EvList_Ch19_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch19_Location[] = {
+const EventListScr EvList_Ch19_Location[] = {
 	CHES(0, ITEM_BOOSTER_DEF, 0, 20, 15, 0x12),
 	CHES(0, ITEM_BOOSTER_RES, 0, 3, 0, 0x12),
 	CHES(0, ITEM_DARK_ECLIPSE, 0, 19, 15, 0x12),
@@ -1953,12 +1953,12 @@ EventListScr CONST_DATA EvList_Ch19_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch19_Misc[] = {
+const EventListScr EvList_Ch19_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch19 = {
+const struct ChapterEventGroup ChapterEvents_Ch19 = {
 	EvList_Ch19_Turn,
 	EvList_Ch19_Character,
 	EvList_Ch19_Location,
@@ -1981,7 +1981,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch19 = {
 	EventScr_Ch19_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1A_Turn[] = {
+const EventListScr EvList_Ch1A_Turn[] = {
 	TURN(0, EventScr_Ch1A_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1A_Turn_2, 2, 0, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch1A_Turn_3, 5, 6, FACTION_BLUE, 1),
@@ -2049,14 +2049,14 @@ EventListScr CONST_DATA EvList_Ch1A_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1A_Character[] = {
+const EventListScr EvList_Ch1A_Character[] = {
 	CHAR(0x7, EventScr_Ch1A_Character_1, CHARACTER_ELIWOOD, CHARACTER_LEGAULT, 1, 0),
 	CHAR(0x7, EventScr_Ch1A_Character_1, CHARACTER_HECTOR, CHARACTER_LEGAULT, 2, 0),
 	CHAR(0x7, EventScr_Ch1A_Character_2, CHARACTER_LYN, CHARACTER_LEGAULT, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1A_Location[] = {
+const EventListScr EvList_Ch1A_Location[] = {
 	SHOP(0, ShopList_Ch1A_Secret1, 21, 21, 0x15),
 	SHOP(0, ShopList_Ch1A_Secret2, 7, 5, 0x15),
 	CHES(0xD, ITEM_BLUEGEM, 0, 0, 9, 0x12),
@@ -2072,12 +2072,12 @@ EventListScr CONST_DATA EvList_Ch1A_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1A_Misc[] = {
+const EventListScr EvList_Ch1A_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1A = {
+const struct ChapterEventGroup ChapterEvents_Ch1A = {
 	EvList_Ch1A_Turn,
 	EvList_Ch1A_Character,
 	EvList_Ch1A_Location,
@@ -2100,7 +2100,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1A = {
 	EventScr_Ch1A_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1B_Turn[] = {
+const EventListScr EvList_Ch1B_Turn[] = {
 	TURN(0, EventScr_Ch1B_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1B_Turn_2, 4, 0, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch1B_Turn_3, 5, 0, FACTION_BLUE, 1),
@@ -2129,11 +2129,11 @@ EventListScr CONST_DATA EvList_Ch1B_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1B_Character[] = {
+const EventListScr EvList_Ch1B_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1B_Location[] = {
+const EventListScr EvList_Ch1B_Location[] = {
 	VILL(0x9, EventScr_Ch1B_Location_1, 17, 11, 0xE),
 	LOCA(0x9, EVENT_NOSCRIPT, 17, 10, 0x1D),
 	VILL(0xA, EventScr_Ch1B_Location_2, 1, 9, 0xE),
@@ -2151,14 +2151,14 @@ EventListScr CONST_DATA EvList_Ch1B_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1B_Misc[] = {
+const EventListScr EvList_Ch1B_Misc[] = {
 	AFEV(0, EventScr_Ch1B_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0x8, EventScr_Ch1B_Misc_1, 21, 0, 25, 14),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1B = {
+const struct ChapterEventGroup ChapterEvents_Ch1B = {
 	EvList_Ch1B_Turn,
 	EvList_Ch1B_Character,
 	EvList_Ch1B_Location,
@@ -2181,7 +2181,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1B = {
 	EventScr_Ch1B_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1C_Turn[] = {
+const EventListScr EvList_Ch1C_Turn[] = {
 	TURN(0, EventScr_Ch1C_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1C_Turn_2, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1C_Turn_3, 12, 0, FACTION_BLUE, 0),
@@ -2224,7 +2224,7 @@ EventListScr CONST_DATA EvList_Ch1C_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1C_Character[] = {
+const EventListScr EvList_Ch1C_Character[] = {
 	CHAR(0x7, EventScr_Ch1C_Character_1, CHARACTER_LYN, CHARACTER_RATH, 0, 0),
 	CHAR(0x8, EventScr_Ch1C_Character_2, CHARACTER_ELIWOOD, CHARACTER_HEATH, 0, 0),
 	CHAR(0x8, EventScr_Ch1C_Character_3, CHARACTER_HECTOR, CHARACTER_HEATH, 0, 0),
@@ -2233,7 +2233,7 @@ EventListScr CONST_DATA EvList_Ch1C_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1C_Location[] = {
+const EventListScr EvList_Ch1C_Location[] = {
 	CHES(0xA, ITEM_GOLD, 10000, 4, 17, 0x12),
 	CHES(0xB, ITEM_AXE_BRAVE, 0, 5, 18, 0x12),
 	SHOP(0, ShopList_Ch1C_Secret, 2, 2, 0x15),
@@ -2245,13 +2245,13 @@ EventListScr CONST_DATA EvList_Ch1C_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1C_Misc[] = {
+const EventListScr EvList_Ch1C_Misc[] = {
 	AFEV(0, EventScr_Ch1C_Misc_1, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1C = {
+const struct ChapterEventGroup ChapterEvents_Ch1C = {
 	EvList_Ch1C_Turn,
 	EvList_Ch1C_Character,
 	EvList_Ch1C_Location,
@@ -2274,7 +2274,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1C = {
 	EventScr_Ch1C_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1D_Turn[] = {
+const EventListScr EvList_Ch1D_Turn[] = {
 	TURN(0, EventScr_Ch1D_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1D_Turn_2, 2, 0, FACTION_BLUE, 1),
 	TURN(0, EventScr_Ch1D_Turn_2, 2, 0, FACTION_BLUE, 2),
@@ -2296,7 +2296,7 @@ EventListScr CONST_DATA EvList_Ch1D_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1D_Character[] = {
+const EventListScr EvList_Ch1D_Character[] = {
 	CHAR(0x7, EventScr_Ch1D_Character_1, CHARACTER_ELIWOOD, CHARACTER_HAWKEYE, 1, 0),
 	CHAR(0x7, EventScr_Ch1D_Character_1, CHARACTER_HAWKEYE, CHARACTER_ELIWOOD, 1, 0),
 	CHAR(0x7, EventScr_Ch1D_Character_2, CHARACTER_HECTOR, CHARACTER_HAWKEYE, 2, 0),
@@ -2308,12 +2308,12 @@ EventListScr CONST_DATA EvList_Ch1D_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1D_Location[] = {
+const EventListScr EvList_Ch1D_Location[] = {
 	LOCA(0, EventScr_Ch1D_Location_1, 12, 13, 0xE),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1D_Misc[] = {
+const EventListScr EvList_Ch1D_Misc[] = {
 	ASME(0, EventScr_Ch1D_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0x9, EventScr_Ch1D_Misc_1, 0, 4, 1, 5),
@@ -2325,7 +2325,7 @@ EventListScr CONST_DATA EvList_Ch1D_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1D = {
+const struct ChapterEventGroup ChapterEvents_Ch1D = {
 	EvList_Ch1D_Turn,
 	EvList_Ch1D_Character,
 	EvList_Ch1D_Location,
@@ -2348,18 +2348,18 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1D = {
 	EventScr_Ch1D_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1E_Turn[] = {
+const EventListScr EvList_Ch1E_Turn[] = {
 	TURN(0, EventScr_Ch1E_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0x9, EventScr_Ch1E_Turn_2, 5, 0, FACTION_BLUE, 4),
 	TURN(0, EventScr_Ch1E_Turn_3, 6, 10, FACTION_BLUE, 4),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1E_Character[] = {
+const EventListScr EvList_Ch1E_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1E_Location[] = {
+const EventListScr EvList_Ch1E_Location[] = {
 	DOOR(0, EVENT_NOSCRIPT, 6, 4, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 2, 12, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 2, 16, 0x10),
@@ -2372,7 +2372,7 @@ EventListScr CONST_DATA EvList_Ch1E_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1E_Misc[] = {
+const EventListScr EvList_Ch1E_Misc[] = {
 	ASME(0, EventScr_Ch1E_Ending, sub_807AA5C),
 	AFEV(0x9, EventScr_Ch1E_Misc_1, 0x8),
 	AFEV(0x9, EventScr_Ch1E_Misc_2, 0xA),
@@ -2380,7 +2380,7 @@ EventListScr CONST_DATA EvList_Ch1E_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1E = {
+const struct ChapterEventGroup ChapterEvents_Ch1E = {
 	EvList_Ch1E_Turn,
 	EvList_Ch1E_Character,
 	EvList_Ch1E_Location,
@@ -2403,7 +2403,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1E = {
 	EventScr_Ch1E_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch1F_Turn[] = {
+const EventListScr EvList_Ch1F_Turn[] = {
 	TURN(0, EventScr_Ch1F_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0xB, EventScr_Ch1F_Turn_2, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch1F_Turn_3, 4, 0, FACTION_BLUE, 1),
@@ -2447,7 +2447,7 @@ EventListScr CONST_DATA EvList_Ch1F_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1F_Character[] = {
+const EventListScr EvList_Ch1F_Character[] = {
 	CHAR(0x7, EventScr_Ch1F_Character_1, CHARACTER_LYN, CHARACTER_WALLACE, 0, 0),
 	CHAR(0x7, EventScr_Ch1F_Character_2, CHARACTER_WIL, CHARACTER_WALLACE, 0, 0),
 	CHAR(0x7, EventScr_Ch1F_Character_3, CHARACTER_KENT, CHARACTER_WALLACE, 0, 0),
@@ -2456,7 +2456,7 @@ EventListScr CONST_DATA EvList_Ch1F_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1F_Location[] = {
+const EventListScr EvList_Ch1F_Location[] = {
 	VILL(0x8, EventScr_Ch1F_Location_1, 13, 15, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 13, 14, 0x1D),
 	VILL(0x9, EventScr_Ch1F_Location_2, 17, 2, 0xE),
@@ -2472,13 +2472,13 @@ EventListScr CONST_DATA EvList_Ch1F_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch1F_Misc[] = {
+const EventListScr EvList_Ch1F_Misc[] = {
 	AFEV(0, EventScr_Ch1F_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1F = {
+const struct ChapterEventGroup ChapterEvents_Ch1F = {
 	EvList_Ch1F_Turn,
 	EvList_Ch1F_Character,
 	EvList_Ch1F_Location,
@@ -2501,7 +2501,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch1F = {
 	EventScr_Ch1F_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch20_Turn[] = {
+const EventListScr EvList_Ch20_Turn[] = {
 	TURN(0, EventScr_Ch20_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0xC, EventScr_Ch20_Turn_2, 2, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch20_Turn_3, 6, 0, FACTION_BLUE, 1),
@@ -2539,12 +2539,12 @@ EventListScr CONST_DATA EvList_Ch20_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch20_Character[] = {
+const EventListScr EvList_Ch20_Character[] = {
 	CHAR(0x7, EventScr_Ch20_Character_1, CHARACTER_DART, CHARACTER_GEITZ, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch20_Location[] = {
+const EventListScr EvList_Ch20_Location[] = {
 	VILL(0x8, EventScr_Ch20_Location_1, 1, 1, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 1, 0, 0x1D),
 	VILL(0x9, EventScr_Ch20_Location_2, 3, 4, 0xE),
@@ -2562,13 +2562,13 @@ EventListScr CONST_DATA EvList_Ch20_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch20_Misc[] = {
+const EventListScr EvList_Ch20_Misc[] = {
 	AFEV(0, EventScr_Ch20_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch20 = {
+const struct ChapterEventGroup ChapterEvents_Ch20 = {
 	EvList_Ch20_Turn,
 	EvList_Ch20_Character,
 	EvList_Ch20_Location,
@@ -2591,7 +2591,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch20 = {
 	EventScr_Ch20_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch21_Turn[] = {
+const EventListScr EvList_Ch21_Turn[] = {
 	TURN(0, EventScr_Ch21_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch21_Turn_2, 5, 0, FACTION_BLUE, 0),
 	TURN(0x20, EventScr_Ch21_Turn_3, 1, 99, FACTION_BLUE, 0),
@@ -2610,7 +2610,7 @@ EventListScr CONST_DATA EvList_Ch21_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch21_Character[] = {
+const EventListScr EvList_Ch21_Character[] = {
 	CHAR(0x7, EventScr_Ch21_Character_1, CHARACTER_FARINA, CHARACTER_HECTOR, 0, 0),
 	CHAR_ASM(0x8, EventScr_Ch21_Character_2, CHARACTER_HECTOR, CHARACTER_FARINA, sub_807E0A0),
 	CHAR(0x9, EventScr_Ch21_Character_3, CHARACTER_FLORINA, CHARACTER_FARINA, 3, 0xD),
@@ -2620,7 +2620,7 @@ EventListScr CONST_DATA EvList_Ch21_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch21_Location[] = {
+const EventListScr EvList_Ch21_Location[] = {
 	VILL(0xE, EventScr_Ch21_Location_1, 22, 9, 0xE),
 	LOCA(0xE, EVENT_NOSCRIPT, 22, 8, 0x1D),
 	SHOP(0, ShopList_Ch21_Armory, 22, 15, 0x13),
@@ -2628,7 +2628,7 @@ EventListScr CONST_DATA EvList_Ch21_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch21_Misc[] = {
+const EventListScr EvList_Ch21_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0xF, EventScr_Ch21_Misc_1, 16, 0, 24, 11),
 	AREA(0x13, EventScr_Ch21_Misc_2, 0, 0, 10, 10),
@@ -2639,7 +2639,7 @@ EventListScr CONST_DATA EvList_Ch21_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch21 = {
+const struct ChapterEventGroup ChapterEvents_Ch21 = {
 	EvList_Ch21_Turn,
 	EvList_Ch21_Character,
 	EvList_Ch21_Location,
@@ -2662,7 +2662,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch21 = {
 	EventScr_Ch21_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch22_Turn[] = {
+const EventListScr EvList_Ch22_Turn[] = {
 	TURN(0, EventScr_Ch22_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch22_Ending, 12, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch22_Turn_2, 7, 8, FACTION_BLUE, 1),
@@ -2684,11 +2684,11 @@ EventListScr CONST_DATA EvList_Ch22_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch22_Character[] = {
+const EventListScr EvList_Ch22_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch22_Location[] = {
+const EventListScr EvList_Ch22_Location[] = {
 	VILL(0x8, EventScr_Ch22_Location_1, 1, 23, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 1, 22, 0x1D),
 	LOCA(0, EventScr_Ch22_Location_2, 17, 16, 0xE),
@@ -2698,12 +2698,12 @@ EventListScr CONST_DATA EvList_Ch22_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch22_Misc[] = {
+const EventListScr EvList_Ch22_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch22 = {
+const struct ChapterEventGroup ChapterEvents_Ch22 = {
 	EvList_Ch22_Turn,
 	EvList_Ch22_Character,
 	EvList_Ch22_Location,
@@ -2726,7 +2726,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch22 = {
 	EventScr_Ch22_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch23_Turn[] = {
+const EventListScr EvList_Ch23_Turn[] = {
 	TURN(0, EventScr_Ch23_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch23_Turn_2, 4, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch23_Turn_3, 5, 0, FACTION_BLUE, 0),
@@ -2771,7 +2771,7 @@ EventListScr CONST_DATA EvList_Ch23_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch23_Character[] = {
+const EventListScr EvList_Ch23_Character[] = {
 	CHAR(0x7, EventScr_Ch23_Character_1, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
 	CHAR(0x7, EventScr_Ch23_Character_1, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
 	CHAR(0x7, EventScr_Ch23_Character_2, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
@@ -2784,7 +2784,7 @@ EventListScr CONST_DATA EvList_Ch23_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch23_Location[] = {
+const EventListScr EvList_Ch23_Location[] = {
 	CHES(0xC, ITEM_GUIDINGRING, 0, 14, 3, 0x12),
 	CHES(0xD, ITEM_BLUEGEM, 0, 15, 4, 0x12),
 	CHES(0xE, ITEM_BOOSTER_RES, 0, 16, 5, 0x12),
@@ -2796,12 +2796,12 @@ EventListScr CONST_DATA EvList_Ch23_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch23_Misc[] = {
+const EventListScr EvList_Ch23_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch23 = {
+const struct ChapterEventGroup ChapterEvents_Ch23 = {
 	EvList_Ch23_Turn,
 	EvList_Ch23_Character,
 	EvList_Ch23_Location,
@@ -2824,7 +2824,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch23 = {
 	EventScr_Ch23_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch24_Turn[] = {
+const EventListScr EvList_Ch24_Turn[] = {
 	TURN(0, EventScr_Ch24_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch24_Turn_2, 10, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch24_Turn_3, 2, 0, FACTION_BLUE, 0),
@@ -2862,7 +2862,7 @@ EventListScr CONST_DATA EvList_Ch24_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch24_Character[] = {
+const EventListScr EvList_Ch24_Character[] = {
 	CHAR(0x7, EventScr_Ch24_Character_1, CHARACTER_ELIWOOD, CHARACTER_KAREL, 1, 0),
 	CHAR(0x7, EventScr_Ch24_Character_1, CHARACTER_HECTOR, CHARACTER_KAREL, 2, 0),
 	CHAR(0x7, EventScr_Ch24_Character_2, CHARACTER_LYN, CHARACTER_KAREL, 0, 0),
@@ -2875,7 +2875,7 @@ EventListScr CONST_DATA EvList_Ch24_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch24_Location[] = {
+const EventListScr EvList_Ch24_Location[] = {
 	CHES(0x12, ITEM_BOOSTER_RES, 0, 14, 1, 0x12),
 	CHES(0x13, ITEM_WHITEGEM, 0, 15, 10, 0x12),
 	CHES(0x14, ITEM_HEROCREST, 0, 9, 23, 0x12),
@@ -2892,13 +2892,13 @@ EventListScr CONST_DATA EvList_Ch24_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch24_Misc[] = {
+const EventListScr EvList_Ch24_Misc[] = {
 	ASME(0, EventScr_Ch24_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch24 = {
+const struct ChapterEventGroup ChapterEvents_Ch24 = {
 	EvList_Ch24_Turn,
 	EvList_Ch24_Character,
 	EvList_Ch24_Location,
@@ -2921,7 +2921,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch24 = {
 	EventScr_Ch24_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch25_Turn[] = {
+const EventListScr EvList_Ch25_Turn[] = {
 	TURN(0, EventScr_Ch25_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch25_Turn_2, 1, 0, FACTION_GREEN, 0),
 	TURN(0, EventScr_Ch25_Ending, 16, 0, FACTION_BLUE, 0),
@@ -2965,7 +2965,7 @@ EventListScr CONST_DATA EvList_Ch25_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch25_Character[] = {
+const EventListScr EvList_Ch25_Character[] = {
 	CHAR(0x7, EventScr_Ch25_Character_1, CHARACTER_ELIWOOD, CHARACTER_NINO, 1, 0),
 	CHAR(0x7, EventScr_Ch25_Character_1, CHARACTER_HECTOR, CHARACTER_NINO, 2, 0),
 	CHAR(0x7, EventScr_Ch25_Character_2, CHARACTER_LYN, CHARACTER_NINO, 0, 0),
@@ -2976,7 +2976,7 @@ EventListScr CONST_DATA EvList_Ch25_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch25_Location[] = {
+const EventListScr EvList_Ch25_Location[] = {
 	CHES(0xD, ITEM_BOOSTER_MOV, 0, 5, 13, 0x12),
 	CHES(0xE, ITEM_LANCE_BRAVE, 0, 6, 13, 0x12),
 	CHES(0xF, ITEM_STAFF_RESCUE, 0, 21, 13, 0x12),
@@ -2990,12 +2990,12 @@ EventListScr CONST_DATA EvList_Ch25_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch25_Misc[] = {
+const EventListScr EvList_Ch25_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch25 = {
+const struct ChapterEventGroup ChapterEvents_Ch25 = {
 	EvList_Ch25_Turn,
 	EvList_Ch25_Character,
 	EvList_Ch25_Location,
@@ -3018,7 +3018,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch25 = {
 	EventScr_Ch25_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch26_Turn[] = {
+const EventListScr EvList_Ch26_Turn[] = {
 	TURN(0, EventScr_Ch26_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch26_Turn_2, 8, 0, FACTION_RED, 0),
 	TURN(0, EventScr_Ch26_Turn_3, 22, 0, FACTION_BLUE, 0),
@@ -3086,11 +3086,11 @@ EventListScr CONST_DATA EvList_Ch26_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch26_Character[] = {
+const EventListScr EvList_Ch26_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch26_Location[] = {
+const EventListScr EvList_Ch26_Location[] = {
 	CHES(0xA, ITEM_DARK_FENRIR, 0, 23, 0, 0x12),
 	CHES(0xB, ITEM_THORS_IRE, 0, 24, 1, 0x12),
 	CHES(0xC, ITEM_STAFF_RECOVER, 0, 25, 2, 0x12),
@@ -3099,12 +3099,12 @@ EventListScr CONST_DATA EvList_Ch26_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch26_Misc[] = {
+const EventListScr EvList_Ch26_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch26 = {
+const struct ChapterEventGroup ChapterEvents_Ch26 = {
 	EvList_Ch26_Turn,
 	EvList_Ch26_Character,
 	EvList_Ch26_Location,
@@ -3127,7 +3127,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch26 = {
 	EventScr_Ch26_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch27_Turn[] = {
+const EventListScr EvList_Ch27_Turn[] = {
 	TURN(0, EventScr_Ch27_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0x1B, EventScr_Ch27_Turn_2, 1, 99, FACTION_BLUE, 0),
 	TURN(0x1C, EventScr_Ch27_Turn_3, 1, 99, FACTION_BLUE, 0),
@@ -3136,7 +3136,7 @@ EventListScr CONST_DATA EvList_Ch27_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch27_Character[] = {
+const EventListScr EvList_Ch27_Character[] = {
 	CHAR(0x7, EventScr_Ch27_Character_1, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 1, 0),
 	CHAR(0x7, EventScr_Ch27_Character_1, CHARACTER_HECTOR, CHARACTER_VAIDA, 2, 0),
 	CHAR(0x8, EventScr_Ch27_Character_2, CHARACTER_PENT, CHARACTER_LOUISE, 0, 0),
@@ -3145,7 +3145,7 @@ EventListScr CONST_DATA EvList_Ch27_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch27_Location[] = {
+const EventListScr EvList_Ch27_Location[] = {
 	SHOP(0, ShopList_Ch27_Armory, 7, 26, 0x13),
 	SHOP(0, ShopList_Ch27_Vendor, 8, 26, 0x14),
 	VILL(0xA, EventScr_Ch27_Location_1, 3, 23, 0xE),
@@ -3153,7 +3153,7 @@ EventListScr CONST_DATA EvList_Ch27_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch27_Misc[] = {
+const EventListScr EvList_Ch27_Misc[] = {
 	AFEV(0x1F, EventScr_Ch27_Misc_1, 0x2),
 	ASME(0, EventScr_Ch27_Ending, sub_807AA5C),
 	AFEV(0, gEvent_GameOver, 0x65),
@@ -3164,7 +3164,7 @@ EventListScr CONST_DATA EvList_Ch27_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch27 = {
+const struct ChapterEventGroup ChapterEvents_Ch27 = {
 	EvList_Ch27_Turn,
 	EvList_Ch27_Character,
 	EvList_Ch27_Location,
@@ -3187,27 +3187,27 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch27 = {
 	EventScr_Ch27_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch28_Turn[] = {
+const EventListScr EvList_Ch28_Turn[] = {
 	TURN(0, EventScr_Ch28_Turn_1, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch28_Character[] = {
+const EventListScr EvList_Ch28_Character[] = {
 	CHAR(0x7, EventScr_Ch28_Character_1, CHARACTER_NINO, CHARACTER_LINUS_64, 3, 0x6F),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch28_Location[] = {
+const EventListScr EvList_Ch28_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch28_Misc[] = {
+const EventListScr EvList_Ch28_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0, EventScr_Ch28_Misc_1, 8, 3, 8, 3),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch28 = {
+const struct ChapterEventGroup ChapterEvents_Ch28 = {
 	EvList_Ch28_Turn,
 	EvList_Ch28_Character,
 	EvList_Ch28_Location,
@@ -3230,30 +3230,30 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch28 = {
 	EventScr_Ch28_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch29_Turn[] = {
+const EventListScr EvList_Ch29_Turn[] = {
 	TURN(0, EventScr_Ch29_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch29_Turn_2, 10, 0, FACTION_BLUE, 5),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch29_Character[] = {
+const EventListScr EvList_Ch29_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch29_Location[] = {
+const EventListScr EvList_Ch29_Location[] = {
 	CHES(0x8, ITEM_PUREWATER, 0, 16, 15, 0x12),
 	CHES(0x9, ITEM_ELIXIR, 0, 4, 12, 0x12),
 	CHES(0xA, ITEM_AXE_WOLF_BEIL, 0, 28, 1, 0x12),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch29_Misc[] = {
+const EventListScr EvList_Ch29_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0, EventScr_Ch29_Misc_1, 4, 1, 4, 1),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch29 = {
+const struct ChapterEventGroup ChapterEvents_Ch29 = {
 	EvList_Ch29_Turn,
 	EvList_Ch29_Character,
 	EvList_Ch29_Location,
@@ -3276,7 +3276,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch29 = {
 	EventScr_Ch29_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2A_Turn[] = {
+const EventListScr EvList_Ch2A_Turn[] = {
 	TURN(0, EventScr_Ch2A_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2A_Ending, 12, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2A_Turn_2, 3, 5, FACTION_BLUE, 1),
@@ -3320,12 +3320,12 @@ EventListScr CONST_DATA EvList_Ch2A_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2A_Character[] = {
+const EventListScr EvList_Ch2A_Character[] = {
 	CHAR(0x7, EventScr_Ch2A_Character_1, CHARACTER_ELIWOOD, CHARACTER_VAIDA, 0, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2A_Location[] = {
+const EventListScr EvList_Ch2A_Location[] = {
 	SHOP(0, ShopList_Ch2A_Secret, 6, 27, 0x15),
 	CHES(0x8, ITEM_WHITEGEM, 0, 4, 12, 0x12),
 	CHES(0x9, ITEM_BOOSTER_DEF, 0, 3, 12, 0x12),
@@ -3336,13 +3336,13 @@ EventListScr CONST_DATA EvList_Ch2A_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2A_Misc[] = {
+const EventListScr EvList_Ch2A_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0, EventScr_Ch2A_Misc_1, 6, 2, 6, 2),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2A = {
+const struct ChapterEventGroup ChapterEvents_Ch2A = {
 	EvList_Ch2A_Turn,
 	EvList_Ch2A_Character,
 	EvList_Ch2A_Location,
@@ -3365,13 +3365,13 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2A = {
 	EventScr_Ch2A_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2B_Turn[] = {
+const EventListScr EvList_Ch2B_Turn[] = {
 	TURN(0, EventScr_Ch2B_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2B_Ending, 6, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2B_Character[] = {
+const EventListScr EvList_Ch2B_Character[] = {
 	CHAR_ASM(0x6, EventScr_Ch2B_Character_1, CHARACTER_HECTOR, CHARACTER_LYN, sub_807AC6C),
 	CHAR_ASM(0x6, EventScr_Ch2B_Character_1, CHARACTER_LYN, CHARACTER_HECTOR, sub_807AC6C),
 	CHAR(0x7, EventScr_Ch2B_Character_2, CHARACTER_HECTOR, CHARACTER_MATTHEW, 2, 0),
@@ -3382,7 +3382,7 @@ EventListScr CONST_DATA EvList_Ch2B_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2B_Location[] = {
+const EventListScr EvList_Ch2B_Location[] = {
 	LOCA(0, EventScr_Ch2B_Location_1, 13, 8, 0xE),
 	SHOP(0, ShopList_Ch2B_Armory1, 7, 3, 0x13),
 	SHOP(0, ShopList_Ch2B_Armory2, 10, 2, 0x13),
@@ -3393,13 +3393,13 @@ EventListScr CONST_DATA EvList_Ch2B_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2B_Misc[] = {
+const EventListScr EvList_Ch2B_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0xA, EventScr_Ch2B_Misc_1, 0x9),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2B = {
+const struct ChapterEventGroup ChapterEvents_Ch2B = {
 	EvList_Ch2B_Turn,
 	EvList_Ch2B_Character,
 	EvList_Ch2B_Location,
@@ -3422,7 +3422,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2B = {
 	EventScr_Ch2B_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2C_Turn[] = {
+const EventListScr EvList_Ch2C_Turn[] = {
 	TURN(0, EventScr_Ch2C_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0xF, EventScr_Ch2C_Turn_2, 12, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2C_Turn_3, 15, 16, FACTION_BLUE, 1),
@@ -3478,7 +3478,7 @@ EventListScr CONST_DATA EvList_Ch2C_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2C_Character[] = {
+const EventListScr EvList_Ch2C_Character[] = {
 	CHAR(0x6, EventScr_Ch2C_Character_1, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8A),
 	CHAR(0x6, EventScr_Ch2C_Character_1, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8A),
 	CHAR(0x7, EventScr_Ch2C_Character_2, CHARACTER_ELIWOOD, CHARACTER_OSWIN, 2, 0),
@@ -3486,7 +3486,7 @@ EventListScr CONST_DATA EvList_Ch2C_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2C_Location[] = {
+const EventListScr EvList_Ch2C_Location[] = {
 	VILL(0x8, EventScr_Ch2C_Location_1, 5, 2, 0xE),
 	LOCA(0x8, EVENT_NOSCRIPT, 5, 1, 0x1D),
 	VILL(0x9, EventScr_Ch2C_Location_2, 11, 9, 0xE),
@@ -3498,7 +3498,7 @@ EventListScr CONST_DATA EvList_Ch2C_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2C_Misc[] = {
+const EventListScr EvList_Ch2C_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	ASME(0xF, EventScr_Ch2C_Turn_2, sub_807E908),
 	AREA(0xB, EventScr_Ch2C_Misc_1, 13, 0, 27, 13),
@@ -3508,7 +3508,7 @@ EventListScr CONST_DATA EvList_Ch2C_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2C = {
+const struct ChapterEventGroup ChapterEvents_Ch2C = {
 	EvList_Ch2C_Turn,
 	EvList_Ch2C_Character,
 	EvList_Ch2C_Location,
@@ -3531,7 +3531,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2C = {
 	EventScr_Ch2C_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2D_Turn[] = {
+const EventListScr EvList_Ch2D_Turn[] = {
 	TURN(0, EventScr_Ch2D_Turn_1, 1, 0, FACTION_BLUE, 0),
 	AFEV(0xD, EventScr_Ch2D_Turn_2, 0x9),
 	TURN(0, EventScr_Ch2D_Turn_3, 2, 4, FACTION_BLUE, 2),
@@ -3548,18 +3548,18 @@ EventListScr CONST_DATA EvList_Ch2D_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2D_Character[] = {
+const EventListScr EvList_Ch2D_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2D_Location[] = {
+const EventListScr EvList_Ch2D_Location[] = {
 	CHES(0, ITEM_STAFF_FORTIFY, 0, 15, 4, 0x12),
 	CHES(0, ITEM_SWORD_RUNESWORD, 0, 6, 3, 0x12),
 	DOOR(0x8, EVENT_NOSCRIPT, 10, 13, 0x10),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2D_Misc[] = {
+const EventListScr EvList_Ch2D_Misc[] = {
 	AFEV(0, EventScr_Ch2D_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0x9, EventScr_Ch2D_Misc_1, 0x8),
@@ -3567,7 +3567,7 @@ EventListScr CONST_DATA EvList_Ch2D_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2D = {
+const struct ChapterEventGroup ChapterEvents_Ch2D = {
 	EvList_Ch2D_Turn,
 	EvList_Ch2D_Character,
 	EvList_Ch2D_Location,
@@ -3590,7 +3590,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2D = {
 	EventScr_Ch2D_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2E_Turn[] = {
+const EventListScr EvList_Ch2E_Turn[] = {
 	TURN(0, EventScr_Ch2E_Turn_1, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2E_Turn_2, 3, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch2E_Turn_3, 5, 0, FACTION_BLUE, 0),
@@ -3598,7 +3598,7 @@ EventListScr CONST_DATA EvList_Ch2E_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2E_Character[] = {
+const EventListScr EvList_Ch2E_Character[] = {
 	CHAR(0x7, EventScr_Ch2E_Character_1, CHARACTER_ELIWOOD, CHARACTER_LYN, 2, 0),
 	CHAR(0x7, EventScr_Ch2E_Character_1, CHARACTER_LYN, CHARACTER_ELIWOOD, 2, 0),
 	CHAR_ASM(0x8, EventScr_Ch2E_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, sub_807EB9C),
@@ -3607,7 +3607,7 @@ EventListScr CONST_DATA EvList_Ch2E_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2E_Location[] = {
+const EventListScr EvList_Ch2E_Location[] = {
 	DOOR(0, EVENT_NOSCRIPT, 4, 13, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 12, 13, 0x10),
 	DOOR(0, EVENT_NOSCRIPT, 3, 18, 0x10),
@@ -3621,14 +3621,14 @@ EventListScr CONST_DATA EvList_Ch2E_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2E_Misc[] = {
+const EventListScr EvList_Ch2E_Misc[] = {
 	ASME(0x29, EventScr_Ch2E_Misc_1, sub_807A528),
 	AFEV(0, EventScr_Ch2E_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2E = {
+const struct ChapterEventGroup ChapterEvents_Ch2E = {
 	EvList_Ch2E_Turn,
 	EvList_Ch2E_Character,
 	EvList_Ch2E_Location,
@@ -3651,30 +3651,30 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2E = {
 	EventScr_Ch2E_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch2F_Turn[] = {
+const EventListScr EvList_Ch2F_Turn[] = {
 	TURN(0, EventScr_Ch2F_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2F_Character[] = {
+const EventListScr EvList_Ch2F_Character[] = {
 	CHAR(0x7, EventScr_Ch2F_Character_1, CHARACTER_PENT, CHARACTER_LOUISE, 3, 0x8B),
 	CHAR(0x7, EventScr_Ch2F_Character_1, CHARACTER_LOUISE, CHARACTER_PENT, 3, 0x8B),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2F_Location[] = {
+const EventListScr EvList_Ch2F_Location[] = {
 	CHES(0, ITEM_SWORD_WYRMSLAYER, 0, 6, 18, 0x12),
 	CHES(0, ITEM_STAFF_REPAIR, 0, 18, 18, 0x12),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch2F_Misc[] = {
+const EventListScr EvList_Ch2F_Misc[] = {
 	AFEV(0, EventScr_Ch2F_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2F = {
+const struct ChapterEventGroup ChapterEvents_Ch2F = {
 	EvList_Ch2F_Turn,
 	EvList_Ch2F_Character,
 	EvList_Ch2F_Location,
@@ -3697,24 +3697,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch2F = {
 	EventScr_Ch2F_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch31_Turn[] = {
+const EventListScr EvList_Ch31_Turn[] = {
 	TURN(0, EventScr_Ch31_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch31_Character[] = {
+const EventListScr EvList_Ch31_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch31_Location[] = {
+const EventListScr EvList_Ch31_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch31_Misc[] = {
+const EventListScr EvList_Ch31_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch31 = {
+const struct ChapterEventGroup ChapterEvents_Ch31 = {
 	EvList_Ch31_Turn,
 	EvList_Ch31_Character,
 	EvList_Ch31_Location,
@@ -3737,24 +3737,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch31 = {
 	EventScr_Ch31_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch32_Turn[] = {
+const EventListScr EvList_Ch32_Turn[] = {
 	TURN(0, EventScr_Ch32_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch32_Character[] = {
+const EventListScr EvList_Ch32_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch32_Location[] = {
+const EventListScr EvList_Ch32_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch32_Misc[] = {
+const EventListScr EvList_Ch32_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch32 = {
+const struct ChapterEventGroup ChapterEvents_Ch32 = {
 	EvList_Ch32_Turn,
 	EvList_Ch32_Character,
 	EvList_Ch32_Location,
@@ -3777,24 +3777,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch32 = {
 	EventScr_Ch32_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch33_Turn[] = {
+const EventListScr EvList_Ch33_Turn[] = {
 	TURN(0, EventScr_Ch33_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch33_Character[] = {
+const EventListScr EvList_Ch33_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch33_Location[] = {
+const EventListScr EvList_Ch33_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch33_Misc[] = {
+const EventListScr EvList_Ch33_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch33 = {
+const struct ChapterEventGroup ChapterEvents_Ch33 = {
 	EvList_Ch33_Turn,
 	EvList_Ch33_Character,
 	EvList_Ch33_Location,
@@ -3817,24 +3817,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch33 = {
 	EventScr_Ch33_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch34_Turn[] = {
+const EventListScr EvList_Ch34_Turn[] = {
 	TURN(0, EventScr_Ch34_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch34_Character[] = {
+const EventListScr EvList_Ch34_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch34_Location[] = {
+const EventListScr EvList_Ch34_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch34_Misc[] = {
+const EventListScr EvList_Ch34_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch34 = {
+const struct ChapterEventGroup ChapterEvents_Ch34 = {
 	EvList_Ch34_Turn,
 	EvList_Ch34_Character,
 	EvList_Ch34_Location,
@@ -3857,24 +3857,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch34 = {
 	EventScr_Ch34_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch35_Turn[] = {
+const EventListScr EvList_Ch35_Turn[] = {
 	TURN(0, EventScr_Ch35_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch35_Character[] = {
+const EventListScr EvList_Ch35_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch35_Location[] = {
+const EventListScr EvList_Ch35_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch35_Misc[] = {
+const EventListScr EvList_Ch35_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch35 = {
+const struct ChapterEventGroup ChapterEvents_Ch35 = {
 	EvList_Ch35_Turn,
 	EvList_Ch35_Character,
 	EvList_Ch35_Location,
@@ -3897,24 +3897,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch35 = {
 	EventScr_Ch35_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch36_Turn[] = {
+const EventListScr EvList_Ch36_Turn[] = {
 	TURN(0, EventScr_Ch36_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch36_Character[] = {
+const EventListScr EvList_Ch36_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch36_Location[] = {
+const EventListScr EvList_Ch36_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch36_Misc[] = {
+const EventListScr EvList_Ch36_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch36 = {
+const struct ChapterEventGroup ChapterEvents_Ch36 = {
 	EvList_Ch36_Turn,
 	EvList_Ch36_Character,
 	EvList_Ch36_Location,
@@ -3937,24 +3937,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch36 = {
 	EventScr_Ch36_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch37_Turn[] = {
+const EventListScr EvList_Ch37_Turn[] = {
 	TURN(0, EventScr_Ch37_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch37_Character[] = {
+const EventListScr EvList_Ch37_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch37_Location[] = {
+const EventListScr EvList_Ch37_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch37_Misc[] = {
+const EventListScr EvList_Ch37_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch37 = {
+const struct ChapterEventGroup ChapterEvents_Ch37 = {
 	EvList_Ch37_Turn,
 	EvList_Ch37_Character,
 	EvList_Ch37_Location,
@@ -3977,24 +3977,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch37 = {
 	EventScr_Ch37_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch38_Turn[] = {
+const EventListScr EvList_Ch38_Turn[] = {
 	TURN(0, EventScr_Ch38_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch38_Character[] = {
+const EventListScr EvList_Ch38_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch38_Location[] = {
+const EventListScr EvList_Ch38_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch38_Misc[] = {
+const EventListScr EvList_Ch38_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch38 = {
+const struct ChapterEventGroup ChapterEvents_Ch38 = {
 	EvList_Ch38_Turn,
 	EvList_Ch38_Character,
 	EvList_Ch38_Location,
@@ -4017,24 +4017,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch38 = {
 	EventScr_Ch38_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch39_Turn[] = {
+const EventListScr EvList_Ch39_Turn[] = {
 	TURN(0, EventScr_Ch39_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch39_Character[] = {
+const EventListScr EvList_Ch39_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch39_Location[] = {
+const EventListScr EvList_Ch39_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch39_Misc[] = {
+const EventListScr EvList_Ch39_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch39 = {
+const struct ChapterEventGroup ChapterEvents_Ch39 = {
 	EvList_Ch39_Turn,
 	EvList_Ch39_Character,
 	EvList_Ch39_Location,
@@ -4057,24 +4057,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch39 = {
 	EventScr_Ch39_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3A_Turn[] = {
+const EventListScr EvList_Ch3A_Turn[] = {
 	TURN(0, EventScr_Ch3A_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3A_Character[] = {
+const EventListScr EvList_Ch3A_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3A_Location[] = {
+const EventListScr EvList_Ch3A_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3A_Misc[] = {
+const EventListScr EvList_Ch3A_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3A = {
+const struct ChapterEventGroup ChapterEvents_Ch3A = {
 	EvList_Ch3A_Turn,
 	EvList_Ch3A_Character,
 	EvList_Ch3A_Location,
@@ -4097,24 +4097,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3A = {
 	EventScr_Ch3A_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3B_Turn[] = {
+const EventListScr EvList_Ch3B_Turn[] = {
 	TURN(0, EventScr_Ch3B_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3B_Character[] = {
+const EventListScr EvList_Ch3B_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3B_Location[] = {
+const EventListScr EvList_Ch3B_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3B_Misc[] = {
+const EventListScr EvList_Ch3B_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3B = {
+const struct ChapterEventGroup ChapterEvents_Ch3B = {
 	EvList_Ch3B_Turn,
 	EvList_Ch3B_Character,
 	EvList_Ch3B_Location,
@@ -4137,24 +4137,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3B = {
 	EventScr_Ch3B_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3C_Turn[] = {
+const EventListScr EvList_Ch3C_Turn[] = {
 	TURN(0, EventScr_Ch3C_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3C_Character[] = {
+const EventListScr EvList_Ch3C_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3C_Location[] = {
+const EventListScr EvList_Ch3C_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3C_Misc[] = {
+const EventListScr EvList_Ch3C_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3C = {
+const struct ChapterEventGroup ChapterEvents_Ch3C = {
 	EvList_Ch3C_Turn,
 	EvList_Ch3C_Character,
 	EvList_Ch3C_Location,
@@ -4177,24 +4177,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3C = {
 	EventScr_Ch3C_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3D_Turn[] = {
+const EventListScr EvList_Ch3D_Turn[] = {
 	TURN(0, EventScr_Ch3D_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3D_Character[] = {
+const EventListScr EvList_Ch3D_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3D_Location[] = {
+const EventListScr EvList_Ch3D_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3D_Misc[] = {
+const EventListScr EvList_Ch3D_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3D = {
+const struct ChapterEventGroup ChapterEvents_Ch3D = {
 	EvList_Ch3D_Turn,
 	EvList_Ch3D_Character,
 	EvList_Ch3D_Location,
@@ -4217,24 +4217,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3D = {
 	EventScr_Ch3D_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3E_Turn[] = {
+const EventListScr EvList_Ch3E_Turn[] = {
 	TURN(0, EventScr_Ch3E_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3E_Character[] = {
+const EventListScr EvList_Ch3E_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3E_Location[] = {
+const EventListScr EvList_Ch3E_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3E_Misc[] = {
+const EventListScr EvList_Ch3E_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3E = {
+const struct ChapterEventGroup ChapterEvents_Ch3E = {
 	EvList_Ch3E_Turn,
 	EvList_Ch3E_Character,
 	EvList_Ch3E_Location,
@@ -4257,24 +4257,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3E = {
 	EventScr_Ch3E_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch3F_Turn[] = {
+const EventListScr EvList_Ch3F_Turn[] = {
 	TURN(0, EventScr_Ch3F_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3F_Character[] = {
+const EventListScr EvList_Ch3F_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3F_Location[] = {
+const EventListScr EvList_Ch3F_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch3F_Misc[] = {
+const EventListScr EvList_Ch3F_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3F = {
+const struct ChapterEventGroup ChapterEvents_Ch3F = {
 	EvList_Ch3F_Turn,
 	EvList_Ch3F_Character,
 	EvList_Ch3F_Location,
@@ -4297,24 +4297,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch3F = {
 	EventScr_Ch3F_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch40_Turn[] = {
+const EventListScr EvList_Ch40_Turn[] = {
 	TURN(0, EventScr_Ch40_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch40_Character[] = {
+const EventListScr EvList_Ch40_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch40_Location[] = {
+const EventListScr EvList_Ch40_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch40_Misc[] = {
+const EventListScr EvList_Ch40_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch40 = {
+const struct ChapterEventGroup ChapterEvents_Ch40 = {
 	EvList_Ch40_Turn,
 	EvList_Ch40_Character,
 	EvList_Ch40_Location,
@@ -4337,24 +4337,24 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch40 = {
 	EventScr_Ch40_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch41_Turn[] = {
+const EventListScr EvList_Ch41_Turn[] = {
 	TURN(0, EventScr_Ch41_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch41_Character[] = {
+const EventListScr EvList_Ch41_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch41_Location[] = {
+const EventListScr EvList_Ch41_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch41_Misc[] = {
+const EventListScr EvList_Ch41_Misc[] = {
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch41 = {
+const struct ChapterEventGroup ChapterEvents_Ch41 = {
 	EvList_Ch41_Turn,
 	EvList_Ch41_Character,
 	EvList_Ch41_Location,
@@ -4377,7 +4377,7 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch41 = {
 	EventScr_Ch41_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch30_Turn[] = {
+const EventListScr EvList_Ch30_Turn[] = {
 	TURN(0, EventScr_Ch30_Beginning, 1, 0, FACTION_BLUE, 0),
 	TURN(0, EventScr_Ch30_Turn_1, 5, 0, FACTION_RED, 0),
 	TURN(0, EventScr_Ch30_Turn_2, 10, 0, FACTION_RED, 0),
@@ -4386,20 +4386,20 @@ EventListScr CONST_DATA EvList_Ch30_Turn[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch30_Character[] = {
+const EventListScr EvList_Ch30_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch30_Location[] = {
+const EventListScr EvList_Ch30_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch30_Misc[] = {
+const EventListScr EvList_Ch30_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch30 = {
+const struct ChapterEventGroup ChapterEvents_Ch30 = {
 	EvList_Ch30_Turn,
 	EvList_Ch30_Character,
 	EvList_Ch30_Location,
@@ -4422,26 +4422,26 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch30 = {
 	EventScr_Ch30_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch43_Turn[] = {
+const EventListScr EvList_Ch43_Turn[] = {
 	TURN(0, EventScr_Ch43_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch43_Character[] = {
+const EventListScr EvList_Ch43_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch43_Location[] = {
+const EventListScr EvList_Ch43_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch43_Misc[] = {
+const EventListScr EvList_Ch43_Misc[] = {
 	ASME(0, EventScr_Ch43_Ending, sub_807AAEC),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch43 = {
+const struct ChapterEventGroup ChapterEvents_Ch43 = {
 	EvList_Ch43_Turn,
 	EvList_Ch43_Character,
 	EvList_Ch43_Location,
@@ -4464,16 +4464,16 @@ CONST_DATA struct ChapterEventGroup ChapterEvents_Ch43 = {
 	EventScr_Ch43_Ending,
 };
 
-EventListScr CONST_DATA EvList_Ch44_Turn[] = {
+const EventListScr EvList_Ch44_Turn[] = {
 	TURN(0, EventScr_Ch44_Beginning, 1, 0, FACTION_BLUE, 0),
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch44_Character[] = {
+const EventListScr EvList_Ch44_Character[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch44_Location[] = {
+const EventListScr EvList_Ch44_Location[] = {
 	SHOP(0, ShopList_Ch44_Armory, 11, 2, 0x13),
 	SHOP(0, ShopList_Ch44_Vendor, 12, 2, 0x14),
 	LOCA(0, EventScr_Ch44_Location_1, 7, 0, 0xE),
@@ -4494,12 +4494,12 @@ EventListScr CONST_DATA EvList_Ch44_Location[] = {
 	EVLIST_END
 };
 
-EventListScr CONST_DATA EvList_Ch44_Misc[] = {
+const EventListScr EvList_Ch44_Misc[] = {
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
-CONST_DATA struct ChapterEventGroup ChapterEvents_Ch44 = {
+const struct ChapterEventGroup ChapterEvents_Ch44 = {
 	EvList_Ch44_Turn,
 	EvList_Ch44_Character,
 	EvList_Ch44_Location,

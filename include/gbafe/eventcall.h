@@ -192,8 +192,8 @@ extern struct ProcCmd gUnk_08D6FC14[];
 extern struct ProcCmd gUnk_08D6FC44[];
 extern u16 const gUnk_08D80D24[];
 extern u16 const gUnk_08D80D2E[];
-extern struct ProcCmd gUnk_08D837E8[];
-extern struct ProcCmd ProcScr_08D837F8[];
+extern const struct ProcCmd gUnk_08D837E8[];
+extern const struct ProcCmd ProcScr_08D837F8[];
 extern struct EventCallLookupEnt const gUnk_08D87684[];
 extern u16 EWRAM_DATA gUnk_030049FA;
 extern u16 EWRAM_DATA gUnk_030049FC;
@@ -978,13 +978,13 @@ extern struct ProcCmd ProcScr_IceCrystalfx[];
 // ??? gUnk_08D837E8
 // ??? ProcScr_08D837F8
 // ??? gUnk_08D87684
-extern struct ProcCmd ProcScr_EventDragonsSpritefx[];
+extern const struct ProcCmd ProcScr_EventDragonsSpritefx[];
 // ??? ProcScr_DragonFlameImpact
 // ??? ProcScr_08D87F68
-extern EventScr EventScr_DeathQuoteOnEnd[];
+extern const EventScr EventScr_DeathQuoteOnEnd[];
 // ??? ProcScr_NilsEpilogueIntro
 // ??? ProcScr_NilsEpilogueOutro
-extern EventScr EventScr_080D8A0E0[];
-extern EventScr EventScr_080D8A114[];
-extern EventScr EventScr_080D8A148[];
-extern EventScr EventScr_080D8A1B4[];
+extern const EventScr EventScr_080D8A0E0[];
+extern const EventScr EventScr_080D8A114[];
+extern const EventScr EventScr_080D8A148[];
+extern const EventScr EventScr_080D8A1B4[];
