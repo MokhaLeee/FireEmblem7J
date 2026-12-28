@@ -677,6 +677,8 @@ SECTIONS
 		. = ALIGN(4); src/prep_itemscreen.o(.data)
 		. = ALIGN(4); src/prep_unitselect.o(.data)
 		. = ALIGN(4); data/prepscreen.o(.data)
+		. = ALIGN(4); src/events/event_units.o(.data)
+		. = ALIGN(4); src/events/event_mapchanges.o(.data)
 		. = ALIGN(4); src/save_core.o(.data)
 		. = ALIGN(4); data/data_08DAD284.o(.data)
 		. = ALIGN(4); src/savemenu.o(.data)
