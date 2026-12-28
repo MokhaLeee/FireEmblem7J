@@ -147,7 +147,7 @@ EventScr CONST_DATA EventScr_080D6FF80[] = {
 	EvtBoxTalk(0x1, 60, 32, MSG_850)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(gUnk_08D68620)
+	EvtTutorialCursors(AreaList_08D68620)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSleep(64)
@@ -167,7 +167,7 @@ EventScr CONST_DATA EventScr_080D6FFF0[] = {
 	EvtBoxTalk(0x1, 16, 16, MSG_83A)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(gUnk_08D685EC)
+	EvtTutorialCursors(AreaList_08D685EC)
 	EvtGotoIfnTutorial(0x33)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_83B)
@@ -201,7 +201,7 @@ EventScr CONST_DATA EventScr_080D70084[] = {
 
 EventScr CONST_DATA EventScr_080D700F4[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68608)
+	EvtTutorialCursors(AreaList_08D68608)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_849)
 	EvtAsmcWait2(sub_8083B80)
@@ -221,7 +221,7 @@ EventScr CONST_DATA EventScr_080D700F4[] = {
 
 EventScr CONST_DATA EventScr_080D70170[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68610)
+	EvtTutorialCursors(AreaList_08D68610)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -233,7 +233,7 @@ EventScr CONST_DATA EventScr_080D70170[] = {
 
 EventScr CONST_DATA EventScr_080D701A8[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68620)
+	EvtTutorialCursors(AreaList_08D68620)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -245,7 +245,7 @@ EventScr CONST_DATA EventScr_080D701A8[] = {
 
 EventScr CONST_DATA EventScr_080D701E0[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D685EC)
+	EvtTutorialCursors(AreaList_08D685EC)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_83C)
 	EvtAsmcWait2(sub_8083B80)
@@ -274,7 +274,7 @@ EventScr CONST_DATA EventScr_080D70218[] = {
 
 EventScr CONST_DATA EventScr_080D70274[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68608)
+	EvtTutorialCursors(AreaList_08D68608)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0xE)
@@ -284,7 +284,7 @@ EventScr CONST_DATA EventScr_080D70274[] = {
 
 EventScr CONST_DATA EventScr_080D70298[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68610)
+	EvtTutorialCursors(AreaList_08D68610)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0xF)
@@ -294,7 +294,7 @@ EventScr CONST_DATA EventScr_080D70298[] = {
 
 EventScr CONST_DATA EventScr_080D702BC[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68620)
+	EvtTutorialCursors(AreaList_08D68620)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x10)
@@ -559,7 +559,7 @@ EventScr CONST_DATA EventScr_080D7075C[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D687D8)
+	EvtTutorialCursors(AreaList_08D687D8)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_861, MSG_862)
 	EvtAsmcWait2(sub_8083B80)
@@ -574,7 +574,7 @@ EventScr CONST_DATA EventScr_080D7075C[] = {
 
 EventScr CONST_DATA EventScr_080D70804[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D687D8)
+	EvtTutorialCursors(AreaList_08D687D8)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_863, MSG_864)
 	EvtAsmcWait2(sub_8083B80)
@@ -634,7 +634,7 @@ EventScr CONST_DATA EventScr_080D708EC[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D687E0)
+	EvtTutorialCursors(AreaList_08D687E0)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -648,7 +648,7 @@ EventScr CONST_DATA EventScr_080D708EC[] = {
 
 EventScr CONST_DATA EventScr_080D70980[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D687E0)
+	EvtTutorialCursors(AreaList_08D687E0)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x12)
@@ -721,7 +721,7 @@ EventScr CONST_DATA EventScr_080D70AA4[] = {
 
 EventScr CONST_DATA EventScr_080D70AB8[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D687E8)
+	EvtTutorialCursors(AreaList_08D687E8)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_86C)
 	EvtAsmcWait2(sub_8083B80)
@@ -762,7 +762,7 @@ EventScr CONST_DATA EventScr_080D70B08[] = {
 
 EventScr CONST_DATA EventScr_080D70B8C[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D687F0)
+	EvtTutorialCursors(AreaList_08D687F0)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 112, 80, MSG_872)
 	EvtAsmcWait2(sub_8083B80)
@@ -834,7 +834,7 @@ EventScr CONST_DATA EventScr_080D70C84[] = {
 
 EventScr CONST_DATA EventScr_080D70D04[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D687F8)
+	EvtTutorialCursors(AreaList_08D687F8)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_879)
 	EvtAsmcWait2(sub_8083B80)
@@ -885,7 +885,7 @@ EventScr CONST_DATA EventScr_080D70DB8[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_87C)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(gUnk_08D68800)
+	EvtTutorialCursors(AreaList_08D68800)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSleep(8)
@@ -901,7 +901,7 @@ EventScr CONST_DATA EventScr_080D70DB8[] = {
 
 EventScr CONST_DATA EventScr_080D70E58[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68800)
+	EvtTutorialCursors(AreaList_08D68800)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x16)
@@ -934,7 +934,7 @@ EventScr CONST_DATA EventScr_080D70E94[] = {
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_880, MSG_881)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(gUnk_08D68808)
+	EvtTutorialCursors(AreaList_08D68808)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -948,7 +948,7 @@ EventScr CONST_DATA EventScr_080D70E94[] = {
 
 EventScr CONST_DATA EventScr_080D70F54[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68808)
+	EvtTutorialCursors(AreaList_08D68808)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 32, 16, MSG_884, MSG_885)
 	EvtAsmcWait2(sub_8083B80)
@@ -1332,7 +1332,7 @@ EventScr CONST_DATA EventScr_080D7168C[] = {
 	EvtClearFlag(0x7)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D68A2C)
+	EvtTutorialCursors(AreaList_08D68A2C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 56, 56, MSG_8A0)
 	EvtAsmcWait2(sub_8083B80)
@@ -1358,7 +1358,7 @@ EventScr CONST_DATA EventScr_080D71730[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D68A34)
+	EvtTutorialCursors(AreaList_08D68A34)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 52, 56, MSG_8A7, MSG_8A8)
 	EvtAsmcWait2(sub_8083B80)
@@ -1393,14 +1393,14 @@ EventScr CONST_DATA EventScr_080D717EC[] = {
 	EvtGoto(0x9)
 	EvtLabel(0xA)
 	EvtGotoIfyFlag(0xF, 0x77)
-	EvtTutorialCursors(gUnk_08D68A3C)
+	EvtTutorialCursors(AreaList_08D68A3C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8B1)
 	EvtAsmcWait2(sub_8083B80)
 	EvtSetFlag(0xD)
 	EvtGoto(0x10)
 	EvtLabel(0xF)
-	EvtTutorialCursors(gUnk_08D68A34)
+	EvtTutorialCursors(AreaList_08D68A34)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8A9)
 	EvtAsmcWait2(sub_8083B80)
@@ -1420,7 +1420,7 @@ EventScr CONST_DATA EventScr_080D717EC[] = {
 
 EventScr CONST_DATA EventScr_080D7191C[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68A2C)
+	EvtTutorialCursors(AreaList_08D68A2C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8A1)
 	EvtAsmcWait2(sub_8083B80)
@@ -1433,7 +1433,7 @@ EventScr CONST_DATA EventScr_080D7191C[] = {
 
 EventScr CONST_DATA EventScr_080D71958[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68A34)
+	EvtTutorialCursors(AreaList_08D68A34)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 48, 56, MSG_8AA, MSG_8AB)
 	EvtAsmcWait2(sub_8083B80)
@@ -1447,13 +1447,13 @@ EventScr CONST_DATA EventScr_080D71958[] = {
 EventScr CONST_DATA EventScr_080D71998[] = {
 	EvtSilentSkip
 	EvtGotoIfyFlag(0x5, 0x77)
-	EvtTutorialCursors(gUnk_08D68A3C)
+	EvtTutorialCursors(AreaList_08D68A3C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8B2)
 	EvtAsmcWait2(sub_8083B80)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
-	EvtTutorialCursors(gUnk_08D68A34)
+	EvtTutorialCursors(AreaList_08D68A34)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 52, 56, MSG_8AC)
 	EvtAsmcWait2(sub_8083B80)
@@ -1977,7 +1977,7 @@ EventScr CONST_DATA EventScr_080D722DC[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8CE)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(gUnk_08D68BCC)
+	EvtTutorialCursors(AreaList_08D68BCC)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2004,7 +2004,7 @@ EventScr CONST_DATA EventScr_080D72384[] = {
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8D2)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(gUnk_08D68BD4)
+	EvtTutorialCursors(AreaList_08D68BD4)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2031,7 +2031,7 @@ EventScr CONST_DATA EventScr_080D7242C[] = {
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 16, 16, MSG_8D7, MSG_8D8)
 	EvtAsmcWait2(sub_8083B80)
-	EvtTutorialCursors(gUnk_08D68BDC)
+	EvtTutorialCursors(AreaList_08D68BDC)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2045,7 +2045,7 @@ EventScr CONST_DATA EventScr_080D7242C[] = {
 
 EventScr CONST_DATA EventScr_080D724DC[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68BCC)
+	EvtTutorialCursors(AreaList_08D68BCC)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8CF)
 	EvtAsmcWait2(sub_8083B80)
@@ -2058,7 +2058,7 @@ EventScr CONST_DATA EventScr_080D724DC[] = {
 
 EventScr CONST_DATA EventScr_080D72518[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68BD4)
+	EvtTutorialCursors(AreaList_08D68BD4)
 	EvtAsmc(sub_804B29C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_8D3)
@@ -2072,7 +2072,7 @@ EventScr CONST_DATA EventScr_080D72518[] = {
 
 EventScr CONST_DATA EventScr_080D72560[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68BDC)
+	EvtTutorialCursors(AreaList_08D68BDC)
 	EvtSleep(8)
 	EvtBoxTalkByTactGender(0x0, 16, 16, MSG_8D9, MSG_8DA)
 	EvtAsmcWait2(sub_8083B80)
@@ -2500,7 +2500,7 @@ EventScr CONST_DATA EventScr_080D72D24[] = {
 	EvtGotoIfyActive(0x1, 0x1, 0x3)
 	EvtAsmc(HideMoveRangeGraphics)
 	EvtFlashCursorPid(0x3)
-	EvtTutorialCursors(gUnk_08D68DA8)
+	EvtTutorialCursors(AreaList_08D68DA8)
 	EvtTalk(MSG_907)
 	EvtClearTalk
 	EvtAsmcWait2(sub_807B228)
@@ -2509,7 +2509,7 @@ EventScr CONST_DATA EventScr_080D72D24[] = {
 	EvtClearFlag(0xA)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D68DA8)
+	EvtTutorialCursors(AreaList_08D68DA8)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2577,7 +2577,7 @@ EventScr CONST_DATA EventScr_080D72E88[] = {
 	EvtBoxTalk(0x5, 0, 0, MSG_911)
 	EvtAsmcWait2(sub_8083B80)
 	EvtLabel(0x32)
-	EvtTutorialCursors(gUnk_08D68DC0)
+	EvtTutorialCursors(AreaList_08D68DC0)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -2595,7 +2595,7 @@ EventScr CONST_DATA EventScr_080D72E88[] = {
 
 EventScr CONST_DATA EventScr_080D72F60[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68DA8)
+	EvtTutorialCursors(AreaList_08D68DA8)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_908)
 	EvtAsmcWait2(sub_8083B80)
@@ -2620,7 +2620,7 @@ EventScr CONST_DATA EventScr_080D72F9C[] = {
 EventScr CONST_DATA EventScr_080D72FCC[] = {
 	EvtSilentSkip
 	EvtCameraPosition(12, 5)
-	EvtTutorialCursors(gUnk_08D68DB8)
+	EvtTutorialCursors(AreaList_08D68DB8)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_90D)
 	EvtAsmcWait2(sub_8083B80)
@@ -2634,7 +2634,7 @@ EventScr CONST_DATA EventScr_080D72FCC[] = {
 EventScr CONST_DATA EventScr_080D7300C[] = {
 	EvtSilentSkip
 	EvtCameraPosition(12, 3)
-	EvtTutorialCursors(gUnk_08D68DC0)
+	EvtTutorialCursors(AreaList_08D68DC0)
 	EvtSleep(50)
 	EvtAsmcWait2(sub_807B228)
 	EvtClearFlag(0x12)
@@ -3127,7 +3127,7 @@ EventScr CONST_DATA EventScr_080D737A4[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D68F60)
+	EvtTutorialCursors(AreaList_08D68F60)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 80, 64, MSG_92C)
 	EvtAsmcWait2(sub_8083B80)
@@ -3200,7 +3200,7 @@ EventScr CONST_DATA EventScr_080D73908[] = {
 
 EventScr CONST_DATA EventScr_080D739C4[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68F60)
+	EvtTutorialCursors(AreaList_08D68F60)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_92D)
 	EvtAsmcWait2(sub_8083B80)
@@ -3213,7 +3213,7 @@ EventScr CONST_DATA EventScr_080D739C4[] = {
 
 EventScr CONST_DATA EventScr_080D73A00[] = {
 	EvtSilentSkip
-	EvtTutorialCursors(gUnk_08D68F68)
+	EvtTutorialCursors(AreaList_08D68F68)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_932)
 	EvtAsmcWait2(sub_8083B80)
@@ -3852,7 +3852,7 @@ EventScr CONST_DATA EventScr_080D743F0[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x1)
 	EvtCameraPosition(4, 1)
-	EvtTutorialCursors(gUnk_08D69174)
+	EvtTutorialCursors(AreaList_08D69174)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3877,7 +3877,7 @@ EventScr CONST_DATA EventScr_080D74484[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x1)
 	EvtCameraPosition(8, 1)
-	EvtTutorialCursors(gUnk_08D6917C)
+	EvtTutorialCursors(AreaList_08D6917C)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3901,7 +3901,7 @@ EventScr CONST_DATA EventScr_080D74518[] = {
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D69184)
+	EvtTutorialCursors(AreaList_08D69184)
 	EvtSleep(40)
 	EvtAsmcWait2(sub_807B228)
 	EvtSetKeyIgnore(0x102)
@@ -3924,7 +3924,7 @@ EventScr CONST_DATA EventScr_080D745A0[] = {
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D6918C)
+	EvtTutorialCursors(AreaList_08D6918C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 96, MSG_964)
 	EvtAsmcWait2(sub_8083B80)
@@ -3940,7 +3940,7 @@ EventScr CONST_DATA EventScr_080D745A0[] = {
 EventScr CONST_DATA EventScr_080D74640[] = {
 	EvtSilentSkip
 	EvtCameraPosition(4, 1)
-	EvtTutorialCursors(gUnk_08D69174)
+	EvtTutorialCursors(AreaList_08D69174)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 48, 48, MSG_956)
 	EvtAsmcWait2(sub_8083B80)
@@ -3954,7 +3954,7 @@ EventScr CONST_DATA EventScr_080D74640[] = {
 EventScr CONST_DATA EventScr_080D74680[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x23)
-	EvtTutorialCursors(gUnk_08D6917C)
+	EvtTutorialCursors(AreaList_08D6917C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 80, MSG_95C)
 	EvtAsmcWait2(sub_8083B80)
@@ -3968,7 +3968,7 @@ EventScr CONST_DATA EventScr_080D74680[] = {
 EventScr CONST_DATA EventScr_080D746C0[] = {
 	EvtSilentSkip
 	EvtCameraPosition(8, 0)
-	EvtTutorialCursors(gUnk_08D69184)
+	EvtTutorialCursors(AreaList_08D69184)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 32, MSG_95F)
 	EvtAsmcWait2(sub_8083B80)
@@ -3982,7 +3982,7 @@ EventScr CONST_DATA EventScr_080D746C0[] = {
 EventScr CONST_DATA EventScr_080D74700[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x23)
-	EvtTutorialCursors(gUnk_08D6918C)
+	EvtTutorialCursors(AreaList_08D6918C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 96, MSG_965)
 	EvtAsmcWait2(sub_8083B80)
@@ -4451,7 +4451,7 @@ EventScr CONST_DATA EventScr_080D74FE8[] = {
 	EvtClearFlag(0x7)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D69304)
+	EvtTutorialCursors(AreaList_08D69304)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 40, 16, MSG_9AF)
 	EvtAsmcWait2(sub_8083B80)
@@ -4480,7 +4480,7 @@ EventScr CONST_DATA EventScr_080D750A4[] = {
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTutorialCursors(gUnk_08D6930C)
+	EvtTutorialCursors(AreaList_08D6930C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 60, 48, MSG_9B4)
 	EvtAsmcWait2(sub_8083B80)
@@ -4498,7 +4498,7 @@ EventScr CONST_DATA EventScr_080D750A4[] = {
 EventScr CONST_DATA EventScr_080D75150[] = {
 	EvtSilentSkip
 	EvtCameraPosition(0, 0)
-	EvtTutorialCursors(gUnk_08D69304)
+	EvtTutorialCursors(AreaList_08D69304)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 40, 16, MSG_9B0)
 	EvtAsmcWait2(sub_8083B80)
@@ -4512,7 +4512,7 @@ EventScr CONST_DATA EventScr_080D75150[] = {
 EventScr CONST_DATA EventScr_080D75190[] = {
 	EvtSilentSkip
 	EvtCameraPosition(0, 0)
-	EvtTutorialCursors(gUnk_08D6930C)
+	EvtTutorialCursors(AreaList_08D6930C)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 60, 48, MSG_9B5)
 	EvtAsmcWait2(sub_8083B80)
@@ -5194,7 +5194,7 @@ EventScr CONST_DATA EventScr_080D75D64[] = {
 	EvtGotoIfyActive(0x1, 0x1, 0x2C)
 	EvtAsmc(HideMoveRangeGraphics)
 	EvtCameraPid(0x2C)
-	EvtTutorialCursors(gUnk_08D69618)
+	EvtTutorialCursors(AreaList_08D69618)
 	EvtTalk(MSG_9E9)
 	EvtClearTalk
 	EvtAsmcWait2(sub_807B228)
@@ -5224,7 +5224,7 @@ EventScr CONST_DATA EventScr_080D75D64[] = {
 EventScr CONST_DATA EventScr_080D75E34[] = {
 	EvtSilentSkip
 	EvtCameraPid(0x2C)
-	EvtTutorialCursors(gUnk_08D69618)
+	EvtTutorialCursors(AreaList_08D69618)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 48, MSG_9EB)
 	EvtAsmcWait2(sub_8083B80)

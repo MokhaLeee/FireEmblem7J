@@ -16,6 +16,96 @@
 typedef uintptr_t EventScr;
 typedef uintptr_t EventListScr;
 
+// Event list command encodings (EventListScr arrays, terminated by EVLIST_END).
+#define EVW(x) ((EventListScr)(x))
+#define EVP(x, mask, shift) (((EventListScr)(x) & (mask)) << (shift))
+#define EVLIST_END 0
+
+#define AFEV(flag, scr, check_flag) \
+	0x01 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(check_flag, 0xFFFF, 0)
+
+#define TURN(flag, scr, turn, turn_end, faction, mode) \
+	0x02 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(turn, 0xFF, 0) | EVP(turn_end, 0xFF, 8) | EVP(faction, 0xFF, 16), \
+	EVW(mode)
+
+#define CHAR(flag, scr, pid, pid_target, cond, cond_flag) \
+	0x03 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(pid, 0xFF, 0) | EVP(pid_target, 0xFF, 8), \
+	EVP(cond, 0xFF, 0) | EVP(cond_flag, 0xFFFF, 16)
+
+#define CHAR_ASM(flag, scr, pid, pid_target, func) \
+	0x04 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(pid, 0xFF, 0) | EVP(pid_target, 0xFF, 8), \
+	EVW(func)
+
+#define LOCA(flag, scr, x, y, cmd) \
+	0x05 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define VILL(flag, scr, x, y, cmd) \
+	0x06 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define CHES(flag, item, money, x, y, cmd) \
+	0x07 | EVP(flag, 0xFFFF, 16), \
+	EVP(item, 0xFFFF, 0) | EVP(money, 0xFFFF, 16), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define DOOR(flag, scr, x, y, cmd) \
+	0x08 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define LOCA_09(flag, scr, x, y, cmd) \
+	0x09 | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define SHOP(flag, items, x, y, cmd) \
+	0x0A | EVP(flag, 0xFFFF, 16), \
+	EVW(items), \
+	EVP(x, 0xFF, 0) | EVP(y, 0xFF, 8) | EVP(cmd, 0xFF, 16)
+
+#define AREA(flag, scr, x1, y1, x2, y2) \
+	0x0B | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x1, 0xFF, 0) | EVP(y1, 0xFF, 8) | EVP(x2, 0xFF, 16) | EVP(y2, 0xFF, 24)
+
+#define AREA_ELIWOOD(flag, scr, x1, y1, x2, y2) \
+	0x0C | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x1, 0xFF, 0) | EVP(y1, 0xFF, 8) | EVP(x2, 0xFF, 16) | EVP(y2, 0xFF, 24)
+
+#define AREA_HECTOR(flag, scr, x1, y1, x2, y2) \
+	0x0D | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVP(x1, 0xFF, 0) | EVP(y1, 0xFF, 8) | EVP(x2, 0xFF, 16) | EVP(y2, 0xFF, 24)
+
+#define ASME(flag, scr, func) \
+	0x0E | EVP(flag, 0xFFFF, 16), \
+	EVW(scr), \
+	EVW(func)
+
+#define TUTORIAL_POS(flag, area, scr, check_flag) \
+	0x0F | EVP(flag, 0xFFFF, 16), \
+	EVW(area), \
+	EVW(scr), \
+	EVW(check_flag)
+
+#define TUTORIAL_AREA(flag, area, scr, check_flag) \
+	0x10 | EVP(flag, 0xFFFF, 16), \
+	EVW(area), \
+	EVW(scr), \
+	EVW(check_flag)
+
 struct EventCallLookupEnt
 {
 	/* 00 */ int key;
@@ -938,13 +1028,6 @@ extern struct UnitDefinition const Udef_08D8E164[];
 extern struct UnitDefinition const Udef_08D8E184[];
 extern struct UnitDefinition const Udef_08D8E1A4[];
 extern struct UnitDefinition const Udef_08D8E1F4[];
-extern u8 const gUnk_08D685EC[];
-extern u8 const gUnk_08D685F4[];
-extern u8 const gUnk_08D68608[];
-extern u8 const gUnk_08D68610[];
-extern u8 const gUnk_08D68620[];
-extern u8 const gUnk_08D687D8[];
-extern u8 const gUnk_08D687E0[];
 extern EventScr gUnk_08C00CE8[];
 extern EventScr gUnk_08C00CF8[];
 extern EventScr gUnk_08C00D20[];
@@ -1002,13 +1085,8 @@ struct Offset4
 
 extern struct Offset4 gUnk_0818F960;
 extern struct BattleHit const BattleScr_08D70A94[];
-extern u8 const gUnk_08D687E8[];
-extern u8 const gUnk_08D687F0[];
 extern struct BattleHit const BattleScr_08D70BC4[];
-extern u8 const gUnk_08D687F8[];
 extern struct BattleHit const BattleScr_08D70D3C[];
-extern u8 const gUnk_08D68800[];
-extern u8 const gUnk_08D68808[];
 extern EventScr EventScr_080D88EDC[];
 extern u8 const MoveScr_08D712B4[];
 extern u8 const MoveScr_08D712B9[];
@@ -1020,9 +1098,6 @@ extern struct UnitDefinition const Udef_08D8E37C[];
 extern struct UnitDefinition const Udef_08D8E27C[];
 extern struct UnitDefinition const Udef_08D8E2BC[];
 extern struct UnitDefinition const Udef_08D8E2EC[];
-extern u8 const gUnk_08D68A2C[];
-extern u8 const gUnk_08D68A34[];
-extern u8 const gUnk_08D68A3C[];
 extern u8 const MoveScr_08D71E18[];
 extern u8 const MoveScr_08D71E1B[];
 extern u8 const MoveScr_08D71E24[];
@@ -1038,9 +1113,6 @@ extern struct UnitDefinition const Udef_08D8E4CC[];
 extern struct UnitDefinition const Udef_08D8E54C[];
 extern struct BattleHit const BattleScr_08D721E4[];
 extern struct BattleHit const BattleScr_08D721F4[];
-extern u8 const gUnk_08D68BCC[];
-extern u8 const gUnk_08D68BD4[];
-extern u8 const gUnk_08D68BDC[];
 extern u8 const MoveScr_08D72734[];
 extern u8 const MoveScr_08D72739[];
 extern u8 const MoveScr_08D7273F[];
@@ -1058,9 +1130,6 @@ extern struct UnitDefinition const Udef_08D8E75C[];
 extern struct UnitDefinition const Udef_08D8E7AC[];
 extern struct UnitDefinition const Udef_08D8E7CC[];
 extern struct UnitDefinition const Udef_08D8E77C[];
-extern u8 const gUnk_08D68DA8[];
-extern u8 const gUnk_08D68DC0[];
-extern u8 const gUnk_08D68DB8[];
 extern u8 const MoveScr_08D732C0[];
 extern u8 const MoveScr_08D732C6[];
 extern u8 const MoveScr_08D732CD[];
@@ -1082,8 +1151,6 @@ extern struct UnitDefinition const Udef_08D8E964[];
 extern struct UnitDefinition const Udef_08D8E904[];
 extern struct UnitDefinition const Udef_08D8E9C4[];
 extern struct UnitDefinition const Udef_08D8E994[];
-extern u8 const gUnk_08D68F60[];
-extern u8 const gUnk_08D68F68[];
 extern struct BattleHit const BattleScr_08D73330[];
 extern u8 const MoveScr_08D73CF4[];
 extern u8 const MoveScr_08D73CFA[];
@@ -1108,10 +1175,6 @@ extern struct UnitDefinition const Udef_08D8EC44[];
 extern struct UnitDefinition const Udef_08D8ED64[];
 extern struct UnitDefinition const Udef_08D8EAF4[];
 extern struct UnitDefinition const Udef_08D8ED44[];
-extern u8 const gUnk_08D69174[];
-extern u8 const gUnk_08D6917C[];
-extern u8 const gUnk_08D69184[];
-extern u8 const gUnk_08D6918C[];
 extern struct UnitDefinition const Udef_08D8ED84[];
 extern EventScr EventScr_080D70588[];
 extern EventScr EventScr_080D70648[];
@@ -1291,8 +1354,6 @@ extern struct UnitDefinition const Udef_08D8EF74[];
 extern struct UnitDefinition const Udef_08D8EFA4[];
 extern struct UnitDefinition const Udef_08D8F184[];
 extern struct UnitDefinition const Udef_08D8F1A4[];
-extern u8 const gUnk_08D69304[];
-extern u8 const gUnk_08D6930C[];
 extern EventScr EventScr_080D75478[];
 extern EventScr EventScr_080D7560C[];
 extern EventScr EventScr_080D75624[];
@@ -1344,7 +1405,6 @@ extern EventScr EventScr_080D75D64[];
 extern EventScr EventScr_080D75E34[];
 extern EventScr EventScr_080D75E74[];
 extern EventScr EventScr_080D75E98[];
-extern u8 const gUnk_08D69618[];
 extern u8 const MoveScr_08D75F68[];
 extern u8 const MoveScr_08D75F6C[];
 extern u8 const MoveScr_08D75F70[];
@@ -2586,3 +2646,91 @@ extern EventScr EventScr_080D89AF8[];
 extern EventScr EventScr_080D89BA4[];
 extern EventScr EventScr_080D89C50[];
 extern EventScr EventScr_080D89EC4[];
+
+// Chapter event area lists (referenced by event lists and tutorial cursor scripts).
+extern u8 AreaList_08D685EC[][4];
+extern u8 AreaList_08D685F4[][4];
+extern u8 AreaList_08D68608[][4];
+extern u8 AreaList_08D68610[][4];
+extern u8 AreaList_08D68620[][4];
+extern u8 AreaList_08D687D8[][4];
+extern u8 AreaList_08D687E0[][4];
+extern u8 AreaList_08D687E8[][4];
+extern u8 AreaList_08D687F0[][4];
+extern u8 AreaList_08D687F8[][4];
+extern u8 AreaList_08D68800[][4];
+extern u8 AreaList_08D68808[][4];
+extern u8 AreaList_08D68A2C[][4];
+extern u8 AreaList_08D68A34[][4];
+extern u8 AreaList_08D68A3C[][4];
+extern u8 AreaList_08D68BCC[][4];
+extern u8 AreaList_08D68BD4[][4];
+extern u8 AreaList_08D68BDC[][4];
+extern u8 AreaList_08D68DA8[][4];
+extern u8 AreaList_08D68DB0[][4];
+extern u8 AreaList_08D68DB8[][4];
+extern u8 AreaList_08D68DC0[][4];
+extern u8 AreaList_08D68F60[][4];
+extern u8 AreaList_08D68F68[][4];
+extern u8 AreaList_08D68F70[][4];
+extern u8 AreaList_08D69174[][4];
+extern u8 AreaList_08D6917C[][4];
+extern u8 AreaList_08D69184[][4];
+extern u8 AreaList_08D6918C[][4];
+extern u8 AreaList_08D69304[][4];
+extern u8 AreaList_08D6930C[][4];
+extern u8 AreaList_08D69618[][4];
+
+// Chapter shop item lists.
+extern u16 ShopList_08D6F1AC[];
+extern u16 ShopList_08D6F1B2[];
+extern u16 ShopList_08D6F1BA[];
+extern u16 ShopList_08D6F1C2[];
+extern u16 ShopList_08D6F1CC[];
+extern u16 ShopList_08D6F1D6[];
+extern u16 ShopList_08D6F1E2[];
+extern u16 ShopList_08D6F1E6[];
+extern u16 ShopList_08D6F1EA[];
+extern u16 ShopList_08D6F1F4[];
+extern u16 ShopList_08D6F1FE[];
+extern u16 ShopList_08D6F204[];
+extern u16 ShopList_08D6F20E[];
+extern u16 ShopList_08D6F216[];
+extern u16 ShopList_08D6F224[];
+extern u16 ShopList_08D6F232[];
+extern u16 ShopList_08D6F23C[];
+extern u16 ShopList_08D6F248[];
+extern u16 ShopList_08D6F25A[];
+extern u16 ShopList_08D6F26C[];
+extern u16 ShopList_08D6F27C[];
+extern u16 ShopList_08D6F288[];
+extern u16 ShopList_08D6F292[];
+extern u16 ShopList_08D6F2A0[];
+extern u16 ShopList_08D6F2AA[];
+extern u16 ShopList_08D6F2B8[];
+extern u16 ShopList_08D6F2C8[];
+extern u16 ShopList_08D6F2D8[];
+extern u16 ShopList_08D6F2E6[];
+extern u16 ShopList_08D6F2F2[];
+extern u16 ShopList_08D6F2FC[];
+extern u16 ShopList_08D6F30A[];
+extern u16 ShopList_08D6F31A[];
+extern u16 ShopList_08D6F328[];
+extern u16 ShopList_08D6F332[];
+extern u16 ShopList_08D6F33E[];
+extern u16 ShopList_08D6F34E[];
+extern u16 ShopList_08D6F358[];
+extern u16 ShopList_08D6F362[];
+extern u16 ShopList_08D6F370[];
+extern u16 ShopList_08D6F37C[];
+extern u16 ShopList_08D6F38E[];
+extern u16 ShopList_08D6F3A0[];
+extern u16 ShopList_08D6F3AC[];
+extern u16 ShopList_08D6F3BA[];
+extern u16 ShopList_08D6F3CA[];
+extern u16 ShopList_08D6F3D8[];
+extern u16 ShopList_08D6F3E6[];
+extern u16 ShopList_08D6F3F6[];
+extern u16 ShopList_08D6F408[];
+extern u16 ShopList_08D6F416[];
+extern u16 ShopList_08D6F41C[];
