@@ -517,9 +517,9 @@ static const EventScr EventScr_Ch24_Turn_3[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D7B7CC[] = {
-	0xB7C, 0xB7D, 0xB7E, 0xB7F, 0xB80, 0xB81, 0xB82, 0xB83,
-	0xB84, 0xB85, 0xB86, 0xB87, 0xB88, 0xB89,
+static const u32 TalkMsgs_Ch24_ByVisitGroup_1[] = {
+	MSG_B7C, MSG_B7D, MSG_B7E, MSG_B7F, MSG_B80, MSG_B81, MSG_B82, MSG_B83,
+	MSG_B84, MSG_B85, MSG_B86, MSG_B87, MSG_B88, MSG_B89,
 };
 
 EVENT_DATA_SCRIPTS
@@ -530,7 +530,7 @@ static const EventScr EventScr_Ch24_Location_1[] = {
 	EvtBackground(0x2)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtTalkGeneric(gUnk_08D7B7CC)
+	EvtTalkGeneric(TalkMsgs_Ch24_ByVisitGroup_1)
 	EvtClearTalk
 	EvtRestoreBgmVolume
 	EvtNoSkip

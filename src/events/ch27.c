@@ -689,8 +689,8 @@ static const EventScr EventScr_Ch27_Location_6[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D7D2D4[] = {
-	0x814, 0x815, 0x816,
+static const u32 TalkMsgs_Ch27_ByTactRank_1[] = {
+	MSG_814, MSG_815, MSG_816,
 };
 
 EVENT_DATA_SCRIPTS
@@ -704,7 +704,7 @@ static const EventScr EventScr_Ch27_Location_5[] = {
 	EvtGotoIfnFunc(0x5, sub_807AE2C)
 	EvtGotoIfyFlag(0x5, 0xE)
 	EvtSetFlag(0xE)
-	EvtTalkByTactRank(0x4, gUnk_08D7D2D4)
+	EvtTalkByTactRank(0x4, TalkMsgs_Ch27_ByTactRank_1)
 	EvtGoto(0x7)
 	EvtLabel(0x5)
 	EvtTalk(MSG_817)

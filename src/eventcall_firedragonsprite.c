@@ -350,7 +350,7 @@ void sub_807FA64(struct ProcEventCutscene * proc)
 
 void sub_807FAE8(ProcPtr proc)
 {
-    Proc_StartBlocking(ProcScr_08D87F68, proc);
+    Proc_StartBlocking(ProcScr_Ch47_FireDragonSpritesFadeOut, proc);
 }
 
 void ForceCenteredDragon(ProcPtr proc)

@@ -701,9 +701,9 @@ static const EventScr EventScr_Ch29_Character_4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D7DFB4[] = {
-	0xC22, 0xC23, 0xC24, 0xC25, 0xC26, 0xC27, 0xC28, 0xC29,
-	0xC2A, 0xC2B, 0xC2C, 0xC2D, 0xC2E, 0xC2F,
+static const u32 TalkMsgs_Ch29_ByVisitGroup_1[] = {
+	MSG_C22, MSG_C23, MSG_C24, MSG_C25, MSG_C26, MSG_C27, MSG_C28, MSG_C29,
+	MSG_C2A, MSG_C2B, MSG_C2C, MSG_C2D, MSG_C2E, MSG_C2F,
 };
 
 EVENT_DATA_SCRIPTS
@@ -718,7 +718,7 @@ static const EventScr EventScr_Ch29_Location_1[] = {
 	EvtTalk(MSG_C30)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
-	EvtTalkGeneric(gUnk_08D7DFB4)
+	EvtTalkGeneric(TalkMsgs_Ch29_ByVisitGroup_1)
 	EvtLabel(0x6)
 	EvtClearTalk
 	EvtRestoreBgmVolume

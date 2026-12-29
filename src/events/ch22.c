@@ -560,7 +560,7 @@ static const u8 MoveScr_Ch22_Fargus_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D7A50E[] = {
+static const u8 Padding_Ch22_Scripts_1[] = {
 	0x00, 0x00,
 };
 

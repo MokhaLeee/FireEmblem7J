@@ -146,7 +146,7 @@ static const u8 MoveScr_Ch02_Sain[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D712D1[] = {
+static const u8 Padding_Ch02_Scripts_1[] = {
 	0x00, 0x00, 0x00,
 };
 

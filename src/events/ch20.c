@@ -541,7 +541,7 @@ static const u8 MoveScr_Ch20_CitizenDB_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D7942B[] = {
+static const u8 Padding_Ch20_Scripts_1[] = {
 	0x00,
 };
 

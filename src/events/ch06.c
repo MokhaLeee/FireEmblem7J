@@ -392,7 +392,7 @@ static const u8 MoveScr_Ch06_CitizenDB[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D73D86[] = {
+static const u8 Padding_Ch06_Scripts_1[] = {
 	0x00, 0x00,
 };
 
@@ -922,15 +922,15 @@ static const EventScr EventScr_Ch06_Misc_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D7484C[] = {
-	0x967, 0x968, 0x969, 0x96A, 0x96B, 0x96C, 0x96D, 0x96E,
-	0x96F, 0x970, 0x971, 0x972, 0x973, 0x974,
+static const u32 TalkMsgs_Ch06_ByVisitGroup_1[] = {
+	MSG_967, MSG_968, MSG_969, MSG_96A, MSG_96B, MSG_96C, MSG_96D, MSG_96E,
+	MSG_96F, MSG_970, MSG_971, MSG_972, MSG_973, MSG_974,
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D74884[] = {
-	0x975, 0x976, 0x977, 0x978, 0x979, 0x97A, 0x97B, 0x97C,
-	0x97D, 0x97E, 0x97F, 0x980, 0x981, 0x982,
+static const u32 TalkMsgs_Ch06_ByVisitGroup_2[] = {
+	MSG_975, MSG_976, MSG_977, MSG_978, MSG_979, MSG_97A, MSG_97B, MSG_97C,
+	MSG_97D, MSG_97E, MSG_97F, MSG_980, MSG_981, MSG_982,
 };
 
 EVENT_DATA_SCRIPTS
@@ -945,11 +945,11 @@ static const EventScr EventScr_Ch06_Misc_5[] = {
 	EvtGotoIfyFlag(0x5, 0x11)
 	EvtMapChange(0x0)
 	EvtGotoIfyDifficulty(0x0, 0x6)
-	EvtTalkGeneric(gUnk_08D7484C)
+	EvtTalkGeneric(TalkMsgs_Ch06_ByVisitGroup_1)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
 	EvtMapChange(0x8)
-	EvtTalkGeneric(gUnk_08D74884)
+	EvtTalkGeneric(TalkMsgs_Ch06_ByVisitGroup_2)
 	EvtLabel(0x6)
 	EvtClearTalk
 	EvtGotoIfyDifficulty(0x1, 0x63)
@@ -973,11 +973,11 @@ static const EventScr EventScr_Ch06_Misc_6[] = {
 	EvtPlaySe(0xB8)
 	EvtGotoIfnFlag(0x5, 0x10)
 	EvtMapChange(0x8)
-	EvtTalkGeneric(gUnk_08D74884)
+	EvtTalkGeneric(TalkMsgs_Ch06_ByVisitGroup_2)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
 	EvtMapChange(0x0)
-	EvtTalkGeneric(gUnk_08D7484C)
+	EvtTalkGeneric(TalkMsgs_Ch06_ByVisitGroup_1)
 	EvtLabel(0x6)
 	EvtClearTalk
 	EvtLabel(0x63)
@@ -986,9 +986,9 @@ static const EventScr EventScr_Ch06_Misc_6[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D749DC[] = {
-	0x983, 0x984, 0x985, 0x986, 0x987, 0x988, 0x989, 0x98A,
-	0x98B, 0x98C, 0x98D, 0x98E, 0x98F, 0x990,
+static const u32 TalkMsgs_Ch06_ByVisitGroup_3[] = {
+	MSG_983, MSG_984, MSG_985, MSG_986, MSG_987, MSG_988, MSG_989, MSG_98A,
+	MSG_98B, MSG_98C, MSG_98D, MSG_98E, MSG_98F, MSG_990,
 };
 
 EVENT_DATA_SCRIPTS
@@ -997,7 +997,7 @@ static const EventScr EventScr_Ch06_Misc_7[] = {
 	EvtClearFlag(0x12)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
-	EvtTalkGeneric(gUnk_08D749DC)
+	EvtTalkGeneric(TalkMsgs_Ch06_ByVisitGroup_3)
 	EvtClearTalk
 	EvtPlaySe(0xAF)
 	EvtMapChange(0xC)

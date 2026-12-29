@@ -651,7 +651,7 @@ static const u8 MoveScr_Ch32_Lyn[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D7F4C1[] = {
+static const u8 Padding_Ch32_Scripts_1[] = {
 	0x00, 0x00, 0x00,
 };
 

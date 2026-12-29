@@ -34,25 +34,14 @@ description: 临时工作流：从 FireEmblem7J 的 base ROM dump 事件数据�
 
 ## 1. 当前文件布局（接手前先看一眼）
 
-`src/events` 已按章节拆出（文件名和符号里的章节号都是**十进制**）：
+章节已拆分完成，文件名和符号中的编号均使用十进制。
 
-| 章节符号 | 文件 |
-|---|---|
-| `Ch00`（Prologue） | `src/events/prologue.c` |
-| `Ch01` ~ `Ch09` | `src/events/ch01.c` ~ `ch09.c` |
-| `Ch10`（十进制 10） | `src/events/ch10.c` |
-| `Ch11`（十进制 11） | `src/events/ch11.c` |
-| `Ch12`（十进制 12） | `src/events/ch12.c` |
-
-规则：文件名 = `ch{章节编号:02d}.c`，符号里的章节号也使用十进制。
-例如 `Ch10` -> `ch10.c`，`Ch11` -> `ch11.c`，`Ch12` -> `ch12.c`。
-例如 `EventScr_Ch10_*` 就在 `ch10.c` 中，不再使用十六进制章节号。
-
-拆章时只处理下面三个共享文件的数据：
-
-- `src/events/eventscrs.c`：EventScr、MoveScr、BattleScr、gUnk 等脚本数据
-- `src/events/event_units.c`：UnitDefinition 与 `EventScr_LoadUnits_*`
-- `src/events/chapterevents.c`：`EvList_*`、`AreaList_*`、`ChapterEvents_*`
+- Ch00 使用 `src/events/prologue.c`。Ch01–Ch65、Ch67 和 Ch68 使用
+  `src/events/chXX.c`。原数据没有独立的 Ch66 组。
+- 原 `event_units.c` 和 `chapterevents.c` 已移除。查找符号时先搜索所有
+  章节文件，少量单位数据和加载脚本按原始顺序放在相邻章节，见 §5。
+- `src/events/eventscrs.c` 从 `EventScr_080D88C8C` 开始，保留死亡台词、
+  结局等共享脚本。不要把这段数据并入 Ch68。
 
 **以下文件不要按章节拆，保持整体文件：**
 
@@ -81,7 +70,7 @@ const struct ChapterEventGroup ChapterEvents_Ch10 = { ... };
 
 约定：
 
-- 章节文件中除 `ChapterEvents_ChXX` 外，全部是 `static const`。
+- 文件私有数据使用 `static const`。跨文件引用的数据保留全局 `const` 和对应的 `extern`。
 - `ChapterEvents_ChXX` 必须保持全局符号，因为 `src/chapterdata.c` 的
   `gChapterDataAssetTable` 会引用它。其 `extern` 声明留在
   `include/gbafe/chapterdata.h`。
@@ -92,13 +81,11 @@ const struct ChapterEventGroup ChapterEvents_Ch10 = { ... };
   `Ch08` 的 `EventScr_Ch08_Turn_3` 在原文件中本来就在 units 段，保持
   `EVENT_DATA_UNITS`，不要搬到 scripts 段。
 
-接手时先确认当前拆到哪一章：
+接手时先检查各段的实际链接顺序：
 
 ```bash
-ls src/events/ch*.c
-head -5 src/events/eventscrs.c
-head -5 src/events/event_units.c
-head -5 src/events/chapterevents.c
+ls src/events
+grep 'src/events/' FireEmblem7J.lds
 ```
 
 ## 2. 数据格式
@@ -305,27 +292,14 @@ extern u8 const MoveScr_Ch11_Kent[];
 
 ## 5. 按章节拆分（当前标准流程）
 
-只拆 `eventscrs.c`、`event_units.c`、`chapterevents.c`。trap 和
-map change 永远留在 `event_traps.c`、`event_mapchgs.c`，不要跟着章节走。
+以下按原始共享文件说明拆分边界。维护现有章节时直接修改对应章节文件，
+保留 traps、mapchgs、shops 的独立布局。
 
 ### 5.1 确定章节的连续 block
 
-按文件顶层 block 为单位处理：一个 block 从 `EVENT_DATA_*` 开始，
-到行首单独的 `};` 结束；block 之间可能有空行。
-
-```python
-def iter_blocks(path):
-    lines = open(path, encoding="utf-8").readlines()
-    i = 0
-    while i < len(lines):
-        if lines[i].startswith("EVENT_DATA_"):
-            s = i
-            i += 1
-            while lines[i].strip() != "};":
-                i += 1
-            # 包含结尾行，以及可选的空行
-            ...
-```
+按顶层定义切块，从 `EVENT_DATA_*` 到对应的初始化结束符。数组通常以
+行首 `};` 结束，单行标量（如 `Unused_Ch14_ListWord`）在本行分号处结束。
+检查相邻块之间没有遗漏的定义。
 
 每章的 block 范围（保持原文件顺序，不能只挑自己名字的符号）：
 
@@ -345,17 +319,25 @@ def iter_blocks(path):
 - `chapterevents.c`：取 `EvList_ChXX_*`、`AreaList_ChXX_*`、以及
   `ChapterEvents_ChXX`；到 `ChapterEvents_ChXX` 结束。
 
-如果一个章节在三个文件中的 block 不连续，先停下来报告，不要硬拆。
-交叉引用检查：把选中的符号集合从原文件抹掉后扫描剩余源码和头文件，
-除 `ChapterEvents_ChXX` 外不应有非 `extern` 引用；否则该符号不能变
-static，或说明 block 边界拿错了。
+以 ROM 中的连续数据为准。相邻章交错时保留原符号名和原位置，
+按连续块归入所在文件，不为交错数据新增 section。已确认的例子如下：
+
+| 所在文件 | 随块保留的单位数据及对应加载脚本 |
+|---|---|
+| `ch29.c` | `Units_Ch30_Ending`、`Units_Ch30_EndingAlt` |
+| `ch31.c` | `Units_Ch32_Unused_RedA` |
+| `ch47.c` | `Units_Ch46_Unused_RedC` |
+
+排除定义和声明后，检查其他章节、引擎源码、头文件和汇编中的引用。
+例如 Ch30 直接使用 Ch29 文件中的两组 Ending 数据，二者必须保留全局可见性。
+如果无法确定连续块边界，先核对 ELF 和引用关系，再修改。
 
 ### 5.2 生成章节文件
 
 顺序固定为：前向声明 → units → scripts → lists。
 
 1. 从三个原文件复制上面选出的 block 文本。
-2. 除 `ChapterEvents_ChXX` 外，定义行统一从 `const` 改成
+2. 仅将文件私有定义从 `const` 改成
    `static const`（不要动 `EVENT_DATA_*` 行）。
 3. 把 units 放前面，脚本其次，lists 最后；**不要改变同一 section 内
    各 block 的原始顺序**。
@@ -368,31 +350,21 @@ static const u8 AreaList_Ch10_TutorialB[][4];
 
    常见的是脚本先用 `AreaList_*`、lists 段后定义；Ch06 曾出现过
    `static const EventScr EventScr_Ch06_Ending[];` 这类前向声明。
-5. 删除 `include/**/*.h`、`src/**/*.c`（新文件除外）里这些符号的
+5. 删除 `include/**/*.h`、`src/**/*.c`（新文件除外）里已改成 static 的符号的
    `extern` 行。保留 `include/gbafe/chapterdata.h` 的
    `extern const struct ChapterEventGroup ChapterEvents_ChXX;`。
 
 ### 5.3 更新 lds
 
-在 `FireEmblem7J.lds` 中按章节顺序插入新对象的三类入口：
+在 `FireEmblem7J.lds` 中分别维护 lists、scripts 和 units 的输入顺序。
+每个章节对象在每段各出现一次，保持原有 `ALIGN(4)`。
 
-```lds
-. = ALIGN(4); src/events/ch04.o(.rodata.events.lists)
-...
-. = ALIGN(4); src/events/ch04.o(.rodata.events.scripts)
-...
-. = ALIGN(4); src/events/ch04.o(.rodata.events.units)
-...
-```
-
-- lists 插在 `chapterevents.o(.rodata.events.lists)` 之前、上一章之后
-- scripts 插在 `eventscrs.o(.rodata.events.scripts)` 之前
-- units 插在 `event_units.o(.rodata.events.units)` 之前
-- traps/mapchgs 仍使用 `event_traps.o` / `event_mapchgs.o` 的原有条目，
-  不新增章节条目。
-
-保持各 section 原有对象顺序，并确认每段起始符号的 4 字节对齐与原文件
-一致。
+- `ch67_tutorial.c` 中六张教程表位于 0x08D68480–0x08D6850F，每张仅有一个
+  0x18 字节的结束项。`ch67_tutorial.o` 的 lists 放在 Ch00 前，保留 Ch67 本章的原位置。
+- lists 顺序为 Ch00–Ch47、Ch49–Ch65、Ch48、Ch67、Ch68。
+- units 在上述顺序中将 Ch36 放在 Ch35 前。
+- scripts 将 Ch62 放在 Ch61 前，Ch68 之后保留 `eventscrs.o`。
+- 已移除 `chapterevents.o` 和 `event_units.o`。保持 traps、mapchgs、shops 的原有条目。
 
 ## 6. 验证
 
@@ -408,16 +380,20 @@ make clean && make compare -j$(nproc)
 FireEmblem7J.gba: OK
 ```
 
+检查所有事件宏实参和表项中的裸 ROM 地址，即使 ROM 校验通过也要检查。
+先查 ELF、命令实现和原数据边界，确认类型后替换成符号。跳过注释和非指针掩码。
+
 额外检查：
 
 ```bash
 git diff --check
-grep -n 'extern.*<刚改成 static 的符号>' include src   # 应为空
+grep -inE "0x0?[89][0-9a-f]{6}\b" src/events/*.c
+grep -rn 'extern.*<刚改成 static 的符号>' include src   # 应为空
 ```
 
 拆章后重点确认：
 
-- `ChapterEvents_ChXX` 仍是全局符号；其余 chapter 符号是 `r`/local
+- `ChapterEvents_ChXX` 仍是全局符号；跨文件符号保留全局可见性，文件私有符号在目标文件中是 `r`/local
 - 每个新对象只剩 `.rodata.events.lists/scripts/units`，无残留 `.data`
 - SHA1 与 `FireEmblem7J.sha1` 一致：
   `037702b1febd5c9535262165bf030551d153de81`
@@ -445,8 +421,7 @@ EvtRemovePid(CHARACTER_CITIZEN_DA)
 - 符号 `EventScr_Ch10_Beginning` 仍在 `ch10.c` 中，保留十进制章节名
 - `MoveScr_08D712B4` 最后变成 `MoveScr_Ch02_Glass`
 
-当前已拆到 `Ch12`（`ch12.c`）；后续章节仍留在共享文件中，继续拆应从
-`Ch13`（预计 `ch13.c`）开始，方法见 §5。
+当前布局见 §1，交错数据和链接顺序见 §5。
 
 ## 8. 常见坑
 
@@ -460,7 +435,7 @@ EvtRemovePid(CHARACTER_CITIZEN_DA)
 - 章节文件名和符号中的章节号都用十进制（如 `Ch10` -> `ch10.c`）。
 - 不要用 `CONST_DATA` 定义 events 数据；用 `const` + `EVENT_DATA_*`。
 - 把定义改 static 后必须删掉头文件里的 `extern`，并补必要的 static
-  前向声明。`ChapterEvents_ChXX` 是唯一例外，必须保持全局。
+  前向声明。`ChapterEvents_ChXX` 和跨文件引用的符号必须保持全局。
 - 拆章时不要把 `event_traps.c` / `event_mapchgs.c` 按章节拆走。
 - 章节文件的 section 内顺序必须保持原样；跨 section 的源码排列可以
   （当前统一 units → scripts → lists），但 lds 顺序必须匹配原 ROM。

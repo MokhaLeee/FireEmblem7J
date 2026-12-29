@@ -174,11 +174,13 @@ struct ProcEvent_0807DC14
     /* 60 */ struct Event_0807DC14Sub unk_60;
 };
 
-struct UnkEventFuncTableEnt
+struct TutorialEventEntry
 {
-    /* 00 */ u32 unk_00;
-    /* 04 */ u32 unk_04;
-    /* 08 */ u32 unk_08;
+    /* 00 */ u8 pid;
+    /* 01 */ u8 partnerPid;
+    /* 02 */ u16 unk_02;
+    /* 04 */ u32 msg;
+    /* 08 */ struct UnitDefinition const *units;
     /* 0C */ s8 (*func)(void);
     /* 10 */ u32 unk_10;
     /* 14 */ u32 unk_14;
@@ -190,11 +192,11 @@ extern char const gUnk_084033B4[];
 extern struct ProcCmd gUnk_08D6FB5C[];
 extern struct ProcCmd gUnk_08D6FC14[];
 extern struct ProcCmd gUnk_08D6FC44[];
-extern u16 const gUnk_08D80D24[];
-extern u16 const gUnk_08D80D2E[];
-extern const struct ProcCmd gUnk_08D837E8[];
-extern const struct ProcCmd ProcScr_08D837F8[];
-extern struct EventCallLookupEnt const gUnk_08D87684[];
+extern u16 const Pids_Ch34_Fighters[];
+extern u16 const Pids_Ch34_Casters[];
+extern const struct ProcCmd ProcScr_Ch39_CameraShake[];
+extern const struct ProcCmd ProcScr_Ch39_LimstellaPaletteFade[];
+extern struct EventCallLookupEnt const TalkMsgs_Ch46_ByPid[];
 extern u16 EWRAM_DATA gUnk_030049FA;
 extern u16 EWRAM_DATA gUnk_030049FC;
 extern struct UnitDefinition const Units_Ch39_Lloyd[];
@@ -239,9 +241,12 @@ extern u16 const Obj_EventShinningCursor[];
 extern struct ProcCmd ProcScr_TutorialCursor[];
 extern struct ProcCmd ProcScr_TutorialCursorWatcher[];
 extern u16 CONST_DATA gUnk_0843F164[];
-extern struct UnkEventFuncTableEnt gUnk_08D68480[];
-extern struct UnkEventFuncTableEnt gUnk_08D68498[];
-extern struct UnkEventFuncTableEnt gUnk_08D684B0[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_0[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_1[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_2[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_3[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_4[];
+extern const struct TutorialEventEntry TutorialEvents_Ch67_5[];
 
 void sub_80788D0(struct EventInfo * info);
 void sub_80788F0(struct EventInfo * info);
@@ -973,14 +978,8 @@ extern struct ProcCmd ProcScr_IceCrystalfx[];
 // ??? gUnk_08D6FB5C
 // ??? gUnk_08D6FC14
 // ??? gUnk_08D6FC44
-// ??? gUnk_08D80D24
-// ??? gUnk_08D80D2E
-// ??? gUnk_08D837E8
-// ??? ProcScr_08D837F8
-// ??? gUnk_08D87684
 extern const struct ProcCmd ProcScr_EventDragonsSpritefx[];
 // ??? ProcScr_DragonFlameImpact
-// ??? ProcScr_08D87F68
 extern const EventScr EventScr_DeathQuoteOnEnd[];
 // ??? ProcScr_NilsEpilogueIntro
 // ??? ProcScr_NilsEpilogueOutro

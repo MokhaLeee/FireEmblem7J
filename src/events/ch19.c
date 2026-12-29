@@ -387,7 +387,7 @@ static const u8 MoveScr_Ch19_Florina[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D78A23[] = {
+static const u8 Padding_Ch19_Scripts_1[] = {
 	0x00,
 };
 
@@ -735,8 +735,8 @@ static const EventScr EventScr_Ch19_Location_6[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D790E8[] = {
-	0x810, 0x811, 0x813,
+static const u32 TalkMsgs_Ch19_ByTactRank_1[] = {
+	MSG_810, MSG_811, MSG_813,
 };
 
 EVENT_DATA_SCRIPTS
@@ -750,7 +750,7 @@ static const EventScr EventScr_Ch19_Location_4[] = {
 	EvtGotoIfnFunc(0x5, sub_807AE2C)
 	EvtGotoIfyFlag(0x5, 0x11)
 	EvtSetFlag(0x11)
-	EvtTalkByTactRank(0x3, gUnk_08D790E8)
+	EvtTalkByTactRank(0x3, TalkMsgs_Ch19_ByTactRank_1)
 	EvtGoto(0x7)
 	EvtLabel(0x5)
 	EvtTalk(MSG_812)
@@ -959,7 +959,7 @@ static const EventListScr EvList_Ch19_Misc[] = {
 };
 
 EVENT_DATA_LISTS
-static const u32 gUnk_08D6A600 = 0;
+static const u32 Unused_Ch19_ListWord = 0;
 
 EVENT_DATA_LISTS
 const struct ChapterEventGroup ChapterEvents_Ch19 = {

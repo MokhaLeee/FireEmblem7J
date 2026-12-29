@@ -1169,7 +1169,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtAsmc(ImmediateDisplayMap)
 	EvtLoadUnits(Units_Ch26_Ending_RedC)
 	EvtWaitForMovement
-	EvtMixPalette(gUnk_081C0FE0, gUnk_081C1000, 0x4, 0x15, 0x1)
+	EvtMixPalette(Pal_Ch26_EndingA, Pal_Ch26_EndingB, 0x4, 0x15, 0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtCameraPosition(12, 3)
@@ -1216,7 +1216,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtMixPalette(gUnk_081C0FE0, gUnk_081C1000, 0x4, 0x15, 0x1)
+	EvtMixPalette(Pal_Ch26_EndingA, Pal_Ch26_EndingB, 0x4, 0x15, 0x1)
 	EvtMovePidInstant(CHARACTER_NINIAN, 12, 6)
 	EvtLoadUnits(Units_Ch26_Ending_RedD)
 	EvtAsmc2(StartDragonSpriteBlinking)
@@ -1242,7 +1242,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtExitMap
 	EvtAsmc(EndDragonGatefx)
 	EvtAsmc(ImmediateDisplayMap)
-	EvtMixPalette(gUnk_081C0FE0, gUnk_081C1000, 0x4, 0x15, 0x1)
+	EvtMixPalette(Pal_Ch26_EndingA, Pal_Ch26_EndingB, 0x4, 0x15, 0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtCameraPosCentered(12, 4)

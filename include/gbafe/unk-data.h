@@ -2049,9 +2049,6 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? gSupportTalkList
 // ??? gLynModeTransferList
 // ??? gUnk_08D68478
-// ??? gUnk_08D68480
-// ??? gUnk_08D68498
-// ??? gUnk_08D684B0
 
 // eventcall.h
 // statscreen.h

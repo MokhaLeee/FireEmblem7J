@@ -840,12 +840,12 @@ gUnk_081C0A70:	@ 0x081C0A70
 Tsa_DragonGateLight:	@ 0x081C0A90
 	.incbin "FireEmblem7J.base.gba", 0x1C0A90, 0x1C0FE0 - 0x1C0A90
 
-	.global gUnk_081C0FE0
-gUnk_081C0FE0:	@ 0x081C0FE0
+	.global Pal_Ch26_EndingA
+Pal_Ch26_EndingA:	@ 0x081C0FE0
 	.incbin "FireEmblem7J.base.gba", 0x1C0FE0, 0x1C1000 - 0x1C0FE0
 
-	.global gUnk_081C1000
-gUnk_081C1000:	@ 0x081C1000
+	.global Pal_Ch26_EndingB
+Pal_Ch26_EndingB:	@ 0x081C1000
 	.incbin "FireEmblem7J.base.gba", 0x1C1000, 0x1C1068 - 0x1C1000
 
 	.global Img_DragonGateDragon

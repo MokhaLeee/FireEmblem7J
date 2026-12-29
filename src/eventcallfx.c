@@ -759,7 +759,7 @@ u16 sub_807E0D4(u16 const *list)
 
 int sub_807E14C(void)
 {
-	if (sub_807E0D4(gUnk_08D80D24) > sub_807E0D4(gUnk_08D80D2E))
+	if (sub_807E0D4(Pids_Ch34_Fighters) > sub_807E0D4(Pids_Ch34_Casters))
 		return TRUE;
 
 	return FALSE;
@@ -886,7 +886,7 @@ void sub_807E340(struct ProcEventCameraShake *proc)
 void sub_807E378(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		struct ProcEventCameraShake *shake = Proc_Start(gUnk_08D837E8, PROC_TREE_VSYNC);
+		struct ProcEventCameraShake *shake = Proc_Start(ProcScr_Ch39_CameraShake, PROC_TREE_VSYNC);
 
 		shake->x = gBmSt.camera.x;
 
@@ -897,7 +897,7 @@ void sub_807E378(struct EventProc *proc)
 
 void sub_807E3BC(void)
 {
-	Proc_EndEach(gUnk_08D837E8);
+	Proc_EndEach(ProcScr_Ch39_CameraShake);
 	gBmSt.camera.x = (gBmSt.camera.x + 0xF) & ~0xF;
 	Sound_FadeOutSE(4);
 }
@@ -944,14 +944,14 @@ void sub_807E444(struct EventProc *proc)
 
 		gFadeComponentStep[0x1B] = 1;
 
-		Proc_Start(ProcScr_08D837F8, proc);
+		Proc_Start(ProcScr_Ch39_LimstellaPaletteFade, proc);
 	}
 }
 
 void sub_807E4A4(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED))
-		Proc_BreakEach(ProcScr_08D837F8);
+		Proc_BreakEach(ProcScr_Ch39_LimstellaPaletteFade);
 }
 
 void sub_807E4C0(struct EventProc *proc)
@@ -1252,9 +1252,9 @@ int sub_807E9E0(int key)
 {
 	int i;
 
-	for (i = 0; gUnk_08D87684[i].key != 0; i++) {
-		if (key == gUnk_08D87684[i].key)
-			return gUnk_08D87684[i].value;
+	for (i = 0; TalkMsgs_Ch46_ByPid[i].key != 0; i++) {
+		if (key == TalkMsgs_Ch46_ByPid[i].key)
+			return TalkMsgs_Ch46_ByPid[i].value;
 	}
 
 	return 0;

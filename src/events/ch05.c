@@ -265,7 +265,7 @@ static const u8 MoveScr_Ch05_Florina_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D7332F[] = {
+static const u8 Padding_Ch05_Scripts_1[] = {
 	0x00,
 };
 

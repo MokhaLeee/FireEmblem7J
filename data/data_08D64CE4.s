@@ -391,15 +391,3 @@ gLynModeTransferList:	@ 0x08D68388
 	.global gUnk_08D68478
 gUnk_08D68478:	@ 0x08D68478
 	.incbin "FireEmblem7J.base.gba", 0xD68478, 0xD68480 - 0xD68478
-
-	.global gUnk_08D68480
-gUnk_08D68480:	@ 0x08D68480
-	.incbin "FireEmblem7J.base.gba", 0xD68480, 0xD68498 - 0xD68480
-
-	.global gUnk_08D68498
-gUnk_08D68498:	@ 0x08D68498
-	.incbin "FireEmblem7J.base.gba", 0xD68498, 0xD684B0 - 0xD68498
-
-	.global gUnk_08D684B0
-gUnk_08D684B0:	@ 0x08D684B0
-	.incbin "FireEmblem7J.base.gba", 0xD684B0, 0xD68510 - 0xD684B0

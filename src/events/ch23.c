@@ -415,7 +415,7 @@ static const u8 MoveScr_Ch23_Tactician[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D7AD62[] = {
+static const u8 Padding_Ch23_Scripts_1[] = {
 	0x00, 0x00,
 };
 

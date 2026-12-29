@@ -1648,8 +1648,8 @@ u8 sub_807A284(void)
 	int count = 0;
 	u8 ids[0x20];
 
-	for (; gUnk_08D68480[i].func != NULL; i++) {
-		if (gUnk_08D68480[i].func() == 1)
+	for (; TutorialEvents_Ch67_0[i].func != NULL; i++) {
+		if (TutorialEvents_Ch67_0[i].func() == 1)
 			ids[count++] = i;
 	}
 
@@ -1665,8 +1665,8 @@ u8 sub_807A2E4(void)
 	int count = 0;
 	u8 ids[0x20];
 
-	for (; gUnk_08D68498[i].func != NULL; i++) {
-		if (gUnk_08D68498[i].func() == 1)
+	for (; TutorialEvents_Ch67_1[i].func != NULL; i++) {
+		if (TutorialEvents_Ch67_1[i].func() == 1)
 			ids[count++] = i;
 	}
 
@@ -1682,8 +1682,8 @@ u8 sub_807A344(void)
 	int count = 0;
 	u8 ids[0x20];
 
-	for (; gUnk_08D684B0[i].func != NULL; i++) {
-		if (gUnk_08D684B0[i].func() == 1)
+	for (; TutorialEvents_Ch67_2[i].func != NULL; i++) {
+		if (TutorialEvents_Ch67_2[i].func() == 1)
 			ids[count++] = i;
 	}
 
@@ -1697,7 +1697,7 @@ u8 sub_807A3A4(void)
 {
 	int count = 0;
 
-	while (gUnk_08D684B0[count].func != NULL)
+	while (TutorialEvents_Ch67_2[count].func != NULL)
 		count++;
 
 	return (GetGameTime() & 0xF) % count;
@@ -1707,7 +1707,7 @@ u8 sub_807A3DC(void)
 {
 	int count = 0;
 
-	while (gUnk_08D684B0[count].func != NULL)
+	while (TutorialEvents_Ch67_2[count].func != NULL)
 		count++;
 
 	return ((GetGameTime() >> 1) & 0xF) % count;
@@ -1717,7 +1717,7 @@ u8 sub_807A414(void)
 {
 	int count = 0;
 
-	while (gUnk_08D684B0[count].func != NULL)
+	while (TutorialEvents_Ch67_2[count].func != NULL)
 		count++;
 
 	return ((GetGameTime() >> 2) & 0xF) % count;

@@ -247,7 +247,7 @@ static const u8 MoveScr_Ch14_Zagan[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D76D12[] = {
+static const u8 Padding_Ch14_Scripts_1[] = {
 	0x00, 0x00,
 };
 
@@ -681,7 +681,7 @@ static const EventListScr EvList_Ch14_Misc[] = {
 };
 
 EVENT_DATA_LISTS
-static const u32 gUnk_08D69B80 = 0;
+static const u32 Unused_Ch14_ListWord = 0;
 
 EVENT_DATA_LISTS
 const struct ChapterEventGroup ChapterEvents_Ch14 = {

@@ -298,7 +298,7 @@ static const u8 MoveScr_Ch15_Hector[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 gUnk_08D77632[] = {
+static const u8 Padding_Ch15_Scripts_1[] = {
 	0x00, 0x00,
 };
 
@@ -554,8 +554,8 @@ static const EventScr EventScr_Ch15_Location_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D77B04[] = {
-	0x80C, 0x80D, 0x80E,
+static const u32 TalkMsgs_Ch15_ByTactRank_1[] = {
+	MSG_80C, MSG_80D, MSG_80E,
 };
 
 EVENT_DATA_SCRIPTS
@@ -569,7 +569,7 @@ static const EventScr EventScr_Ch15_Location_3[] = {
 	EvtGotoIfnFunc(0x5, sub_807AE2C)
 	EvtGotoIfyFlag(0x5, 0xC)
 	EvtSetFlag(0xC)
-	EvtTalkByTactRank(0x0, gUnk_08D77B04)
+	EvtTalkByTactRank(0x0, TalkMsgs_Ch15_ByTactRank_1)
 	EvtGoto(0x7)
 	EvtLabel(0x5)
 	EvtTalk(MSG_80F)
@@ -599,9 +599,9 @@ static const EventScr EventScr_Ch15_Location_4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u32 gUnk_08D77BBC[] = {
-	0xA5F, 0xA60, 0xA61, 0xA62, 0xA63, 0xA64, 0xA65, 0xA66,
-	0xA67, 0xA68, 0xA69, 0xA6A, 0xA6B, 0xA6C,
+static const u32 TalkMsgs_Ch15_ByVisitGroup_2[] = {
+	MSG_A5F, MSG_A60, MSG_A61, MSG_A62, MSG_A63, MSG_A64, MSG_A65, MSG_A66,
+	MSG_A67, MSG_A68, MSG_A69, MSG_A6A, MSG_A6B, MSG_A6C,
 };
 
 EVENT_DATA_SCRIPTS
@@ -612,7 +612,7 @@ static const EventScr EventScr_Ch15_Location_5[] = {
 	EvtBackground(0x2)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtTalkGeneric(gUnk_08D77BBC)
+	EvtTalkGeneric(TalkMsgs_Ch15_ByVisitGroup_2)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
 	EvtNoSkip
