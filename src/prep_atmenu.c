@@ -579,7 +579,7 @@ void AtMenu_ResetScreenEffect(struct ProcAtMenu *proc)
 	SetBlendBackdropA(1);
 
 	if (proc->end_prep)
-		sub_807D6BC(proc);
+		StartMerlinusDeployPrompt(proc);
 }
 
 void AtMenu_ResetBmUiEffect(struct ProcAtMenu *proc)
@@ -621,7 +621,7 @@ void AtMenu_StartSubmenu(struct ProcAtMenu *proc)
 	case 3:
 		StartBgmVolumeChange(0x100, 0x80, 0x20, NULL);
 		SyncUnitDeploymentState();
-		sub_80A5AF8(proc);
+		StartChapterSaveMenu(proc);
 		break;
 	}
 

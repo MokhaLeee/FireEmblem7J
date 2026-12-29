@@ -1,8 +1,8 @@
 #include "gbafe.h"
 
-void sub_807FB34(void)
+void Ch47_CheckRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
 bool IsStartButtonHeld(void)
@@ -15,7 +15,7 @@ bool IsSelectButtonHeld(void)
 	return gpKeySt->held & SELECT_BUTTON;
 }
 
-bool sub_807FB68(void)
+bool EventButtonCheck_FalseStub(void)
 {
 	return false;
 }
@@ -25,27 +25,27 @@ bool IsBButtonHeld(void)
 	return gpKeySt->held & B_BUTTON;
 }
 
-void sub_807FB80(void)
+void LowerBgm1Volume(void)
 {
 	MPlayVolumeControl(&gMPlayInfo_BGM1, 0xFFFF, 0x20);
 }
 
-void sub_807FB98(void)
+void LowerSe3Volume(void)
 {
 	MPlayVolumeControl(&gMPlayInfo_SE3, 0xFFFF, 0x20);
 }
 
-void sub_807FBB0(void)
+void RestoreBgm1Volume(void)
 {
 	MPlayVolumeControl(&gMPlayInfo_BGM1, 0xFFFF, 0x100);
 }
 
-void sub_807FBCC(void)
+void RestoreSe3Volume(void)
 {
 	MPlayVolumeControl(&gMPlayInfo_SE3, 0xFFFF, 0x100);
 }
 
-bool sub_807FBE8(void)
+bool IsAButtonNotPressed2(void)
 {
 	if (gpKeySt->pressed & A_BUTTON)
 		return false;
@@ -135,7 +135,7 @@ bool IsHectorInCombat(void)
 	return false;
 }
 
-void sub_807FD58(void)
+void SetLynModeWealthFlags(void)
 {
 	s32 gold = GetPartyTotalGoldValue();
 
@@ -162,7 +162,7 @@ void TransferLynModeUnits(void)
 	ComputeChapterRankings();
 	SaveEndgameRankings();
 
-	sub_807FD58();
+	SetLynModeWealthFlags();
 
 	for (i = FACTION_BLUE + 1; i < FACTION_GREEN; i++) {
 		struct Unit *unit = GetUnit(i);
@@ -245,29 +245,29 @@ void LoadOneYearLaterCg(void)
 	EnableBgSync(BG0_SYNC_BIT);
 }
 
-void sub_807FF4C(void)
+void ShowStaffRollPlaceholder(void)
 {
-	sub_807C66C(JTEXT("スタッフロール（仮）"));
+	DisplayPlaceholderScreen(JTEXT("スタッフロール（仮）"));
 }
 
-void sub_807FF5C(void)
+void ShowEpiloguePlaceholder(void)
 {
-	sub_807C66C(JTEXT("その後（仮）"));
+	DisplayPlaceholderScreen(JTEXT("その後（仮）"));
 }
 
-void sub_807FF6C(void)
+void ShowEndingPlaceholder(void)
 {
-	sub_807C66C(JTEXT("おしまい（仮）"));
+	DisplayPlaceholderScreen(JTEXT("おしまい（仮）"));
 }
 
-void sub_807FF7C(void)
+void ShowEnding8HXPlaceholder(void)
 {
-	sub_807C66C(JTEXT("おしまい８ＨＸ（仮）"));
+	DisplayPlaceholderScreen(JTEXT("おしまい８ＨＸ（仮）"));
 }
 
-void sub_807FF8C(void)
+void ShowRankingPlaceholder(void)
 {
-	sub_807C66C(JTEXT("評価画面（仮）"));
+	DisplayPlaceholderScreen(JTEXT("評価画面（仮）"));
 }
 
 void NilsEpilogueIntro_Init(void)
@@ -298,7 +298,7 @@ void NilsEpilogueIntro_CopyBg3ToBg1(void)
 
 void NilsEpilogueIntro_LoadCg(struct ProcEventCutscene *proc)
 {
-	sub_80B7980(gBg3Tm, 0x8000, 0, 6, 0x2C);
+	PutCgBackground(gBg3Tm, 0x8000, 0, 6, 0x2C);
 
 	SetDispEnable(1, 1, 1, 1, 1);
 	EnableBgSync(BG3_SYNC_BIT);
@@ -337,7 +337,7 @@ void NilsEpilogueIntro_ClearBg1Bg2(ProcPtr proc)
 
 void NilsEpilogueIntro_ReloadCg(void)
 {
-	sub_80B7980(gBg3Tm, 0x8000, 8, 6, 0x2C);
+	PutCgBackground(gBg3Tm, 0x8000, 8, 6, 0x2C);
 	EnableBgSync(BG3_SYNC_BIT);
 	SetDispEnable(1, 1, 1, 1, 1);
 }
@@ -357,7 +357,7 @@ void NilsEpilogueOutro_Init(void)
 	gDispIo.bg3_ct.priority = 2;
 
 	// Load Nils CG on BG0
-	sub_80B7980(gBg0Tm, 0x800, 0, 6, 0x2C);
+	PutCgBackground(gBg0Tm, 0x800, 0, 6, 0x2C);
 	EnableBgSync(BG0_SYNC_BIT);
 
 	SetBlendAlpha(16, 0);
@@ -404,13 +404,13 @@ void NilsEpilogueOutro_FadeNilsToWhite(ProcPtr proc)
 	SetBlendNone();
 
 	ArchiveCurrentPalettes();
-	sub_8013EF8(0x100, 0x100, 0x100, 0x200, 0x200, 0x200, 0x80, 4, proc);
+	StartEventPaletteFade(0x100, 0x100, 0x100, 0x200, 0x200, 0x200, 0x80, 4, proc);
 }
 
 void NilsEpilogueOutro_FadeDragonsGateToBlack(ProcPtr proc)
 {
 	ArchiveCurrentPalettes();
-	sub_8013EF8(0x100, 0x100, 0x100, 0, 0, 0, 0x80, 2, proc);
+	StartEventPaletteFade(0x100, 0x100, 0x100, 0, 0, 0, 0x80, 2, proc);
 }
 
 extern const struct ProcCmd ProcScr_NilsEpilogueOutro[];
@@ -420,11 +420,11 @@ void StartNilsEpilogueOutro(ProcPtr proc)
 	Proc_StartBlocking(ProcScr_NilsEpilogueOutro, proc);
 }
 
-void sub_8080480(ProcPtr proc)
+void StartEpilogueSaveOnce(ProcPtr proc)
 {
 	if (CheckFlag(0x98))
 		return;
 
 	SetFlag(0x98);
-	sub_80A5AF8(proc);
+	StartChapterSaveMenu(proc);
 }

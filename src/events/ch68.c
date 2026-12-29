@@ -241,7 +241,7 @@ static const EventScr EventScr_LoadUnits_Ch68_Beginning_RedC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88A84[] = {
+static const EventScr EventScr_Ch68_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -298,14 +298,14 @@ static const EventScr EventScr_Ch68_Beginning[] = {
 	EvtWaitForMovement
 	EvtLabel(0x3)
 	EvtWaitForMovement
-	EvtAsmc(sub_807A198)
-	EvtAsmc(sub_807A6A4)
+	EvtAsmc(ApplyAllHardModeBonusLevels)
+	EvtAsmc(AddFiveThousandGold)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88BA0[] = {
+static const EventScr EventScr_Ch68_CameraAndMusic[] = {
 	EvtPlayBgm(0xC)
 	EvtCameraPosition(5, 3)
 	EvtWaitForMovement
@@ -316,14 +316,14 @@ static const EventScr EventScr_080D88BA0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88BBC[] = {
+static const EventScr EventScr_Ch68_PlayBgm38[] = {
 	EvtPlayBgm(0x38)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88BC8[] = {
+static const EventScr EventScr_Ch68_BackgroundTalk[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1)
@@ -378,7 +378,7 @@ static const EventScr EventScr_Ch68_Location_7[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88C28[] = {
+static const EventScr EventScr_Ch68_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };

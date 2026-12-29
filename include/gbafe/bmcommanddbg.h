@@ -11,7 +11,7 @@ extern void sub_80240AC(struct Unit *unit);
 extern int sub_80241F0(struct Unit *unit);
 extern int sub_80242C4(struct Unit *unit);
 extern s8 sub_8034D5C(struct Unit *unit);
-extern int sub_804B950(void);
+extern int CountTargets(void);
 
 s8 sub_8031758(void);
 s8 sub_80317EC(void);
@@ -21,4 +21,4 @@ s8 sub_80318D0(void);
 int sub_80318EC(void);
 int sub_803192C(void);
 int sub_8031958(void);
-void sub_8031994(struct Unit *unit);
+void BuildTutorialAttackTargets(struct Unit *unit);

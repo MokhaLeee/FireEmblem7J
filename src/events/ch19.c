@@ -357,13 +357,13 @@ static const EventScr EventScr_LoadUnits_Ch19_Ending[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78A04[] = {
+static const EventScr EventScr_Ch19_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const struct BattleHit BattleScr_08D78A0C[] = {
+static const struct BattleHit BattleScr_Ch19_Unused[] = {
 	{ 0x2, 0x1, 0x0 },
 	{ 0x0, 0x80, 0x0 },
 };
@@ -431,7 +431,7 @@ static const EventScr EventScr_Ch19_Beginning[] = {
 	EvtLabel(0x37)
 	EvtLoadUnits(Units_Ch19_LynGroupHard)
 	EvtLabel(0x38)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x1, 0x0)
 	EvtWaitForMovement
 	EvtAsmc(ImmediateDisplayMap)
@@ -471,7 +471,7 @@ static const EventScr EventScr_Ch19_Beginning[] = {
 	EvtMovePidSpeed(CHARACTER_ELIWOOD, 3, 3, 0x10)
 	EvtMovePidSpeed(CHARACTER_HECTOR, 2, 3, 0xE)
 	EvtMovePidSpeed(CHARACTER_MARCUS, 1, 4, 0x12)
-	EvtGotoIfnFunc(0x33, sub_807AE2C)
+	EvtGotoIfnFunc(0x33, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 1, 2, 0x10)
 	EvtLabel(0x33)
 	EvtMovePidInstant(CHARACTER_FLORINA, 7, 13)
@@ -570,11 +570,11 @@ static const EventScr EventScr_Ch19_Turn_1[] = {
 	EvtLoadUnits(Units_Ch19_LynGroupHard)
 	EvtLabel(0x38)
 	EvtWaitForMovement
-	EvtAsmc(sub_807DB3C)
+	EvtAsmc(GiveLynModeGem)
 	EvtMovePidInstant(CHARACTER_FLORINA, 4, 5)
 	EvtMovePidInstant(CHARACTER_KENT, 20, 14)
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_ERK)
 	EvtFadeBgmOut(0x4)
@@ -598,13 +598,13 @@ static const EventScr EventScr_Ch19_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78F68[] = {
+static const EventScr EventScr_Ch19_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78F70[] = {
+static const EventScr EventScr_Ch19_ClearSkip_3[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -747,7 +747,7 @@ static const EventScr EventScr_Ch19_Location_4[] = {
 	EvtBackground(0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfyFlag(0x5, 0x11)
 	EvtSetFlag(0x11)
 	EvtTalkByTactRank(0x3, TalkMsgs_Ch19_ByTactRank_1)
@@ -770,7 +770,7 @@ static const EventScr EventScr_Ch19_Location_1[] = {
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtGotoIfyActive(0x1, 0x1, CHARACTER_LYN)
-	EvtGotoIfyFunc(0x2, sub_807DB8C)
+	EvtGotoIfyFunc(0x2, IsActiveUnitCaelinRetainer)
 	EvtTalk(MSG_ACC)
 	EvtGoto(0x5)
 	EvtLabel(0x1)
@@ -797,7 +797,7 @@ static const EventScr EventScr_Ch19_Location_2[] = {
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtGotoIfyActive(0x1, 0x1, CHARACTER_LYN)
-	EvtGotoIfyFunc(0x2, sub_807DB8C)
+	EvtGotoIfyFunc(0x2, IsActiveUnitCaelinRetainer)
 	EvtTalk(MSG_ACF)
 	EvtGoto(0x5)
 	EvtLabel(0x1)
@@ -817,23 +817,23 @@ static const EventScr EventScr_Ch19_Location_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch19_Ending[] = {
-	EvtAsmc(sub_807DBB0)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch19_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtCameraPosition(21, 3)
 	EvtLoadUnits(Units_Ch19_Ending)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x13, 0x5)
 	EvtWaitForMovement
 	EvtBackground(0xE)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtTalk(MSG_ADF)
-	EvtGotoIfnFunc(0x6, sub_807AE2C)
+	EvtGotoIfnFunc(0x6, IsTacticianEnabled)
 	EvtFadeBgmOut(0x4)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
@@ -843,13 +843,13 @@ static const EventScr EventScr_Ch19_Ending[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_AE0)
-	EvtSkipNIfnFunc(0x1, sub_807A8C0)
+	EvtSkipNIfnFunc(0x1, IsKentBlue)
 	EvtTalkMore(MSG_AE1)
-	EvtSkipNIfnFunc(0x1, sub_807A8E0)
+	EvtSkipNIfnFunc(0x1, IsSainBlue)
 	EvtTalkMoreByTactGender(MSG_AE2, MSG_AE3)
-	EvtSkipNIfnFunc(0x1, sub_807A900)
+	EvtSkipNIfnFunc(0x1, IsWilBlue)
 	EvtTalkMore(MSG_AE4)
-	EvtSkipNIfnFunc(0x1, sub_807A920)
+	EvtSkipNIfnFunc(0x1, IsFlorinaBlue)
 	EvtTalkMore(MSG_AE5)
 	EvtTalkMore(MSG_AE6)
 	EvtLabel(0x6)

@@ -238,7 +238,7 @@ extern u16 Pal_SwingSword[];
 extern u8 Tsa_SwingSword[];
 extern u8 Img_DragonGateLight[];
 extern u16 Pal_DragonGateLight[];
-extern u16 gUnk_081C0A70[]; // pal
+extern u16 Pal_DragonGateLightAlt[]; // pal
 extern u8 Tsa_DragonGateLight[];
 extern u8 Img_DragonGateDragon[];
 extern u16 Pal_DragonGateDragon[];
@@ -247,9 +247,9 @@ extern u8 Img_NinianReturnToHuman[];
 // ??? Img_NinianDragonTrembling
 // ??? SpirteAnim_NinianDragonTrembling
 extern u8 Img_EventDragonsSpritefx1[];
-extern u16 gUnk_081C5020[];
+extern u16 ApConf_FireDragonSpriteA[];
 extern u8 Img_EventDragonsSpritefx2[];
-extern u16 gUnk_081C673C[];
+extern u16 ApConf_FireDragonSpriteB[];
 extern u8 Img_DragonFlameImpact[];
 extern u16 Pal_DragonFlameImpact[];
 extern u8 Tsa_DragonFlameImpact[];
@@ -326,7 +326,6 @@ extern u8 Img_MuralBackground[];
 extern u16 Pal_MuralBackground[];
 // ??? gUnk_0843F0E4
 // ??? gUnk_0843F144
-// ??? gUnk_0843F164
 // ??? gUnk_0843F1A4
 // ??? gUnk_0843FB60
 // ??? gUnk_0843FBE0
@@ -353,10 +352,10 @@ extern u16 gUnk_08452C74[];
 extern u8 Img_CandleFlame[]; // img
 extern u16 Pal_CandleFlame[]; // pal
 extern u8 Tsa_CandleFlame[]; // tsa
-extern u16 gUnk_08453438[]; // pal
-extern u16 gUnk_08453538[]; // pal
-extern u16 gUnk_0857E570[]; // pal
-extern u16 gUnk_08583EE4[]; // pal
+extern u16 Pal_CandleFlameBlendTarget[]; // pal
+extern u16 Pal_ZephielEpilogueBlendTarget[]; // pal
+extern u16 Pal_CandleFlameBlendSource[]; // pal
+extern u16 Pal_ZephielEpilogueBlendSource[]; // pal
 // ??? gUnk_085AE7BC
 // ??? gUnk_0860A86C
 // ??? gUnk_0860A8EC
@@ -1358,9 +1357,6 @@ extern u16 gUnk_08402A4C[];
 // ??? gUnk_08402FB0
 // ??? gUnk_08403050
 // ??? TsaLut_08403398
-// ??? gUnk_084033A0
-// ??? gUnk_084033AC
-// ??? gUnk_084033B4
 // ??? gUnk_084033C4
 // ??? gUnk_084033D8
 // ??? gUnk_084033F4
@@ -2014,19 +2010,9 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? gUnk_08D65E9C
 // ??? gUnk_08D65ECC
 // ??? gUnk_08D668CC
-// ??? gUnk_08D668E4
-// ??? gUnk_08D6696C
-// ??? gUnk_08D66A2C
-// ??? gUnk_08D66A34
-// ??? gUnk_08D66CE0
-// ??? gUnk_08D67070
-// ??? gUnk_08D670AC
-// ??? gUnk_08D6716C
 // ??? gDefeatTalkList
-// ??? gUnk_08D6792C
 // ??? gSupportTalkList
 // ??? gLynModeTransferList
-// ??? gUnk_08D68478
 
 // eventcall.h
 // statscreen.h

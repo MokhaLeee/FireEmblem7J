@@ -714,7 +714,7 @@ static const EventScr EventScr_LoadUnits_Ch28_Misc_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7D450[] = {
+static const EventScr EventScr_Ch28_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -772,7 +772,7 @@ static const EventScr EventScr_Ch28_Beginning[] = {
 	EvtFadeBgmOut(0x6)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtSetMap(0x1C, 0xC, 0x3)
 	EvtSleep(96)
 	EvtMapChange(0x0)
@@ -873,7 +873,7 @@ static const EventScr EventScr_Ch28_Turn_1[] = {
 	EvtLoadUnits(Units_Ch28_Turn_1)
 	EvtWaitForMovement
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_ISADORA)
 	EvtFadeBgmOut(0x4)
@@ -921,7 +921,7 @@ static const EventScr EventScr_Ch28_Turn_3[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch28_Misc_1[] = {
 	EvtPlayBgm(0xD)
-	EvtGotoIfyFunc(0x2, sub_807AB90)
+	EvtGotoIfyFunc(0x2, IsHeathNonBlue)
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtSleep(30)
 	EvtLoadUnits(Units_Ch28_Misc_1)
@@ -996,18 +996,18 @@ static const EventScr EventScr_Ch28_Character_5[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch28_Ending[] = {
-	EvtAsmc(sub_807DEA4)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch28_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x37, 0x0, 0x0)
 	EvtUnitCameraOff
 	EvtLoadUnits(Units_Ch28_Ending)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x5, 0xA)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x10)
@@ -1031,7 +1031,7 @@ static const EventScr EventScr_Ch28_Ending[] = {
 	EvtSleep(32)
 	EvtFadeBgmIn(0x34, 0x4)
 	EvtTalkMore(MSG_C0C)
-	EvtTalkMoreByFunc(sub_807AE2C, MSG_C0D, MSG_C0E)
+	EvtTalkMoreByFunc(IsTacticianEnabled, MSG_C0D, MSG_C0E)
 	EvtClearTalk
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1043,13 +1043,13 @@ static const EventScr EventScr_Ch28_Ending[] = {
 	EvtMovePidInstant(CHARACTER_UTHER, 7, 2)
 	EvtMovePositionInstant(6, 1, 4, 2)
 	EvtMovePositionInstant(8, 1, 4, 3)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidInstant(CHARACTER_TACTICIAN, 9, 4)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtSleep(60)
 	EvtTalk(MSG_C0F)
-	EvtTalkMoreByFunc(sub_807AE2C, MSG_C10, MSG_C11)
+	EvtTalkMoreByFunc(IsTacticianEnabled, MSG_C10, MSG_C11)
 	EvtGotoIfyEliwoodMode(0x11)
 	EvtFadeToBlack(0x10)
 	EvtExitMap

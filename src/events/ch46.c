@@ -439,7 +439,7 @@ static const EventScr EventScr_LoadUnits_Ch46_Ending[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D87508[] = {
+static const EventScr EventScr_Ch46_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -460,11 +460,11 @@ static const u8 Padding_Ch46_Scripts_1[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch46_Beginning[] = {
 	EvtUnitCameraOff
-	EvtAsmc(sub_807B4E8)
+	EvtAsmc(EventDarkenScreen)
 	EvtSetMap(0x1A, 0xF, 0x0)
 	EvtMapChangeInstant(0xC)
 	EvtLoadUnits(Units_Ch46_Beginning_BlueA)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x11, 0x2)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -472,17 +472,17 @@ static const EventScr EventScr_Ch46_Beginning[] = {
 	EvtTalkByMode(MSG_E75, MSG_E76)
 	EvtClearTalk
 	EvtWarpPos(14, 2, 0x1)
-	EvtGotoIfnFunc(0x5, sub_807A980)
+	EvtGotoIfnFunc(0x5, IsAthosBlue)
 	EvtLoadUnits(Units_Ch46_Beginning_BlueB)
 	EvtWaitForMovement
 	EvtGoto(0x7)
 	EvtLabel(0x5)
 	EvtLoadUnits(Units_Ch46_Beginning_BlueB)
 	EvtWaitForMovement
-	EvtAsmc(sub_807E9A4)
+	EvtAsmc(GiveAthosSolKatti)
 	EvtLabel(0x7)
 	EvtClearState(CHARACTER_ATHOS, 0x400000)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtMovePidScript(CHARACTER_ATHOS, MoveScr_Ch46_Athos)
 	EvtWaitForMovement
 	EvtFadeBgmIn(0x3C, 0x4)
@@ -498,7 +498,7 @@ static const EventScr EventScr_Ch46_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtGotoIfnFunc(0x64, sub_807AE2C)
+	EvtGotoIfnFunc(0x64, IsTacticianEnabled)
 	EvtPlayBgm(0x3B1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -507,7 +507,7 @@ static const EventScr EventScr_Ch46_Beginning[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtLabel(0x64)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x2E, 0x9, 0x12)
 	EvtSleep(60)
 	EvtClearSkipFadeToPrep
@@ -558,13 +558,13 @@ const struct EventCallLookupEnt TalkMsgs_Ch46_ByPid[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch46_Turn_1[] = {
-	EvtAsmc(sub_807B4E8)
+	EvtAsmc(EventDarkenScreen)
 	EvtSetMap(0x2E, 0x9, 0x12)
 	EvtAsmc(SetFlag_145)
 	EvtUnitCameraOff
 	EvtSleep(30)
 	EvtPlayBgm(0x3B1)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -574,10 +574,10 @@ static const EventScr EventScr_Ch46_Turn_1[] = {
 	EvtExitMap
 	EvtSleep(60)
 	EvtLoadUnits(Units_Ch46_Turn_1_BlueA)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedA)
-	EvtAsmc(sub_807EB80)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtAsmc(Ch46_RefreshDeployment)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x7, 0x13)
 	EvtWaitForMovement
 	EvtAsmc(ImmediateDisplayMap)
@@ -602,36 +602,36 @@ static const EventScr EventScr_Ch46_Turn_1[] = {
 	EvtClearTalk
 	EvtWarpPos(5, 15, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedI)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(5, 16, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedB)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(11, 15, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedG)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(11, 16, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedF)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtTalk(MSG_E7D)
 	EvtClearTalk
 	EvtWarpPos(7, 13, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedD)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(9, 13, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedE)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(6, 14, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedC)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtWarpPos(10, 14, 0x1)
 	EvtLoadUnits(Units_Ch46_Turn_1_RedH)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtTalk(MSG_E7E)
 	EvtClearTalk
 	EvtSleep(30)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x45)
 	EvtTalkByMode(MSG_E7F, MSG_E81)
 	EvtAsmc(EventClearTalkDisplayed)
@@ -657,7 +657,7 @@ static const EventScr EventScr_Ch46_Turn_1[] = {
 	EvtExitMap
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtAsmc(sub_807B304)
+	EvtAsmc(ClearRedUnits)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch46_Initial)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch46_Initial)
 	EvtNoSkip
@@ -674,16 +674,16 @@ static const EventScr EventScr_Ch46_Turn_1[] = {
 	EvtFlashCursorPid(CHARACTER_HECTOR)
 	EvtLabel(0x7)
 	EvtTalkByMode(MSG_E87, MSG_E89)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtTalkMoreByMode(MSG_E88, MSG_E8A)
 	EvtClearTalk
-	EvtAsmc(sub_807E9C4)
-	EvtAsmcWait2(sub_807EA0C)
+	EvtAsmc(Ch46PartyTalk_Init)
+	EvtAsmcWait2(Ch46PartyTalk_Loop)
 	EvtClearTalk
 	EvtTalkByMode(MSG_EB0, MSG_EB1)
 	EvtClearTalk
 	EvtSleep(0)
-	EvtSkipNIfnFunc(0x3, sub_807AE2C)
+	EvtSkipNIfnFunc(0x3, IsTacticianEnabled)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch46_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
@@ -854,13 +854,13 @@ static const u8 Padding_Ch46_Scripts_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch46_Ending[] = {
-	EvtAsmc(sub_807EF5C)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch46_CheckRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtFadeBgmOut(0x6)
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtBackground(0x53)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -869,14 +869,14 @@ static const EventScr EventScr_Ch46_Ending[] = {
 	EvtClearOnSkipFunc
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x41, 0x0, 0x9)
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
 	EvtLoadUnits(Units_Ch46_Ending)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x5, 0xA)
-	EvtAsmc(sub_807EBCC)
+	EvtAsmc(LoadFinalChapterAllies)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtPlayBgm(0x35)
@@ -894,9 +894,9 @@ static const EventScr EventScr_Ch46_Ending[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtWaitForMovement
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x2F, 0xD, 0x14)
-	EvtAsmc(sub_807EC58)
+	EvtAsmc(LoadFinalChapterLords)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtWaitForMovement
@@ -939,7 +939,7 @@ EVENT_DATA_LISTS
 static const EventListScr EvList_Ch46_Character[] = {
 	CHAR(0x7, EventScr_Ch46_Character_1, CHARACTER_ELIWOOD, CHARACTER_LYN, 2, 0),
 	CHAR(0x7, EventScr_Ch46_Character_1, CHARACTER_LYN, CHARACTER_ELIWOOD, 2, 0),
-	CHAR_ASM(0x8, EventScr_Ch46_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, sub_807EB9C),
+	CHAR_ASM(0x8, EventScr_Ch46_Character_2, CHARACTER_LYN, CHARACTER_HECTOR, CheckHectorLynSupportAndFlag07),
 	CHAR(0x9, EventScr_Ch46_Character_3, CHARACTER_ELIWOOD, CHARACTER_HECTOR, 2, 0),
 	CHAR(0xA, EventScr_Ch46_Character_4, CHARACTER_HECTOR, CHARACTER_OSWIN, 2, 0),
 	EVLIST_END
@@ -962,7 +962,7 @@ static const EventListScr EvList_Ch46_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch46_Misc[] = {
-	ASME(0x29, EventScr_Ch46_Misc_1, sub_807A528),
+	ASME(0x29, EventScr_Ch46_Misc_1, AreThreeOrFewerEnemiesAlive),
 	AFEV(0, EventScr_Ch46_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END

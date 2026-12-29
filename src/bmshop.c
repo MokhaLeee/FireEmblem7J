@@ -26,15 +26,15 @@ void sub_80B11DC(struct Unit *unit, ProcPtr parent)
 {
 	sub_80B127C(unit, NULL, SHOP_TYPE_ARMORY, parent);
 }
-void sub_80B11FC(struct Unit *unit, u16 *shopItems)
+void StartArmoryScreenOrphaned(struct Unit *unit, u16 *shopItems)
 {
 	sub_80B127C(unit, shopItems, SHOP_TYPE_ARMORY, NULL);
 }
-void sub_80B121C(struct Unit *unit, u16 *shopItems)
+void StartVendorScreenOrphaned(struct Unit *unit, u16 *shopItems)
 {
 	sub_80B127C(unit, shopItems, SHOP_TYPE_VENDOR, NULL);
 }
-void sub_80B123C(struct Unit *unit, u16 *shopItems)
+void StartSecretShopScreenOrphaned(struct Unit *unit, u16 *shopItems)
 {
 	sub_80B127C(unit, shopItems, SHOP_TYPE_SECRET_SHOP, NULL);
 }

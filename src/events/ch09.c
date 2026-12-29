@@ -124,13 +124,13 @@ static const EventScr EventScr_LoadUnits_Ch09_Turn_3[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D756C4[] = {
+static const EventScr EventScr_Ch09_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const struct BattleHit BattleScr_08D756CC[] = {
+static const struct BattleHit BattleScr_Ch09_CaelinB9VsLynTutorial[] = {
 	{ 0x2, 0x1, 0x0 },
 	{ 0x0, 0x80, 0x0 },
 };
@@ -168,18 +168,18 @@ static const EventScr EventScr_Ch09_Beginning[] = {
 	EvtFlashCursorPosition(9, 8)
 	EvtSetState(CHARACTER_CAELIN_B9, 0x800)
 	EvtSleep(64)
-	EvtFightScript(CHARACTER_CAELIN_B9, CHARACTER_LYN_TUTORIAL, BattleScr_08D756CC, 0x0, 0x1, 0x0)
-	EvtAsmc(sub_8018C78)
+	EvtFightScript(CHARACTER_CAELIN_B9, CHARACTER_LYN_TUTORIAL, BattleScr_Ch09_CaelinB9VsLynTutorial, 0x0, 0x1, 0x0)
+	EvtAsmc(ApplyPendingUnitDeaths)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1C)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtTalk(MSG_9D6)
-	EvtTalkMoreByFunc(sub_807A8F0, MSG_9D7, MSG_9D8)
+	EvtTalkMoreByFunc(IsWilTutorialBlue, MSG_9D7, MSG_9D8)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B24C)
+	EvtAsmc(HideAllAlliesExceptLeader)
 	EvtClearSkipFadeToPrep
 	EvtEndA
 };
@@ -195,7 +195,7 @@ static const EventScr EventScr_Ch09_Turn_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x5, 0, 0, MSG_9D9)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtClearSkip
 	EvtEndA
@@ -236,7 +236,7 @@ static const EventScr EventScr_Ch09_Location_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75894[] = {
+static const EventScr EventScr_Ch09_LowerAndRestoreBgm[] = {
 	EvtLowerBgmVolume
 	EvtRestoreBgmVolume
 	EvtClearSkip
@@ -244,7 +244,7 @@ static const EventScr EventScr_080D75894[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D758A4[] = {
+static const EventScr EventScr_Ch09_LowerAndRestoreBgm_2[] = {
 	EvtLowerBgmVolume
 	EvtRestoreBgmVolume
 	EvtClearSkip
@@ -258,7 +258,7 @@ static const EventScr EventScr_Ch09_Ending[] = {
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x1C)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -321,7 +321,7 @@ static const EventListScr EvList_Ch09_TutorialC[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch09_Misc[] = {
-	ASME(0, EventScr_Ch09_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch09_Ending, AreAllEnemiesDead),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };

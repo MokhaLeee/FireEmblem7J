@@ -922,8 +922,8 @@ _0801DEF0: .4byte gActionSt
 _0801DEF4: .4byte gActiveUnit
 _0801DEF8: .4byte gBmSt
 
-	thumb_func_start sub_801DEFC
-sub_801DEFC: @ 0x0801DEFC
+	thumb_func_start SetVisionWithFade
+SetVisionWithFade: @ 0x0801DEFC
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0
@@ -3315,8 +3315,8 @@ _0801F200:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_801F208
-sub_801F208: @ 0x0801F208
+	thumb_func_start StartUnkTrapAnim
+StartUnkTrapAnim: @ 0x0801F208
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8

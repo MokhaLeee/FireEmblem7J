@@ -179,7 +179,7 @@ static const EventScr EventScr_LoadUnits_Ch08_Unused_GreenA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75430[] = {
+static const EventScr EventScr_Ch08_LynModeDeathQuotes[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x6)
 	EvtTalk(MSG_9CA)
@@ -192,7 +192,7 @@ static const EventScr EventScr_080D75430[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75468[] = {
+static const EventScr EventScr_Ch08_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -234,7 +234,7 @@ static const EventScr EventScr_Ch08_Beginning[] = {
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtSetMap(0x32, 0x0, 0x0)
 	EvtMapChangeInstant(0x0)
 	EvtSleep(64)
@@ -265,7 +265,7 @@ static const EventScr EventScr_Ch08_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSetMap(0x8, 0x0, 0x0)
-	EvtAsmc(sub_8018C78)
+	EvtAsmc(ApplyPendingUnitDeaths)
 	EvtClearSkipFadeToPrep
 	EvtEndA
 };
@@ -299,7 +299,7 @@ static const EventScr EventScr_Ch08_Ending[] = {
 	EvtPlayBgm(0x52)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x42)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -363,7 +363,7 @@ static const EventListScr EvList_Ch08_TutorialB[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch08_Misc[] = {
-	ASME(0, EventScr_Ch08_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch08_Ending, AreAllEnemiesDead),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };

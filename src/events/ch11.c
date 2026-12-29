@@ -129,7 +129,7 @@ static const EventScr EventScr_LoadUnits_Ch11_Unused_RedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75F60[] = {
+static const EventScr EventScr_Ch11_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -208,7 +208,7 @@ static const EventScr EventScr_Ch11_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_9F8)
 	EvtClearTalk
-	EvtAsmc(sub_8018C78)
+	EvtAsmc(ApplyPendingUnitDeaths)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch11_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
@@ -219,7 +219,7 @@ static const EventScr EventScr_Ch11_Beginning[] = {
 	EvtMovePidByFactionPositionSpeedScript(CHARACTER_MATTHEW, 0x10, 99, 0, MoveScr_Ch11_Matthew)
 	EvtMovePidByFactionPositionSpeedScript(CHARACTER_NILS, 0x10, 99, 0, MoveScr_Ch11_Nils)
 	EvtWaitForMovement
-	EvtAsmc(sub_807B24C)
+	EvtAsmc(HideAllAlliesExceptLeader)
 	EvtClearSkipFadeToPrep
 	EvtEndA
 };
@@ -343,7 +343,7 @@ static const EventScr EventScr_Ch11_Ending[] = {
 	EvtPlayBgm(0x38)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x10)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -400,7 +400,7 @@ static const EventScr EventScr_Ch11_Ending[] = {
 	EvtSleep(50)
 	EvtAsmc(ImmediateDisplayMap)
 	EvtSleep(100)
-	EvtJump(EventScr_080D894E4)
+	EvtJump(EventScr_SetFlag83)
 	EvtClearSkip
 	EvtEndA
 };

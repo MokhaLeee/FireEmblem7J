@@ -490,7 +490,7 @@ static const EventScr EventScr_LoadUnits_Ch32_Ending_RedB[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7F3A0[] = {
+static const EventScr EventScr_Ch32_NextChapter33[] = {
 	EvtGoto(0x31)
 	EvtLabel(0x30)
 	EvtNextChapter(0x21)
@@ -499,14 +499,14 @@ static const EventScr EventScr_080D7F3A0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7F3BC[] = {
+static const EventScr EventScr_Ch32_EndBranch[] = {
 	EvtLabel(0x31)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D7F3CC[] = {
+const EventScr EventScr_Ch31_Ch32_SharedEnding[] = {
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSleep(64)
@@ -669,7 +669,7 @@ static const EventScr EventScr_Ch32_Beginning[] = {
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch32_Beginning_RedB)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x7, 0xF)
 	EvtWaitForMovement
 	EvtFadeFromOpening
@@ -683,7 +683,7 @@ static const EventScr EventScr_Ch32_Beginning[] = {
 	EvtTalkByFlag(0x81, MSG_C83, MSG_C84)
 	EvtClearTalk
 	EvtUnitCameraOn
-	EvtGotoIfnFunc(0x2, sub_807A970)
+	EvtGotoIfnFunc(0x2, IsHawkeyeBlue)
 	EvtMovePidScript(CHARACTER_PENT, MoveScr_Ch32_Pent_2)
 	EvtSleep(16)
 	EvtMovePidScript(CHARACTER_LOUISE, MoveScr_Ch32_Louise_2)
@@ -741,8 +741,8 @@ static const EventScr EventScr_Ch32_Beginning[] = {
 	EvtBackground(0x31)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtTalkByFunc(sub_807A960, MSG_C88, MSG_C87)
-	EvtSkipNIfnFunc(0x2, sub_807AE2C)
+	EvtTalkByFunc(IsLegaultBlue, MSG_C88, MSG_C87)
+	EvtSkipNIfnFunc(0x2, IsTacticianEnabled)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x31)
@@ -830,7 +830,7 @@ static const EventScr EventScr_Ch32_Turn_1[] = {
 	EvtLabel(0xB)
 	EvtLoadUnitsPartyByMode(Units_Ch32_Player, Units_Ch32_PlayerHard, Units_Ch32_Player, Units_Ch32_PlayerHard)
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_HEATH)
 	EvtCameraPid(CHARACTER_HEATH)
@@ -1014,14 +1014,14 @@ static const EventScr EventScr_Ch32_Location_3[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch32_Ending[] = {
-	EvtAsmc(sub_807E050)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch32_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x16)
 	EvtSleep(64)
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtBackground(0x2F)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -1074,7 +1074,7 @@ static const EventScr EventScr_Ch32_Ending[] = {
 	EvtSleep(16)
 	EvtAsmc(ImmediateDisplayMap)
 	EvtSleep(16)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x20, 0x0, 0xD)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -1107,7 +1107,7 @@ static const EventScr EventScr_Ch32_Ending[] = {
 	EvtEnterMap
 	EvtTalk(MSG_CA4)
 	EvtFadeBgmOut(0x6)
-	EvtCall(EventScr_080D7F3CC)
+	EvtCall(EventScr_Ch31_Ch32_SharedEnding)
 	EvtClearOnSkipFunc
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc

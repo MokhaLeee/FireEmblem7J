@@ -566,7 +566,7 @@ static const EventScr EventScr_LoadUnits_Ch37_Ending_RedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D82168[] = {
+static const EventScr EventScr_Ch37_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -735,7 +735,7 @@ static const EventScr EventScr_Ch37_Beginning[] = {
 	EvtClearTalk
 	EvtCameraPosition(15, 4)
 	EvtLoadUnits(Units_Ch37_Beginning_BlueA)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnits(Units_Ch37_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtRestoreBgm(0x6)
@@ -755,7 +755,7 @@ static const EventScr EventScr_Ch37_Turn_1[] = {
 	EvtLoadUnitsByMode(0, Units_Ch37_Turn_1_RedA, 0, Units_Ch37_Turn_1_RedA)
 	EvtMapChangeInstant(0x8)
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_HARKEN)
 	EvtFadeBgmOut(0x4)
@@ -928,15 +928,15 @@ static const EventScr EventScr_Ch37_Turn_15[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch37_Ending[] = {
-	EvtAsmc(sub_807E2A0)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch37_CheckEndingFlags)
+	EvtAsmc(LevelUpMerlinus)
 	EvtFadeBgmOut(0x1)
 	EvtUnitCameraOff
 	EvtSetVision(0x0)
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtLoadUnit(CHARACTER_ZEPHIEL, 0x4D, 0xE, 0x10)
 	EvtCameraPosCentered(13, 16)
 	EvtBackground(0x13)
@@ -950,7 +950,7 @@ static const EventScr EventScr_Ch37_Ending[] = {
 	EvtSleep(60)
 	EvtLoadUnits(Units_Ch37_Ending_BlueA)
 	EvtWaitForMovement
-	EvtGotoIfnFunc(0xC, sub_807A840)
+	EvtGotoIfnFunc(0xC, IsNinoBlue)
 	EvtGotoIfnFlag(0xC, 0x8)
 	EvtGotoIfyFlag(0xC, 0x82)
 	EvtSetFlag(0x9)
@@ -1010,8 +1010,8 @@ static const EventScr EventScr_Ch37_Ending[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_D6E)
-	EvtGotoIfnFunc(0x3, sub_807A940)
-	EvtGotoIfnFunc(0x3, sub_807A950)
+	EvtGotoIfnFunc(0x3, IsPentBlue)
+	EvtGotoIfnFunc(0x3, IsLouiseBlue)
 	EvtRestoreBgm(0x6)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1036,8 +1036,8 @@ static const EventScr EventScr_Ch37_Ending[] = {
 	EvtPlayBgm(0x3A7)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x5, sub_807A940)
-	EvtGotoIfnFunc(0x5, sub_807A950)
+	EvtGotoIfnFunc(0x5, IsPentBlue)
+	EvtGotoIfnFunc(0x5, IsLouiseBlue)
 	EvtTalk(MSG_D71)
 	EvtGoto(0x6)
 	EvtLabel(0x5)
@@ -1057,7 +1057,7 @@ static const EventScr EventScr_Ch37_Ending[] = {
 	EvtExitMap
 	EvtSleep(32)
 	EvtPlayBgm(0x38)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x3D, 0x0, 0x0)
 	EvtLoadUnits(Units_Ch37_Ending_BlueA)
 	EvtWaitForMovement
@@ -1085,7 +1085,7 @@ static const EventScr EventScr_Ch37_Ending[] = {
 	EvtSleep(2)
 	EvtAsmc(ApplySystemObjectsGraphics)
 	EvtBoxTalk(0x7, 0, 0, MSG_D76)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtYesSkip
 	EvtGotoIfnTalkYes(0x7)
 	EvtSetState(CHARACTER_JAFFAR, 0x10000)

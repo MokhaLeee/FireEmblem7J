@@ -443,8 +443,8 @@ sub_802089C: @ 0x0802089C
 _080208D8: .4byte gDispIo
 _080208DC: .4byte gPal
 
-	thumb_func_start sub_80208E0
-sub_80208E0: @ 0x080208E0
+	thumb_func_start StartGameOverScreenEffect
+StartGameOverScreenEffect: @ 0x080208E0
 	push {lr}
 	adds r1, r0, #0
 	cmp r1, #0
@@ -1213,8 +1213,8 @@ sub_8020ECC: @ 0x08020ECC
 	.align 2, 0
 _08020F1C: .4byte ProcScr_EventWrapAnim
 
-	thumb_func_start sub_8020F20
-sub_8020F20: @ 0x08020F20
+	thumb_func_start WarpEffectExists
+WarpEffectExists: @ 0x08020F20
 	push {lr}
 	ldr r0, _08020F34 @ =ProcScr_EventWrapAnim
 	bl Proc_Find
@@ -1561,8 +1561,8 @@ _080211CC: .4byte gDispIo
 _080211D0: .4byte 0x0000FFE0
 _080211D4: .4byte 0x0000E0FF
 
-	thumb_func_start sub_80211D8
-sub_80211D8: @ 0x080211D8
+	thumb_func_start StartEventMapSpotlight
+StartEventMapSpotlight: @ 0x080211D8
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2006,8 +2006,8 @@ _08021544: .4byte gDispIo
 _08021548: .4byte 0x0000FFE0
 _0802154C: .4byte 0x0000E0FF
 
-	thumb_func_start sub_8021550
-sub_8021550: @ 0x08021550
+	thumb_func_start StartEmitStarsAnim
+StartEmitStarsAnim: @ 0x08021550
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -2056,8 +2056,8 @@ _080215AC: .4byte 0x06014000
 _080215B0: .4byte gUnk_08C02F90
 _080215B4: .4byte 0x0000FFFF
 
-	thumb_func_start sub_80215B8
-sub_80215B8: @ 0x080215B8
+	thumb_func_start ClearEmitedStars
+ClearEmitedStars: @ 0x080215B8
 	push {lr}
 	ldr r0, _080215CC @ =gUnk_08C02F90
 	bl Proc_Find
@@ -2069,8 +2069,8 @@ sub_80215B8: @ 0x080215B8
 	.align 2, 0
 _080215CC: .4byte gUnk_08C02F90
 
-	thumb_func_start sub_80215D0
-sub_80215D0: @ 0x080215D0
+	thumb_func_start EndEmitStarsAnim
+EndEmitStarsAnim: @ 0x080215D0
 	push {lr}
 	ldr r0, _080215DC @ =gUnk_08C02F90
 	bl Proc_EndEach

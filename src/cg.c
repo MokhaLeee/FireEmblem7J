@@ -4,10 +4,12 @@ struct CGDataEnt const *sub_80B7968(int idx)
 {
 	return gCGDataTable + idx;
 }
+
 void nullsub_91(void)
 {
 }
-void sub_80B7980(u16 *tm, int offset, int palId, int palCount, int idx)
+
+void PutCgBackground(u16 *tm, int offset, int palId, int palCount, int idx)
 {
 	int i;
 	struct CGDataEnt const *cgEnt = sub_80B7968(idx);

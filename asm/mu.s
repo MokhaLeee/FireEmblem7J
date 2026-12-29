@@ -3688,8 +3688,8 @@ _0806DD90:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_806DD98
-sub_806DD98: @ 0x0806DD98
+	thumb_func_start StartMuDeathFade
+StartMuDeathFade: @ 0x0806DD98
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp

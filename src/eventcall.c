@@ -1,7 +1,7 @@
 #include "gbafe.h"
 #include "gbafe/code_080AFE38.h"
 
-void sub_80788D0(struct EventInfo *info)
+void StartEventFromInfo(struct EventInfo *info)
 {
 	if (info->script != 0) {
 		SetFlag(info->flag);
@@ -11,12 +11,12 @@ void sub_80788D0(struct EventInfo *info)
 	}
 }
 
-void sub_80788F0(struct EventInfo *info)
+void SetEventInfoFlag(struct EventInfo *info)
 {
 	SetFlag(info->flag);
 }
 
-struct EventInfo *sub_80788FC(struct EventInfo *info)
+struct EventInfo *SearchAvailableEvent(struct EventInfo *info)
 {
 	int cmd;
 
@@ -24,8 +24,8 @@ struct EventInfo *sub_80788FC(struct EventInfo *info)
 	info->flag = 0;
 
 	while (cmd = EVT_CMD_LO(info->listScript[0]),
-	       CheckFlag(EVT_CMD_HI(info->listScript[0])) || gUnk_08D668E4[cmd].func(info) != 1) {
-		info->listScript += gUnk_08D668E4[cmd].length;
+	       CheckFlag(EVT_CMD_HI(info->listScript[0])) || gEventListCmdInfoTable[cmd].func(info) != 1) {
+		info->listScript += gEventListCmdInfoTable[cmd].length;
 	}
 
 	if (info->script)
@@ -34,24 +34,24 @@ struct EventInfo *sub_80788FC(struct EventInfo *info)
 	return NULL;
 }
 
-struct EventInfo *sub_8078950(struct EventInfo *info)
+struct EventInfo *SearchNextAvailableEvent(struct EventInfo *info)
 {
 	if (info != NULL) {
 		int cmdId = EVT_CMD_LO(info->listScript[0]);
 
-		info->listScript += gUnk_08D668E4[cmdId].length;
+		info->listScript += gEventListCmdInfoTable[cmdId].length;
 
-		return sub_80788FC(info);
+		return SearchAvailableEvent(info);
 	}
 	return NULL;
 }
 
-int sub_8078980(struct EventInfo *info)
+int EvtListCmd_End(struct EventInfo *info)
 {
 	return 1;
 }
 
-int sub_8078984(struct EventInfo *info)
+int EvtListCmd_Flag(struct EventInfo *info)
 {
 	if (CheckFlag(EVT_CMD_LO(((struct EvCheck01 const *)info->listScript)->flag)) != 0) {
 		info->script = ((struct EvCheck01 const *)info->listScript)->script;
@@ -62,7 +62,7 @@ int sub_8078984(struct EventInfo *info)
 	return 0;
 }
 
-int sub_80789AC(struct EventInfo *info)
+int EvtListCmd_TutorialTiles(struct EventInfo *info)
 {
 	int unk = EVT_CMD_LO(((struct EvCheck0F const *)info->listScript)->unkC);
 	int unk2 = EVT_CMD_HI(((struct EvCheck0F const *)info->listScript)->unk0);
@@ -76,7 +76,7 @@ int sub_80789AC(struct EventInfo *info)
 	return 0;
 }
 
-bool sub_80789EC(struct EventInfo *info)
+bool CheckTutorialCursorArea(struct EventInfo *info)
 {
 	u8 i = 0;
 	u8 x = gBmSt.cursor.x;
@@ -113,7 +113,7 @@ bool sub_80789EC(struct EventInfo *info)
 	return FALSE;
 }
 
-int sub_8078A8C(struct EventInfo *info)
+int EvtListCmd_TutorialArea(struct EventInfo *info)
 {
 	int unk = EVT_CMD_LO(((struct EvCheck0F const *)info->listScript)->unkC);
 	int unk2 = EVT_CMD_HI(((struct EvCheck0F const *)info->listScript)->unk0);
@@ -126,7 +126,7 @@ int sub_8078A8C(struct EventInfo *info)
 
 	return 0;
 }
-int sub_8078ACC(struct EventInfo *info)
+int EvtListCmd_Turn(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -201,7 +201,7 @@ fail:
 	return 0;
 }
 
-int sub_8078BC4(struct EventInfo *info)
+int EvtListCmd_Talk(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -237,7 +237,7 @@ int sub_8078BC4(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078C48(struct EventInfo *info)
+int EvtListCmd_TalkFunc(struct EventInfo *info)
 {
 	struct EvCheck04 const *ls = (void const *)info->listScript;
 
@@ -253,7 +253,7 @@ int sub_8078C48(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078C90(struct EventInfo *info)
+int EvtListCmd_Tile(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -277,15 +277,15 @@ int sub_8078C90(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078CDC(struct EventInfo *info)
+int EvtListCmd_TileWithMapChange(struct EventInfo *info)
 {
-	int result = sub_8078C90(info);
+	int result = EvtListCmd_Tile(info);
 
 	info->givenMoney = 3;
 	return result;
 }
 
-int sub_8078CF0(struct EventInfo *info)
+int EvtListCmd_ItemChest(struct EventInfo *info)
 {
 	struct EvCheck07 const *ls = (void const *)info->listScript;
 
@@ -308,7 +308,7 @@ int sub_8078CF0(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078D3C(struct EventInfo *info)
+int EvtListCmd_Door(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -332,7 +332,7 @@ int sub_8078D3C(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078D80(struct EventInfo *info)
+int EvtListCmd_Drawbridge(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -356,7 +356,7 @@ int sub_8078D80(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078DC4(struct EventInfo *info)
+int EvtListCmd_Shop(struct EventInfo *info)
 {
 	struct EvCheck02 const *ls = (void const *)info->listScript;
 
@@ -376,7 +376,7 @@ int sub_8078DC4(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078E20(struct EventInfo *info)
+int EvtListCmd_Area(struct EventInfo *info)
 {
 	s8 x = gActiveUnit->xPos;
 	s8 y = gActiveUnit->yPos;
@@ -395,23 +395,23 @@ int sub_8078E20(struct EventInfo *info)
 	return 0;
 }
 
-int sub_8078E84(struct EventInfo *info)
+int EvtListCmd_AreaEliwood(struct EventInfo *info)
 {
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD && !CheckFlag(2))
-		return sub_8078E20(info);
+		return EvtListCmd_Area(info);
 
 	return 0;
 }
 
-int sub_8078EB0(struct EventInfo *info)
+int EvtListCmd_AreaHector(struct EventInfo *info)
 {
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && !CheckFlag(2))
-		return sub_8078E20(info);
+		return EvtListCmd_Area(info);
 
 	return 0;
 }
 
-int sub_8078EDC(struct EventInfo *info)
+int EvtListCmd_Func(struct EventInfo *info)
 {
 	if (((struct EvCheck0E const *)info->listScript)->func(info) != 0) {
 		info->script = ((struct EvCheck0E const *)info->listScript)->script;
@@ -422,7 +422,7 @@ int sub_8078EDC(struct EventInfo *info)
 	return 0;
 }
 
-bool sub_8078F08(struct EventInfo *info, u8 pidA, u8 pidB)
+bool EventInfoCheckTalk(struct EventInfo *info, u8 pidA, u8 pidB)
 {
 	if ((info->pidA == pidA) && (info->pidB == pidB)) {
 		info->script = info->listScript[1];
@@ -433,7 +433,7 @@ bool sub_8078F08(struct EventInfo *info, u8 pidA, u8 pidB)
 
 	return FALSE;
 }
-bool sub_8078F30(int x1, int y1, int x2, int y2)
+bool CheckActiveUnitArea(int x1, int y1, int x2, int y2)
 {
 	if ((gActiveUnit->xPos >= x1) && (gActiveUnit->xPos <= x2) && (gActiveUnit->yPos >= y1) && (gActiveUnit->yPos <= y2))
 		return TRUE;
@@ -441,7 +441,7 @@ bool sub_8078F30(int x1, int y1, int x2, int y2)
 	return FALSE;
 }
 
-bool sub_8078F64(int x1, int y1, int x2, int y2)
+bool CheckAnyBlueUnitArea(int x1, int y1, int x2, int y2)
 {
 	int i;
 
@@ -461,72 +461,72 @@ bool sub_8078F64(int x1, int y1, int x2, int y2)
 	return FALSE;
 }
 
-bool sub_8078FC4(void)
+bool CheckNoBlueInSouth(void)
 {
 	if (gPlaySt.faction != FACTION_RED)
 		return 0;
 
-	if (sub_8078F64(0, 15, 25, 23))
+	if (CheckAnyBlueUnitArea(0, 15, 25, 23))
 		return 0;
 
 	return 1;
 }
 
-bool sub_8078FF0(void)
+bool CheckBlueInSouthwest(void)
 {
 	if (gPlaySt.faction != FACTION_RED)
 		return 0;
 
-	if (sub_8078F64(0, 24, 16, 27))
+	if (CheckAnyBlueUnitArea(0, 24, 16, 27))
 		return 1;
 
-	if (sub_8078F64(0, 21, 2, 23))
+	if (CheckAnyBlueUnitArea(0, 21, 2, 23))
 		return 1;
 
-	if (sub_8078F64(3, 20, 5, 22))
+	if (CheckAnyBlueUnitArea(3, 20, 5, 22))
 		return 1;
 
 	return 0;
 }
 
-bool sub_8079040(void)
+bool CheckBlueEntersSouth(void)
 {
-	return sub_8078F64(12, 21, 31, 24);
+	return CheckAnyBlueUnitArea(12, 21, 31, 24);
 }
 
-bool sub_8079058(void)
-{
-	if (gPlaySt.faction != FACTION_RED)
-		return 0;
-
-	return sub_8078F64(17, 21, 31, 35);
-}
-
-bool sub_8079080(void)
+bool CheckBlueInSoutheast(void)
 {
 	if (gPlaySt.faction != FACTION_RED)
 		return 0;
 
-	return sub_8078F64(0, 15, 8, 18);
+	return CheckAnyBlueUnitArea(17, 21, 31, 35);
 }
 
-bool sub_80790A8(void)
+bool CheckBlueInWest(void)
 {
 	if (gPlaySt.faction != FACTION_RED)
 		return 0;
 
-	return sub_8078F64(0, 24, 12, 27);
+	return CheckAnyBlueUnitArea(0, 15, 8, 18);
 }
 
-bool sub_80790D0(void)
+bool CheckBlueInSouthwestStrip(void)
 {
 	if (gPlaySt.faction != FACTION_RED)
 		return 0;
 
-	return sub_8078F64(21, 0, 30, 6);
+	return CheckAnyBlueUnitArea(0, 24, 12, 27);
 }
 
-bool sub_80790F8(int x1, int y1, int x2, int y2)
+bool CheckBlueInNortheast(void)
+{
+	if (gPlaySt.faction != FACTION_RED)
+		return 0;
+
+	return CheckAnyBlueUnitArea(21, 0, 30, 6);
+}
+
+bool CheckAnyRedUnitArea(int x1, int y1, int x2, int y2)
 {
 	int i;
 
@@ -552,7 +552,7 @@ bool CheckAvailableTurnEvent(void)
 
 	info.listScript = GetChapterEventInfo(gPlaySt.chapterIndex)->turnBasedEvents;
 
-	if (sub_80788FC(&info))
+	if (SearchAvailableEvent(&info))
 		return TRUE;
 
 	return FALSE;
@@ -564,15 +564,15 @@ void StartAvailableTurnEvents(void)
 
 	info.listScript = GetChapterEventInfo(gPlaySt.chapterIndex)->turnBasedEvents;
 
-	if (sub_80788FC(&info)) {
-		sub_80788D0(&info);
+	if (SearchAvailableEvent(&info)) {
+		StartEventFromInfo(&info);
 
-		while (sub_8078950(&info))
-			sub_80788D0(&info);
+		while (SearchNextAvailableEvent(&info))
+			StartEventFromInfo(&info);
 	}
 }
 
-bool sub_80791CC(u8 pidA, u8 pidB)
+bool CheckAvailableTalkEvent(u8 pidA, u8 pidB)
 {
 	struct EventInfo info;
 
@@ -580,13 +580,13 @@ bool sub_80791CC(u8 pidA, u8 pidB)
 	info.pidA = pidA;
 	info.pidB = pidB;
 
-	if (sub_80788FC(&info))
+	if (SearchAvailableEvent(&info))
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_8079210(u8 pidA, u8 pidB)
+void StartAvailableTalkEvent(u8 pidA, u8 pidB)
 {
 	struct EventInfo info;
 
@@ -594,8 +594,8 @@ void sub_8079210(u8 pidA, u8 pidB)
 	info.pidA = pidA;
 	info.pidB = pidB;
 
-	if (sub_80788FC(&info))
-		sub_80788D0(&info);
+	if (SearchAvailableEvent(&info))
+		StartEventFromInfo(&info);
 }
 
 void StartSupportTalk(u8 pidA, u8 pidB, int rank)
@@ -682,7 +682,7 @@ int GetSupportTalkSong(struct SupportTalkEnt const *ent, u8 pidA, u8 pidB, int r
 	return 0;
 }
 
-int sub_80793A0(s8 x, s8 y)
+int GetAvailableTileEventCommand(s8 x, s8 y)
 {
 	struct EventInfo info;
 
@@ -690,13 +690,13 @@ int sub_80793A0(s8 x, s8 y)
 	info.xPos = x;
 	info.yPos = y;
 
-	if (!sub_80788FC(&info))
+	if (!SearchAvailableEvent(&info))
 		return 0;
 
 	return info.commandId;
 }
 
-void sub_80793E4(s8 x, s8 y)
+void StartAvailableTileEvent(s8 x, s8 y)
 {
 	struct EventInfo info;
 
@@ -704,13 +704,13 @@ void sub_80793E4(s8 x, s8 y)
 	info.xPos = x;
 	info.yPos = y;
 
-	if (sub_80788FC(&info) == NULL)
+	if (SearchAvailableEvent(&info) == NULL)
 		return;
 
 	switch (info.commandId) {
 	case 0x0E:
 	case 0x0F:
-		sub_80788D0(&info);
+		StartEventFromInfo(&info);
 
 		if (info.givenMoney != 3)
 			break;
@@ -718,17 +718,17 @@ void sub_80793E4(s8 x, s8 y)
 		// fallthrough
 
 	case 0x1D:
-		sub_800EF34(GetMapChangeIdAt(info.xPos, info.yPos));
+		StartMapChangeEvent(GetMapChangeIdAt(info.xPos, info.yPos));
 		DisableEventSkip();
 		break;
 
 	case 0x10:
 	case 0x11:
 		if (info.script == 1) {
-			sub_800EF34(GetMapChangeIdAt(info.xPos, info.yPos));
+			StartMapChangeEvent(GetMapChangeIdAt(info.xPos, info.yPos));
 			SetFlag(info.flag);
 		} else {
-			sub_80788D0(&info);
+			StartEventFromInfo(&info);
 		}
 
 		DisableEventSkip();
@@ -736,12 +736,12 @@ void sub_80793E4(s8 x, s8 y)
 
 	case 0x12:
 		if (info.givenItem == 0) {
-			sub_800EF34(GetMapChangeIdAt(info.xPos, info.yPos));
-			sub_80788D0(&info);
+			StartMapChangeEvent(GetMapChangeIdAt(info.xPos, info.yPos));
+			StartEventFromInfo(&info);
 		} else if (info.givenItem != ITEM_GOLD) {
-			sub_800EF50(info.givenItem, GetMapChangeIdAt(info.xPos, info.yPos));
+			StartItemChestEvent(info.givenItem, GetMapChangeIdAt(info.xPos, info.yPos));
 		} else {
-			sub_800EF78(info.givenMoney, GetMapChangeIdAt(info.xPos, info.yPos));
+			StartGoldChestEvent(info.givenMoney, GetMapChangeIdAt(info.xPos, info.yPos));
 		}
 
 		DisableEventSkip();
@@ -749,15 +749,15 @@ void sub_80793E4(s8 x, s8 y)
 		break;
 
 	case 0x13:
-		sub_80B11FC(gActiveUnit, (u16 *)info.script);
+		StartArmoryScreenOrphaned(gActiveUnit, (u16 *)info.script);
 		break;
 
 	case 0x14:
-		sub_80B121C(gActiveUnit, (u16 *)info.script);
+		StartVendorScreenOrphaned(gActiveUnit, (u16 *)info.script);
 		break;
 
 	case 0x15:
-		sub_80B123C(gActiveUnit, (u16 *)info.script);
+		StartSecretShopScreenOrphaned(gActiveUnit, (u16 *)info.script);
 		break;
 
 	case 0x16:
@@ -774,111 +774,109 @@ void sub_80793E4(s8 x, s8 y)
 	}
 }
 
-void sub_80795CC(s8 x, s8 y)
+void StartAvailableTileEvent_Unused(s8 x, s8 y)
 {
-	sub_80793E4(x, y);
+	StartAvailableTileEvent(x, y);
 }
 
-bool sub_80795E0(s8 x, s8 y)
+bool CheckAvailableVisitTileEvent(s8 x, s8 y)
 {
-	if (sub_80793A0(x, y) == 0x0E)
+	if (GetAvailableTileEventCommand(x, y) == 0x0E)
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_80795FC(s8 x, s8 y)
+void StartAvailableVisitTileEvent(s8 x, s8 y)
 {
-	if (sub_80795E0(x, y))
-		sub_80793E4(x, y);
+	if (CheckAvailableVisitTileEvent(x, y))
+		StartAvailableTileEvent(x, y);
 }
 
-bool sub_8079624(s8 x, s8 y)
+bool CheckAvailableShopTileEvent(s8 x, s8 y)
 {
-	if (sub_80793A0(x, y) == 0x13)
+	if (GetAvailableTileEventCommand(x, y) == 0x13)
 		return TRUE;
 
-	if (sub_80793A0(x, y) == 0x14)
+	if (GetAvailableTileEventCommand(x, y) == 0x14)
 		return TRUE;
 
-	if (sub_80793A0(x, y) == 0x15)
+	if (GetAvailableTileEventCommand(x, y) == 0x15)
 		if (GetUnitItemSlot(gActiveUnit, ITEM_MEMBERCARD) != -1)
 			return TRUE;
 
-	if (sub_80793A0(x, y) == 0x16)
+	if (GetAvailableTileEventCommand(x, y) == 0x16)
 		return TRUE;
 
 	return FALSE;
 }
 
-bool sub_8079624(s8 x, s8 y);
-
-void sub_8079688(s8 x, s8 y)
+void StartAvailableShopTileEvent(s8 x, s8 y)
 {
-	if (sub_8079624(x, y))
-		sub_80793E4(x, y);
+	if (CheckAvailableShopTileEvent(x, y))
+		StartAvailableTileEvent(x, y);
 }
 
-bool sub_80796B0(s8 x, s8 y)
+bool CheckAvailableChestTileEvent(s8 x, s8 y)
 {
-	if (sub_80793A0(x, y) == 0x12)
+	if (GetAvailableTileEventCommand(x, y) == 0x12)
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_80796CC(s8 x, s8 y)
+void StartAvailableChestTileEvent(s8 x, s8 y)
 {
-	if (sub_80796B0(x, y))
-		sub_80793E4(x, y);
+	if (CheckAvailableChestTileEvent(x, y))
+		StartAvailableTileEvent(x, y);
 }
 
-bool sub_80796F4(s8 x, s8 y)
+bool CheckAvailableDoorTileEvent(s8 x, s8 y)
 {
-	if (sub_80793A0(x, y) == 0x10)
+	if (GetAvailableTileEventCommand(x, y) == 0x10)
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_8079710(s8 x, s8 y)
+void StartAvailableDoorTileEvent(s8 x, s8 y)
 {
-	if (sub_80796F4(x, y))
-		sub_80793E4(x, y);
+	if (CheckAvailableDoorTileEvent(x, y))
+		StartAvailableTileEvent(x, y);
 }
 
-bool sub_8079738(s8 x, s8 y)
+bool CheckAvailableBridgeTileEvent(s8 x, s8 y)
 {
-	if (sub_80793A0(x, y) == 0x11)
+	if (GetAvailableTileEventCommand(x, y) == 0x11)
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_8079754(s8 x, s8 y)
+void StartAvailableBridgeTileEvent(s8 x, s8 y)
 {
-	if (sub_8079738(x, y))
-		sub_80793E4(x, y);
+	if (CheckAvailableBridgeTileEvent(x, y))
+		StartAvailableTileEvent(x, y);
 }
 
 bool ShouldCallEndEvent(void)
 {
-	return sub_8079990();
+	return CheckChapterVictory();
 }
 
 void MaybeCallEndEvent_(void)
 {
-	sub_80799A0();
+	StartChapterVictoryEvent();
 }
 s8 TryCallSelectEvents(void)
 {
 	struct EventInfo info;
 	u16 chapter = gPlaySt.chapterIndex;
 
-	info.listScript = gUnk_08D6696C[chapter].a;
+	info.listScript = gTutorialEventTable[chapter].a;
 
-	if (chapter < CHAPTER_0C && sub_80788FC(&info))
-		sub_80788D0(&info);
+	if (chapter < CHAPTER_0C && SearchAvailableEvent(&info))
+		StartEventFromInfo(&info);
 
 	return 0;
 }
@@ -888,12 +886,12 @@ s8 StartAfterUnitMovedEvent(void)
 	struct EventInfo info;
 	u16 chapter = gPlaySt.chapterIndex;
 
-	info.listScript = gUnk_08D6696C[chapter].c;
+	info.listScript = gTutorialEventTable[chapter].c;
 
-	if (chapter < CHAPTER_0C && sub_80788FC(&info)) {
-		sub_80788D0(&info);
+	if (chapter < CHAPTER_0C && SearchAvailableEvent(&info)) {
+		StartEventFromInfo(&info);
 
-		if (chapter == CHAPTER_01 && sub_807D97C())
+		if (chapter == CHAPTER_01 && CheckPartialActionBit1())
 			return 1;
 	}
 
@@ -905,61 +903,61 @@ s8 StartDestSelectedEvent(void)
 	struct EventInfo info;
 	u16 chapter = gPlaySt.chapterIndex;
 
-	info.listScript = gUnk_08D6696C[chapter].b;
+	info.listScript = gTutorialEventTable[chapter].b;
 
-	if (chapter < CHAPTER_0C && sub_80788FC(&info)) {
-		if (sub_80789EC(&info) != 1) {
-			sub_80788D0(&info);
+	if (chapter < CHAPTER_0C && SearchAvailableEvent(&info)) {
+		if (CheckTutorialCursorArea(&info) != 1) {
+			StartEventFromInfo(&info);
 			return 1;
 		}
 
-		sub_80788F0(&info);
+		SetEventInfoFlag(&info);
 	}
 
 	return 0;
 }
 
-s8 sub_8079884(void)
+s8 TutorialEvent_FalseStub1(void)
 {
 	return 0;
 }
 
-s8 sub_8079888(void)
+s8 TutorialEvent_FalseStub2(void)
 {
 	return 0;
 }
 
-s8 sub_807988C(void)
+s8 TutorialEvent_FalseStub3(void)
 {
 	return 0;
 }
 
-s8 sub_8079890(void)
+s8 TutorialEvent_FalseStub4(void)
 {
 	return 0;
 }
 
-s8 sub_8079894(void)
+s8 StartTutorialEventD(void)
 {
 	struct EventInfo info;
 	u16 chapter = gPlaySt.chapterIndex;
 
-	info.listScript = gUnk_08D6696C[chapter].d;
+	info.listScript = gTutorialEventTable[chapter].d;
 
-	if (chapter < CHAPTER_0C && sub_80788FC(&info))
-		sub_80788D0(&info);
+	if (chapter < CHAPTER_0C && SearchAvailableEvent(&info))
+		StartEventFromInfo(&info);
 
 	return 0;
 }
 
-bool sub_80798D4(void)
+bool CheckTutorialEventD(void)
 {
 	struct EventInfo info;
 	u16 chapter = gPlaySt.chapterIndex;
 
-	info.listScript = gUnk_08D6696C[chapter].d;
+	info.listScript = gTutorialEventTable[chapter].d;
 
-	if (chapter < CHAPTER_0C && sub_80788FC(&info))
+	if (chapter < CHAPTER_0C && SearchAvailableEvent(&info))
 		return TRUE;
 
 	return FALSE;
@@ -973,7 +971,7 @@ bool CheckForWaitEvents(void)
 	info.xPos = gActiveUnit->xPos;
 	info.yPos = gActiveUnit->yPos;
 
-	if (sub_80788FC(&info))
+	if (SearchAvailableEvent(&info))
 		return TRUE;
 
 	return FALSE;
@@ -987,16 +985,16 @@ void RunWaitEvents(void)
 	info.xPos = gActiveUnit->xPos;
 	info.yPos = gActiveUnit->yPos;
 
-	if (sub_80788FC(&info))
-		sub_80788D0(&info);
+	if (SearchAvailableEvent(&info))
+		StartEventFromInfo(&info);
 }
 
-bool sub_8079990(void)
+bool CheckChapterVictory(void)
 {
 	return CheckFlag(3);
 }
 
-void sub_80799A0(void)
+void StartChapterVictoryEvent(void)
 {
 	if (!CheckFlag(3))
 		return;
@@ -1004,10 +1002,10 @@ void sub_80799A0(void)
 	if (!ShouldCallEndEvent())
 		return;
 
-	sub_807A208();
+	CallEndEvent();
 }
 
-void const *sub_80799C0(void)
+void const *GetTrapPointer(void)
 {
 	struct ChapterEventGroup const *group = GetChapterEventInfo(gPlaySt.chapterIndex);
 
@@ -1016,7 +1014,7 @@ void const *sub_80799C0(void)
 
 	return group->traps;
 }
-void sub_80799E4(void)
+void CreateInitialRedUnits(void)
 {
 	struct EventInfo info;
 	struct ChapterEventGroup const *group = GetChapterEventInfo(gPlaySt.chapterIndex);
@@ -1024,7 +1022,7 @@ void sub_80799E4(void)
 	info.flag = 0;
 
 	if (gPlaySt.chapterIndex == CHAPTER_27)
-		sub_807E514();
+		LoadLloydOrLinus();
 
 	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR) {
 		if (gPlaySt.chapterStateBits & 0x40) {
@@ -1044,12 +1042,12 @@ void sub_80799E4(void)
 		}
 	}
 
-	sub_807A198();
+	ApplyAllHardModeBonusLevels();
 	RefreshEntityMaps();
 	RefreshUnitSprites();
 }
 
-struct UnitDefinition const *sub_8079A50(void)
+struct UnitDefinition const *GetDeployUnitInfoList(void)
 {
 	struct ChapterEventGroup const *group = GetChapterEventInfo(gPlaySt.chapterIndex);
 
@@ -1066,9 +1064,9 @@ struct UnitDefinition const *sub_8079A50(void)
 	return (struct UnitDefinition const *)group->playerUnits[0];
 }
 
-struct BattleTalkExtEnt const *sub_8079A94(u8 pidA, u8 pidB)
+struct BattleTalkExtEnt const *GetAvailableBattleTalkExt(u8 pidA, u8 pidB)
 {
-	struct BattleTalkExtEnt const *it = gUnk_08D66CE0;
+	struct BattleTalkExtEnt const *it = gBattleTalkExtList;
 
 	if (gPlaySt.chapterStateBits & 0x80)
 		return NULL;
@@ -1086,7 +1084,7 @@ struct BattleTalkExtEnt const *sub_8079A94(u8 pidA, u8 pidB)
 	return NULL;
 }
 
-struct BattleTalkEnt const *sub_8079AF0(u8 pid, struct BattleTalkEnt const *it)
+struct BattleTalkEnt const *GetAvailableBattleTalk(u8 pid, struct BattleTalkEnt const *it)
 {
 	for (; it->pid != 0; it++) {
 		if (CheckFlag(it->flag))
@@ -1104,7 +1102,7 @@ struct BattleTalkEnt const *sub_8079AF0(u8 pid, struct BattleTalkEnt const *it)
 	return NULL;
 }
 
-struct DefeatTalkExtEnt const *sub_8079B38(u8 pid, struct DefeatTalkExtEnt const *it)
+struct DefeatTalkExtEnt const *GetAvailableDefeatTalkExt(u8 pid, struct DefeatTalkExtEnt const *it)
 {
 	for (; it->pid != 0; it++) {
 		if (CheckFlag(it->flag))
@@ -1122,7 +1120,7 @@ struct DefeatTalkExtEnt const *sub_8079B38(u8 pid, struct DefeatTalkExtEnt const
 	return NULL;
 }
 
-struct BattleTalkEnt const *sub_8079B80(u8 pid, struct BattleTalkEnt const *it)
+struct BattleTalkEnt const *GetAvailableDefeatTalk(u8 pid, struct BattleTalkEnt const *it)
 {
 	for (; it->pid != 0; it++) {
 		if (CheckFlag(it->flag))
@@ -1142,7 +1140,7 @@ struct BattleTalkEnt const *sub_8079B80(u8 pid, struct BattleTalkEnt const *it)
 
 bool CheckBattleTalk(u8 pidA, u8 pidB)
 {
-	struct BattleTalkExtEnt const *ent = sub_8079A94(pidA, pidB);
+	struct BattleTalkExtEnt const *ent = GetAvailableBattleTalkExt(pidA, pidB);
 
 	if (ent != NULL) {
 		if (CheckFlag(ent->flag))
@@ -1151,13 +1149,13 @@ bool CheckBattleTalk(u8 pidA, u8 pidB)
 		return TRUE;
 	}
 
-	if (sub_8079AF0(pidA, gUnk_08D66A34) != NULL)
+	if (GetAvailableBattleTalk(pidA, gBattleTalkList) != NULL)
 		return TRUE;
 
-	if (sub_8079AF0(pidB, gUnk_08D66A34) != NULL)
+	if (GetAvailableBattleTalk(pidB, gBattleTalkList) != NULL)
 		return TRUE;
 
-	if (sub_8079AF0(pidA, gUnk_08D67070) != NULL && BattleIsTriangleAttack())
+	if (GetAvailableBattleTalk(pidA, gTriangleAttackTalkList) != NULL && BattleIsTriangleAttack())
 		return TRUE;
 
 	return FALSE;
@@ -1165,7 +1163,7 @@ bool CheckBattleTalk(u8 pidA, u8 pidB)
 
 void StartBattleTalk(u8 pidA, u8 pidB)
 {
-	struct BattleTalkExtEnt const *ext = sub_8079A94(pidA, pidB);
+	struct BattleTalkExtEnt const *ext = GetAvailableBattleTalkExt(pidA, pidB);
 	struct BattleTalkEnt const *ent;
 
 	if (ext != NULL) {
@@ -1173,7 +1171,7 @@ void StartBattleTalk(u8 pidA, u8 pidB)
 			return;
 
 		if (ext->msg != 0)
-			sub_800EC84(ext->msg);
+			StartAutoTalkEvent(ext->msg);
 		else
 			StartEvent(ext->event);
 
@@ -1182,11 +1180,11 @@ void StartBattleTalk(u8 pidA, u8 pidB)
 		return;
 	}
 
-	ent = sub_8079AF0(pidA, gUnk_08D66A34);
+	ent = GetAvailableBattleTalk(pidA, gBattleTalkList);
 
 	if (ent != NULL) {
 		if (ent->msg != 0) {
-			sub_800EC84(ent->msg);
+			StartAutoTalkEvent(ent->msg);
 			DisableEventSkip();
 		}
 
@@ -1194,11 +1192,11 @@ void StartBattleTalk(u8 pidA, u8 pidB)
 		return;
 	}
 
-	ent = sub_8079AF0(pidB, gUnk_08D66A34);
+	ent = GetAvailableBattleTalk(pidB, gBattleTalkList);
 
 	if (ent != NULL) {
 		if (ent->msg != 0) {
-			sub_800EC84(ent->msg);
+			StartAutoTalkEvent(ent->msg);
 			DisableEventSkip();
 		}
 
@@ -1206,10 +1204,10 @@ void StartBattleTalk(u8 pidA, u8 pidB)
 		return;
 	}
 
-	ent = sub_8079AF0(pidA, gUnk_08D67070);
+	ent = GetAvailableBattleTalk(pidA, gTriangleAttackTalkList);
 
 	if (ent != NULL && BattleIsTriangleAttack()) {
-		sub_800EC84(ent->msg);
+		StartAutoTalkEvent(ent->msg);
 		DisableEventSkip();
 		SetFlag(ent->flag);
 	}
@@ -1219,12 +1217,12 @@ bool CheckBattleDefeatTalk(u8 pid)
 {
 	struct BattleTalkEnt const *list;
 
-	if (sub_8079B38(pid, gDefeatTalkList) != NULL)
+	if (GetAvailableDefeatTalkExt(pid, gDefeatTalkList) != NULL)
 		return TRUE;
 
-	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gUnk_08D670AC : gUnk_08D6716C;
+	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gLynModeDefeatTalkList : gMainStoryDefeatTalkList;
 
-	if (sub_8079B80(pid, list) != NULL)
+	if (GetAvailableDefeatTalk(pid, list) != NULL)
 		return TRUE;
 
 	if (gPlaySt.chapterModeIndex != CHAPTER_MODE_LYN && (pid == CHARACTER_LOUISE || pid == CHARACTER_PENT))
@@ -1233,7 +1231,7 @@ bool CheckBattleDefeatTalk(u8 pid)
 	return FALSE;
 }
 
-void sub_8079D38(u16 pid)
+void KillBlueUnitByPid(u16 pid)
 {
 	struct Unit *unit;
 	int i;
@@ -1281,9 +1279,9 @@ void DisplayDefeatTalkForPid(u8 pid)
 	struct BattleTalkEnt const *ent;
 	struct DefeatTalkExtEnt const *ext;
 
-	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gUnk_08D670AC : gUnk_08D6716C;
+	list = gPlaySt.chapterModeIndex == CHAPTER_MODE_LYN ? gLynModeDefeatTalkList : gMainStoryDefeatTalkList;
 
-	ent = sub_8079B80(pid, list);
+	ent = GetAvailableDefeatTalk(pid, list);
 
 	if (ent != NULL) {
 		if (ent->msg != 0)
@@ -1302,11 +1300,11 @@ void DisplayDefeatTalkForPid(u8 pid)
 		return;
 	}
 
-	ext = sub_8079B38(pid, gDefeatTalkList);
+	ext = GetAvailableDefeatTalkExt(pid, gDefeatTalkList);
 
 	if (ext != NULL) {
 		if (ext->msg != 0)
-			sub_800EC84(ext->msg);
+			StartAutoTalkEvent(ext->msg);
 		else if (ext->event != 0)
 			StartEvent((void const *)ext->event);
 
@@ -1319,11 +1317,11 @@ void DisplayDefeatTalkForPid(u8 pid)
 
 	switch (pid) {
 	case CHARACTER_LOUISE:
-		sub_8079D38(CHARACTER_PENT);
+		KillBlueUnitByPid(CHARACTER_PENT);
 		break;
 
 	case CHARACTER_PENT:
-		sub_8079D38(CHARACTER_LOUISE);
+		KillBlueUnitByPid(CHARACTER_LOUISE);
 		break;
 	}
 }
@@ -1331,20 +1329,20 @@ void DisplayDefeatTalkForPid(u8 pid)
 EventScr const CONST_DATA gEvent_GameOver[] = {
 	EvtNoSkipTalk
 	EvtSleep(0x1E)
-	EvtAsmc(sub_807AEC8)
+	EvtAsmc(GameOver_FadeOutBgm)
 	EvtSleep(0xA)
 	EvtAsmc(StartSlowFadeFromBlack)
 	EvtSleep(0x50)
 	EvtAsmc(EndAllMus)
-	EvtGotoIfyFunc(0x1, sub_807AEF0)
-	EvtAsmc(sub_80208E0)
+	EvtGotoIfyFunc(0x1, GameOver_ShouldSkipScreen)
+	EvtAsmc(StartGameOverScreenEffect)
 	EvtLabel(0x1)
-	EvtAsmc(sub_80B3DB8)
+	EvtAsmc(PostGameOverHandler)
 	EvtClearSkip
 	EvtEndA
 };
 
-void sub_8079ED4(void)
+void EventCallGameOverExt(void)
 {
 	SetFlag(0x65);
 	StartBgm(0x2B, NULL);
@@ -1352,7 +1350,7 @@ void sub_8079ED4(void)
 	StartEvent(gEvent_GameOver);
 }
 
-s8 sub_8079F04(void)
+s8 EventInfo_FalseStub1(void)
 {
 	return 0;
 }
@@ -1365,7 +1363,7 @@ void nullsub_62(void)
 {
 }
 
-s8 sub_8079F10(void)
+s8 EventInfo_FalseStub2(void)
 {
 	return 0;
 }
@@ -1374,12 +1372,12 @@ void nullsub_63(void)
 {
 }
 
-s8 sub_8079F18(void)
+s8 EventInfo_FalseStub3(void)
 {
 	return 0;
 }
 
-s8 sub_8079F1C(void)
+s8 EventInfo_FalseStub4(void)
 {
 	return 0;
 }
@@ -1411,7 +1409,7 @@ void SetChapterFlag(int flag)
 
 	flag = flag - 1;
 
-	gChapterFlagBits[flag / 8] |= gUnk_08D66A2C[flag % 8];
+	gChapterFlagBits[flag / 8] |= gEventFlagMasks[flag % 8];
 }
 
 bool CheckPermanentFlag(int flag)
@@ -1421,7 +1419,7 @@ bool CheckPermanentFlag(int flag)
 
 	flag = flag - 1;
 
-	if ((gChapterFlagBits[flag / 8] & gUnk_08D66A2C[flag % 8]) != 0)
+	if ((gChapterFlagBits[flag / 8] & gEventFlagMasks[flag % 8]) != 0)
 		return TRUE;
 
 	return FALSE;
@@ -1436,7 +1434,7 @@ void ClearChapterFlag(int flag)
 
 	flag = flag - 1;
 
-	mask = ~gUnk_08D66A2C[flag % 8];
+	mask = ~gEventFlagMasks[flag % 8];
 	gChapterFlagBits[flag / 8] = mask & gChapterFlagBits[flag / 8];
 }
 
@@ -1458,7 +1456,7 @@ void SetPermanentFlag(int flag)
 
 	flag = flag - 100 - 1;
 
-	gPermanentFlagBits[flag / 8] |= gUnk_08D66A2C[flag % 8];
+	gPermanentFlagBits[flag / 8] |= gEventFlagMasks[flag % 8];
 }
 
 bool8 CheckChapterFlag(int flag)
@@ -1468,7 +1466,7 @@ bool8 CheckChapterFlag(int flag)
 
 	flag = flag - 100 - 1;
 
-	if ((gPermanentFlagBits[flag / 8] & gUnk_08D66A2C[flag % 8]) != 0)
+	if ((gPermanentFlagBits[flag / 8] & gEventFlagMasks[flag % 8]) != 0)
 		return TRUE;
 
 	return FALSE;
@@ -1486,7 +1484,7 @@ void ClearPermanentFlag(int flag)
 
 	flag = flag - 100 - 1;
 
-	mask = ~gUnk_08D66A2C[flag % 8];
+	mask = ~gEventFlagMasks[flag % 8];
 	gPermanentFlagBits[flag / 8] = mask & gPermanentFlagBits[flag / 8];
 }
 
@@ -1527,22 +1525,22 @@ u8 *GetPermanentFlagBits(void)
 	return gPermanentFlagBits;
 }
 
-int sub_807A0FC(void)
+int GetPermanentFlagBitsSize(void)
 {
 	return 8;
 }
 
-u8 *sub_807A100(void)
+u8 *GetChapterFlagBits(void)
 {
 	return gChapterFlagBits;
 }
 
-int sub_807A108(void)
+int GetChapterFlagBitsSize(void)
 {
 	return 6;
 }
 
-u8 sub_807A10C(void)
+u8 IsHard(void)
 {
 	if (gPlaySt.chapterStateBits & 0x40)
 		return TRUE;
@@ -1550,7 +1548,7 @@ u8 sub_807A10C(void)
 	return FALSE;
 }
 
-bool sub_807A124(struct Unit *unit)
+bool IsPendingLynModeTransfer(struct Unit *unit)
 {
 	struct LynModeTransferEnt const *it = gLynModeTransferList;
 
@@ -1564,9 +1562,9 @@ bool sub_807A124(struct Unit *unit)
 	return FALSE;
 }
 
-int sub_807A160(u8 pid)
+int GetHardModeBonusLevelsByPid(u8 pid)
 {
-	struct HardBonusLevelEnt const *it = gUnk_08D6792C;
+	struct HardBonusLevelEnt const *it = gHardModeBonusLevelList;
 
 	for (; it->pid != 0; it++) {
 		if (it->pid == pid)
@@ -1576,7 +1574,7 @@ int sub_807A160(u8 pid)
 	return GetChapterInfo(gPlaySt.chapterIndex)->hard_bonus_levels;
 }
 
-void sub_807A198(void)
+void ApplyAllHardModeBonusLevels(void)
 {
 	int i;
 
@@ -1593,16 +1591,16 @@ void sub_807A198(void)
 		if (!UNIT_IS_VALID(unit))
 			continue;
 
-		levels = sub_807A160(unit->pCharacterData->number);
+		levels = GetHardModeBonusLevelsByPid(unit->pCharacterData->number);
 
 		if (levels != 0)
 			UnitApplyBonusLevels(unit, levels);
 	}
 }
 
-bool sub_807A1E4(struct Unit *unit)
+bool CanLoadDeadUnit(struct Unit *unit)
 {
-	u8 const *it = gUnk_08D68478;
+	u8 const *it = gLoadableDeadPids;
 	int pid = unit->pCharacterData->number;
 
 	for (; *it != 0; it++) {
@@ -1613,28 +1611,28 @@ bool sub_807A1E4(struct Unit *unit)
 	return FALSE;
 }
 
-void sub_807A208(void)
+void CallEndEvent(void)
 {
 	StartEvent(GetChapterEventInfo(gPlaySt.chapterIndex)->endingSceneEvents);
 	SetFlag(0x91);
 }
 
-s8 sub_807A22C(void)
+s8 CheckNormalModeFlag9C(void)
 {
 	int ret = 0;
 
-	if (!(gPlaySt.chapterStateBits & 0x40) && !sub_807AE5C())
+	if (!(gPlaySt.chapterStateBits & 0x40) && !IsTutorialDisabled())
 		ret = CheckFlag(0x9C) != 0;
 
 	return ret;
 }
 
-void sub_807A260(void)
+void SetFlag_8F(void)
 {
 	SetFlag(0x8F);
 }
 
-bool sub_807A26C(void)
+bool CheckFlag_8F(void)
 {
 	if (CheckFlag(0x8F))
 		return TRUE;
@@ -1642,7 +1640,7 @@ bool sub_807A26C(void)
 	return FALSE;
 }
 
-u8 sub_807A284(void)
+u8 PickTutorialEvent0(void)
 {
 	int i = 0;
 	int count = 0;
@@ -1659,7 +1657,7 @@ u8 sub_807A284(void)
 	return ids[(GetGameTime() & 0x3F) % count];
 }
 
-u8 sub_807A2E4(void)
+u8 PickTutorialEvent1(void)
 {
 	int i = 0;
 	int count = 0;
@@ -1676,7 +1674,7 @@ u8 sub_807A2E4(void)
 	return ids[(GetGameTime() & 0x3F) % count];
 }
 
-u8 sub_807A344(void)
+u8 PickTutorialEvent2(void)
 {
 	int i = 0;
 	int count = 0;
@@ -1693,7 +1691,7 @@ u8 sub_807A344(void)
 	return ids[(GetGameTime() & 0x3F) % count];
 }
 
-u8 sub_807A3A4(void)
+u8 PickTutorialEvent3(void)
 {
 	int count = 0;
 
@@ -1703,7 +1701,7 @@ u8 sub_807A3A4(void)
 	return (GetGameTime() & 0xF) % count;
 }
 
-u8 sub_807A3DC(void)
+u8 PickTutorialEvent4(void)
 {
 	int count = 0;
 
@@ -1713,7 +1711,7 @@ u8 sub_807A3DC(void)
 	return ((GetGameTime() >> 1) & 0xF) % count;
 }
 
-u8 sub_807A414(void)
+u8 PickTutorialEvent5(void)
 {
 	int count = 0;
 
@@ -1723,7 +1721,7 @@ u8 sub_807A414(void)
 	return ((GetGameTime() >> 2) & 0xF) % count;
 }
 
-int sub_807A44C(void)
+int AreNinoAndJaffarAvailable(void)
 {
 	int count = 0;
 	int i;
@@ -1750,7 +1748,7 @@ int sub_807A44C(void)
 	return 0;
 }
 
-int sub_807A494(void)
+int IsGeitzAvailable(void)
 {
 	int i;
 
@@ -1770,117 +1768,117 @@ int sub_807A494(void)
 	return 0;
 }
 
-int sub_807A4D0(void)
+int TutorialCheck_TrueStub(void)
 {
 	return 1;
 }
 
-int sub_807A4D4(void)
+int TutorialCheck_FalseStub1(void)
 {
 	return 0;
 }
 
-int sub_807A4D8(void)
+int TutorialCheck_FalseStub2(void)
 {
 	return 0;
 }
 
-int sub_807A4DC(void)
+int TutorialCheck_FalseStub3(void)
 {
 	return 0;
 }
 
-int sub_807A4E0(void)
+int TutorialCheck_FalseStub4(void)
 {
 	return 0;
 }
 
-int sub_807A4E4(void)
+int TutorialCheck_FalseStub5(void)
 {
 	return 0;
 }
 
-int sub_807A4E8(void)
+int TutorialCheck_FalseStub6(void)
 {
 	return 0;
 }
 
-int sub_807A4EC(void)
+int TutorialCheck_FalseStub7(void)
 {
 	return 0;
 }
 
-int sub_807A4F0(void)
+int TutorialCheck_FalseStub8(void)
 {
 	return 0;
 }
 
-int sub_807A4F4(void)
+int TutorialCheck_FalseStub9(void)
 {
 	return 0;
 }
 
-int sub_807A4F8(void)
+int TutorialCheck_FalseStub10(void)
 {
 	return 0;
 }
 
-int sub_807A4FC(void)
+int TutorialCheck_FalseStub11(void)
 {
 	return 0;
 }
 
-int sub_807A500(void)
+int TutorialCheck_FalseStub12(void)
 {
 	return 0;
 }
 
-int sub_807A504(void)
+int TutorialCheck_FalseStub13(void)
 {
 	return 0;
 }
 
-int sub_807A508(void)
+int TutorialCheck_FalseStub14(void)
 {
 	return 0;
 }
 
-int sub_807A50C(void)
+int TutorialCheck_FalseStub15(void)
 {
 	return 0;
 }
 
-int sub_807A510(void)
+int TutorialCheck_FalseStub16(void)
 {
 	return 0;
 }
 
-int sub_807A514(void)
+int TutorialCheck_FalseStub17(void)
 {
 	return 0;
 }
 
-int sub_807A518(void)
+int TutorialCheck_FalseStub18(void)
 {
 	return 0;
 }
 
-int sub_807A51C(void)
+int TutorialCheck_FalseStub19(void)
 {
 	return 0;
 }
 
-int sub_807A520(void)
+int TutorialCheck_FalseStub20(void)
 {
 	return 0;
 }
 
-int sub_807A524(void)
+int TutorialCheck_FalseStub21(void)
 {
 	return 0;
 }
 
-int sub_807A528(void)
+int AreThreeOrFewerEnemiesAlive(void)
 {
 	int count = 0;
 	int i;
@@ -1903,12 +1901,12 @@ int sub_807A528(void)
 	return FALSE;
 }
 
-int sub_807A564(void)
+int EventCheck_FalseStub(void)
 {
 	return FALSE;
 }
 
-void sub_807A568(void)
+void PromoteMainLord(void)
 {
 	int pid;
 
@@ -1919,7 +1917,7 @@ void sub_807A568(void)
 	GeneratePromotionBattle(GetUnitFromCharId(pid), 0);
 }
 
-int sub_807A590(void)
+int IsMerlinusLevel20(void)
 {
 	int i;
 
@@ -1944,13 +1942,11 @@ int sub_807A590(void)
 	return FALSE;
 }
 
-void sub_807A620(void);
-
-void sub_807A5D0(void)
+void LevelUpMerlinus(void)
 {
 	int i;
 
-	sub_807A620();
+	RemoveType12Traps();
 
 	for (i = 1; i < 0x40; i++) {
 		struct Unit *unit = GetUnit(i);
@@ -1973,24 +1969,24 @@ void sub_807A5D0(void)
 	}
 }
 
-void sub_807A620(void)
+void RemoveType12Traps(void)
 {
 	struct Trap *trap;
 
 	for (trap = GetTrap(0); trap->type != TRAP_NONE; trap++) {
 		if (trap->type == 0xC) {
-			sub_802C6DC(trap);
+			RemoveTrapAndRestoreTerrain(trap);
 			trap--;
 		}
 	}
 }
 
-void sub_807A648(void)
+void SoftResetKeepEwram(void)
 {
 	SoftReset(0xFE);
 }
 
-int sub_807A654(void)
+int IsAButtonNotPressed(void)
 {
 	if (gpKeySt->pressed & A_BUTTON)
 		return FALSE;
@@ -1998,12 +1994,12 @@ int sub_807A654(void)
 	return TRUE;
 }
 
-void sub_807A670(void)
+void SoftResetKeepEwram2(void)
 {
 	SoftReset(0xFE);
 }
 
-int sub_807A67C(void)
+int IsAButtonPressed(void)
 {
 	if (gpKeySt->pressed & A_BUTTON)
 		return TRUE;
@@ -2011,23 +2007,23 @@ int sub_807A67C(void)
 	return FALSE;
 }
 
-void sub_807A698(void)
+void RemoveFog(void)
 {
-	sub_801DEFC(0);
+	SetVisionWithFade(0);
 }
 
-void sub_807A6A4(void)
+void AddFiveThousandGold(void)
 {
 	SetGold(GetGold() + 5000);
 }
 
-void sub_807A6BC(int amount)
+void RemoveGold(int amount)
 {
 	if ((int)GetGold() >= amount)
 		SetGold(GetGold() - amount);
 }
 
-void sub_807A6D8(struct Unit *unit)
+void WeakenUnitStats(struct Unit *unit)
 {
 	if (unit->maxHP > 0)
 		unit->maxHP--;
@@ -2051,12 +2047,12 @@ void sub_807A6D8(struct Unit *unit)
 		unit->lck--;
 }
 
-void sub_807A740(u8 pid)
+void WeakenUnitStatsByPid(u8 pid)
 {
-	sub_807A6D8(GetUnitFromCharId(pid));
+	WeakenUnitStats(GetUnitFromCharId(pid));
 }
 
-s8 sub_807A754(u8 pid)
+s8 IsPidBlueDeployed(u8 pid)
 {
 	int i;
 
@@ -2076,17 +2072,17 @@ s8 sub_807A754(u8 pid)
 	return FALSE;
 }
 
-s8 sub_807A794(void)
+s8 IsBartreBlueDeployed(void)
 {
-	return sub_807A754(CHARACTER_BARTRE);
+	return IsPidBlueDeployed(CHARACTER_BARTRE);
 }
 
-s8 sub_807A7A4(void)
+s8 IsMerlinusBlueDeployed(void)
 {
-	return sub_807A754(CHARACTER_MERLINUS);
+	return IsPidBlueDeployed(CHARACTER_MERLINUS);
 }
 
-s8 sub_807A7B4(u8 pid)
+s8 IsPidBlue(u8 pid)
 {
 	int i;
 
@@ -2106,112 +2102,112 @@ s8 sub_807A7B4(u8 pid)
 	return FALSE;
 }
 
-s8 sub_807A7F0(void)
+s8 IsMarcusBlue(void)
 {
-	return sub_807A7B4(CHARACTER_MARCUS);
+	return IsPidBlue(CHARACTER_MARCUS);
 }
-s8 sub_807A800(void)
+s8 IsRebeccaBlue(void)
 {
-	return sub_807A7B4(CHARACTER_REBECCA);
+	return IsPidBlue(CHARACTER_REBECCA);
 }
-s8 sub_807A810(void)
+s8 IsMerlinusBlue(void)
 {
-	return sub_807A7B4(CHARACTER_MERLINUS);
+	return IsPidBlue(CHARACTER_MERLINUS);
 }
-s8 sub_807A820(void)
+s8 IsNinianBlue(void)
 {
-	return sub_807A7B4(CHARACTER_NINIAN);
+	return IsPidBlue(CHARACTER_NINIAN);
 }
-s8 sub_807A830(void)
+s8 IsMatthewBlue(void)
 {
-	return sub_807A7B4(CHARACTER_MATTHEW);
+	return IsPidBlue(CHARACTER_MATTHEW);
 }
-s8 sub_807A840(void)
+s8 IsNinoBlue(void)
 {
-	return sub_807A7B4(CHARACTER_NINO);
+	return IsPidBlue(CHARACTER_NINO);
 }
-s8 sub_807A850(void)
+s8 IsJaffarBlue(void)
 {
-	return sub_807A7B4(CHARACTER_JAFFAR);
+	return IsPidBlue(CHARACTER_JAFFAR);
 }
-s8 sub_807A860(void)
+s8 IsPriscillaBlue(void)
 {
-	return sub_807A7B4(CHARACTER_PRISCILLA);
+	return IsPidBlue(CHARACTER_PRISCILLA);
 }
-s8 sub_807A870(void)
+s8 IsDorcasBlue(void)
 {
-	return sub_807A7B4(CHARACTER_DORCAS);
+	return IsPidBlue(CHARACTER_DORCAS);
 }
-s8 sub_807A880(void)
+s8 IsSerraBlue(void)
 {
-	return sub_807A7B4(CHARACTER_SERRA);
+	return IsPidBlue(CHARACTER_SERRA);
 }
-s8 sub_807A890(void)
+s8 IsErkBlue(void)
 {
-	return sub_807A7B4(CHARACTER_ERK);
+	return IsPidBlue(CHARACTER_ERK);
 }
-s8 sub_807A8A0(void)
+s8 IsRathTutorialBlue(void)
 {
-	return sub_807A7B4(CHARACTER_RATH_TUTORIAL);
+	return IsPidBlue(CHARACTER_RATH_TUTORIAL);
 }
-s8 sub_807A8B0(void)
+s8 IsKentTutorialBlue(void)
 {
-	return sub_807A7B4(CHARACTER_KENT_TUTORIAL);
+	return IsPidBlue(CHARACTER_KENT_TUTORIAL);
 }
-s8 sub_807A8C0(void)
+s8 IsKentBlue(void)
 {
-	return sub_807A7B4(CHARACTER_KENT);
+	return IsPidBlue(CHARACTER_KENT);
 }
-s8 sub_807A8D0(void)
+s8 IsSainTutorialBlue(void)
 {
-	return sub_807A7B4(CHARACTER_SAIN_TUTORIAL);
+	return IsPidBlue(CHARACTER_SAIN_TUTORIAL);
 }
-s8 sub_807A8E0(void)
+s8 IsSainBlue(void)
 {
-	return sub_807A7B4(CHARACTER_SAIN);
+	return IsPidBlue(CHARACTER_SAIN);
 }
-s8 sub_807A8F0(void)
+s8 IsWilTutorialBlue(void)
 {
-	return sub_807A7B4(CHARACTER_WIL_TUTORIAL);
+	return IsPidBlue(CHARACTER_WIL_TUTORIAL);
 }
-s8 sub_807A900(void)
+s8 IsWilBlue(void)
 {
-	return sub_807A7B4(CHARACTER_WIL);
+	return IsPidBlue(CHARACTER_WIL);
 }
-s8 sub_807A910(void)
+s8 IsFlorinaTutorialBlue(void)
 {
-	return sub_807A7B4(CHARACTER_FLORINA_TUTORIAL);
+	return IsPidBlue(CHARACTER_FLORINA_TUTORIAL);
 }
-s8 sub_807A920(void)
+s8 IsFlorinaBlue(void)
 {
-	return sub_807A7B4(CHARACTER_FLORINA);
+	return IsPidBlue(CHARACTER_FLORINA);
 }
-s8 sub_807A930(void)
+s8 IsDartBlue(void)
 {
-	return sub_807A7B4(CHARACTER_DART);
+	return IsPidBlue(CHARACTER_DART);
 }
-s8 sub_807A940(void)
+s8 IsPentBlue(void)
 {
-	return sub_807A7B4(CHARACTER_PENT);
+	return IsPidBlue(CHARACTER_PENT);
 }
-s8 sub_807A950(void)
+s8 IsLouiseBlue(void)
 {
-	return sub_807A7B4(CHARACTER_LOUISE);
+	return IsPidBlue(CHARACTER_LOUISE);
 }
-s8 sub_807A960(void)
+s8 IsLegaultBlue(void)
 {
-	return sub_807A7B4(CHARACTER_LEGAULT);
+	return IsPidBlue(CHARACTER_LEGAULT);
 }
-s8 sub_807A970(void)
+s8 IsHawkeyeBlue(void)
 {
-	return sub_807A7B4(CHARACTER_HAWKEYE);
+	return IsPidBlue(CHARACTER_HAWKEYE);
 }
-s8 sub_807A980(void)
+s8 IsAthosBlue(void)
 {
-	return sub_807A7B4(CHARACTER_ATHOS);
+	return IsPidBlue(CHARACTER_ATHOS);
 }
 
-s8 sub_807A990(u8 pid)
+s8 IsPidInBlueRoster(u8 pid)
 {
 	int i;
 
@@ -2228,20 +2224,20 @@ s8 sub_807A990(u8 pid)
 	return FALSE;
 }
 
-s8 sub_807A9C0(void)
+s8 IsSerraInBlueRoster(void)
 {
-	return sub_807A990(CHARACTER_SERRA);
+	return IsPidInBlueRoster(CHARACTER_SERRA);
 }
-s8 sub_807A9D0(void)
+s8 IsErkInBlueRoster(void)
 {
-	return sub_807A990(CHARACTER_ERK);
+	return IsPidInBlueRoster(CHARACTER_ERK);
 }
-s8 sub_807A9E0(void)
+s8 IsPriscillaInBlueRoster(void)
 {
-	return sub_807A990(CHARACTER_PRISCILLA);
+	return IsPidInBlueRoster(CHARACTER_PRISCILLA);
 }
 
-s8 sub_807A9F0(void)
+s8 AreAnyEnemyUnitsAlive(void)
 {
 	int i;
 
@@ -2260,7 +2256,7 @@ s8 sub_807A9F0(void)
 	return FALSE;
 }
 
-u16 sub_807AA24(void)
+u16 GetAliveEnemyAmount(void)
 {
 	u16 count = 0;
 	int i;
@@ -2280,12 +2276,12 @@ u16 sub_807AA24(void)
 	return count;
 }
 
-int sub_807AA5C(void)
+int AreAllEnemiesDead(void)
 {
-	return sub_807A9F0() == FALSE;
+	return AreAnyEnemyUnitsAlive() == FALSE;
 }
 
-s8 sub_807AA74(u8 pid)
+s8 IsPidNonBlue(u8 pid)
 {
 	int i;
 
@@ -2305,7 +2301,7 @@ s8 sub_807AA74(u8 pid)
 	return FALSE;
 }
 
-int sub_807AAB0(void)
+int CountSelectableBlueUnits(void)
 {
 	int count = 0;
 	int i;
@@ -2328,7 +2324,7 @@ int sub_807AAB0(void)
 	return count;
 }
 
-int sub_807AAEC(void)
+int AreAllGreenUnitsUnselectable(void)
 {
 	int i;
 
@@ -2347,101 +2343,101 @@ int sub_807AAEC(void)
 	return TRUE;
 }
 
-s8 sub_807AB20(void)
+s8 IsErikNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_ERIK);
+	return IsPidNonBlue(CHARACTER_ERIK);
 }
-s8 sub_807AB30(void)
+s8 IsKishunaNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_KISHUNA);
+	return IsPidNonBlue(CHARACTER_KISHUNA);
 }
-s8 sub_807AB40(void)
+s8 IsMorph7FNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_MORPH_7F);
+	return IsPidNonBlue(CHARACTER_MORPH_7F);
 }
-s8 sub_807AB50(void)
+s8 IsMorph80NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_MORPH_80);
+	return IsPidNonBlue(CHARACTER_MORPH_80);
 }
-s8 sub_807AB60(void)
+s8 IsMorph81NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_MORPH_81);
+	return IsPidNonBlue(CHARACTER_MORPH_81);
 }
-s8 sub_807AB70(void)
+s8 IsMorph82NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_MORPH_82);
+	return IsPidNonBlue(CHARACTER_MORPH_82);
 }
-s8 sub_807AB80(void)
+s8 IsJaffarNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_JAFFAR);
+	return IsPidNonBlue(CHARACTER_JAFFAR);
 }
-s8 sub_807AB90(void)
+s8 IsHeathNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_HEATH);
+	return IsPidNonBlue(CHARACTER_HEATH);
 }
-s8 sub_807ABA0(void)
+s8 IsVaida2BNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_VAIDA_2B);
+	return IsPidNonBlue(CHARACTER_VAIDA_2B);
 }
-s8 sub_807ABB0(void)
+s8 IsKarlaNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_KARLA);
+	return IsPidNonBlue(CHARACTER_KARLA);
 }
-s8 sub_807ABC0(void)
+s8 IsSerraNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_SERRA);
+	return IsPidNonBlue(CHARACTER_SERRA);
 }
-s8 sub_807ABD0(void)
+s8 IsErkNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_ERK);
+	return IsPidNonBlue(CHARACTER_ERK);
 }
-s8 sub_807ABE0(void)
+s8 IsDorcasNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_DORCAS);
+	return IsPidNonBlue(CHARACTER_DORCAS);
 }
-s8 sub_807ABF0(void)
+s8 IsAionNonBlue(void)
 {
-	return sub_807AA74(CHARACTER_AION);
+	return IsPidNonBlue(CHARACTER_AION);
 }
-s8 sub_807AC00(void)
+s8 IsLloyd65NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_LLOYD_65);
+	return IsPidNonBlue(CHARACTER_LLOYD_65);
 }
-s8 sub_807AC10(void)
+s8 IsLinus66NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_LINUS_66);
+	return IsPidNonBlue(CHARACTER_LINUS_66);
 }
-s8 sub_807AC20(void)
+s8 IsBanditA3NonBlue(void)
 {
-	return sub_807AA74(CHARACTER_BANDIT_A3);
+	return IsPidNonBlue(CHARACTER_BANDIT_A3);
 }
 
-s8 sub_807AC30(void)
+s8 AreEliwoodAndLynAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_LYN);
 }
-s8 sub_807AC44(void)
+s8 AreEliwoodAndNinianAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_NINIAN);
 }
-s8 sub_807AC58(void)
+s8 AreEliwoodAndFioraAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_ELIWOOD, CHARACTER_FIORA);
 }
-s8 sub_807AC6C(void)
+s8 AreHectorAndLynAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_LYN);
 }
-s8 sub_807AC80(void)
+s8 AreHectorAndFlorinaAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_FLORINA);
 }
-s8 sub_807AC94(void)
+s8 AreHectorAndFarinaAtMaxSupport(void)
 {
 	return ArePidsAtMaxSupport(CHARACTER_HECTOR, CHARACTER_FARINA);
 }
 
-int sub_807ACA8(u8 pid, int faction)
+int CountFactionUnitsByPid(u8 pid, int faction)
 {
 	int count = 0;
 	int i;
@@ -2462,7 +2458,7 @@ int sub_807ACA8(u8 pid, int faction)
 	return count;
 }
 
-int sub_807ACEC(int faction)
+int CountFactionUnits(int faction)
 {
 	int count = 0;
 	int i;
@@ -2482,7 +2478,7 @@ int sub_807ACEC(int faction)
 	return count;
 }
 
-int sub_807AD28(void)
+int IsPastTurn20(void)
 {
 	int ret = FALSE;
 
@@ -2492,7 +2488,7 @@ int sub_807AD28(void)
 	return ret;
 }
 
-int sub_807AD3C(void)
+int IsPastTurn25(void)
 {
 	int ret = FALSE;
 
@@ -2502,7 +2498,7 @@ int sub_807AD3C(void)
 	return ret;
 }
 
-int sub_807AD50(void)
+int IsPastTurn30(void)
 {
 	int ret = FALSE;
 
@@ -2512,7 +2508,7 @@ int sub_807AD50(void)
 	return ret;
 }
 
-int sub_807AD64(void)
+int IsBluePhase(void)
 {
 	int ret = FALSE;
 
@@ -2522,7 +2518,7 @@ int sub_807AD64(void)
 	return ret;
 }
 
-bool sub_807AD78(void)
+bool IsRedPhase(void)
 {
 	int ret = FALSE;
 
@@ -2532,57 +2528,57 @@ bool sub_807AD78(void)
 	return ret;
 }
 
-int sub_807AD8C(void)
+int IsActiveUnitMale(void)
 {
 	return !((UNIT_CATTRIBUTES(gActiveUnit) >> 14) & 1);
 }
 
-int sub_807ADA8(void)
+int HasTenThousandGold(void)
 {
 	return (int)GetGold() > 9999;
 }
 
-int sub_807ADC4(void)
+int HasEightThousandGold(void)
 {
 	return (int)GetGold() > 7999;
 }
 
-int sub_807ADE0(void)
+int HasSixThousandGold(void)
 {
 	return (int)GetGold() > 5999;
 }
 
-int sub_807ADFC(void)
+int HasFiveThousandGold(void)
 {
 	return (int)GetGold() > 4999;
 }
 
-int sub_807AE18(void)
+int IsTalkChoiceYes(void)
 {
 	return GetTalkChoiceResult() == 1;
 }
 
-int sub_807AE2C(void)
+int IsTacticianEnabled(void)
 {
 	return gPlaySt.tact_enabled;
 }
 
-bool sub_807AE3C(void)
+bool IsTactFemale(void)
 {
 	return gPlaySt.tact_gender;
 }
 
-s8 sub_807AE4C(void)
+s8 CheckFlag_9B(void)
 {
 	return CheckFlag(0x9B);
 }
 
-int sub_807AE5C(void)
+int IsTutorialDisabled(void)
 {
 	return gPlaySt.cfgController;
 }
 
-int sub_807AE6C(void)
+int IsLinkedToFE6(void)
 {
 	int ret = CheckLinkedToFE6();
 
@@ -2592,15 +2588,15 @@ int sub_807AE6C(void)
 	return ret;
 }
 
-int sub_807AE7C(void)
+int AreAtLeastFiftyEnemiesAlive(void)
 {
-	if (sub_807AA24() >= 50)
+	if (GetAliveEnemyAmount() >= 50)
 		return TRUE;
 
 	return FALSE;
 }
 
-int sub_807AE94(void)
+int IsHectorMode(void)
 {
 	int ret = FALSE;
 
@@ -2610,23 +2606,23 @@ int sub_807AE94(void)
 	return ret;
 }
 
-int sub_807AEA8(void)
+int IsActiveUnitAtZeroHp(void)
 {
 	return GetUnitCurrentHp(gActiveUnit) == 0;
 }
 
-int sub_807AEC4(void)
+int GameOver_FalseStub(void)
 {
 	return FALSE;
 }
 
-void sub_807AEC8(void)
+void GameOver_FadeOutBgm(void)
 {
 	if ((gPlaySt.chapterStateBits & PLAY_FLAG_TUTORIAL) || !gPlaySt.cfgDisableBgm)
 		FadeBgmOut(4);
 }
 
-int sub_807AEF0(void)
+int GameOver_ShouldSkipScreen(void)
 {
 	if (gPlaySt.chapterStateBits & PLAY_FLAG_EXTRA_MAP)
 		return TRUE;
@@ -2637,7 +2633,7 @@ int sub_807AEF0(void)
 	return FALSE;
 }
 
-int sub_807AF10(void)
+int IsWaitAction(void)
 {
 	int ret = FALSE;
 
@@ -2647,34 +2643,34 @@ int sub_807AF10(void)
 	return ret;
 }
 
-void sub_807AF24(void)
+void UnsetKeyIgnoreMask(void)
 {
 	SetkeyStIgnoredMask(0);
 }
 
-void sub_807AF30(void)
+void AsyncKeyStatus_ButtonB(void)
 {
 	NewKeyStSetter(2);
 }
 
 struct ProcCmd CONST_DATA ProcScr_ForceAsyncButtonB[] = {
 	PROC_SLEEP(0x1C),
-	PROC_CALL(sub_807AF30),
+	PROC_CALL(AsyncKeyStatus_ButtonB),
 	PROC_SLEEP(0x8),
-	PROC_CALL(sub_807AF24),
+	PROC_CALL(UnsetKeyIgnoreMask),
 	PROC_END,
 };
 
-void sub_807AF3C(void)
+void NewForceAsyncButtonB(void)
 {
 	Proc_Start(ProcScr_ForceAsyncButtonB, PROC_TREE_4);
 }
 
-void sub_807AF50(int lo, int hi, int cur)
+void TutorialHighlight_SetFade(int lo, int hi, int cur)
 {
 	int var = Interpolate(1, lo, hi, cur, 8);
 
-	CpuFastCopy(gUnk_0843F164, PAL_OBJ(0x2), 0x20);
+	CpuFastCopy(Pal_TutorialHighlight, PAL_OBJ(0x2), 0x20);
 	EfxPalWhiteInOut(gPal, 0x12, 1, var);
 	EnablePalSync();
 }
@@ -2684,23 +2680,23 @@ u16 const CONST_DATA Obj_EventShinningCursor[] = {
 	0x21FF, 0x0000, 0x0009, 0x3008, 0x0000, 0x0000,
 };
 
-void sub_807AFA0(struct ProcTutorialCursor *proc)
+void TutorialHighlight_Init(struct ProcTutorialCursor *proc)
 {
 	proc->timer = 0;
 	proc->fadeDir = 0;
 
 	Proc_EndEach(ProcScr_TutorialCursorWatcher);
-	ApplyPaletteExt(gUnk_0843F164, 0x240, 0x20);
+	ApplyPaletteExt(Pal_TutorialHighlight, 0x240, 0x20);
 }
 
-void sub_807AFCC(struct ProcTutorialCursor *proc)
+void TutorialHighlight_Loop(struct ProcTutorialCursor *proc)
 {
 	int i;
 	int x, y;
 
 	if (proc->list == NULL) {
 		for (i = 0; i < gSelectTargetCount; i++) {
-			struct SelectTarget *target = sub_804B95C(i);
+			struct SelectTarget *target = GetTarget(i);
 
 			x = target->x * 16 - gBmSt.camera.x;
 			y = target->y * 16 - gBmSt.camera.y;
@@ -2725,14 +2721,14 @@ void sub_807AFCC(struct ProcTutorialCursor *proc)
 
 	if ((GetGameTime() & 1) == 0) {
 		if (proc->fadeDir != 0) {
-			sub_807AF50(0x10, 0, proc->timer);
+			TutorialHighlight_SetFade(0x10, 0, proc->timer);
 
 			if (++proc->timer > 8) {
 				proc->timer = 0;
 				proc->fadeDir = 0;
 			}
 		} else {
-			sub_807AF50(0, 0x10, proc->timer);
+			TutorialHighlight_SetFade(0, 0x10, proc->timer);
 
 			if (++proc->timer > 8) {
 				proc->timer = 0;
@@ -2743,26 +2739,26 @@ void sub_807AFCC(struct ProcTutorialCursor *proc)
 }
 
 struct ProcCmd CONST_DATA ProcScr_TutorialCursor[] = {
-	PROC_CALL(sub_807AFA0),
+	PROC_CALL(TutorialHighlight_Init),
 	PROC_SLEEP(0x1),
-	PROC_REPEAT(sub_807AFCC),
+	PROC_REPEAT(TutorialHighlight_Loop),
 	PROC_END,
 };
 
-void sub_807B158(u8 const *list)
+void Tutorial_StartHighlight(u8 const *list)
 {
 	struct ProcTutorialCursor *proc;
 	struct SelectTarget *target;
 
-	sub_8031994(gActiveUnit);
-	gSelectTargetCount = sub_804B950();
+	BuildTutorialAttackTargets(gActiveUnit);
+	gSelectTargetCount = CountTargets();
 
 	if (list == NULL) {
 		if (gSelectTargetCount != 0) {
 			proc = Proc_Start(ProcScr_TutorialCursor, PROC_TREE_3);
 			proc->list = list;
 
-			target = sub_804B95C(0);
+			target = GetTarget(0);
 			EnsureCameraOntoPosition(NULL, target->x, target->y);
 			SetMapCursorPosition(gActiveUnit->xPos, gActiveUnit->yPos);
 		}
@@ -2774,28 +2770,28 @@ void sub_807B158(u8 const *list)
 	}
 }
 
-void sub_807B1D8(struct ProcTutorialCursor *proc)
+void TutorialHighlightEnd_Init(struct ProcTutorialCursor *proc)
 {
 	proc->timer = 15;
 }
 
-void sub_807B1E0(struct ProcTutorialCursor *proc)
+void TutorialHighlightEnd_Loop(struct ProcTutorialCursor *proc)
 {
-	if (--proc->timer == 0 || (!sub_8083B80() && (gpKeySt->pressed & R_BUTTON))) {
+	if (--proc->timer == 0 || (!BoxTalkActive() && (gpKeySt->pressed & R_BUTTON))) {
 		Proc_EndEach(ProcScr_TutorialCursor);
 		Proc_Break(proc);
 	}
 }
 
 struct ProcCmd CONST_DATA ProcScr_TutorialCursorWatcher[] = {
-	PROC_CALL(sub_807B1D8),
-	PROC_REPEAT(sub_807B1E0),
+	PROC_CALL(TutorialHighlightEnd_Init),
+	PROC_REPEAT(TutorialHighlightEnd_Loop),
 	PROC_END,
 };
 
-bool sub_807B228(void)
+bool Tutorial_EndHighlightAfterHelp(void)
 {
-	bool active = sub_8083B80();
+	bool active = BoxTalkActive();
 
 	if (!active)
 		Proc_Start(ProcScr_TutorialCursorWatcher, PROC_TREE_3);
@@ -2803,7 +2799,7 @@ bool sub_807B228(void)
 	return active;
 }
 
-void sub_807B24C(void)
+void HideAllAlliesExceptLeader(void)
 {
 	struct Unit *leader = GetUnitFromCharId(GetPlayerLeaderUnitId());
 	int x = leader->xPos;
@@ -2831,7 +2827,7 @@ void sub_807B24C(void)
 	RefreshUnitSprites();
 }
 
-void sub_807B2A8(void)
+void HideAllBlueUnits(void)
 {
 	int i;
 
@@ -2848,7 +2844,7 @@ void sub_807B2A8(void)
 	}
 }
 
-void sub_807B2DC(void)
+void ClearNonBlueUnits(void)
 {
 	int i;
 
@@ -2860,7 +2856,7 @@ void sub_807B2DC(void)
 	}
 }
 
-void sub_807B304(void)
+void ClearRedUnits(void)
 {
 	int i;
 
@@ -2872,7 +2868,7 @@ void sub_807B304(void)
 	}
 }
 
-void sub_807B32C(void)
+void ResetAllPlayerUnitState(void)
 {
 	int i, j;
 
@@ -2906,7 +2902,7 @@ void sub_807B32C(void)
 	EndAllMus();
 }
 
-void sub_807B3AC(struct ProcEventMapLock *proc)
+void LockEventMapDisplay(struct ProcEventMapLock *proc)
 {
 	if (proc->locked == -1) {
 		LockBmDisplay();
@@ -2927,7 +2923,7 @@ void ImmediateDisplayMap(struct ProcEventMapLock *proc)
 	}
 }
 
-void sub_807B400(struct ProcEventMapLock *proc)
+void RestoreEventMapDisplay(struct ProcEventMapLock *proc)
 {
 	if (proc->locked != -1) {
 		proc->locked = -1;
@@ -2949,28 +2945,28 @@ void TryUnlockParentProc(ProcPtr proc)
 	TryUnlockProc(((struct Proc *)proc)->proc_parent);
 }
 
-void sub_807B448(void)
+void ResetAllBG(void)
 {
 	InitBgs(NULL);
 	SetDispEnable(0, 0, 0, 0, 0);
 }
 
-void sub_807B478(void)
+void SwapNilsAndNinianStats(void)
 {
 	SwapUnitStats(GetUnitFromCharId(CHARACTER_NILS), GetUnitFromCharId(CHARACTER_NINIAN));
 }
 
-void sub_807B498(ProcPtr proc)
+void EventFlashWhite(ProcPtr proc)
 {
 	StartScreenFlashing(-1, 2, 0x20, 4, 0x180, 0x180, 0x180, proc);
 }
 
-void sub_807B4C0(ProcPtr proc)
+void EventFlashRed(ProcPtr proc)
 {
 	StartScreenFlashing(-1, 2, 0x20, 4, 0x200, 0x140, 0x140, proc);
 }
 
-void sub_807B4E8(struct ProcEventMapLock *proc)
+void EventDarkenScreen(struct ProcEventMapLock *proc)
 {
 	proc->unk_4D = 1;
 
@@ -2979,12 +2975,12 @@ void sub_807B4E8(struct ProcEventMapLock *proc)
 	SetBlendBackdropA(1);
 }
 
-void sub_807B534(void)
+void EventDisableDisplay(void)
 {
 	SetDispEnable(0, 0, 0, 0, 0);
 }
 
-void sub_807B558(void)
+void EventEnableDisplay(void)
 {
 	SetDispEnable(1, 1, 1, 1, 1);
 }

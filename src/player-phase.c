@@ -235,7 +235,7 @@ void PlayerPhase_MainIdle(ProcPtr proc)
 
                 StartAdjustedMenu(
                     &gMapMenuDef, gBmSt.cursor_sprite_target.x - gBmSt.camera.x, 1, 0x17);
-                sub_8079890();
+                TutorialEvent_FalseStub4();
 
                 Proc_Goto(proc, PL_PLAYERPHASE_IDLE);
                 return;

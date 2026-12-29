@@ -609,7 +609,7 @@ s8 sub_8083B48(int msg, ProcPtr parent)
 	return 1;
 }
 
-s8 sub_8083B80(void)
+s8 BoxTalkActive(void)
 {
 	if (Proc_Find(ProcScr_BoxDialogue))
 		return 1;

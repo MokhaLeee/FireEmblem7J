@@ -467,7 +467,7 @@ bool IsUnitMagicSealed(struct Unit *unit);
 const s8 *GetUnitMovementCost(struct Unit *unit);
 int GetClassSMSId(int classId);
 void UpdatePrevDeployStates(void);
-void sub_8018C78(void);
+void ApplyPendingUnitDeaths(void);
 void sub_8018CC4(void);
 // sub_8018D70
 int GetUnitCurrentHp(struct Unit *unit);

@@ -112,7 +112,7 @@ void sub_8007C64(void);
 void InitTalk(int chr, int lines, bool unpack_bubble);
 // ??? InitSpriteTalk
 // ??? sub_8007DE0
-void sub_8007DF4();
+void SetInitTalkTextFont();
 ProcPtr StartTalkExt(int x, int y, char const *str, ProcPtr parent);
 ProcPtr StartTalkMsg(int x, int y, int id);
 // ??? StartTalkMsgExt
@@ -125,7 +125,7 @@ void sub_8007F38(ProcFunc func);
 // ??? sub_8007F44
 // ??? sub_8007F58
 // ??? sub_8007F68
-void sub_8007F84(u8 color);
+void SetTalkPrintColor(u8 color);
 // ??? sub_8007FC0
 // ??? sub_8008074
 // ??? sub_80080A8
@@ -137,7 +137,7 @@ void ResumeTalk(void);
 // ??? sub_800837C
 // ??? TalkToggleInvertedPalette
 int TalkInterpret(ProcPtr proc);
-void sub_8008CB8(int);
+void SetActiveTalkFace(int);
 void sub_8008CC4(ProcPtr proc);
 struct FaceProc *sub_8008DA8(int fid, int x, int y, int disp, int talk_face);
 // ??? sub_8008DC8
@@ -163,9 +163,9 @@ void sub_800925C(struct TalkChoiceEnt const *choices, struct Text *text, u16 *tm
 // ??? sub_8009564
 void sub_8009598();
 int sub_80095D4(int cmd);
-void sub_80095E4();
-void sub_8009628();
-void sub_800968C();
+void ClearTalkBubble();
+void ClearPutTalkText();
+void ClearTalkText();
 // ??? sub_80096E0
 void sub_800981C();
 // ??? sub_8009834

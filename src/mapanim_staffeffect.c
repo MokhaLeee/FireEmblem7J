@@ -764,7 +764,7 @@ void sub_8074240(int x, int y)
 void sub_80742A8(void)
 {
 	GetUnit(gActionSt.instigator)->state |= US_HIDDEN;
-	sub_8079710(gActionSt.x_target, gActionSt.y_target);
+	StartAvailableDoorTileEvent(gActionSt.x_target, gActionSt.y_target);
 }
 
 void sub_80742DC(void)

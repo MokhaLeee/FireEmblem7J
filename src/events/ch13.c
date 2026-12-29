@@ -96,7 +96,7 @@ static const EventScr EventScr_LoadUnits_Ch13_Beginning_RedB[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D768F4[] = {
+static const EventScr EventScr_Ch13_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -265,19 +265,19 @@ static const EventScr EventScr_Ch13_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D76C44[] = {
+static const EventScr EventScr_Ch13_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D76C4C[] = {
+static const EventScr EventScr_Ch13_ClearSkip_3[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D76C54[] = {
+static const EventScr EventScr_Ch13_ClearSkip_4[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -285,14 +285,14 @@ static const EventScr EventScr_080D76C54[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch13_Ending[] = {
 	EvtFadeBgmOut(0x4)
-	EvtAsmc(sub_807DA84)
+	EvtAsmc(Ch13_CheckEndingFlagsAndRout)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x15)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtGotoIfnFunc(0xA, sub_807A830)
+	EvtGotoIfnFunc(0xA, IsMatthewBlue)
 	EvtPlayBgm(0x38)
 	EvtTalk(MSG_A33)
 	EvtGoto(0xB)

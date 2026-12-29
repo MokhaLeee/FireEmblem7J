@@ -1421,7 +1421,7 @@ _080358BC:
 	asrs r0, r0, #0x18
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
-	bl sub_80793E4
+	bl StartAvailableTileEvent
 	ldr r0, _080358F0 @ =gPlaySt
 	adds r0, #0x41
 	ldrb r0, [r0]
@@ -1527,7 +1527,7 @@ sub_8035968: @ 0x08035968
 	ldr r0, [r0]
 	ldrb r1, [r0, #4]
 	adds r0, r4, #0
-	bl sub_8079210
+	bl StartAvailableTalkEvent
 _0803599A:
 	movs r0, #1
 	pop {r4, r5}

@@ -208,7 +208,7 @@ static const EventScr EventScr_LoadUnits_Ch14_RedTactician[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D76CF8[] = {
+static const EventScr EventScr_Ch14_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -279,7 +279,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtWaitForMovement
 	EvtMovePidInstant(CHARACTER_ELIWOOD, 9, 15)
 	EvtMovePidInstant(CHARACTER_MARCUS, 11, 15)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0xA, 0xF)
 	EvtWaitForMovement
 	EvtFadeFromBlack(0x4)
@@ -288,7 +288,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtCameraPosition(10, 11)
 	EvtMovePid(CHARACTER_ELIWOOD, 9, 11)
 	EvtMovePid(CHARACTER_MARCUS, 11, 11)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 10, 12, 0x18)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
@@ -297,7 +297,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtPlayBgm(0x33)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtTalkByFunc(sub_807AE2C, MSG_A38, MSG_A37)
+	EvtTalkByFunc(IsTacticianEnabled, MSG_A38, MSG_A37)
 	EvtPlayBgm(0x32)
 	EvtTalkMore(MSG_A39)
 	EvtClearTalk
@@ -315,12 +315,12 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_A3A)
 	EvtClearTalk
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch14_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
 	EvtLabel(0x5)
-	EvtGotoIfyFunc(0x6, sub_807A7F0)
+	EvtGotoIfyFunc(0x6, IsMarcusBlue)
 	EvtMovePidScript(CHARACTER_MARCUS, MoveScr_Ch14_Marcus_2)
 	EvtWaitForMovement
 	EvtHidePid(CHARACTER_MARCUS)
@@ -333,7 +333,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtMovePosition(10, 8, 7, 2)
 	EvtWaitForMovement
 	EvtMovePid(CHARACTER_ELIWOOD, 3, 14)
-	EvtSkipNIfnFunc(0x1, sub_807A7F0)
+	EvtSkipNIfnFunc(0x1, IsMarcusBlue)
 	EvtMovePid(CHARACTER_MARCUS, 3, 12)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch14_Beginning_RedD)
@@ -341,7 +341,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtMovePid(CHARACTER_ZAGAN, 15, 1)
 	EvtWaitForMovement
 	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch14_Beginning_RedA)
-	EvtGotoIfnFunc(0x8, sub_807AE2C)
+	EvtGotoIfnFunc(0x8, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x8, CHARACTER_DORCAS)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
@@ -359,7 +359,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtLoadUnits(Units_Ch14_InitialHector)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x14, sub_807A830)
+	EvtGotoIfnFunc(0x14, IsMatthewBlue)
 	EvtTalk(MSG_A40)
 	EvtPlayBgm(0x32)
 	EvtTalkContinue
@@ -388,7 +388,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtRemovePid(CHARACTER_TACTICIAN)
 	EvtClearTalk
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807A830)
+	EvtSkipNIfnFunc(0x1, IsMatthewBlue)
 	EvtLoadUnits(Units_Ch14_Matthew)
 	EvtLoadUnits(Units_Ch14_OswinSerra)
 	EvtWaitForMovement
@@ -398,7 +398,7 @@ static const EventScr EventScr_Ch14_Beginning[] = {
 	EvtBackground(0x1C)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtTalkByFunc(sub_807A830, MSG_A43, MSG_A44)
+	EvtTalkByFunc(IsMatthewBlue, MSG_A43, MSG_A44)
 	EvtClearTalk
 	EvtRestoreBgm(0x6)
 	EvtMovePid(CHARACTER_HECTOR, 4, 2)
@@ -575,12 +575,12 @@ static const EventScr EventScr_Ch14_Location_4[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch14_Ending[] = {
-	EvtAsmc(sub_807DA94)
+	EvtAsmc(Ch14_CheckEndingFlags)
 	EvtPlayBgm(0x3E)
 	EvtSleep(60)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x1C)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -593,12 +593,12 @@ static const EventScr EventScr_Ch14_Ending[] = {
 	EvtTalkMore(MSG_A4E)
 	EvtGoto(0xF)
 	EvtLabel(0xA)
-	EvtGotoIfnFunc(0xC, sub_807A830)
-	EvtGotoIfnFunc(0xD, sub_807A880)
+	EvtGotoIfnFunc(0xC, IsMatthewBlue)
+	EvtGotoIfnFunc(0xD, IsSerraBlue)
 	EvtTalkMore(MSG_A4E)
 	EvtGoto(0xF)
 	EvtLabel(0xC)
-	EvtGotoIfnFunc(0xE, sub_807A880)
+	EvtGotoIfnFunc(0xE, IsSerraBlue)
 	EvtTalkMore(MSG_A4F)
 	EvtGoto(0xF)
 	EvtLabel(0xD)
@@ -607,11 +607,11 @@ static const EventScr EventScr_Ch14_Ending[] = {
 	EvtLabel(0xE)
 	EvtTalkMore(MSG_A51)
 	EvtLabel(0xF)
-	EvtSkipNIfnFunc(0x1, sub_807A830)
+	EvtSkipNIfnFunc(0x1, IsMatthewBlue)
 	EvtClearState(CHARACTER_MATTHEW, 0x10000)
 	EvtClearState(CHARACTER_SERRA, 0x10000)
 	EvtTalkMore(MSG_A52)
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtBackground(0x1C)
@@ -623,8 +623,8 @@ static const EventScr EventScr_Ch14_Ending[] = {
 	EvtSleep(64)
 	EvtTalkMore(MSG_A54)
 	EvtTalkMore(MSG_A55)
-	EvtGotoIfnFunc(0x5, sub_807A830)
-	EvtGotoIfnFunc(0x5, sub_807A880)
+	EvtGotoIfnFunc(0x5, IsMatthewBlue)
+	EvtGotoIfnFunc(0x5, IsSerraBlue)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1C)
@@ -675,7 +675,7 @@ static const EventListScr EvList_Ch14_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch14_Misc[] = {
-	ASME(0, EventScr_Ch14_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch14_Ending, AreAllEnemiesDead),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };

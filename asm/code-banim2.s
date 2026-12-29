@@ -2921,7 +2921,7 @@ _08068744: .4byte gPlaySt
 _08068748:
 	cmp r0, #0x86
 	bne _08068768
-	bl sub_807A26C
+	bl CheckFlag_8F
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #1
@@ -2932,7 +2932,7 @@ _08068748:
 	bl EfxOverrideBgm
 	b _080688BA
 _08068764:
-	bl sub_807A260
+	bl SetFlag_8F
 _08068768:
 	adds r0, r5, #0
 	bl GetBanimBossBGM

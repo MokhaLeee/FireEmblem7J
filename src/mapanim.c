@@ -114,7 +114,7 @@ void sub_806EDE0(ProcPtr proc)
 {
 	if (gManimSt.hit_attributes & BATTLE_HIT_ATTR_POISON) {
 		sub_8071DF8(gManimSt.actor[gManimSt.defender_actor].unit);
-		sub_80149B4(proc, 100);
+		StartTemporaryLock(proc, 100);
 	}
 }
 
@@ -179,7 +179,7 @@ void sub_806EF3C(ProcPtr proc)
 	}
 
 	if (actor != -1)
-		sub_806DD98(gManimSt.actor[actor].mu);
+		StartMuDeathFade(gManimSt.actor[actor].mu);
 }
 
 void sub_806EFB0(ProcPtr proc)

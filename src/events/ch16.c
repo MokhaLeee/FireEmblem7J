@@ -190,7 +190,7 @@ static const EventScr EventScr_LoadUnits_Ch16_Ending[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77CF0[] = {
+static const EventScr EventScr_Ch16_NextChapter17[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtFadeToBlack(0x4)
@@ -203,14 +203,14 @@ static const EventScr EventScr_080D77CF0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77D20[] = {
+static const EventScr EventScr_Ch16_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77D30[] = {
+static const EventScr EventScr_Ch16_SetVision[] = {
 	EvtNoSkip
 	EvtSetVision(0x3)
 	EvtYesSkip
@@ -242,7 +242,7 @@ static const EventScr EventScr_Ch16_Beginning[] = {
 	EvtEnterMap
 	EvtTalkByMode(MSG_A78, MSG_A79)
 	EvtClearTalk
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
 	EvtCameraPid(CHARACTER_MERLINUS)
@@ -276,14 +276,14 @@ static const EventScr EventScr_Ch16_Location_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch16_Ending[] = {
-	EvtAsmc(sub_807DAC4)
+	EvtAsmc(Ch16_CheckEndingFlagsAndRout)
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
 	EvtPlayBgm(0x3A9)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x1F)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtTalkByMode(MSG_A7F, MSG_A80)

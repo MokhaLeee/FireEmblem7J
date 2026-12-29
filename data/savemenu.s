@@ -281,8 +281,8 @@ ProcScr_SaveMenu:	@ 0x08DAD3A4
 	.short 0x0, 0x0
 	.word 0x0
 
-	.global gUnk_08DAD674
-gUnk_08DAD674:	@ 0x08DAD674
+	.global ProcScr_ChapterSaveMenu
+ProcScr_ChapterSaveMenu:	@ 0x08DAD674
 	.incbin "FireEmblem7J.base.gba", 0xDAD674, 0xDAD784 - 0xDAD674
 
 	.global gUnk_08DAD784

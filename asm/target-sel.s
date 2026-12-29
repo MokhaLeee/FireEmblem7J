@@ -561,22 +561,22 @@ sub_80241F0: @ 0x080241F0
 	ands r0, r1
 	cmp r0, #0
 	beq _08024252
-	bl sub_804B950
+	bl CountTargets
 	adds r4, r0, #0
 	ldr r0, [r6]
 	ldrb r0, [r0, #0x1b]
 	bl GetUnit
 	bl _call_via_r7
-	bl sub_804B950
+	bl CountTargets
 	cmp r4, r0
 	beq _08024252
 	adds r0, r4, #0
-	bl sub_804B95C
+	bl GetTarget
 	ldr r1, [r6]
 	ldrb r1, [r1, #0x10]
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl sub_804B95C
+	bl GetTarget
 	ldr r1, [r6]
 	ldrb r1, [r1, #0x11]
 	strb r1, [r0, #1]
@@ -914,7 +914,7 @@ sub_80244D8: @ 0x080244D8
 	ldrb r0, [r0, #4]
 	ldr r1, [r4]
 	ldrb r1, [r1, #4]
-	bl sub_80791CC
+	bl CheckAvailableTalkEvent
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08024516
@@ -1143,7 +1143,7 @@ sub_80246A4: @ 0x080246A4
 	asrs r0, r0, #0x18
 	lsls r1, r5, #0x18
 	asrs r1, r1, #0x18
-	bl sub_80796F4
+	bl CheckAvailableDoorTileEvent
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080246DA
@@ -1177,7 +1177,7 @@ sub_80246E4: @ 0x080246E4
 	asrs r0, r0, #0x18
 	lsls r1, r5, #0x18
 	asrs r1, r1, #0x18
-	bl sub_80796F4
+	bl CheckAvailableDoorTileEvent
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802471A
@@ -2209,14 +2209,14 @@ sub_8024F14: @ 0x08024F14
 	mov r7, r8
 	push {r7}
 	mov r8, r0
-	bl sub_804B950
+	bl CountTargets
 	adds r7, r0, #0
 	movs r6, #0
 	cmp r6, r7
 	bge _08024F60
 _08024F28:
 	adds r0, r6, #0
-	bl sub_804B95C
+	bl GetTarget
 	adds r4, r0, #0
 	movs r0, #2
 	ldrsb r0, [r4, r0]

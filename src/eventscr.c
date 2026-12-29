@@ -429,7 +429,7 @@ int EvtCmd_TalkByTactGender(struct EventProc *proc)
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
 
-	if (!sub_807AE3C())
+	if (!IsTactFemale())
 		EventStartTalk(proc, proc->script[1], TRUE);
 	else
 		EventStartTalk(proc, proc->script[2], TRUE);
@@ -445,7 +445,7 @@ int EvtCmd_TalkMoreByTactGender(struct EventProc *proc)
 	if (proc->flags & EVENT_FLAG_TEXTSKIPPED)
 		return EVENT_CMDRET_CONTINUE;
 
-	if (!sub_807AE3C())
+	if (!IsTactFemale())
 		EventStartTalk(proc, proc->script[1], FALSE);
 	else
 		EventStartTalk(proc, proc->script[2], FALSE);
@@ -501,7 +501,7 @@ int EvtCmd_TalkMoreByFunc(struct EventProc *proc)
 
 int EvtCmd_ClearTalkBubble(struct EventProc *proc)
 {
-	sub_80095E4();
+	ClearTalkBubble();
 	return EVENT_CMDRET_CONTINUE;
 }
 
@@ -823,7 +823,7 @@ int EvtCmd_MoveLeader(struct EventProc *proc)
 
 int EvtCmd_MovePidByFactionPositionSpeedScript(struct EventProc *proc)
 {
-	bool blue = sub_807A7B4(proc->script[1]);
+	bool blue = IsPidBlue(proc->script[1]);
 	struct Unit *unit = GetUnitFromCharId(SCR_LO16(proc->script[1]));
 	int x = SCR_LO16_SIGN(proc->script[2]);
 	int y = SCR_HI16_SIGN(proc->script[2]);
@@ -864,7 +864,7 @@ int EvtCmd_MovePidByFactionPositionSpeedScript(struct EventProc *proc)
 int EvtCmd_MovePidByFactionScriptScript(struct EventProc *proc)
 {
 	int x, y;
-	bool blue = sub_807A7B4(proc->script[1]);
+	bool blue = IsPidBlue(proc->script[1]);
 	struct Unit *unit = GetUnitFromCharId(SCR_LO16(proc->script[1]));
 	u8 const *move_script_blue = (u8 const *)proc->script[2];
 	u8 const *move_script = (u8 const *)proc->script[3];
@@ -922,13 +922,13 @@ int EvtCmd_SavePositionPid(struct EventProc *proc)
 	int slot;
 
 	if (proc->script[1] == 0) {
-		if (!sub_807A754(GetPlayerLeaderUnitId()))
+		if (!IsPidBlueDeployed(GetPlayerLeaderUnitId()))
 			return EVENT_CMDRET_CONTINUE;
 
 		unit = GetUnitFromCharId(GetPlayerLeaderUnitId());
 		slot = gPlaySt.chapterModeIndex;
 	} else {
-		if (!sub_807A754(proc->script[1]))
+		if (!IsPidBlueDeployed(proc->script[1]))
 			return EVENT_CMDRET_CONTINUE;
 
 		unit = GetUnitFromCharId(proc->script[1]);
@@ -948,13 +948,13 @@ int EvtCmd_MovePidToSavedPosition(struct EventProc *proc)
 	int x, y;
 
 	if (proc->script[1] == 0) {
-		if (!sub_807A754(GetPlayerLeaderUnitId()))
+		if (!IsPidBlueDeployed(GetPlayerLeaderUnitId()))
 			return EVENT_CMDRET_CONTINUE;
 
 		unit = GetUnitFromCharId(GetPlayerLeaderUnitId());
 		slot = gPlaySt.chapterModeIndex;
 	} else {
-		if (!sub_807A754(proc->script[1]))
+		if (!IsPidBlueDeployed(proc->script[1]))
 			return EVENT_CMDRET_CONTINUE;
 
 		unit = GetUnitFromCharId(proc->script[1]);
@@ -1806,7 +1806,7 @@ int EvtCmd_GotoIfnTalkYes2(struct EventProc *proc)
 
 int EvtCmd_GotoIfnTutorial(struct EventProc *proc)
 {
-	if ((gPlaySt.chapterStateBits & 0x40) || sub_807AE5C())
+	if ((gPlaySt.chapterStateBits & 0x40) || IsTutorialDisabled())
 		return EventGotoLabel(proc, proc->script[1]);
 
 	return EVENT_CMDRET_CONTINUE;
@@ -1853,10 +1853,10 @@ int EvtCmd_GotoIfxDeployed(struct EventProc *proc)
 	EventScr const *script = proc->script;
 
 	if (SCR_HI16(script[0]) != 0) {
-		if (!sub_807A754((u8)script[2]))
+		if (!IsPidBlueDeployed((u8)script[2]))
 			return EVENT_CMDRET_CONTINUE;
 	} else {
-		if (sub_807A754((u8)script[2]))
+		if (IsPidBlueDeployed((u8)script[2]))
 			return EVENT_CMDRET_CONTINUE;
 	}
 
@@ -1949,7 +1949,7 @@ int EvtCmd_MapChange(struct EventProc *proc)
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 		RenderMap();
 
 		StartMapFade(TRUE);
@@ -1961,7 +1961,7 @@ int EvtCmd_MapChange(struct EventProc *proc)
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 	}
 
 	return EVENT_CMDRET_YIELD;
@@ -1995,7 +1995,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 		sub_8019428();
 		RenderMap();
 
@@ -2008,7 +2008,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 		sub_8019428();
 	}
 
@@ -2025,7 +2025,7 @@ int EvtCmd_MapChangeInstant(struct EventProc *proc)
 	ApplyMapChange(id);
 	AddMapChangeTrap(id);
 	RefreshTerrainMap();
-	sub_802C300();
+	UpdateRoofedUnits();
 	RenderMap();
 
 	return EVENT_CMDRET_CONTINUE;
@@ -2058,7 +2058,7 @@ int EvtCmd_MapChangeInstantNoRender(struct EventProc *proc)
 int EvtCmd_ReRenderMap(struct EventProc *proc)
 {
 	RefreshTerrainMap();
-	sub_802C300();
+	UpdateRoofedUnits();
 
 	if (SCR_HI16(proc->script[0]) != 0)
 		sub_8019428();
@@ -2082,7 +2082,7 @@ int EvtCmd_MapChangePosition(struct EventProc *proc)
 		ApplyMapChange(id);
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 		RenderMap();
 
 		StartMapFade(TRUE);
@@ -2090,7 +2090,7 @@ int EvtCmd_MapChangePosition(struct EventProc *proc)
 		ApplyMapChange(id);
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
-		sub_802C300();
+		UpdateRoofedUnits();
 	}
 
 	return EVENT_CMDRET_YIELD;
@@ -2287,7 +2287,7 @@ int EvtCmd_RemovePositionDisplayed(struct EventProc *proc)
 
 		mu = StartMu(unit);
 		MU_SetDefaultFacing_Auto();
-		sub_806DD98(mu);
+		StartMuDeathFade(mu);
 
 		proc->idle_func = EventRemoveDisplayedWait;
 		proc->sleep_duration = 60;
@@ -2318,7 +2318,7 @@ int EvtCmd_RemovePidDisplayed(struct EventProc *proc)
 
 		mu = StartMu(unit);
 		MU_SetDefaultFacing_Auto();
-		sub_806DD98(mu);
+		StartMuDeathFade(mu);
 
 		proc->idle_func = EventRemoveDisplayedWait;
 		proc->sleep_duration = 60;
@@ -2559,7 +2559,7 @@ int EvtCmd_OverrideBgm(struct EventProc *proc)
 		return EVENT_CMDRET_CONTINUE;
 
 	OverrideBgm(SCR_HI16(proc->script[0]));
-	sub_80149B4(proc, 0x21);
+	StartTemporaryLock(proc, 0x21);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -3021,7 +3021,7 @@ int EvtCmd_SetVision(struct EventProc *proc)
 	int vision = SCR_HI16(proc->script[0]);
 
 	if ((proc->flags & EVENT_FLAG_SKIPPED) == 0)
-		sub_801DEFC(vision);
+		SetVisionWithFade(vision);
 	else
 		sub_801DF38(vision);
 
@@ -3084,17 +3084,17 @@ void EventClearTalkDisplayed(struct EventProc *proc)
 	if (proc->unk_4D) {
 		ClearTalk();
 	} else if (Proc_Find(ProcScr_Face)) {
-		sub_80095E4();
+		ClearTalkBubble();
 		Proc_ForEach(ProcScr_Face, (ProcFunc)StartFaceFadeOut);
 
 		proc->sleep_duration = 8;
-		sub_80149B4(proc, 8);
+		StartTemporaryLock(proc, 8);
 	}
 }
 
 void ClearTalk(void)
 {
-	sub_80095E4();
+	ClearTalkBubble();
 	Proc_EndEach(ProcScr_Face);
 	InitFaces();
 	sub_8007C64();
@@ -3131,7 +3131,7 @@ void sub_800EC74(void)
 	SetFaceConfig(gUnk_08C00CC8);
 }
 
-ProcPtr sub_800EC84(int msg)
+ProcPtr StartAutoTalkEvent(int msg)
 {
 	struct EventProc *proc = StartEvent(gUnk_08C00CE8);
 
@@ -3273,14 +3273,14 @@ void sub_800EF1C(int gold)
 	proc->unk_58 = gold;
 }
 
-void sub_800EF34(u8 param)
+void StartMapChangeEvent(u8 param)
 {
 	struct EventProc *proc = StartEvent(gUnk_08C00FF8);
 
 	proc->map_change_param = param;
 }
 
-void sub_800EF50(u16 iid, u8 param)
+void StartItemChestEvent(u16 iid, u8 param)
 {
 	struct EventProc *proc = StartEvent(gUnk_08C01004);
 
@@ -3288,7 +3288,7 @@ void sub_800EF50(u16 iid, u8 param)
 	proc->map_change_param = param;
 }
 
-void sub_800EF78(int gold, u8 param)
+void StartGoldChestEvent(int gold, u8 param)
 {
 	struct EventProc *proc = StartEvent(gUnk_08C01020);
 
@@ -3306,7 +3306,7 @@ void sub_800EF98(void)
 
 int GetChapterAllyUnitCount(void)
 {
-	struct UnitDefinition const *udef = sub_8079A50();
+	struct UnitDefinition const *udef = GetDeployUnitInfoList();
 	int count = 0;
 
 	for (; udef->pid != 0; udef++)
@@ -3318,7 +3318,7 @@ int GetChapterAllyUnitCount(void)
 void InitPlayerUnitPositionsForPrepScreen(void)
 {
 	int i;
-	struct UnitDefinition const *udef = sub_8079A50();
+	struct UnitDefinition const *udef = GetDeployUnitInfoList();
 
 	for (i = FACTION_BLUE + 1; i < FACTION_GREEN; i++) {
 		struct Unit *unit = GetUnit(i);
@@ -3375,7 +3375,7 @@ void SyncUnitDeploymentState(void)
 void AssignUnitToFreeDeploySlot(struct Unit *unit)
 {
 	int i;
-	struct UnitDefinition const *udef = sub_8079A50();
+	struct UnitDefinition const *udef = GetDeployUnitInfoList();
 
 	if (UNIT_CATTRIBUTES(unit) & CA_SUPPLY) {
 		unit->xPos = MERCHANT_X(GetChapterInfo(gPlaySt.chapterIndex));
@@ -3445,12 +3445,12 @@ void Event_SetEnterMap(struct EventProc *proc)
 		proc->unk_4D = FALSE;
 }
 
-void sub_800F224(void)
+void EventClearWeather(void)
 {
 	sub_802E368(0);
 }
 
-void sub_800F230(void)
+void EventStartSandstorm(void)
 {
 	sub_802E368(6);
 }
@@ -4039,7 +4039,7 @@ int EvtCmd_BoxTalkByTactGender(struct EventProc *proc)
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		u16 y_raw;
 
-		if (!sub_807AE3C())
+		if (!IsTactFemale())
 			StartBoxDialogueSimple(SCR_LO16_SIGN(proc->script[1]), (y_raw = EVT_ARG_U16(proc, 3)) & 0x8000 ? -1 : y_raw, proc->script[2], 0);
 		else
 			StartBoxDialogueSimple(SCR_LO16_SIGN(proc->script[1]), (y_raw = EVT_ARG_U16(proc, 3)) & 0x8000 ? -1 : y_raw, proc->script[3], 0);
@@ -4058,28 +4058,28 @@ int EvtCmd_NoBoxTalk(struct EventProc *proc)
 
 int EvtCmd_TutorialCursorsTargetMove(struct EventProc *proc)
 {
-	sub_807B158(NULL);
+	Tutorial_StartHighlight(NULL);
 	return EVENT_CMDRET_CONTINUE;
 }
 
 int EvtCmd_TutorialCursors(struct EventProc *proc)
 {
 	if (proc->script[1] == 0)
-		sub_807B158((u8 const *)1);
+		Tutorial_StartHighlight((u8 const *)1);
 	else
-		sub_807B158((u8 const *)proc->script[1]);
+		Tutorial_StartHighlight((u8 const *)proc->script[1]);
 
 	return EVENT_CMDRET_CONTINUE;
 }
 
-void sub_800FC88(void)
+void InitTutorialEventIndices(void)
 {
-	gUnk_0202A5A0[0] = sub_807A284();
-	gUnk_0202A5A0[1] = sub_807A2E4();
-	gUnk_0202A5A0[2] = sub_807A344();
-	gUnk_0202A5A0[3] = sub_807A3A4();
-	gUnk_0202A5A0[4] = sub_807A3DC();
-	gUnk_0202A5A0[5] = sub_807A414();
+	gUnk_0202A5A0[0] = PickTutorialEvent0();
+	gUnk_0202A5A0[1] = PickTutorialEvent1();
+	gUnk_0202A5A0[2] = PickTutorialEvent2();
+	gUnk_0202A5A0[3] = PickTutorialEvent3();
+	gUnk_0202A5A0[4] = PickTutorialEvent4();
+	gUnk_0202A5A0[5] = PickTutorialEvent5();
 }
 
 int EvtCmd_TutorialLoadUnits(struct EventProc *proc)
@@ -4696,7 +4696,7 @@ int EvtCmd_CgBackground(struct EventProc *proc)
 
 	proc->background = 0x61;
 
-	sub_80B7980(gBg3Tm, GetBgChrOffset(3), 8, 8, id);
+	PutCgBackground(gBg3Tm, GetBgChrOffset(3), 8, 8, id);
 	EnableBgSync(BG3_SYNC_BIT);
 	SetBgOffset(3, 0, 0);
 
@@ -5025,7 +5025,7 @@ void EvtBgFadeIn_PutBackground(struct EvtBgTransitionProc *proc)
 		TmApplyTsa(gBg3Tm, gBackgroundTable[proc->background].tsa, 0x8000);
 		ApplyPaletteExt(gBackgroundTable[proc->background].pal, 0x100, proc->pal_count * 0x20);
 	} else {
-		sub_80B7980(gBg3Tm, 0x8000, 8, proc->pal_count, proc->background);
+		PutCgBackground(gBg3Tm, 0x8000, 8, proc->pal_count, proc->background);
 	}
 
 	EnableBgSync(BG3_SYNC_BIT);
@@ -5095,7 +5095,7 @@ void EvtBgFadeOut_PutBackground(struct EvtBgTransitionProc *proc)
 		TmApplyTsa(gBg2Tm, gBackgroundTable[proc->background].tsa, 0x80);
 		ApplyPaletteExt(gBackgroundTable[proc->background].pal, 0, proc->pal_count * 0x20);
 	} else {
-		sub_80B7980(gBg2Tm, 0x1000, 0, proc->pal_count, proc->background);
+		PutCgBackground(gBg2Tm, 0x1000, 0, proc->pal_count, proc->background);
 	}
 
 	EnableBgSync(BG2_SYNC_BIT);
@@ -5236,7 +5236,7 @@ void EvtBgFadeToMap_RestoreMap(struct EvtBgTransitionProc *proc)
 	ApplyUnitSpritePalettes();
 
 	if (proc->flags & BGTRANS_FLAG_UNK_200)
-		sub_802516C();
+		ApplyUnitSpritePalette14();
 
 	ForceSyncUnitSpriteSheet();
 	UnlockBmDisplay();

@@ -23,7 +23,7 @@ void InitTalk(int chr, int lines, bool unpack_bubble)
 	int i;
 
 	InitTextFont(&sTalkFont, (u8 *)VRAM + GetBgChrOffset(0) + ((chr & 0x3FF) << 5), chr, BGPAL_TALK);
-	sub_8007DF4();
+	SetInitTalkTextFont();
 
 	sTalkSt->lines = lines;
 
@@ -71,7 +71,7 @@ void sub_8007DE0()
 	ApplyPaletteExt(Pal_Text, 0x40, 0x20);
 }
 
-void sub_8007DF4()
+void SetInitTalkTextFont()
 {
 	SetTextFont(&sTalkFont);
 	InitTalkTextFont();
@@ -89,7 +89,7 @@ ProcPtr StartTalkExt(int x, int y, const char *msg, ProcPtr proc)
 	sTalkSt->top_text_num = 0;
 	sTalkSt->print_delay = GetTextPrintDelay();
 	sTalkSt->print_clock = 0;
-	sub_8008CB8(0xFF);
+	SetActiveTalkFace(0xFF);
 	sTalkSt->speak_talk_face = 0xff;
 	sTalkSt->put_lines = 0;
 	sTalkSt->instant_print = 0;
@@ -164,7 +164,7 @@ void sub_8007F68(s8 delay)
 		sTalkSt->print_delay = 0;
 }
 
-void sub_8007F84(u8 color)
+void SetTalkPrintColor(u8 color)
 {
 	int i;
 
@@ -279,7 +279,7 @@ bool sub_800821C(ProcPtr proc)
 			sTalkSt->active_width = Div(sub_8009FAC(sTalkSt->str_back, 0) + 7, 8) + 2;
 		}
 
-		sub_80095E4();
+		ClearTalkBubble();
 		sub_8009D0C(sTalkSt->active_talk_face, proc);
 		sub_8008DFC(sTalkSt->active_talk_face, sub_8007F58(16));
 		return TRUE;
@@ -431,7 +431,7 @@ int TalkInterpret(ProcPtr proc)
 		} else if (!sub_8007F58(TALK_FLAG_INSTANTSHIFT)) {
 			Proc_StartBlocking(gUnk_08BFFC7C, proc);
 		} else {
-			sub_800968C();
+			ClearTalkText();
 		}
 
 		sTalkSt->str++;
@@ -463,7 +463,7 @@ int TalkInterpret(ProcPtr proc)
 		return 3;
 
 	case 0x15:
-		sub_80095E4();
+		ClearTalkBubble();
 		sTalkSt->str++;
 		return 3;
 
@@ -488,7 +488,7 @@ int TalkInterpret(ProcPtr proc)
 			case 0x0D:
 			case 0x0E:
 			case 0x0F:
-				sub_8008CB8(*sTalkSt->str - 8);
+				SetActiveTalkFace(*sTalkSt->str - 8);
 				sTalkSt->str++;
 				continue;
 
@@ -505,12 +505,12 @@ int TalkInterpret(ProcPtr proc)
 
 	case 0x11:
 		if (sub_8009D70())
-			sub_80095E4();
+			ClearTalkBubble();
 
 		StartFaceFadeOut(sTalkSt->faces[sTalkSt->active_talk_face]);
 		sTalkSt->faces[sTalkSt->active_talk_face] = 0;
 		sTalkSt->str++;
-		sub_80149B4(proc, 16);
+		StartTemporaryLock(proc, 16);
 		return 3;
 
 	case 0x1C:
@@ -532,7 +532,7 @@ int TalkInterpret(ProcPtr proc)
 	case 0x0F:
 		SetTalkFaceNoMouthMove(sTalkSt->active_talk_face);
 
-		sub_8008CB8(*sTalkSt->str - 8);
+		SetActiveTalkFace(*sTalkSt->str - 8);
 
 		while (sTalkSt->str++) {
 			if (sTalkSt->str == sTalkSt->str)
@@ -664,7 +664,7 @@ int TalkInterpret(ProcPtr proc)
 		case 0x10:
 		case 0x11:
 			sub_8008E58(sTalkSt->active_talk_face, *sTalkSt->str - 10);
-			sub_8008CB8(*sTalkSt->str - 10);
+			SetActiveTalkFace(*sTalkSt->str - 10);
 
 			sTalkSt->str++;
 			return 3;
@@ -732,7 +732,7 @@ int TalkInterpret(ProcPtr proc)
 	return 1;
 }
 
-void sub_8008CB8(int face)
+void SetActiveTalkFace(int face)
 {
 	sTalkSt->active_talk_face = face;
 }
@@ -743,7 +743,7 @@ void sub_8008CC4(ProcPtr proc)
 	int fid;
 
 	if (sTalkSt->active_talk_face == TALK_FACE_NONE)
-		sub_8008CB8(TALK_FACE_1);
+		SetActiveTalkFace(TALK_FACE_1);
 
 	if (IsBattleDeamonActive())
 		sub_800EC74();
@@ -770,7 +770,7 @@ void sub_8008CC4(ProcPtr proc)
 		StartFaceFadeIn(sTalkSt->faces[sTalkSt->active_talk_face]);
 
 		sub_8008DFC(sTalkSt->active_talk_face, sub_8007F58(0x10));
-		sub_80149B4(proc, 8);
+		StartTemporaryLock(proc, 8);
 	}
 }
 
@@ -998,7 +998,7 @@ void sub_8009218(struct Proc *proc)
 
 	if (proc->unk64 >= proc->unk66) {
 		SetBgOffset(0, 0, 0);
-		sub_8009628();
+		ClearPutTalkText();
 
 		Proc_Break(proc);
 	}
@@ -1142,16 +1142,16 @@ int sub_80095D4(int cmd)
 	return gUnk_08BFFD2C[cmd - 4];
 }
 
-void sub_80095E4()
+void ClearTalkBubble()
 {
 	sTalkSt->speak_talk_face = -1;
 	TmFill(gBg1Tm, 0);
 	TalkBgSync(2);
-	sub_8009628();
+	ClearPutTalkText();
 	SetWinEnable(0, 0, 0);
 }
 
-void sub_8009628()
+void ClearPutTalkText()
 {
 	int i;
 
@@ -1169,7 +1169,7 @@ void sub_8009628()
 	}
 }
 
-void sub_800968C()
+void ClearTalkText()
 {
 	int i;
 
@@ -1860,7 +1860,7 @@ void sub_800A3C8(struct Proc *proc)
 				ClearTalk();
 				EndTalk();
 				proc->unk34 = 0;
-				sub_800EC84(proc->x);
+				StartAutoTalkEvent(proc->x);
 			}
 		}
 	}

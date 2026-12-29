@@ -364,7 +364,7 @@ void GC_InitNextChapter(struct GameCtrlProc * proc)
 void GC_CallPostChapterSaveMenu(ProcPtr proc)
 {
     if (gPlaySt.chapterIndex != CHAPTER_2F)
-        sub_80A5AF8(proc);
+        StartChapterSaveMenu(proc);
 }
 
 void GC_SetEliwoodMode(void)
@@ -386,11 +386,11 @@ void sub_8013128(void)
     switch (gPlaySt.chapterModeIndex)
     {
         case CHAPTER_MODE_ELIWOOD:
-            StartEvent(EventScr_080D8A0E0);
+            StartEvent(EventScr_EliwoodEpilogue);
             return;
 
         case CHAPTER_MODE_HECTOR:
-            StartEvent(EventScr_080D8A114);
+            StartEvent(EventScr_HectorEpilogue);
             return;
     }
 }
@@ -402,11 +402,11 @@ void sub_8013160(void)
     switch (gPlaySt.chapterModeIndex)
     {
         case CHAPTER_MODE_ELIWOOD:
-            StartEvent(EventScr_080D8A148);
+            StartEvent(EventScr_EliwoodAfterCredits);
             return;
 
         case CHAPTER_MODE_HECTOR:
-            StartEvent(EventScr_080D8A1B4);
+            StartEvent(EventScr_HectorAfterCredits);
             return;
     }
 }

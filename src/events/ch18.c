@@ -220,7 +220,7 @@ static const EventScr EventScr_LoadUnits_Ch18_Beginning_RedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78838[] = {
+static const EventScr EventScr_Ch18_NextChapter18[] = {
 	EvtGoto(0xC)
 	EvtLabel(0xA)
 	EvtNextChapter(0x12)
@@ -229,7 +229,7 @@ static const EventScr EventScr_080D78838[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78854[] = {
+static const EventScr EventScr_Ch18_EndBranch[] = {
 	EvtLabel(0xC)
 	EvtClearSkip
 	EvtEndA
@@ -275,7 +275,7 @@ static const EventScr EventScr_Ch18_Turn_1[] = {
 	EvtFlashCursorPid(CHARACTER_SEALEN)
 	EvtTalk(MSG_AA9)
 	EvtClearTalk
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x5, CHARACTER_OSWIN)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
@@ -291,10 +291,10 @@ static const EventScr EventScr_Ch18_Turn_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch18_Misc_1[] = {
-	EvtGotoIfnFunc(0x9, sub_807AD78)
+	EvtGotoIfnFunc(0x9, IsRedPhase)
 	EvtTalk(MSG_AAB)
 	EvtClearTalk
-	EvtAsmc(sub_8079ED4)
+	EvtAsmc(EventCallGameOverExt)
 	EvtSleep(1)
 	EvtLabel(0x9)
 	EvtClearSkip
@@ -303,13 +303,13 @@ static const EventScr EventScr_Ch18_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch18_Ending[] = {
-	EvtAsmc(sub_807DB20)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch18_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x10)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap

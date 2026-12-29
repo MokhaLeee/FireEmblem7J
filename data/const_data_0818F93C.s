@@ -832,8 +832,8 @@ Img_DragonGateLight:	@ 0x081BF61C
 Pal_DragonGateLight:	@ 0x081C0A50
 	.incbin "FireEmblem7J.base.gba", 0x1C0A50, 0x1C0A70 - 0x1C0A50
 
-	.global gUnk_081C0A70
-gUnk_081C0A70:	@ 0x081C0A70
+	.global Pal_DragonGateLightAlt
+Pal_DragonGateLightAlt:	@ 0x081C0A70
 	.incbin "FireEmblem7J.base.gba", 0x1C0A70, 0x1C0A90 - 0x1C0A70
 
 	.global Tsa_DragonGateLight
@@ -884,16 +884,16 @@ ApConf_EventSpriteAnim_NinianDragonDead:	@ 0x081C3680
 Img_EventDragonsSpritefx1:	@ 0x081C3850
 	.incbin "FireEmblem7J.base.gba", 0x1C3850, 0x1C5020 - 0x1C3850
 
-	.global gUnk_081C5020
-gUnk_081C5020:	@ 0x081C5020
+	.global ApConf_FireDragonSpriteA
+ApConf_FireDragonSpriteA:	@ 0x081C5020
 	.incbin "FireEmblem7J.base.gba", 0x1C5020, 0x1C564C - 0x1C5020
 
 	.global Img_EventDragonsSpritefx2
 Img_EventDragonsSpritefx2:	@ 0x081C564C
 	.incbin "FireEmblem7J.base.gba", 0x1C564C, 0x1C673C - 0x1C564C
 
-	.global gUnk_081C673C
-gUnk_081C673C:	@ 0x081C673C
+	.global ApConf_FireDragonSpriteB
+ApConf_FireDragonSpriteB:	@ 0x081C673C
 	.incbin "FireEmblem7J.base.gba", 0x1C673C, 0x1C6BAC - 0x1C673C
 
 	.global Img_DragonFlameImpact

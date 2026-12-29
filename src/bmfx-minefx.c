@@ -21,7 +21,7 @@ void StartMineAnim(ProcPtr proc, int x_target, int y_target)
 	int _x = (x_target << 4) - gBmSt.camera.x + 8;
 	int _y = (y_target << 4) - gBmSt.camera.y + 4;
 
-	sub_80149B4(proc, 0x20);
+	StartTemporaryLock(proc, 0x20);
 	Decompress(Img_MineFx, (void*)(VRAM + 0x13000));
 	ApplyPaletteExt(Pal_MineFx, 0x2A0, 0x20);
 	StartSpriteAnimProc(SpritAnim_MineFx, _x, _y, 0x5180, 0, 0);
@@ -54,7 +54,7 @@ void StartMineAnim(ProcPtr proc, int x_target, int y_target)
 	adds r6, r0, #4\n\
 	adds r0, r4, #0\n\
 	movs r1, #0x20\n\
-	bl sub_80149B4\n\
+	bl StartTemporaryLock\n\
 	ldr r0, _080217D8 @ =Img_MineFx\n\
 	ldr r1, _080217DC @ =0x06013000\n\
 	bl Decompress\n\

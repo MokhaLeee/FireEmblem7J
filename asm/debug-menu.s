@@ -1269,7 +1269,7 @@ _0801BFB4: .4byte gUnk_08C04B28
 sub_801BFB8: @ 0x0801BFB8
 	push {lr}
 	movs r0, #3
-	bl sub_80A5AF8
+	bl StartChapterSaveMenu
 	movs r0, #0x17
 	pop {r1}
 	bx r1
@@ -1475,14 +1475,14 @@ sub_801C108: @ 0x0801C108
 	ldrsb r0, [r1, r0]
 	bl GetChapterInfo
 	ldrb r0, [r0, #0xc]
-	bl sub_801DEFC
+	bl SetVisionWithFade
 	b _0801C14E
 	.align 2, 0
 _0801C140: .4byte gpKeySt
 _0801C144: .4byte gPlaySt
 _0801C148:
 	movs r0, #0
-	bl sub_801DEFC
+	bl SetVisionWithFade
 _0801C14E:
 	adds r0, r4, #0
 	adds r1, r5, #0

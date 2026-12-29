@@ -472,7 +472,7 @@ static const EventScr EventScr_LoadUnits_Ch30_EndingAlt[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7DB58[] = {
+static const EventScr EventScr_Ch29_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -481,7 +481,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Units_Ch29_Beginning_BlueA)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x11, 0x3)
 	EvtLoadUnits(Units_Ch29_Beginning_GreenA)
 	EvtWaitForMovement
@@ -581,9 +581,9 @@ static const EventScr EventScr_Ch29_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch29_Player, Units_Ch29_PlayerHard, Units_Ch29_PlayerHector, Units_Ch29_PlayerHectorHard)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch29_PentEliwood)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch29_PentHector)
-	EvtAsmc(sub_807DF0C)
+	EvtAsmc(RecordBlueExpTotal)
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_CANAS)
 	EvtFadeBgmOut(0x4)
@@ -617,7 +617,7 @@ static const EventScr EventScr_Ch29_Turn_2[] = {
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch29_HawkeyeHector)
 	EvtWaitForMovement
 	EvtSleep(30)
-	EvtAsmc2(sub_800F230)
+	EvtAsmc2(EventStartSandstorm)
 	EvtFadeFromWhite(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_C1C)
@@ -641,7 +641,7 @@ static const EventScr EventScr_Ch29_Turn_8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7DF04[] = {
+static const EventScr EventScr_Ch29_StartRain[] = {
 	EvtPlaySe(0x3A2)
 	EvtSetWeatherWithFade(0x4)
 	EvtClearSkip
@@ -728,7 +728,7 @@ static const EventScr EventScr_Ch29_Location_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_1[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0x9)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -742,7 +742,7 @@ static const EventScr EventScr_Ch29_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_2[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0xA)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -756,7 +756,7 @@ static const EventScr EventScr_Ch29_Misc_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_3[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0xB)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -770,7 +770,7 @@ static const EventScr EventScr_Ch29_Misc_3[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_4[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0xC)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -784,7 +784,7 @@ static const EventScr EventScr_Ch29_Misc_4[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_5[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -798,7 +798,7 @@ static const EventScr EventScr_Ch29_Misc_5[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Misc_6[] = {
-	EvtGotoIfyFunc(0x1, sub_807DEC0)
+	EvtGotoIfyFunc(0x1, CheckFindHiddenItem)
 	EvtClearFlag(0xE)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -813,13 +813,13 @@ static const EventScr EventScr_Ch29_Misc_6[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch29_Ending[] = {
 	EvtFadeBgmOut(0x2)
-	EvtAsmc(sub_807DEFC)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch29_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x51)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -835,8 +835,8 @@ static const EventScr EventScr_Ch29_Ending[] = {
 	EvtEnterMap
 	EvtLabel(0x1)
 	EvtTalkByMode(MSG_C35, MSG_C36)
-	EvtGotoIfnFunc(0x5, sub_807DF44)
-	EvtGotoIfnFunc(0x5, sub_807A970)
+	EvtGotoIfnFunc(0x5, HasGainedSevenHundredExp)
+	EvtGotoIfnFunc(0x5, IsHawkeyeBlue)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtNoSkipTalk
@@ -846,7 +846,7 @@ static const EventScr EventScr_Ch29_Ending[] = {
 	EvtSleep(2)
 	EvtAsmc(ApplySystemObjectsGraphics)
 	EvtBoxTalk(0x7, 0, 0, MSG_C37)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtYesSkip
 	EvtGotoIfnTalkYes(0x5)
 	EvtCall(EventScr_DeathQuoteOnEnd)
@@ -854,7 +854,7 @@ static const EventScr EventScr_Ch29_Ending[] = {
 	EvtFadeBgmOut(0x1)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtBackground(0x51)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -912,7 +912,7 @@ static const EventListScr EvList_Ch29_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch29_Misc[] = {
-	ASME(0, EventScr_Ch29_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch29_Ending, AreAllEnemiesDead),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AREA(0x9, EventScr_Ch29_Misc_1, 0, 4, 1, 5),
 	AREA(0xA, EventScr_Ch29_Misc_2, 3, 4, 4, 5),

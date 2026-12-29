@@ -230,13 +230,13 @@ static const EventScr EventScr_LoadUnits_Ch46_Unused_RedC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D87EA8[] = {
+static const EventScr EventScr_Ch47_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D87EB0[] = {
+static const EventScr EventScr_Ch47_ModeDependentTalk[] = {
 	EvtGotoIfyHectorMode(0x0)
 	EvtTalk(MSG_ED7)
 	EvtGoto(0xA)
@@ -347,19 +347,19 @@ const struct ProcCmd ProcScr_DragonFlameImpact[] = {
 
 EVENT_DATA_SCRIPTS
 const struct ProcCmd ProcScr_Ch47_FireDragonSpritesFadeOut[] = {
-	PROC_CALL(sub_807F9EC),
-	PROC_REPEAT(sub_807FA64),
+	PROC_CALL(FireDragonSpritesFadeOut_Init),
+	PROC_REPEAT(FireDragonSpritesFadeOut_Loop),
 	PROC_END,
 };
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch47_Beginning[] = {
-	EvtAsmc(sub_807B448)
+	EvtAsmc(ResetAllBG)
 	EvtUnitCameraOff
 	EvtAsmc(SetFlag_145)
 	EvtPlayBgm(0x35)
-	EvtAsmc(sub_807B32C)
-	EvtAsmc(sub_807EF7C)
+	EvtAsmc(ResetAllPlayerUnitState)
+	EvtAsmc(LoadFireDragonCutsceneParty)
 	EvtSetMap(0x2F, 0xD, 0x8)
 	EvtAsmc2(EventCall_PutFireDragonSprite)
 	EvtMapChangeInstant(0x1)
@@ -372,7 +372,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -388,29 +388,29 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtSleep(30)
 	EvtWarpPos(12, 22, 0x0)
 	EvtSetState(CHARACTER_ATHOS, 0x1)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtCameraPosition(13, 5)
 	EvtWarpPos(12, 10, 0x1)
 	EvtMovePidInstant(CHARACTER_ATHOS, 12, 10)
 	EvtClearState(CHARACTER_ATHOS, 0x1)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtAsmc2(StartEventHorizontalQuakefxSlightlyNoSound)
 	EvtAsmc2(Move2ndFireDragon)
 	EvtSleep(96)
 	EvtAsmc2(Move3rdFireDragon)
 	EvtSleep(48)
-	EvtAsmc2(sub_807F718)
+	EvtAsmc2(SecondFireDragonBark)
 	EvtAsmc2(StartEventHorizontalQuakefxViolentlyNoSound)
 	EvtSleep(32)
 	EvtAsmc2(StartDragonFlameImpact)
-	EvtAsmc2(sub_807F758)
+	EvtAsmc2(StartFireDragonBreathRight)
 	EvtSleep(0)
 	EvtAsmc(EndDragonFlameImpact)
 	EvtSleep(64)
-	EvtAsmc2(sub_807F738)
+	EvtAsmc2(ThirdFireDragonBark)
 	EvtSleep(32)
 	EvtAsmc2(StartDragonFlameImpact)
-	EvtAsmc2(sub_807F78C)
+	EvtAsmc2(StartFireDragonBreathLeft)
 	EvtSleep(0)
 	EvtAsmc(EndDragonFlameImpact)
 	EvtAsmc2(StartEventHorizontalQuakefxSlightlyNoSound)
@@ -425,7 +425,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -441,23 +441,23 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtPlaySe(0x2EA)
 	EvtFadeToWhite(0x40)
 	EvtExitMap
-	EvtAsmc(sub_800F224)
+	EvtAsmc(EventClearWeather)
 	EvtFadeFromWhite(0x4)
 	EvtEnterMap
 	EvtAsmc2(FireDragonSpriteRetreated)
 	EvtSleep(8)
-	EvtAsmc2(sub_807F6B0)
+	EvtAsmc2(PutThirdFireDragon)
 	EvtSleep(60)
 	EvtWarpPos(12, 14, 0x1)
 	EvtLoadUnits(Units_Ch47_Beginning_GreenA)
 	EvtSleep(60)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(30)
 	EvtPlayBgm(0x37)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -482,7 +482,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtAsmc2(sub_807F6D0)
+	EvtAsmc2(StartFireDragonSpriteScene)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtSleep(30)
@@ -497,7 +497,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -513,11 +513,11 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToWhite(0x2)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtAsmc2(sub_807F6D0)
+	EvtAsmc2(StartFireDragonSpriteScene)
 	EvtFadeFromWhite(0x4)
 	EvtEnterMap
 	EvtSleep(30)
-	EvtAsmc(sub_807F1B8)
+	EvtAsmc(LoadNilsAt14x18)
 	EvtMovePidScript(CHARACTER_ELIWOOD, MoveScr_Ch47_Eliwood_2)
 	EvtMovePidScript(CHARACTER_NILS, MoveScr_Ch47_Nils_1)
 	EvtMovePidScript(CHARACTER_LYN, MoveScr_Ch47_Lyn)
@@ -529,7 +529,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtSleep(32)
 	EvtPlayBgm(0x3A)
@@ -539,7 +539,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(ImmediateDisplayMap)
-	EvtAsmc2(sub_807F6D0)
+	EvtAsmc2(StartFireDragonSpriteScene)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtMovePidSpeed(CHARACTER_ATHOS, 14, 12, 0x48)
@@ -568,7 +568,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtClearTalk
 	EvtAsmc2(EventCall_FireDragonFadeOut)
 	EvtAsmc2(StartEventHorizontalQuakefxSlightlyNoSound)
-	EvtAsmc2(sub_807FAE8)
+	EvtAsmc2(StartFireDragonSpritesFadeOut)
 	EvtSleep(30)
 	EvtAsmc(EndEventHorizontalQuakefx)
 	EvtSleep(30)
@@ -589,7 +589,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtAsmc(EndEventDragonsSpritefx)
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtBackground(0x48)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
@@ -606,7 +606,7 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtWarpPos(12, 11, 0x0)
 	EvtRemovePid(CHARACTER_CITIZEN_DC)
 	EvtRemovePid(CHARACTER_BRAMIMOND)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(30)
 	EvtCameraPosition(13, 2)
 	EvtPlayBgm(0x57)
@@ -620,10 +620,10 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 	EvtExitMap
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtAsmc(sub_807B32C)
-	EvtAsmc(sub_807F104)
+	EvtAsmc(ResetAllPlayerUnitState)
+	EvtAsmc(LoadFireDragonPlayerUnits)
 	EvtLoadUnits(Units_Ch47_Initial)
-	EvtAsmc(sub_807F198)
+	EvtAsmc(LoadAthosAndNilsForCutscene)
 	EvtAsmc(ClearFlag_145)
 	EvtSleep(60)
 	EvtClearSkipFadeToPrep
@@ -631,13 +631,13 @@ static const EventScr EventScr_Ch47_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D8866C[] = {
+static const EventScr EventScr_Ch47_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88674[] = {
+static const EventScr EventScr_Ch47_ClearSkip_3[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -645,20 +645,20 @@ static const EventScr EventScr_080D88674[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch47_Character_1[] = {
 	EvtTalk(MSG_EEB)
-	EvtAsmc(sub_807D96C)
+	EvtAsmc(RecordLouisePentSupportA)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88698[] = {
+static const EventScr EventScr_Ch47_ClearSkip_4[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D886A0[] = {
+static const EventScr EventScr_Ch47_ClearSkip_5[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -667,7 +667,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch47_Ending[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
 	EvtAsmc(ForceDisplayDragonSprite)
-	EvtAsmc(sub_807FB34)
+	EvtAsmc(Ch47_CheckRout)
 	EvtAsmc(ForceCenteredDragon)
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtFadeBgmOut(0x1)
@@ -678,7 +678,7 @@ static const EventScr EventScr_Ch47_Ending[] = {
 	EvtSleep(30)
 	EvtFadeToBlack(0x2)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtCompleteGame
 	EvtEndB
 };

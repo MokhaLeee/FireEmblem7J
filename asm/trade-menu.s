@@ -1390,7 +1390,7 @@ sub_802BB28: @ 0x0802BB28
 	strb r0, [r4]
 	ldr r0, _0802BB84 @ =0x0203A510
 	str r2, [r0]
-	bl sub_807A22C
+	bl CheckNormalModeFlag9C
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802BB6C

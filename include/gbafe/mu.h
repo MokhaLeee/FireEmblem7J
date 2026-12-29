@@ -162,7 +162,7 @@ void sub_806DCB8(struct MuProc *mu, u16 config);
 // sub_806DD10
 // sub_806DD40
 // GetMuAnimForJid
-void sub_806DD98(struct MuProc *mu);
+void StartMuDeathFade(struct MuProc *mu);
 // sub_806DEC4
 // sub_806DF58
 // sub_806DFF0

@@ -403,7 +403,7 @@ static const EventScr EventScr_LoadUnits_Ch27_Turn_1_BlueA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7CDCC[] = {
+static const EventScr EventScr_Ch27_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -435,7 +435,7 @@ static const u8 MoveScr_Ch27_Eliwood[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const struct BattleHit BattleScr_08D7CDE8[] = {
+static const struct BattleHit BattleScr_Ch27_NinianVsEliwood[] = {
 	{ 0x0, 0x1, 0x0 },
 	{ 0x0, 0x80, 0x0 },
 };
@@ -446,7 +446,7 @@ static const EventScr EventScr_Ch27_Beginning[] = {
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtLoadUnits(Units_Ch27_Beginning_MixedA)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x6, 0x9)
 	EvtWaitForMovement
 	EvtBackground(0x35)
@@ -547,9 +547,9 @@ static const EventScr EventScr_Ch27_Turn_1[] = {
 	EvtPlayBgm(0x3A)
 	EvtTalk(MSG_BE0)
 	EvtClearTalk
-	EvtFightScript(CHARACTER_NINIAN, CHARACTER_ELIWOOD, BattleScr_08D7CDE8, 0x7D, 0x0, 0x0)
+	EvtFightScript(CHARACTER_NINIAN, CHARACTER_ELIWOOD, BattleScr_Ch27_NinianVsEliwood, 0x7D, 0x0, 0x0)
 	EvtSetState(CHARACTER_NINIAN, 0x2)
-	EvtAsmc(sub_807DE6C)
+	EvtAsmc(GiveEliwoodDefenseStatus)
 	EvtTalk(MSG_BE1)
 	EvtClearTalk
 	EvtGoto(0x9)
@@ -562,8 +562,8 @@ static const EventScr EventScr_Ch27_Turn_1[] = {
 	EvtLabel(0x9)
 	EvtSetFaction(CHARACTER_NINIAN, 0x0)
 	EvtClearState(CHARACTER_NINIAN, 0x2)
-	EvtAsmc(sub_807B478)
-	EvtGotoIfnFunc(0xA, sub_807AE2C)
+	EvtAsmc(SwapNilsAndNinianStats)
+	EvtGotoIfnFunc(0xA, IsTacticianEnabled)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
 	EvtCameraPid(CHARACTER_NINIAN)
@@ -578,7 +578,7 @@ static const EventScr EventScr_Ch27_Turn_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch27_Misc_1[] = {
-	EvtGotoIfyFunc(0x1, sub_807AD64)
+	EvtGotoIfyFunc(0x1, IsBluePhase)
 	EvtClearFlag(0x8)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -701,7 +701,7 @@ static const EventScr EventScr_Ch27_Location_5[] = {
 	EvtBackground(0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfyFlag(0x5, 0xE)
 	EvtSetFlag(0xE)
 	EvtTalkByTactRank(0x4, TalkMsgs_Ch27_ByTactRank_1)
@@ -717,13 +717,13 @@ static const EventScr EventScr_Ch27_Location_5[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch27_Ending[] = {
-	EvtAsmc(sub_807DE80)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch27_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x3)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -741,7 +741,7 @@ static const EventScr EventScr_Ch27_Ending[] = {
 	EvtTalk(MSG_BEF)
 	EvtOverrideBgm(0x43)
 	EvtTalkContinue
-	EvtGotoIfnFunc(0x1, sub_807AE2C)
+	EvtGotoIfnFunc(0x1, IsTacticianEnabled)
 	EvtRestoreBgm(0x6)
 	EvtFadeToBlack(0x4)
 	EvtExitMap

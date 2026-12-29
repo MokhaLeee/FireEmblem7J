@@ -340,44 +340,44 @@ gUnk_08D65ECC:	@ 0x08D65ECC
 gUnk_08D668CC:	@ 0x08D668CC
 	.incbin "FireEmblem7J.base.gba", 0xD668CC, 0xD668E4 - 0xD668CC
 
-	.global gUnk_08D668E4
-gUnk_08D668E4:	@ 0x08D668E4
+	.global gEventListCmdInfoTable
+gEventListCmdInfoTable:	@ 0x08D668E4
 	.incbin "FireEmblem7J.base.gba", 0xD668E4, 0xD6696C - 0xD668E4
 
-	.global gUnk_08D6696C
-gUnk_08D6696C:	@ 0x08D6696C
+	.global gTutorialEventTable
+gTutorialEventTable:	@ 0x08D6696C
 	.incbin "FireEmblem7J.base.gba", 0xD6696C, 0xD66A2C - 0xD6696C
 
-	.global gUnk_08D66A2C
-gUnk_08D66A2C:	@ 0x08D66A2C
+	.global gEventFlagMasks
+gEventFlagMasks:	@ 0x08D66A2C
 	.incbin "FireEmblem7J.base.gba", 0xD66A2C, 0xD66A34 - 0xD66A2C
 
-	.global gUnk_08D66A34
-gUnk_08D66A34:	@ 0x08D66A34
+	.global gBattleTalkList
+gBattleTalkList:	@ 0x08D66A34
 	.incbin "FireEmblem7J.base.gba", 0xD66A34, 0xD66CE0 - 0xD66A34
 
-	.global gUnk_08D66CE0
-gUnk_08D66CE0:	@ 0x08D66CE0
+	.global gBattleTalkExtList
+gBattleTalkExtList:	@ 0x08D66CE0
 	.incbin "FireEmblem7J.base.gba", 0xD66CE0, 0xD67070 - 0xD66CE0
 
-	.global gUnk_08D67070
-gUnk_08D67070:	@ 0x08D67070
+	.global gTriangleAttackTalkList
+gTriangleAttackTalkList:	@ 0x08D67070
 	.incbin "FireEmblem7J.base.gba", 0xD67070, 0xD670AC - 0xD67070
 
-	.global gUnk_08D670AC
-gUnk_08D670AC:	@ 0x08D670AC
+	.global gLynModeDefeatTalkList
+gLynModeDefeatTalkList:	@ 0x08D670AC
 	.incbin "FireEmblem7J.base.gba", 0xD670AC, 0xD6716C - 0xD670AC
 
-	.global gUnk_08D6716C
-gUnk_08D6716C:	@ 0x08D6716C
+	.global gMainStoryDefeatTalkList
+gMainStoryDefeatTalkList:	@ 0x08D6716C
 	.incbin "FireEmblem7J.base.gba", 0xD6716C, 0xD6722C - 0xD6716C
 
 	.global gDefeatTalkList
 gDefeatTalkList:	@ 0x08D6722C
 	.incbin "FireEmblem7J.base.gba", 0xD6722C, 0xD6792C - 0xD6722C
 
-	.global gUnk_08D6792C
-gUnk_08D6792C:	@ 0x08D6792C
+	.global gHardModeBonusLevelList
+gHardModeBonusLevelList:	@ 0x08D6792C
 	.incbin "FireEmblem7J.base.gba", 0xD6792C, 0xD67934 - 0xD6792C
 
 	.global gSupportTalkList
@@ -388,6 +388,6 @@ gSupportTalkList:	@ 0x08D67934
 gLynModeTransferList:	@ 0x08D68388
 	.incbin "FireEmblem7J.base.gba", 0xD68388, 0xD68478 - 0xD68388
 
-	.global gUnk_08D68478
-gUnk_08D68478:	@ 0x08D68478
+	.global gLoadableDeadPids
+gLoadableDeadPids:	@ 0x08D68478
 	.incbin "FireEmblem7J.base.gba", 0xD68478, 0xD68480 - 0xD68478

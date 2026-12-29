@@ -295,7 +295,6 @@ extern EventScr const *CONST_DATA gWmEventScripts[];
 void sub_08077680(int y);
 void sub_0807764C(int x, int y, int r);
 void sub_08077860(void);
-void sub_08004234(void);
 void StartWmSpriteAnim(u32 slot, int id);
 void EndWmSpriteAnim(u32 slot);
 void StartWmMuMove(int idx, int x, int y, u32 flags);

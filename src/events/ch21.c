@@ -278,7 +278,7 @@ static const EventScr EventScr_LoadUnits_Ch21_Beginning_RedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D79DD8[] = {
+static const EventScr EventScr_Ch21_NextChapter22[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x7)
 	EvtFadeToBlack(0x4)
@@ -291,7 +291,7 @@ static const EventScr EventScr_080D79DD8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D79E08[] = {
+static const EventScr EventScr_Ch21_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -303,7 +303,7 @@ static const EventScr EventScr_Ch21_Beginning[] = {
 	EvtLoadUnits(Units_Ch21_Beginning_BlueA)
 	EvtLoadUnitsAlive(Units_Ch21_Beginning_BlueB)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x4, 0x8)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -315,7 +315,7 @@ static const EventScr EventScr_Ch21_Beginning[] = {
 	EvtUnitCameraOn
 	EvtMovePidSpeed(CHARACTER_ELIWOOD, 21, 7, 0x18)
 	EvtMovePidSpeed(CHARACTER_HECTOR, 20, 7, 0x18)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 21, 8, 0x18)
 	EvtWaitForMovement
 	EvtMovePid(CHARACTER_ELIWOOD, 21, 6)
@@ -324,7 +324,7 @@ static const EventScr EventScr_Ch21_Beginning[] = {
 	EvtMovePid(CHARACTER_HECTOR, 21, 6)
 	EvtWaitForMovement
 	EvtHidePid(CHARACTER_HECTOR)
-	EvtSkipNIfnFunc(0x3, sub_807AE2C)
+	EvtSkipNIfnFunc(0x3, IsTacticianEnabled)
 	EvtMovePid(CHARACTER_TACTICIAN, 21, 6)
 	EvtWaitForMovement
 	EvtHidePid(CHARACTER_TACTICIAN)
@@ -338,7 +338,7 @@ static const EventScr EventScr_Ch21_Beginning[] = {
 	EvtClearTalk
 	EvtMovePid(CHARACTER_ELIWOOD, 21, 9)
 	EvtMovePid(CHARACTER_HECTOR, 22, 8)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePid(CHARACTER_TACTICIAN, 20, 8)
 	EvtWaitForMovement
 	EvtRestoreBgm(0x6)
@@ -388,7 +388,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch21_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch21_Player, Units_Ch21_PlayerHard, Units_Ch21_Player, Units_Ch21_PlayerHard)
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_LUCIUS)
 	EvtFadeBgmOut(0x4)
@@ -424,7 +424,7 @@ static const EventScr EventScr_Ch21_Turn_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch21_Turn_3[] = {
-	EvtGotoIfnFunc(0x5, sub_807DD54)
+	EvtGotoIfnFunc(0x5, IsBlueUnitAt3x8)
 	EvtJump(EventScr_Ch21_Ending)
 	EvtGoto(0x9)
 	EvtLabel(0x5)
@@ -436,7 +436,7 @@ static const EventScr EventScr_Ch21_Turn_3[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch21_Misc_1[] = {
-	EvtGotoIfyFunc(0x1, sub_807AD64)
+	EvtGotoIfyFunc(0x1, IsBluePhase)
 	EvtClearFlag(0xD)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
@@ -468,7 +468,7 @@ static const EventScr EventScr_Ch21_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch21_Misc_2[] = {
-	EvtSkipNIfnFunc(0x1, sub_807AD64)
+	EvtSkipNIfnFunc(0x1, IsBluePhase)
 	EvtJump(EventScr_Ch21_Ending)
 	EvtClearSkip
 	EvtEndA
@@ -596,14 +596,14 @@ static const EventScr EventScr_Ch21_Location_7[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch21_Ending[] = {
-	EvtAsmc(sub_807DD84)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch21_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtGotoIfyFlag(0x5, 0xE)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0xA)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap

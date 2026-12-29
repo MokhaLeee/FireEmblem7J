@@ -49,4 +49,4 @@ void ApplyMapChange(int index);
 void AddMapChangeTrap(int id);
 void RefreshTerrainMap(void);
 void sub_802C2A8(int id);
-void sub_802C300(void);
+void UpdateRoofedUnits(void);

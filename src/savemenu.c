@@ -1220,9 +1220,9 @@ void sub_80A5AD8(struct SaveMenuProc *proc)
 		Proc_Goto(proc, 0x14);
 }
 
-void sub_80A5AF8(ProcPtr parent)
+void StartChapterSaveMenu(ProcPtr parent)
 {
-	Proc_StartBlocking(gUnk_08DAD674, parent);
+	Proc_StartBlocking(ProcScr_ChapterSaveMenu, parent);
 }
 
 void sub_80A5B0C(ProcPtr parent)

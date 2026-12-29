@@ -9036,8 +9036,8 @@ sub_8040CC8: @ 0x08040CC8
 	adds r4, r1, #0
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl sub_8007DF4
-	bl sub_800968C
+	bl SetInitTalkTextFont
+	bl ClearTalkText
 	bl ResetTextFont
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -9045,7 +9045,7 @@ sub_8040CC8: @ 0x08040CC8
 	adds r3, r6, #0
 	bl StartTalkExt
 	movs r0, #1
-	bl sub_8007F84
+	bl SetTalkPrintColor
 	movs r0, #1
 	bl SetTalkFlag
 	movs r0, #2
@@ -9055,7 +9055,7 @@ sub_8040CC8: @ 0x08040CC8
 	movs r0, #2
 	bl sub_8007F68
 	movs r0, #1
-	bl sub_8008CB8
+	bl SetActiveTalkFace
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6}

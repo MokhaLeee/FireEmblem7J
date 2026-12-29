@@ -1435,8 +1435,8 @@ _08013EF0:
 	bx r0
 	.align 2, 0
 
-	thumb_func_start sub_8013EF8
-sub_8013EF8: @ 0x08013EF8
+	thumb_func_start StartEventPaletteFade
+StartEventPaletteFade: @ 0x08013EF8
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1471,8 +1471,8 @@ sub_8013EF8: @ 0x08013EF8
 	.align 2, 0
 _08013F38: .4byte gUnk_08C01BA4
 
-	thumb_func_start sub_8013F3C
-sub_8013F3C: @ 0x08013F3C
+	thumb_func_start EventPaletteFadeExists
+EventPaletteFadeExists: @ 0x08013F3C
 	push {lr}
 	ldr r0, _08013F4C @ =gUnk_08C01BA4
 	bl Proc_Find
@@ -2954,8 +2954,8 @@ sub_8014970: @ 0x08014970
 _080149AC: .4byte gDispIo
 _080149B0: .4byte 0x0000FFE0
 
-	thumb_func_start sub_80149B4
-sub_80149B4: @ 0x080149B4
+	thumb_func_start StartTemporaryLock
+StartTemporaryLock: @ 0x080149B4
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0

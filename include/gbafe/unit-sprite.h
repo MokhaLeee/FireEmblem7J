@@ -4,7 +4,7 @@
 
 // ??? sub_8025114
 void ApplyUnitSpritePalettes(void);
-void sub_802516C(void);
+void ApplyUnitSpritePalette14(void);
 void ResetUnitSprites(void);
 void ResetUnitSpritesB(void);
 int UseUnitSprite(u32 id);
@@ -31,7 +31,7 @@ void UnitSpriteHoverUpdate(void);
 s8 IsUnitSpriteHoverEnabledAt(int x, int y);
 void sub_8026540(int layer, int x, int y, struct Unit *unit);
 void sub_8026628(int layer, int x, int y, u16 oam2, int classId);
-void sub_80266DC(int layer, int x, int y, int jid);
+void PutClassMapSprite(int layer, int x, int y, int jid);
 // ??? sub_8026794
 // ??? sub_802682C
 // ??? sub_8026908

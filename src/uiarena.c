@@ -271,7 +271,7 @@ void sub_80B3D98(void)
 	gActionSt.suspend_point = 0;
 	WriteSuspendSave(3);
 }
-void sub_80B3DB8(ProcPtr proc)
+void PostGameOverHandler(ProcPtr proc)
 {
 	SetNextGameAction(0);
 	EventEndBattleMap(proc);

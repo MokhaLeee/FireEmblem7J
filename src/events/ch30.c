@@ -1,6 +1,6 @@
 #include "gbafe.h"
 
-static const EventScr EventScr_080D7E388[];
+static const EventScr EventScr_Ch30_EndingScene[];
 
 EVENT_DATA_UNITS
 static const struct UnitDefinition Units_Ch30_Player[] = {
@@ -267,11 +267,11 @@ static const EventScr EventScr_LoadUnits_Ch30_Beginning_MixedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E308[] = {
+static const EventScr EventScr_Ch30_RouteSplit[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtSleep(32)
-	EvtCall(EventScr_080D7E388)
+	EvtCall(EventScr_Ch30_EndingScene)
 	EvtClearOnSkipFunc
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
@@ -279,14 +279,14 @@ static const EventScr EventScr_080D7E308[] = {
 	EvtExitMap
 	EvtBackground(0x5B)
 	EvtSetMapId(0x1D)
-	EvtGotoIfnFunc(0x7, sub_807DF88)
+	EvtGotoIfnFunc(0x7, AreLordLevelsAtLeastFifty)
 	EvtNextChapter(0x20)
 	EvtSleep(1)
 	EvtEndB
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E35C[] = {
+static const EventScr EventScr_Ch30_NextChapter31[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x7)
 	EvtNextChapter(0x1F)
@@ -295,19 +295,19 @@ static const EventScr EventScr_080D7E35C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E378[] = {
+static const EventScr EventScr_Ch30_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E388[] = {
+static const EventScr EventScr_Ch30_EndingScene[] = {
 	EvtFadeBgmOut(0x6)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSleep(64)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x38, 0x0, 0x0)
 	EvtGotoIfyFlag(0x13, 0x81)
 	EvtLoadUnits(Units_Ch30_Ending)
@@ -315,7 +315,7 @@ static const EventScr EventScr_080D7E388[] = {
 	EvtLabel(0x13)
 	EvtLoadUnits(Units_Ch30_EndingAlt)
 	EvtLabel(0x14)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x8, 0x7)
 	EvtWaitForMovement
 	EvtPlayBgm(0x3B1)
@@ -339,7 +339,7 @@ static const EventScr EventScr_080D7E388[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalkByFlag(0x81, MSG_C3D, MSG_C3C)
-	EvtGotoIfnFunc(0xB, sub_807AE2C)
+	EvtGotoIfnFunc(0xB, IsTacticianEnabled)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x4A)
@@ -377,7 +377,7 @@ static const EventScr EventScr_080D7E388[] = {
 	EvtTalk(MSG_C40)
 	EvtPlayBgm(0x56)
 	EvtTalkMore(MSG_C41)
-	EvtGotoIfnFunc(0xF, sub_807AE2C)
+	EvtGotoIfnFunc(0xF, IsTacticianEnabled)
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x4)
 	EvtExitMap
@@ -407,7 +407,7 @@ static const EventScr EventScr_Ch30_Beginning[] = {
 	EvtWarpPos(10, 10, 0x1)
 	EvtLoadUnits(Units_Ch30_Beginning_RedA)
 	EvtWaitForMovement
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtTalk(MSG_C4C)
 	EvtClearTalk
 	EvtSleep(128)
@@ -483,11 +483,11 @@ static const EventScr EventScr_Ch30_Turn_1[] = {
 	EvtTalkByMode(MSG_C48, MSG_C53)
 	EvtClearTalk
 	EvtPlaySe(0xB8)
-	EvtAsmc2(sub_807DFDC)
+	EvtAsmc2(EventStartTrapAnim)
 	EvtMapChange(0x3)
 	EvtTalkByMode(MSG_C49, MSG_C54)
 	EvtClearTalk
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_HAWKEYE)
 	EvtSleep(60)
 	EvtCameraPid(CHARACTER_HAWKEYE)
@@ -500,19 +500,19 @@ static const EventScr EventScr_Ch30_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E7EC[] = {
+static const EventScr EventScr_Ch30_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E7F4[] = {
+static const EventScr EventScr_Ch30_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E7FC[] = {
+static const EventScr EventScr_Ch30_Give5000Gold[] = {
 	EvtNoSkip
 	EvtEnterMap
 	EvtGiveGold(0x0, 0x1388)
@@ -521,7 +521,7 @@ static const EventScr EventScr_080D7E7FC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E814[] = {
+static const EventScr EventScr_Ch30_Give5000Gold_2[] = {
 	EvtNoSkip
 	EvtEnterMap
 	EvtGiveGold(0x0, 0x1388)
@@ -531,10 +531,10 @@ static const EventScr EventScr_080D7E814[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch30_Turn_2[] = {
-	EvtGotoIfnFunc(0x5, sub_807AB30)
+	EvtGotoIfnFunc(0x5, IsKishunaNonBlue)
 	EvtWarp(CHARACTER_KISHUNA, 0x0)
 	EvtRemovePid(CHARACTER_KISHUNA)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtAsmc(RenderMap)
 	EvtLabel(0x5)
 	EvtMapChange(0xB)
@@ -556,36 +556,36 @@ static const EventScr EventScr_Ch30_Turn_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7E8A4[] = {
-	EvtGotoIfnFunc(0x5, sub_807AB30)
+static const EventScr EventScr_Ch30_WarpOutKishunaAndMorphs[] = {
+	EvtGotoIfnFunc(0x5, IsKishunaNonBlue)
 	EvtWarp(CHARACTER_KISHUNA, 0x0)
 	EvtRemovePid(CHARACTER_KISHUNA)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtAsmc(RenderMap)
 	EvtLabel(0x5)
-	EvtSkipNIfnFunc(0x3, sub_807AB40)
+	EvtSkipNIfnFunc(0x3, IsMorph7FNonBlue)
 	EvtWarp(CHARACTER_MORPH_7F, 0x0)
 	EvtRemovePid(CHARACTER_MORPH_7F)
-	EvtAsmcWait2(sub_8020F20)
-	EvtSkipNIfnFunc(0x3, sub_807AB50)
+	EvtAsmcWait2(WarpEffectExists)
+	EvtSkipNIfnFunc(0x3, IsMorph80NonBlue)
 	EvtWarp(CHARACTER_MORPH_80, 0x0)
 	EvtRemovePid(CHARACTER_MORPH_80)
-	EvtAsmcWait2(sub_8020F20)
-	EvtSkipNIfnFunc(0x3, sub_807AB60)
+	EvtAsmcWait2(WarpEffectExists)
+	EvtSkipNIfnFunc(0x3, IsMorph81NonBlue)
 	EvtWarp(CHARACTER_MORPH_81, 0x0)
 	EvtRemovePid(CHARACTER_MORPH_81)
-	EvtAsmcWait2(sub_8020F20)
-	EvtSkipNIfnFunc(0x3, sub_807AB70)
+	EvtAsmcWait2(WarpEffectExists)
+	EvtSkipNIfnFunc(0x3, IsMorph82NonBlue)
 	EvtWarp(CHARACTER_MORPH_82, 0x0)
 	EvtRemovePid(CHARACTER_MORPH_82)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch30_Misc_1[] = {
-	EvtCall(EventScr_080D7E8A4)
+	EvtCall(EventScr_Ch30_WarpOutKishunaAndMorphs)
 	EvtClearOnSkipFunc
 	EvtMapChange(0x4)
 	EvtMapChange(0x5)
@@ -613,7 +613,7 @@ static const EventScr EventScr_Ch30_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch30_Misc_2[] = {
-	EvtCall(EventScr_080D7E8A4)
+	EvtCall(EventScr_Ch30_WarpOutKishunaAndMorphs)
 	EvtClearOnSkipFunc
 	EvtLoadUnits(Units_Ch30_Misc_2)
 	EvtWaitForMovement
@@ -623,20 +623,20 @@ static const EventScr EventScr_Ch30_Misc_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch30_Ending[] = {
-	EvtAsmc(sub_807E018)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch30_CheckEndingFlags)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x22)
 	EvtSleep(60)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x50)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalkByMode(MSG_C4B, MSG_C55)
 	EvtFadeBgmOut(0x4)
 	EvtSetFlag(0x6D)
-	EvtCall(EventScr_080D7E388)
+	EvtCall(EventScr_Ch30_EndingScene)
 	EvtClearOnSkipFunc
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
@@ -644,7 +644,7 @@ static const EventScr EventScr_Ch30_Ending[] = {
 	EvtExitMap
 	EvtBackground(0x5B)
 	EvtSetMapId(0x1E)
-	EvtGotoIfnFunc(0x7, sub_807DF88)
+	EvtGotoIfnFunc(0x7, AreLordLevelsAtLeastFifty)
 	EvtNextChapter(0x20)
 	EvtSleep(1)
 	EvtEndB
@@ -679,7 +679,7 @@ static const EventListScr EvList_Ch30_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch30_Misc[] = {
-	ASME(0, EventScr_Ch30_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch30_Ending, AreAllEnemiesDead),
 	AFEV(0x9, EventScr_Ch30_Misc_1, 0x8),
 	AFEV(0x9, EventScr_Ch30_Misc_2, 0xA),
 	AFEV(0, gEvent_GameOver, 0x65),

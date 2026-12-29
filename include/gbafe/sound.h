@@ -54,7 +54,7 @@ void CallSomeSoundMaybe(int songId, int b, int c, int d, ProcPtr parent);
 bool MusicProc4Exists(void);
 void sub_80040C0(int song);
 void sub_80040F8(void);
-void sub_8004110(void);
+void FadeOutMusicOnEventSkip(void);
 
 struct SoundSt {
     /* 00 */ u8 filler0[2];

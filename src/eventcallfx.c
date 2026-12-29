@@ -1,13 +1,13 @@
 #include "gbafe.h"
 
-void sub_807D328(ProcPtr proc)
+void MerlinusDeploy_Ask(ProcPtr proc)
 {
 	InitBoxDialogue((void *)(VRAM + 0x13000), 0xE);
 	StartBoxDialogueExt(0, -4, 0xFBD, (void *)(VRAM + 0x13000), 0xE, proc);
 	SetDialogueBoxConfig((u16)(GetDialogueBoxConfig() | 0x1B0));
 }
 
-void sub_807D370(void)
+void MerlinusDeploy_ApplyChoice(void)
 {
 	int i;
 
@@ -25,7 +25,7 @@ void sub_807D370(void)
 	}
 }
 
-void sub_807D3E0(ProcPtr proc)
+void MerlinusDeploy_CheckIntro(ProcPtr proc)
 {
 	switch (gPlaySt.chapterIndex) {
 	case CHAPTER_11:
@@ -44,7 +44,7 @@ void sub_807D3E0(ProcPtr proc)
 	Proc_Goto(proc, 0);
 }
 
-void sub_807D424(void)
+void MerlinusDeploy_ShowBackground(void)
 {
 	SetBlendDarken(0x10);
 	SetBlendTargetA(1, 1, 1, 1, 1);
@@ -55,7 +55,7 @@ void sub_807D424(void)
 	WriteFadedPaletteFromArchive(0xC0, 0xC0, 0xC0, 0xF00);
 }
 
-void sub_807D478(void)
+void MerlinusDeploy_StartTalk(void)
 {
 	InitTalk(0x80, 2, TRUE);
 
@@ -66,7 +66,7 @@ void sub_807D478(void)
 		StartTalkMsg(1, 1, 0xFBB);
 }
 
-void sub_807D4B8(ProcPtr proc)
+void MerlinusDeploy_RestoreMap(ProcPtr proc)
 {
 	ClearTalk();
 	InitBgs(NULL);
@@ -80,7 +80,7 @@ void sub_807D4B8(ProcPtr proc)
 	SetDialogueBoxConfig((u16)(GetDialogueBoxConfig() | 0x110));
 }
 
-void sub_807D534(ProcPtr proc)
+void TryShowMerlinusLevelUp(ProcPtr proc)
 {
 	InitBgs(NULL);
 
@@ -89,17 +89,17 @@ void sub_807D534(ProcPtr proc)
 	ApplySystemObjectsGraphics();
 
 	if (!(gPlaySt.chapterStateBits & PLAY_FLAG_EXTRA_MAP) && CheckFlag(0x90)) {
-		Proc_StartBlocking(gUnk_08D6FC14, proc);
+		Proc_StartBlocking(ProcScr_MerlinusLevelUp, proc);
 		ClearFlag(0x90);
 	}
 }
 
-void sub_807D59C(ProcPtr proc)
+void MerlinusLevelUp_LowerBgm(ProcPtr proc)
 {
 	StartBgmVolumeChange(0x100, 0x90, 10, proc);
 }
 
-void sub_807D5B0(struct ProcEvent_08CA7994 *proc)
+void MerlinusLevelUp_Draw(struct ProcMerlinusLevelUp *proc)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_MERLINUS);
 	u16 *tm;
@@ -113,37 +113,37 @@ void sub_807D5B0(struct ProcEvent_08CA7994 *proc)
 		m4aSongNumStart(0x37B);
 
 	tm = gBg0Tm + TM_OFFSET(1, 9);
-	PutDrawText(NULL, tm + 7, 0, 0, 8, gUnk_084033A0);
-	PutDrawText(NULL, tm + 12, 3, 0, 2, gUnk_084033AC);
+	PutDrawText(NULL, tm + 7, 0, 0, 8, Str_MerlinusLevelUpName);
+	PutDrawText(NULL, tm + 12, 3, 0, 2, Str_MerlinusLevelLabel);
 	PutNumber(tm + 15, 2, unit->level);
-	PutDrawText(NULL, tm + 16, 0, 0, 8, gUnk_084033B4);
+	PutDrawText(NULL, tm + 16, 0, 0, 8, Str_MerlinusLevelUpSuffix);
 
 	proc->timer = 120;
 	EnableBgSync(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
 
-void sub_807D668(struct ProcEvent_08CA7994 *proc)
+void MerlinusLevelUp_Wait(struct ProcMerlinusLevelUp *proc)
 {
 	if (--proc->timer == 0 || (gpKeySt->pressed & (A_BUTTON | B_BUTTON)))
 		Proc_Break(proc);
 }
 
-void sub_807D698(void)
+void MerlinusLevelUp_Clear(void)
 {
 	TmFill(gBg1Tm, 0);
 	TmFill(gBg0Tm, 0);
 	EnableBgSync(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
 
-void sub_807D6BC(ProcPtr proc)
+void StartMerlinusDeployPrompt(ProcPtr proc)
 {
 	if (HasConvoyAccess_(1))
-		Proc_StartBlocking(gUnk_08D6FB5C, proc);
+		Proc_StartBlocking(ProcScr_MerlinusDeploy, proc);
 }
 
 // FAKEMATCH: writing the win0 fields through a local pointer keeps each
 // win_ct byte in a register so it is stored once, as in the original.
-void sub_807D6E0(struct ProcWorldFlush *proc)
+void MapChangeFlush_Init(struct ProcWorldFlush *proc)
 {
 	struct WinCnt *w;
 
@@ -176,7 +176,7 @@ void sub_807D6E0(struct ProcWorldFlush *proc)
 	PlaySoundEffect(0x269);
 }
 
-void sub_807D7D0(struct ProcWorldFlush *proc)
+void MapChangeFlush_Out(struct ProcWorldFlush *proc)
 {
 	int duration = 0x40;
 	int max = DISPLAY_WIDTH;
@@ -195,19 +195,19 @@ void sub_807D7D0(struct ProcWorldFlush *proc)
 		Proc_Break(proc);
 }
 
-void sub_807D848(struct ProcWorldFlush *proc)
+void MapChangeFlush_Reload(struct ProcWorldFlush *proc)
 {
 	ApplyMapChange(1);
 	AddMapChangeTrap(1);
 
 	RefreshTerrainMap();
-	sub_802C300();
+	UpdateRoofedUnits();
 	RenderMap();
 
 	proc->timer = 0;
 }
 
-void sub_807D870(struct ProcWorldFlush *proc)
+void MapChangeFlush_In(struct ProcWorldFlush *proc)
 {
 	int duration = 0x80;
 	register int r asm("r5") = DISPLAY_WIDTH;
@@ -226,7 +226,7 @@ void sub_807D870(struct ProcWorldFlush *proc)
 		Proc_Break(proc);
 }
 
-void sub_807D8E4(struct ProcWorldFlush *proc)
+void MapChangeFlush_End(struct ProcWorldFlush *proc)
 {
 	SetOnHBlankA(NULL);
 
@@ -238,37 +238,37 @@ void sub_807D8E4(struct ProcWorldFlush *proc)
 	gDispIo.win_ct.wout_enable_blend = 1;
 }
 
-void sub_807D938(ProcPtr proc)
+void StartMapChangeFlush(ProcPtr proc)
 {
-	Proc_StartBlocking(gUnk_08D6FC44, proc);
+	Proc_StartBlocking(ProcScr_MapChangeFlush, proc);
 }
 
-void sub_807D94C(void)
+void RecordLouisePentSupportC(void)
 {
 	UpdateBestGlobalSupportValue(0x0F, 0x15, 1);
 }
 
-void sub_807D95C(void)
+void RecordLouisePentSupportB(void)
 {
 	UpdateBestGlobalSupportValue(0x0F, 0x15, 2);
 }
 
-void sub_807D96C(void)
+void RecordLouisePentSupportA(void)
 {
 	UpdateBestGlobalSupportValue(0x0F, 0x15, 3);
 }
 
-s8 sub_807D97C(void)
+s8 CheckPartialActionBit1(void)
 {
 	return gBmSt.partial_actions_taken & 2;
 }
 
-int sub_807D990(void)
+int DoesTutorialSainHaveVulnerary(void)
 {
 	return GetUnitItemSlot(GetUnitFromCharId(CHARACTER_SAIN_TUTORIAL), ITEM_VULNERARY) != -1;
 }
 
-int sub_807D9AC(void)
+int DidUnitUseVulnerary(void)
 {
 	if (gActionSt.id == 0x17) {
 		struct Unit *unit = GetUnit(gActionSt.instigator);
@@ -280,14 +280,14 @@ int sub_807D9AC(void)
 	return FALSE;
 }
 
-void sub_807D9E8(void)
+void EventRefreshMap(void)
 {
 	RefreshEntityMaps();
 	RenderMap();
 	RefreshUnitSprites();
 }
 
-int sub_807D9FC(void)
+int IsDorcasBlueAt7x4(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_DORCAS);
 
@@ -297,17 +297,17 @@ int sub_807D9FC(void)
 	return FALSE;
 }
 
-int sub_807DA28(void)
+int HasAtMostOneSelectableBlueUnit(void)
 {
-	return sub_807AAB0() <= 1;
+	return CountSelectableBlueUnits() <= 1;
 }
 
-void sub_807DA3C(void)
+void SetFlag_17(void)
 {
 	SetFlag(0x17);
 }
 
-int sub_807DA48(void)
+int Ch04_IsDorcasBlue(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_DORCAS);
 	int result = 0;
@@ -318,44 +318,44 @@ int sub_807DA48(void)
 	return result;
 }
 
-void sub_807DA64(void)
+void SetTenThousandGold(void)
 {
 	SetGold(10000);
 }
 
-void sub_807DA74(void)
+void Ch12_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DA84(void)
+void Ch13_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DA94(void)
+void Ch14_CheckEndingFlags(void)
 {
 	CheckFlag(8);
 	CheckFlag(7);
 }
 
-void sub_807DAA8(void)
+void Ch15_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(7);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DAC4(void)
+void Ch16_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DAD4(void)
+void Ch17_CheckEndingFlags(void)
 {
 	CheckFlag(9);
 	CheckFlag(10);
@@ -363,7 +363,7 @@ void sub_807DAD4(void)
 	CheckFlag(8);
 }
 
-int sub_807DAF4(void)
+int Ch17_CheckVillageAt6x14(void)
 {
 	if (!CheckFlag(0x08))
 		return gBmMapTerrain[14][6] != TERRAIN_RUINS;
@@ -371,15 +371,15 @@ int sub_807DAF4(void)
 	return FALSE;
 }
 
-void sub_807DB20(void)
+void Ch18_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(6);
 	CheckFlag(7);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(2);
 }
 
-void sub_807DB3C(void)
+void GiveLynModeGem(void)
 {
 	int item = 0;
 
@@ -396,7 +396,7 @@ void sub_807DB3C(void)
 		UnitAddItem(GetUnitFromCharId(CHARACTER_LYN), MakeNewItem(item));
 }
 
-int sub_807DB8C(void)
+int IsActiveUnitCaelinRetainer(void)
 {
 	int pid = gActiveUnit->pCharacterData->number;
 
@@ -415,14 +415,14 @@ int sub_807DB8C(void)
 	return FALSE;
 }
 
-void sub_807DBB0(void)
+void Ch19_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(11);
 	CheckFlag(12);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DBC8(void)
+void GiveLuciusLightning(void)
 {
 	UnitAddItem(GetUnitFromCharId(CHARACTER_LUCIUS), MakeNewItem(ITEM_LIGHT_LIGHTNING));
 	UnitAddItem(GetUnitFromCharId(CHARACTER_LUCIUS), MakeNewItem(ITEM_VULNERARY));
@@ -434,24 +434,24 @@ void sub_807DBC8(void)
 	UnitAddItem(GetUnitFromCharId(CHARACTER_CAELIN_77), MakeNewItem(ITEM_VULNERARY));
 }
 
-int sub_807DC80(void)
+int IsLuciusBlue(void)
 {
 	return UNIT_FACTION(GetUnitFromCharId(CHARACTER_LUCIUS)) == FACTION_BLUE;
 }
 
-void sub_807DC9C(void)
+void Ch20_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(10);
 	CheckFlag(11);
 	CheckFlag(12);
 	CheckFlag(13);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(14);
 	CheckFlag(15);
 	CheckFlag(16);
 }
 
-u8 sub_807DCD0(void)
+u8 CountCh20ObjectiveFlags(void)
 {
 	u8 count = CheckFlag(0x0E) != 0;
 
@@ -464,22 +464,22 @@ u8 sub_807DCD0(void)
 	return count;
 }
 
-int sub_807DD0C(void)
+int Ch20_CheckNoObjectiveFlags(void)
 {
-	return sub_807DCD0() == 0;
+	return CountCh20ObjectiveFlags() == 0;
 }
 
-int sub_807DD24(void)
+int Ch20_CheckAtMostOneObjectiveFlag(void)
 {
-	return sub_807DCD0() <= 1;
+	return CountCh20ObjectiveFlags() <= 1;
 }
 
-int sub_807DD3C(void)
+int Ch20_CheckAtMostTwoObjectiveFlags(void)
 {
-	return sub_807DCD0() <= 2;
+	return CountCh20ObjectiveFlags() <= 2;
 }
 
-int sub_807DD54(void)
+int IsBlueUnitAt3x8(void)
 {
 	struct Unit *unit = GetUnit(gBmMapUnit[8][3]);
 
@@ -489,35 +489,35 @@ int sub_807DD54(void)
 	return FALSE;
 }
 
-void sub_807DD84(void)
+void Ch21_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(10);
 	CheckFlag(11);
 	CheckFlag(12);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DDAC(void)
+void Ch22_CheckEndingFlagsAndRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(2);
 }
 
-void sub_807DDBC(void)
+void Ch23_CheckEndingFlagsAndRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(7);
 }
 
-void sub_807DDCC(void)
+void Ch24_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-int sub_807DDDC(void)
+int CheckNilsLevelAndFlag0A(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_NILS);
 
@@ -531,18 +531,18 @@ void nullsub_69(void)
 {
 }
 
-void sub_807DE0C(void)
+void Ch26_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(11);
 	CheckFlag(12);
 	CheckFlag(13);
 	CheckFlag(14);
 	CheckFlag(15);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(7);
 }
 
-void sub_807DE3C(void)
+void EventSetBgPriorities(void)
 {
 	gDispIo.bg0_ct.priority = 0;
 	gDispIo.bg1_ct.priority = 1;
@@ -550,29 +550,29 @@ void sub_807DE3C(void)
 	gDispIo.bg3_ct.priority = 3;
 }
 
-void sub_807DE6C(void)
+void GiveEliwoodDefenseStatus(void)
 {
 	SetUnitStatusExt(GetUnitFromCharId(CHARACTER_ELIWOOD), UNIT_STATUS_DEFENSE, 2);
 }
 
-void sub_807DE80(void)
+void Ch27_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(9);
 	CheckFlag(10);
 	CheckFlag(11);
 	CheckFlag(12);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807DEA4(void)
+void Ch28_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(10);
 	CheckFlag(11);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(2);
 }
 
-int sub_807DEC0(void)
+int CheckFindHiddenItem(void)
 {
 	if (gPlaySt.faction == FACTION_BLUE) {
 		int jid = gActiveUnit->pClassData->number;
@@ -593,13 +593,13 @@ ret_true:
 	return TRUE;
 }
 
-void sub_807DEFC(void)
+void Ch29_CheckEndingFlagsAndRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(2);
 }
 
-void sub_807DF0C(void)
+void RecordBlueExpTotal(void)
 {
 	u16 sum = 0;
 	int i;
@@ -610,13 +610,13 @@ void sub_807DF0C(void)
 		if (!UNIT_IS_VALID(unit))
 			continue;
 
-		sum += sub_80A0BA8(unit->pCharacterData->number);
+		sum += PidStatsGetExpGain(unit->pCharacterData->number);
 	}
 
-	gUnk_030049FC = sum;
+	gRecordedBlueExp = sum;
 }
 
-int sub_807DF44(void)
+int HasGainedSevenHundredExp(void)
 {
 	int sum = 0;
 	int i;
@@ -627,10 +627,10 @@ int sub_807DF44(void)
 		if (!UNIT_IS_VALID(unit))
 			continue;
 
-		sum += sub_80A0BA8(unit->pCharacterData->number);
+		sum += PidStatsGetExpGain(unit->pCharacterData->number);
 	}
 
-	sum -= gUnk_030049FA;
+	sum -= gBlueExpBaseline;
 
 	if (sum > 699)
 		return TRUE;
@@ -638,7 +638,7 @@ int sub_807DF44(void)
 	return FALSE;
 }
 
-int sub_807DF88(void)
+int AreLordLevelsAtLeastFifty(void)
 {
 	u16 sum = 0;
 	int i;
@@ -665,12 +665,12 @@ int sub_807DF88(void)
 	return FALSE;
 }
 
-void sub_807DFDC(ProcPtr proc)
+void EventStartTrapAnim(ProcPtr proc)
 {
-	sub_801F208(proc, 0x10, 1, 2, 3);
+	StartUnkTrapAnim(proc, 0x10, 1, 2, 3);
 }
 
-int sub_807DFF4(void)
+int IsNinianInNortheast(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_NINIAN);
 	u8 y = unit->yPos;
@@ -681,7 +681,7 @@ int sub_807DFF4(void)
 	return 0;
 }
 
-void sub_807E018(void)
+void Ch30_CheckEndingFlags(void)
 {
 	CheckFlag(11);
 	CheckFlag(12);
@@ -689,7 +689,7 @@ void sub_807E018(void)
 	CheckFlag(2);
 }
 
-void sub_807E038(void)
+void Ch31_CheckEndingFlags(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
@@ -697,27 +697,27 @@ void sub_807E038(void)
 	CheckFlag(7);
 }
 
-void sub_807E050(void)
+void Ch32_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(0xA);
 	CheckFlag(7);
 
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-int sub_807E074(void)
+int HasTwentyThousandGold(void)
 {
 	return (int)GetGold() > 19999;
 }
 
-void sub_807E090(void)
+void RemoveTwentyThousandGold(void)
 {
-	sub_807A6BC(20000);
+	RemoveGold(20000);
 }
 
-int sub_807E0A0(void)
+int CheckFlag07WithoutFlag0D(void)
 {
 	if (CheckFlag(0x07) && !CheckFlag(0x0D))
 		return TRUE;
@@ -725,13 +725,13 @@ int sub_807E0A0(void)
 	return FALSE;
 }
 
-void sub_807E0C4(void)
+void Ch33_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(14);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-u16 sub_807E0D4(u16 const *list)
+u16 GetLivingBlueExpByPidList(u16 const *list)
 {
 	int j = 0;
 	int sum = 0;
@@ -748,7 +748,7 @@ u16 sub_807E0D4(u16 const *list)
 
 		for (; list[j] != 0; j++) {
 			if (unit->pCharacterData->number == (list[j] & 0xFF))
-				sum += sub_80A0BA8(list[j]);
+				sum += PidStatsGetExpGain(list[j]);
 		}
 
 		j = 0;
@@ -757,21 +757,21 @@ u16 sub_807E0D4(u16 const *list)
 	return sum;
 }
 
-int sub_807E14C(void)
+int DoFightersHaveMoreExpThanCasters(void)
 {
-	if (sub_807E0D4(Pids_Ch34_Fighters) > sub_807E0D4(Pids_Ch34_Casters))
+	if (GetLivingBlueExpByPidList(Pids_Ch34_Fighters) > GetLivingBlueExpByPidList(Pids_Ch34_Casters))
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_807E178(void)
+void Ch34_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-int sub_807E188(void)
+int Ch35_CheckAtMostOneFlag09To0B(void)
 {
 	int count = CheckFlag(0x09) != 0;
 
@@ -784,16 +784,16 @@ int sub_807E188(void)
 	return count <= 1;
 }
 
-void sub_807E1C4(void)
+void Ch35_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(12);
 	CheckFlag(13);
 	CheckFlag(14);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(7);
 }
 
-int sub_807E1E8(void)
+int Ch36_CheckAtMostThreeFlags09To11(void)
 {
 	int count = CheckFlag(0x09) != 0;
 
@@ -827,7 +827,7 @@ int sub_807E1E8(void)
 	return FALSE;
 }
 
-void sub_807E27C(void)
+void Ch36_CheckEndingFlags(void)
 {
 	CheckFlag(0x12);
 	CheckFlag(0x13);
@@ -836,7 +836,7 @@ void sub_807E27C(void)
 	CheckFlag(7);
 }
 
-void sub_807E2A0(void)
+void Ch37_CheckEndingFlags(void)
 {
 	CheckFlag(13);
 	CheckFlag(14);
@@ -846,16 +846,16 @@ void sub_807E2A0(void)
 	CheckFlag(8);
 }
 
-void sub_807E2CC(void)
+void Ch38_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(10);
 	CheckFlag(11);
 	CheckFlag(12);
 	CheckFlag(13);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807E2F0(struct EventProc *proc)
+void StartSoniaMapEffect(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct Unit *unit = GetUnitFromCharId(CHARACTER_SONIA);
@@ -869,13 +869,13 @@ void sub_807E2F0(struct EventProc *proc)
 		cy = gBmSt.camera.y - 8;
 		y -= cy;
 
-		sub_80211D8(proc, x, y);
+		StartEventMapSpotlight(proc, x, y);
 
 		proc->unk_4D = TRUE;
 	}
 }
 
-void sub_807E340(struct ProcEventCameraShake *proc)
+void Ch39_CameraShake_Loop(struct ProcEventCameraShake *proc)
 {
 	if ((GetGameTime() & 1) == 0) {
 		proc->timer++;
@@ -883,7 +883,7 @@ void sub_807E340(struct ProcEventCameraShake *proc)
 	}
 }
 
-void sub_807E378(struct EventProc *proc)
+void StartCh39CameraShake(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct ProcEventCameraShake *shake = Proc_Start(ProcScr_Ch39_CameraShake, PROC_TREE_VSYNC);
@@ -895,14 +895,14 @@ void sub_807E378(struct EventProc *proc)
 	}
 }
 
-void sub_807E3BC(void)
+void EndCh39CameraShake(void)
 {
 	Proc_EndEach(ProcScr_Ch39_CameraShake);
 	gBmSt.camera.x = (gBmSt.camera.x + 0xF) & ~0xF;
 	Sound_FadeOutSE(4);
 }
 
-void sub_807E3E8(struct ProcEventCameraShake *proc)
+void LimstellaPaletteFade_Loop(struct ProcEventCameraShake *proc)
 {
 	ColorFadeTick();
 	EnablePalSync();
@@ -915,20 +915,20 @@ void nullsub_70(void)
 {
 }
 
-void sub_807E414(struct ProcEventCameraShake *proc)
+void LimstellaPaletteFade_Init(struct ProcEventCameraShake *proc)
 {
 	proc->timer = 15;
-	sub_807E3E8(proc);
+	LimstellaPaletteFade_Loop(proc);
 }
 
-void sub_807E428(struct ProcEventCameraShake *proc)
+void LimstellaPaletteFade_Reverse(struct ProcEventCameraShake *proc)
 {
 	gFadeComponentStep[0x1B] = -1;
 	proc->timer = 15;
-	sub_807E3E8(proc);
+	LimstellaPaletteFade_Loop(proc);
 }
 
-void sub_807E444(struct EventProc *proc)
+void StartLimstellaPaletteFade(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct Unit *unit = GetUnitFromCharId(CHARACTER_LIMSTELLA);
@@ -948,13 +948,13 @@ void sub_807E444(struct EventProc *proc)
 	}
 }
 
-void sub_807E4A4(struct EventProc *proc)
+void ResumeLimstellaPaletteFade(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED))
 		Proc_BreakEach(ProcScr_Ch39_LimstellaPaletteFade);
 }
 
-void sub_807E4C0(struct EventProc *proc)
+void SetBrendanWarriorClass(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct Unit *unit = GetUnitFromCharId(CHARACTER_BRENDAN_84);
@@ -964,17 +964,17 @@ void sub_807E4C0(struct EventProc *proc)
 	}
 }
 
-void sub_807E4E8(struct EventProc *proc)
+void StartBrendanMuEffect(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct Unit *unit = GetUnitFromCharId(CHARACTER_BRENDAN_84);
 
 		HideUnitSprite(unit);
-		sub_806DD98(StartMu(unit));
+		StartMuDeathFade(StartMu(unit));
 	}
 }
 
-void sub_807E514(void)
+void LoadLloydOrLinus(void)
 {
 	if (CheckFlag(0x70))
 		LoadUnit(Units_Ch39_Lloyd);
@@ -982,7 +982,7 @@ void sub_807E514(void)
 		LoadUnit(Units_Ch39_Linus);
 }
 
-int sub_807E540(void)
+int IsPlayerLeaderInCombat(void)
 {
 	if (gBattleActor.unit.pCharacterData->number == GetPlayerLeaderUnitId())
 		return TRUE;
@@ -993,13 +993,13 @@ int sub_807E540(void)
 	return FALSE;
 }
 
-void sub_807E574(void)
+void Ch39_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(10);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807E584(struct EventProc *proc)
+void StartNergalMapEffect(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
 		struct Unit *unit = GetUnitFromCharId(CHARACTER_NERGAL);
@@ -1013,30 +1013,30 @@ void sub_807E584(struct EventProc *proc)
 		cy = gBmSt.camera.y - 8;
 		y -= cy;
 
-		sub_80211D8(proc, x, y);
+		StartEventMapSpotlight(proc, x, y);
 
 		proc->unk_4D = TRUE;
 	}
 }
 
-void sub_807E5D4(void)
+void Ch40_CheckRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807E5E0(struct EventProc *proc)
+void StartCh40Stars(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED)) {
-		sub_8021550(proc,
+		StartEmitStarsAnim(proc,
 			0x7F - gBmSt.camera.x, 0x18 - gBmSt.camera.y,
 			0x87 - gBmSt.camera.x, 0x30 - gBmSt.camera.y);
 	}
 }
 
-void sub_807E624(struct EventProc *proc)
+void EndCh40Stars(struct EventProc *proc)
 {
 	if (!(proc->flags & EVENT_FLAG_SKIPPED))
-		sub_80215B8();
+		ClearEmitedStars();
 }
 
 void EventCall_SwingSwordfx(struct EventProc *proc)
@@ -1090,34 +1090,34 @@ void EventCall_PutFallNinian(void)
 	}
 }
 
-void sub_807E734(void)
+void Ch41_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(10);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807E750(void)
+void Ch42_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(10);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 	CheckFlag(2);
 }
 
-int sub_807E774(void)
+int CanBartreChallengeKarla(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_BARTRE);
 
-	if (sub_807A794() && unit->pClassData->number == CLASS_WARRIOR && unit->level > 4)
+	if (IsBartreBlueDeployed() && unit->pClassData->number == CLASS_WARRIOR && unit->level > 4)
 		return TRUE;
 
 	return FALSE;
 }
 
-int sub_807E7A4(void)
+int DoesBartreHaveUsableWeapon(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_BARTRE);
 	u8 i;
@@ -1131,7 +1131,7 @@ int sub_807E7A4(void)
 	return FALSE;
 }
 
-int sub_807E7F8(void)
+int IsKarlaInNorthwest(void)
 {
 	struct Unit *unit = GetUnitFromCharId(CHARACTER_KARLA);
 
@@ -1141,17 +1141,17 @@ int sub_807E7F8(void)
 	return FALSE;
 }
 
-int sub_807E81C(void)
+int IsBartreAtZeroHp(void)
 {
 	return GetUnitCurrentHp(GetUnitFromCharId(CHARACTER_BARTRE)) == 0;
 }
 
-int sub_807E838(void)
+int IsKarlaAtZeroHp(void)
 {
 	return GetUnitCurrentHp(GetUnitFromCharId(CHARACTER_KARLA)) == 0;
 }
 
-void sub_807E854(void)
+void KillBartre(void)
 {
 	int pid = CHARACTER_BARTRE;
 	int i;
@@ -1194,23 +1194,23 @@ void nullsub_20(void)
 {
 }
 
-int sub_807E908(void)
+int IsVillageAt5x2RuinedOnRedPhase(void)
 {
-	if (sub_807AD78())
+	if (IsRedPhase())
 		return gBmMapTerrain[2][5] == TERRAIN_RUINS;
 
 	return FALSE;
 }
 
-void sub_807E934(void)
+void Ch44_CheckEndingFlagsAndRout(void)
 {
 	CheckFlag(8);
 	CheckFlag(9);
 	CheckFlag(10);
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-int sub_807E950(void)
+int Ch45_CheckBlueInTargetArea(void)
 {
 	s8 positions[10][2] = {
 		{ 8, 10 }, { 12, 10 },
@@ -1231,14 +1231,14 @@ int sub_807E950(void)
 	return FALSE;
 }
 
-void sub_807E9A4(void)
+void GiveAthosSolKatti(void)
 {
 	UnitAddItem(GetUnitFromCharId(CHARACTER_ATHOS), MakeNewItem(ITEM_SWORD_SOL_KATTI));
 }
 
-void sub_807E9C4(struct ProcEvent_0807DC14 *proc)
+void Ch46PartyTalk_Init(struct ProcCh46PartyTalk *proc)
 {
-	struct Event_0807DC14Sub *sub = &proc->unk_60;
+	struct Ch46PartyTalkState *sub = &proc->unk_60;
 
 	sub->unk_00 = 0;
 	sub->unk_01 = 0;
@@ -1248,7 +1248,7 @@ void sub_807E9C4(struct ProcEvent_0807DC14 *proc)
 	InitTalk(0x80, 2, TRUE);
 }
 
-int sub_807E9E0(int key)
+int GetCh46PartyTalkMsg(int key)
 {
 	int i;
 
@@ -1260,9 +1260,9 @@ int sub_807E9E0(int key)
 	return 0;
 }
 
-int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
+int Ch46PartyTalk_Loop(struct ProcCh46PartyTalk *proc)
 {
-	struct Event_0807DC14Sub *sub = &proc->unk_60;
+	struct Ch46PartyTalkState *sub = &proc->unk_60;
 	struct Unit *unit;
 	int active;
 	int i;
@@ -1307,7 +1307,7 @@ int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
 			if (sub->unk_02 == CHARACTER_NILS)
 				continue;
 
-			sub->unk_04 = sub_807E9E0(sub->unk_02);
+			sub->unk_04 = GetCh46PartyTalkMsg(sub->unk_02);
 			sub->unk_01 = i + 1;
 			sub->unk_00++;
 
@@ -1329,9 +1329,9 @@ int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
 
 	case 2:
 		if (Proc_Find(ProcScr_Face)) {
-			sub_80095E4();
+			ClearTalkBubble();
 			Proc_ForEach(ProcScr_Face, (ProcFunc)StartFaceFadeOut);
-			sub_80149B4(proc, 8);
+			StartTemporaryLock(proc, 8);
 		}
 
 		sub->unk_00++;
@@ -1339,14 +1339,14 @@ int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
 
 	case 3:
 		if (sub->unk_04 != 0) {
-			sub_8007DF4();
-			sub_800968C();
-			sub_8009628();
+			SetInitTalkTextFont();
+			ClearTalkText();
+			ClearPutTalkText();
 			ClearTalk();
 
 			StartTalkExt(10, 14, DecodeMsg(sub->unk_04), NULL);
-			sub_8007F84(1);
-			sub_8008CB8(1);
+			SetTalkPrintColor(1);
+			SetActiveTalkFace(1);
 		}
 
 		sub->unk_00 = active;
@@ -1356,7 +1356,7 @@ int sub_807EA0C(struct ProcEvent_0807DC14 *proc)
 	return TRUE;
 }
 
-void sub_807EB44(void)
+void Ch46_ClearTalkBackground(void)
 {
 	CpuFastFill(0, (void *)VRAM, 0x20);
 
@@ -1366,7 +1366,7 @@ void sub_807EB44(void)
 	EnableBgSync(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
 
-void sub_807EB80(void)
+void Ch46_RefreshDeployment(void)
 {
 	InitPlayerUnitPositionsForPrepScreen();
 	SyncUnitDeploymentState();
@@ -1376,15 +1376,15 @@ void sub_807EB80(void)
 	RenderMap();
 }
 
-int sub_807EB9C(void)
+int CheckHectorLynSupportAndFlag07(void)
 {
-	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && sub_807AC6C() && CheckFlag(0x07))
+	if (gPlaySt.chapterModeIndex == CHAPTER_MODE_HECTOR && AreHectorAndLynAtMaxSupport() && CheckFlag(0x07))
 		return TRUE;
 
 	return FALSE;
 }
 
-void sub_807EBCC(void)
+void LoadFinalChapterAllies(void)
 {
 	struct EventLoadPos positions[7] = {
 		{ 8, 12 }, { 7, 13 }, { 4, 11 }, { 9, 13 }, { 10, 10 }, { 4, 9 }, { 10, 12 },
@@ -1428,7 +1428,7 @@ void sub_807EBCC(void)
 	RefreshUnitSprites();
 }
 
-void sub_807EC58(struct EventProc *proc)
+void LoadFinalChapterLords(struct EventProc *proc)
 {
 	int pids[3];
 	struct EventLoadPos positions[3] = {
@@ -1605,17 +1605,17 @@ void Finial_EventLoadAllies4(struct EventProc *proc)
 	RefreshUnitSprites();
 }
 
-void sub_807EF5C(void)
+void Ch46_CheckRout(void)
 {
-	sub_807AA5C();
+	AreAllEnemiesDead();
 }
 
-void sub_807EF68(void)
+void StartAthosHealEffect(void)
 {
 	StartStatusHealEffect(GetUnitFromCharId(CHARACTER_ATHOS), NULL);
 }
 
-void sub_807EF7C(void)
+void LoadFireDragonCutsceneParty(void)
 {
 	struct UnitDefinition const *def = Units_Ch47_CutsceneParty;
 	struct Unit *leader;
@@ -1667,7 +1667,7 @@ void sub_807EF7C(void)
 	RefreshUnitSprites();
 }
 
-void sub_807F104(void)
+void LoadFireDragonPlayerUnits(void)
 {
 	struct UnitDefinition const *def = Units_Ch47_Player;
 	int i;
@@ -1700,23 +1700,23 @@ void sub_807F104(void)
 	RefreshUnitSprites();
 }
 
-void sub_807F16C(struct UnitDefinition const *def, int pid)
+void LoadDeployedCutsceneUnit(struct UnitDefinition const *def, int pid)
 {
 	struct Unit *unit = GetUnitFromCharId(pid);
 
 	if (!(unit->state & (US_DEAD | US_NOT_DEPLOYED)))
-		sub_8012440(def, 0);
+		PrepareEventLoadUnitBuffer(def, 0);
 	else
 		unit->state |= US_HIDDEN | US_NOT_DEPLOYED;
 }
 
-void sub_807F198(void)
+void LoadAthosAndNilsForCutscene(void)
 {
-	sub_807F16C(Units_Ch47_CutsceneAthosAlt, 0x27);
-	sub_807F16C(Units_Ch47_CutsceneNilsAlt, 0x26);
+	LoadDeployedCutsceneUnit(Units_Ch47_CutsceneAthosAlt, 0x27);
+	LoadDeployedCutsceneUnit(Units_Ch47_CutsceneNilsAlt, 0x26);
 }
 
-void sub_807F1B8(void)
+void LoadNilsAt14x18(void)
 {
 	EventLoadUnit(0x26, 0, 14, 18, 14, 18, 0, NULL);
 }

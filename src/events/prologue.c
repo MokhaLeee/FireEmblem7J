@@ -42,8 +42,8 @@ static const EventScr EventScr_Prologue_Beginning[] = {
 	EvtUnitCameraOff
 	EvtLoadUnits(Units_Ch00_Initial)
 	EvtWaitForMovement
-	EvtAsmc(sub_807B3AC)
-	EvtAsmc(sub_807B448)
+	EvtAsmc(LockEventMapDisplay)
+	EvtAsmc(ResetAllBG)
 	EvtPaletteFadeFromBlack(2)
 	EvtEnterMap
 	EvtCgTalk(MSG_833, 1)
@@ -100,7 +100,7 @@ static const EventScr EventScr_Ch00_Turn_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(1, 44, 32, MSG_838)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch00_Tactician)
 	EvtWaitForMovement
@@ -122,7 +122,7 @@ static const EventScr EventScr_Ch00_TutorialD_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(1, 16, 16, MSG_840)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtGotoIfyDifficulty(1, 0x63)
 	EvtMenuOverrideHide(0x71)
@@ -135,7 +135,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_Turn_2[] = {
 	EvtGotoIfyDifficulty(1, 0x63)
 	EvtSilentSkip
-	EvtSetFightScriptOverride(BattleScr_08D6FC90)
+	EvtSetFightScriptOverride(BattleScr_Ch00_Turn_2)
 	EvtLabel(0x63)
 	EvtClearSkip
 	EvtEndA
@@ -150,7 +150,7 @@ static const EventScr EventScr_Ch00_TutorialD_2[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(1, 16, 16, MSG_848)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtMenuOverrideHide(0x71)
 	EvtLabel(0x63)
@@ -162,7 +162,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_TutorialD_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
-	EvtSetFightScriptOverride(BattleScr_08D6FCA0)
+	EvtSetFightScriptOverride(BattleScr_Ch00_TutorialD_3)
 	EvtTalk(MSG_84D)
 	EvtClearTalk
 	EvtMenuOverrideHide(0x71)
@@ -175,7 +175,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_Turn_3[] = {
 	EvtGotoIfyDifficulty(0x1, 0x63)
 	EvtSilentSkip
-	EvtSetFightScriptOverride(BattleScr_08D6FCB0)
+	EvtSetFightScriptOverride(BattleScr_Ch00_Turn_3)
 	EvtLabel(0x63)
 	EvtClearSkip
 	EvtEndA
@@ -190,11 +190,11 @@ static const EventScr EventScr_Ch00_TutorialD_4[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 60, 32, MSG_850)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSleep(64)
 	EvtMenuOverrideHide(0x71)
 	EvtLabel(0x63)
@@ -207,19 +207,19 @@ static const EventScr EventScr_Ch00_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_839)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_83A)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtTutorialCursors(AreaList_Ch00_TutorialB1)
 	EvtGotoIfnTutorial(0x33)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_83B)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x33)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x63)
 	EvtClearSkip
@@ -232,13 +232,13 @@ static const EventScr EventScr_Ch00_TutorialA_2[] = {
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_841)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtTutorialCursorsTargetMove
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_842)
-	EvtAsmcWait2(sub_8083B80)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(BoxTalkActive)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x63)
 	EvtMenuOverrideHide(0x67)
@@ -252,13 +252,13 @@ static const EventScr EventScr_Ch00_TutorialA_3[] = {
 	EvtTutorialCursors(AreaList_Ch00_TutorialB3)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_849)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_84A)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x67)
 	EvtMenuOverrideDisable(0x36)
@@ -272,7 +272,7 @@ static const EventScr EventScr_Ch00_TutorialA_4[] = {
 	EvtSilentSkip
 	EvtTutorialCursors(AreaList_Ch00_TutorialB4)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x63)
 	EvtMenuOverrideHide(0x67)
@@ -285,7 +285,7 @@ static const EventScr EventScr_Ch00_TutorialA_5[] = {
 	EvtSilentSkip
 	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x63)
 	EvtMenuOverrideHide(0x67)
@@ -299,8 +299,8 @@ static const EventScr EventScr_Ch00_TutorialB_1[] = {
 	EvtTutorialCursors(AreaList_Ch00_TutorialB1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 16, MSG_83C)
-	EvtAsmcWait2(sub_8083B80)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(BoxTalkActive)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0xC)
 	EvtClearSkip
 	EvtEndA
@@ -312,13 +312,13 @@ static const EventScr EventScr_Ch00_TutorialB_2[] = {
 	EvtTutorialCursorsTargetMove
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 32, 16, MSG_843)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 16, MSG_844)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0xD)
 	EvtClearSkip
 	EvtEndA
@@ -329,7 +329,7 @@ static const EventScr EventScr_Ch00_TutorialB_3[] = {
 	EvtSilentSkip
 	EvtTutorialCursors(AreaList_Ch00_TutorialB3)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0xE)
 	EvtClearSkip
 	EvtEndA
@@ -340,7 +340,7 @@ static const EventScr EventScr_Ch00_TutorialB_4[] = {
 	EvtSilentSkip
 	EvtTutorialCursors(AreaList_Ch00_TutorialB4)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0xF)
 	EvtClearSkip
 	EvtEndA
@@ -351,7 +351,7 @@ static const EventScr EventScr_Ch00_TutorialB_5[] = {
 	EvtSilentSkip
 	EvtTutorialCursors(AreaList_Ch00_TutorialB5)
 	EvtSleep(40)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0x10)
 	EvtClearSkip
 	EvtEndA
@@ -360,11 +360,11 @@ static const EventScr EventScr_Ch00_TutorialB_5[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_TutorialC_1[] = {
 	EvtSilentSkip
-	EvtAsmc(sub_804B29C)
+	EvtAsmc(FreezeActiveMenu)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 16, MSG_83D)
-	EvtAsmcWait2(sub_8083B80)
-	EvtAsmc(sub_804B2BC)
+	EvtAsmcWait2(BoxTalkActive)
+	EvtAsmc(UnfreezeActiveMenu)
 	EvtClearSkip
 	EvtEndA
 };
@@ -372,17 +372,17 @@ static const EventScr EventScr_Ch00_TutorialC_1[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_TutorialC_2[] = {
 	EvtSilentSkip
-	EvtAsmc(sub_804B29C)
+	EvtAsmc(FreezeActiveMenu)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 16, MSG_845)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 64, 16, MSG_846)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
-	EvtAsmc(sub_804B2BC)
-	EvtSetFightScriptOverride(BattleScr_08D6FC80)
+	EvtAsmc(UnfreezeActiveMenu)
+	EvtSetFightScriptOverride(BattleScr_Ch00_TutorialC_2)
 	EvtClearSkip
 	EvtEndA
 };
@@ -390,16 +390,16 @@ static const EventScr EventScr_Ch00_TutorialC_2[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch00_TutorialC_3[] = {
 	EvtSilentSkip
-	EvtAsmc(sub_804B29C)
+	EvtAsmc(FreezeActiveMenu)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 16, 96, MSG_84B)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGotoIfnTutorial(0x32)
 	EvtSleep(8)
 	EvtBoxTalk(0x1, 16, 96, MSG_84C)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
-	EvtAsmc(sub_804B2BC)
+	EvtAsmc(UnfreezeActiveMenu)
 	EvtClearSkip
 	EvtEndA
 };
@@ -462,9 +462,9 @@ static const EventScr EventScr_Ch00_Ending[] = {
 	EvtFadeBgmOut(0x6)
 	EvtPaletteFadeToBlack(0x3)
 	EvtExitMap
-	EvtAsmc(sub_807B3AC)
-	EvtAsmc(sub_807B32C)
-	EvtAsmc(sub_807B448)
+	EvtAsmc(LockEventMapDisplay)
+	EvtAsmc(ResetAllPlayerUnitState)
+	EvtAsmc(ResetAllBG)
 	EvtSleep(30)
 	EvtPlayBgm(0x3AB)
 	EvtPaletteFadeFromBlack(0x2)
@@ -499,7 +499,7 @@ static const EventScr EventScr_Ch00_Ending[] = {
 	EvtEnterMap
 	EvtSleep(8)
 	EvtBoxTalk(0x5, 0, 0, MSG_857)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtGoto(0x34)
 	EvtLabel(0x33)
 	EvtFadeToBlack(0x4)

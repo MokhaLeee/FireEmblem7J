@@ -45,7 +45,7 @@ int GetPlayerLeaderUnitId(void)
 
 void sub_8030814(void)
 {
-	const struct UnitDefinition *uDef = sub_8079A50();
+	const struct UnitDefinition *uDef = GetDeployUnitInfoList();
 
 	BmMapFill(gBmMapRange, 0);
 	BmMapFill(gBmMapMovement, -1);
@@ -162,13 +162,13 @@ void sub_8030A14(void)
 
 void sub_8030A30(ProcPtr proc)
 {
-	sub_8013EF8(0xC0, 0xC0, 0xC0, 0x100, 0x100, 0x100, 0xFF00FFF0, 0x40, proc);
+	StartEventPaletteFade(0xC0, 0xC0, 0xC0, 0x100, 0x100, 0x100, 0xFF00FFF0, 0x40, proc);
 }
 
 void sub_8030A5C(ProcPtr proc)
 {
 	ArchiveCurrentPalettes();
-	sub_8013EF8(0x100, 0x100, 0x100, 0xC0, 0xC0, 0xC0, 0xFF00FFF0, 0x40, proc);
+	StartEventPaletteFade(0x100, 0x100, 0x100, 0xC0, 0xC0, 0xC0, 0xFF00FFF0, 0x40, proc);
 }
 
 void sub_8030A90(struct ProcPrepSallyCursor *proc)
@@ -567,16 +567,16 @@ void sub_80313E8(ProcPtr proc)
 	info.xPos = gBmSt.cursor.x;
 	info.yPos = gBmSt.cursor.y;
 
-	if (!sub_80788FC(&info))
+	if (!SearchAvailableEvent(&info))
 		return;
 
 	switch (info.commandId) {
 	case 0x13:
-		sub_80B11FC(0, (u16 *)info.script);
+		StartArmoryScreenOrphaned(0, (u16 *)info.script);
 		break;
 
 	case 0x14:
-		sub_80B121C(0, (u16 *)info.script);
+		StartVendorScreenOrphaned(0, (u16 *)info.script);
 		break;
 	}
 }
@@ -653,7 +653,7 @@ void sub_8031610(ProcPtr proc)
 {
 	StartBgmVolumeChange(0x100, 0x80, 0x20, NULL);
 	SyncUnitDeploymentState();
-	sub_80A5AF8(proc);
+	StartChapterSaveMenu(proc);
 }
 
 void sub_8031634(void)

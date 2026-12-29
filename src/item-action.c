@@ -231,10 +231,10 @@ void DoItemFortifyStaffAction(ProcPtr proc)
 		GetUnit(gActionSt.instigator),
 		GetUnit(gActionSt.instigator)->items[gActionSt.item_slot]);
 
-	targetCount = sub_804B950();
+	targetCount = CountTargets();
 
 	for (i = 0; i < targetCount; i++)
-		AddUnitHp(GetUnit(sub_804B95C(i)->uid), amount);
+		AddUnitHp(GetUnit(GetTarget(i)->uid), amount);
 
 	BattleApplyItemEffect(proc);
 	BeginBattleAnimations();
@@ -276,10 +276,10 @@ void DoItemSaintStaffAction(ProcPtr proc)
 
 	ListSaintsStaffTargets(GetUnit(gActionSt.instigator));
 
-	targetCount = sub_804B950();
+	targetCount = CountTargets();
 
 	for (i = 0; i < targetCount; i++) {
-		struct Unit *target = GetUnit(sub_804B95C(i)->uid);
+		struct Unit *target = GetUnit(GetTarget(i)->uid);
 
 		SetUnitHp(target, GetUnitMaxHp(target));
 		SetUnitStatus(target, UNIT_STATUS_NONE);
@@ -362,12 +362,12 @@ void DoItemKeyAction(void)
 	x = GetUnit(gActionSt.instigator)->xPos;
 	y = GetUnit(gActionSt.instigator)->yPos;
 
-	sub_8079710(x - 1, y);
-	sub_8079710(x + 1, y);
-	sub_8079710(x, y - 1);
-	sub_8079710(x, y + 1);
+	StartAvailableDoorTileEvent(x - 1, y);
+	StartAvailableDoorTileEvent(x + 1, y);
+	StartAvailableDoorTileEvent(x, y - 1);
+	StartAvailableDoorTileEvent(x, y + 1);
 
-	sub_80796CC(x, y);
+	StartAvailableChestTileEvent(x, y);
 
 	PlaySoundEffect(0xB1);
 

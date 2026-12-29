@@ -652,7 +652,7 @@ static const EventScr EventScr_LoadUnits_Ch26_Beginning_MixedA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7BE2C[] = {
+static const EventScr EventScr_Ch26_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -710,11 +710,11 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtClearTalk
 	EvtWarpPos(8, 17, 0x0)
 	EvtMovePidInstant(CHARACTER_CITIZEN_DA, 0, 0)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(64)
 	EvtWarpPos(10, 19, 0x1)
 	EvtMovePidInstant(CHARACTER_CITIZEN_DA, 10, 19)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(64)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -730,7 +730,7 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtRemovePid(CHARACTER_NINIAN)
 	EvtWarpPos(9, 19, 0x0)
 	EvtMovePidInstant(CHARACTER_CITIZEN_DA, 0, 0)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(32)
 	EvtGotoIfxDeployed(0x0, 0x1, CHARACTER_LYN)
 	EvtSavePositionPid(CHARACTER_LYN, 0x1)
@@ -743,7 +743,7 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtSleep(32)
 	EvtWarpPos(14, 2, 0x1)
 	EvtMovePidInstant(CHARACTER_CITIZEN_DA, 14, 2)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(32)
 	EvtLoadUnits(Units_Ch26_Beginning_GreenB)
 	EvtWaitForMovement
@@ -763,7 +763,7 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x2F, 0xD, 0x5)
 	EvtUnitCameraOff
 	EvtLoadUnits(Units_Ch26_Beginning_MixedA)
@@ -780,7 +780,7 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtUnitCameraOff
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtBackground(0x53)
 	EvtSleep(30)
 	EvtFadeBgmIn(0x4A, 0x0)
@@ -794,7 +794,7 @@ static const EventScr EventScr_Ch26_Beginning[] = {
 	EvtFadeBgmOut(0x6)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x1A, 0xA, 0x7)
 	EvtLoadUnits(Units_Ch26_Beginning_BlueA)
 	EvtLoadUnitsAlive(Units_Ch26_Beginning_BlueB)
@@ -833,7 +833,7 @@ static const EventScr EventScr_Ch26_Turn_1[] = {
 	EvtLabel(0x1)
 	EvtUnitCameraOn
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_SAIN)
 	EvtFadeBgmOut(0x4)
@@ -979,8 +979,8 @@ const struct EventSpriteAnimConf EventSpriteAnimConf_SpawnAssassin[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch26_Ending[] = {
-	EvtAsmc(sub_807DE0C)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch26_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x0)
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
@@ -991,7 +991,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtAsmc(SetFlag_145)
 	EvtSleep(30)
 	EvtBackground(0x46)
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
 	EvtTalk(MSG_BB8)
@@ -1001,7 +1001,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtFadeBgmOut(0x4)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x2F, 0xD, 0x19)
 	EvtSleep(30)
 	EvtFadeFromBlack(0x4)
@@ -1146,8 +1146,8 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtSleep(30)
 	EvtLoadUnits(Units_Ch26_Ending_RedC)
 	EvtWaitForMovement
-	EvtAsmc2(sub_807DE3C)
-	EvtAsmc(sub_807B400)
+	EvtAsmc2(EventSetBgPriorities)
+	EvtAsmc(RestoreEventMapDisplay)
 	EvtAsmc2(QuintessenceFx_Goto_B)
 	EvtSleep(30)
 	EvtCameraPosition(13, 0)
@@ -1230,7 +1230,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtPlayBgm(0x35)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
-	EvtAsmc(sub_807B3AC)
+	EvtAsmc(LockEventMapDisplay)
 	EvtSpriteAnimEnd
 	EvtMixPaletteEnd
 	EvtBackground(0x5C)
@@ -1259,7 +1259,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtWarpPos(13, 5, 0x0)
 	EvtMovePidInstant(CHARACTER_NERGAL, 0, 0)
 	EvtWaitForMovement
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtAsmc2(StartDragonFlamefx)
 	EvtSleep(30)
 	EvtTalkOpaque(MSG_BCE)
@@ -1290,7 +1290,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtClearTalk
 	EvtWarpPos(11, 11, 0x1)
 	EvtMovePidInstant(CHARACTER_NERGAL, 11, 11)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(30)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -1353,7 +1353,7 @@ static const EventScr EventScr_Ch26_Ending[] = {
 	EvtCgTalkMore(MSG_BD4, 0x1)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc2(sub_807B448)
+	EvtAsmc2(ResetAllBG)
 	EvtPaletteFadeFromBlack(0x2)
 	EvtEnterMap
 	EvtSleep(64)

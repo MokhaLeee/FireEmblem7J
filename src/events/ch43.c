@@ -113,7 +113,7 @@ static const EventScr EventScr_LoadUnits_Ch43_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D86120[] = {
+static const EventScr EventScr_Ch43_NextChapter44[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtFadeBgmOut(0x4)
@@ -121,7 +121,7 @@ static const EventScr EventScr_080D86120[] = {
 	EvtExitMap
 	EvtSleep(32)
 	EvtPlayBgm(0x4A)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSleep(64)
 	EvtSetMap(0x2F, 0xD, 0x0)
 	EvtUnitCameraOff
@@ -149,7 +149,7 @@ static const EventScr EventScr_080D86120[] = {
 	EvtFadeFromWhite(0x10)
 	EvtEnterMap
 	EvtSleep(30)
-	EvtAsmc2(sub_807D938)
+	EvtAsmc2(StartMapChangeFlush)
 	EvtSleep(60)
 	EvtTalk(MSG_E20)
 	EvtFadeToBlack(0x4)
@@ -162,7 +162,7 @@ static const EventScr EventScr_080D86120[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D86204[] = {
+static const EventScr EventScr_Ch43_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -184,7 +184,7 @@ static const EventScr EventScr_Ch43_Beginning[] = {
 	EvtLoadUnits(Units_Ch43_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch43_Beginning_BlueB)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x3, 0x4)
 	EvtWaitForMovement
 	EvtFadeToBlack(0x10)
@@ -196,11 +196,11 @@ static const EventScr EventScr_Ch43_Beginning[] = {
 	EvtClearTalk
 	EvtSleep(64)
 	EvtTalk(MSG_E22)
-	EvtGotoIfnFunc(0xA, sub_807AC30)
+	EvtGotoIfnFunc(0xA, AreEliwoodAndLynAtMaxSupport)
 	EvtTalkMore(MSG_E24)
 	EvtGoto(0x14)
 	EvtLabel(0xA)
-	EvtGotoIfnFunc(0xB, sub_807AC6C)
+	EvtGotoIfnFunc(0xB, AreHectorAndLynAtMaxSupport)
 	EvtTalkMore(MSG_E25)
 	EvtGoto(0x14)
 	EvtLabel(0xB)
@@ -236,7 +236,7 @@ static const EventScr EventScr_Ch43_Turn_1[] = {
 	EvtEnterMap
 	EvtGiveGold(0x1, 0x7530)
 	EvtYesSkip
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_BARTRE)
 	EvtSleep(60)
 	EvtCameraPid(CHARACTER_BARTRE)
@@ -245,7 +245,7 @@ static const EventScr EventScr_Ch43_Turn_1[] = {
 	EvtClearTalk
 	EvtLabel(0x7)
 	EvtGotoIfyEliwoodMode(0x9)
-	EvtGotoIfnFunc(0x9, sub_807E774)
+	EvtGotoIfnFunc(0x9, CanBartreChallengeKarla)
 	EvtSleep(60)
 	EvtLoadUnits(Units_Ch43_Turn_1)
 	EvtWaitForMovement
@@ -290,7 +290,7 @@ static const EventScr EventScr_Ch43_Character_3[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const struct BattleHit BattleScr_08D86434[] = {
+static const struct BattleHit BattleScr_Ch43_Unused[] = {
 	{ 0x0, 0x1, 0x0 },
 	{ 0x8, 0x8, 0x0 },
 	{ 0x0, 0x80, 0x0 },
@@ -300,7 +300,7 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch43_Character_4[] = {
 	EvtOverrideBgm(0x3AC)
 	EvtTalk(MSG_E2A)
-	EvtGotoIfnFunc(0x5, sub_807E7A4)
+	EvtGotoIfnFunc(0x5, DoesBartreHaveUsableWeapon)
 	EvtClearTalk
 	EvtAsmc(EventApplyPlayerUnitMove)
 	EvtFightScript(CHARACTER_BARTRE, CHARACTER_KARLA, 0, 0x0, 0x0, 0x1)
@@ -308,7 +308,7 @@ static const EventScr EventScr_Ch43_Character_4[] = {
 	EvtLabel(0x5)
 	EvtTalkMore(MSG_E2B)
 	EvtClearTalk
-	EvtGotoIfnFunc(0x6, sub_807E7F8)
+	EvtGotoIfnFunc(0x6, IsKarlaInNorthwest)
 	EvtMovePid(CHARACTER_KARLA, -1, 0)
 	EvtGoto(0x7)
 	EvtLabel(0x6)
@@ -336,7 +336,7 @@ static const EventScr EventScr_Ch43_Location_1[] = {
 	EvtBackground(0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfyFlag(0x5, 0xC)
 	EvtSetFlag(0xC)
 	EvtTalkByTactRank(0x0, TalkMsgs_Ch43_ByTactRank_1)
@@ -354,16 +354,16 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch43_Misc_1[] = {
 	EvtGotoIfyEliwoodMode(0x9)
 	EvtGotoIfyActive(0x0, 0x8, CHARACTER_BARTRE)
-	EvtGotoIfnFunc(0x5, sub_807E81C)
+	EvtGotoIfnFunc(0x5, IsBartreAtZeroHp)
 	EvtSetState(CHARACTER_BARTRE, 0x4)
-	EvtAsmc(sub_807E854)
+	EvtAsmc(KillBartre)
 	EvtHidePid(CHARACTER_BARTRE)
 	EvtTalk(MSG_E2D)
 	EvtClearTalk
 	EvtGoto(0x9)
 	EvtLabel(0x5)
-	EvtGotoIfnFunc(0x7, sub_807ABB0)
-	EvtGotoIfyFunc(0x6, sub_807E838)
+	EvtGotoIfnFunc(0x7, IsKarlaNonBlue)
+	EvtGotoIfyFunc(0x6, IsKarlaAtZeroHp)
 	EvtOverrideBgm(0x42)
 	EvtTalk(MSG_E2C)
 	EvtClearTalk
@@ -386,7 +386,7 @@ static const EventScr EventScr_Ch43_Misc_1[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch43_Ending[] = {
 	EvtAsmc(nullsub_20)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(LevelUpMerlinus)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtBackground(0x2F)
@@ -398,7 +398,7 @@ static const EventScr EventScr_Ch43_Ending[] = {
 	EvtFadeBgmOut(0x6)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMap(0x2A, 0x0, 0x0)
 	EvtUnitCameraOff
 	EvtSleep(64)
@@ -421,7 +421,7 @@ static const EventScr EventScr_Ch43_Ending[] = {
 	EvtExitMap
 	EvtSleep(32)
 	EvtPlayBgm(0x4A)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSleep(64)
 	EvtSetMap(0x2F, 0xD, 0x0)
 	EvtUnitCameraOff
@@ -449,7 +449,7 @@ static const EventScr EventScr_Ch43_Ending[] = {
 	EvtFadeFromWhite(0x10)
 	EvtEnterMap
 	EvtSleep(30)
-	EvtAsmc2(sub_807D938)
+	EvtAsmc2(StartMapChangeFlush)
 	EvtSleep(60)
 	EvtTalk(MSG_E37)
 	EvtClearTalk
@@ -471,8 +471,8 @@ static const EventListScr EvList_Ch43_Turn[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch43_Character[] = {
-	CHAR_ASM(0x6, EventScr_Ch43_Character_1, CHARACTER_HECTOR, CHARACTER_LYN, sub_807AC6C),
-	CHAR_ASM(0x6, EventScr_Ch43_Character_1, CHARACTER_LYN, CHARACTER_HECTOR, sub_807AC6C),
+	CHAR_ASM(0x6, EventScr_Ch43_Character_1, CHARACTER_HECTOR, CHARACTER_LYN, AreHectorAndLynAtMaxSupport),
+	CHAR_ASM(0x6, EventScr_Ch43_Character_1, CHARACTER_LYN, CHARACTER_HECTOR, AreHectorAndLynAtMaxSupport),
 	CHAR(0x7, EventScr_Ch43_Character_2, CHARACTER_HECTOR, CHARACTER_MATTHEW, 2, 0),
 	CHAR(0x7, EventScr_Ch43_Character_2, CHARACTER_MATTHEW, CHARACTER_HECTOR, 2, 0),
 	CHAR(0x8, EventScr_Ch43_Character_3, CHARACTER_HECTOR, CHARACTER_SERRA, 2, 0),

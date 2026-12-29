@@ -528,7 +528,7 @@ void sub_80AC680(struct SoundRoomProc *proc)
 	SetWin0Box(4, 64, 240, 144);
 	SetWOutLayers(1, 1, 0, 1, 1);
 
-	sub_80B7980(gBg3Tm, 0x8000, 8, 8, sub_80AC42C(proc));
+	PutCgBackground(gBg3Tm, 0x8000, 8, 8, sub_80AC42C(proc));
 
 	Decompress(gUnk_08432FF8, (void *)(VRAM + 0x12000));
 	ApplyPalettes(gUnk_08433A90, 0x14, 2);
@@ -1087,7 +1087,7 @@ void sub_80AD688(struct SoundRoomBgProc *proc)
 }
 void sub_80AD6C0(struct SoundRoomBgProc *proc)
 {
-	sub_80B7980(gBg3Tm, 0x8000, 8, 8, proc->bg);
+	PutCgBackground(gBg3Tm, 0x8000, 8, 8, proc->bg);
 	ArchiveCurrentPalettes();
 	WriteFadedPaletteFromArchive(0, 0, 0, 0xFF00);
 	EnableBgSync(BG3_SYNC_BIT);

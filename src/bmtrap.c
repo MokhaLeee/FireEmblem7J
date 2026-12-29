@@ -173,7 +173,7 @@ bool ExecTrapAfterDeathDrop(ProcPtr proc, struct Unit *unit)
 
 void LoadChapterTraps(void)
 {
-	const struct TrapData *data = (const struct TrapData *)sub_80799C0();
+	const struct TrapData *data = (const struct TrapData *)GetTrapPointer();
 
 	while (data->type) {
 		switch (data->type) {

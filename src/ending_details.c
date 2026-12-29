@@ -420,7 +420,7 @@ void sub_80B9250(struct CharacterEndingProc *proc)
 	if (proc->pCharacterEnding->type == 0)
 		Proc_Goto(proc, 100);
 }
-void sub_80B9270(ProcPtr parent)
+void StartCharacterEndings(ProcPtr parent)
 {
 	Proc_StartBlocking(gProcScr_CharacterEndings, parent);
 }
@@ -737,7 +737,7 @@ void sub_80B9A4C(struct FinScreenProc *proc)
 	InitBgs(NULL);
 
 	if (CheckFlag(0x86)) {
-		sub_80B7980(gBg3Tm, 0x8000, 1, 7, 0x40);
+		PutCgBackground(gBg3Tm, 0x8000, 1, 7, 0x40);
 		EnableBgSync(BG3_SYNC_BIT);
 		Proc_Goto(proc, 1);
 	} else {
@@ -1402,11 +1402,11 @@ void sub_80BA85C(ProcPtr parent)
 void sub_80BA8DC(struct PlayerRankFlashProc *proc)
 {
 	ArchivePalette(proc->pal + 0x10);
-	sub_080139D8(0x100, 0x100, 0x100, 0x200, 0x200, 0x200, 1 << (proc->pal + 0x10), 0x10, proc);
+	StartEventPaletteFade(0x100, 0x100, 0x100, 0x200, 0x200, 0x200, 1 << (proc->pal + 0x10), 0x10, proc);
 }
 void sub_80BA918(struct PlayerRankFlashProc *proc)
 {
-	sub_080139D8(0x200, 0x200, 0x200, 0x100, 0x100, 0x100, 1 << (proc->pal + 0x10), 0x10, proc);
+	StartEventPaletteFade(0x200, 0x200, 0x200, 0x100, 0x100, 0x100, 1 << (proc->pal + 0x10), 0x10, proc);
 }
 void sub_80BA948(int pal, ProcPtr parent)
 {
@@ -1460,7 +1460,7 @@ void sub_80BAAB8(ProcPtr parent)
 {
 	Proc_StartBlocking(ProcScr_PlayerRankScreen, parent);
 }
-void sub_80BAACC(ProcPtr parent)
+void StartEndingCgScroll(ProcPtr parent)
 {
 	Proc_StartBlocking(ProcScr_EndingCgScroll, parent);
 }
@@ -1596,7 +1596,7 @@ void sub_80BAE14(void)
 	SetBlendDarken(0x10);
 	SetBlendTargetA(1, 1, 1, 1, 1);
 }
-void sub_80BAE58(ProcPtr parent)
+void StartEndingCgScroll2(ProcPtr parent)
 {
 	Proc_StartBlocking(ProcScr_EndingCgScroll2, parent);
 }

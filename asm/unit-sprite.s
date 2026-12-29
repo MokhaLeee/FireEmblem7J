@@ -47,8 +47,8 @@ _08025164:
 	.align 2, 0
 _08025168: .4byte gUnk_08190188
 
-	thumb_func_start sub_802516C
-sub_802516C: @ 0x0802516C
+	thumb_func_start ApplyUnitSpritePalette14
+ApplyUnitSpritePalette14: @ 0x0802516C
 	push {lr}
 	ldr r0, _08025180 @ =gUnk_081901A8
 	movs r1, #0xf0
@@ -2780,8 +2780,8 @@ _080266C8:
 	.align 2, 0
 _080266D8: .4byte Sprite_32x32
 
-	thumb_func_start sub_80266DC
-sub_80266DC: @ 0x080266DC
+	thumb_func_start PutClassMapSprite
+PutClassMapSprite: @ 0x080266DC
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

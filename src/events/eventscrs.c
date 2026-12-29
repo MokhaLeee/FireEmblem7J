@@ -1,7 +1,7 @@
 #include "gbafe.h"
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88C8C[] = {
+const EventScr EventScr_DeathQuote_Dorcas[] = {
 	EvtTalkByFunc(IsDorcasRecruited, MSG_7BE, MSG_905)
 	EvtClearTalk
 	EvtClearSkip
@@ -9,7 +9,7 @@ const EventScr EventScr_080D88C8C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88CA8[] = {
+const EventScr EventScr_DeathQuote_WilTutorial[] = {
 	EvtTalk(MSG_7BC)
 	EvtClearTalk
 	EvtClearSkip
@@ -17,7 +17,7 @@ const EventScr EventScr_080D88CA8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88CBC[] = {
+const EventScr EventScr_DeathQuote_Lucius[] = {
 	EvtTalk(MSG_7C9)
 	EvtClearTalk
 	EvtClearSkip
@@ -25,7 +25,7 @@ const EventScr EventScr_080D88CBC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88CD0[] = {
+const EventScr EventScr_DeathQuote_Serra[] = {
 	EvtTalkByFunc(IsSerraRecruited, MSG_7C0, MSG_93E)
 	EvtClearTalk
 	EvtClearSkip
@@ -33,7 +33,7 @@ const EventScr EventScr_080D88CD0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88CEC[] = {
+const EventScr EventScr_DeathQuote_Erk[] = {
 	EvtTalkByFunc(IsErkRecruited, MSG_7C3, MSG_93F)
 	EvtClearTalk
 	EvtClearSkip
@@ -41,7 +41,7 @@ const EventScr EventScr_080D88CEC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D08[] = {
+const EventScr EventScr_DeathQuote_KentTutorial[] = {
 	EvtTalk(MSG_7B6)
 	EvtClearTalk
 	EvtClearSkip
@@ -49,7 +49,7 @@ const EventScr EventScr_080D88D08[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D1C[] = {
+const EventScr EventScr_DeathQuote_SainTutorial[] = {
 	EvtTalk(MSG_7B8)
 	EvtClearTalk
 	EvtClearSkip
@@ -57,7 +57,7 @@ const EventScr EventScr_080D88D1C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D30[] = {
+const EventScr EventScr_DeathQuote_RathTutorial[] = {
 	EvtTalk(MSG_7C5)
 	EvtClearTalk
 	EvtClearSkip
@@ -65,7 +65,7 @@ const EventScr EventScr_080D88D30[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D44[] = {
+const EventScr EventScr_DeathQuote_FlorinaTutorial[] = {
 	EvtTalk(MSG_7BA)
 	EvtClearTalk
 	EvtClearSkip
@@ -73,7 +73,7 @@ const EventScr EventScr_080D88D44[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D58[] = {
+const EventScr EventScr_DeathQuote_Matthew[] = {
 	EvtTalk(MSG_7C7)
 	EvtClearTalk
 	EvtClearSkip
@@ -81,7 +81,7 @@ const EventScr EventScr_080D88D58[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D6C[] = {
+const EventScr EventScr_LynModeDeathQuote_Nils[] = {
 	EvtTalk(MSG_7CB)
 	EvtClearTalk
 	EvtClearSkip
@@ -89,7 +89,7 @@ const EventScr EventScr_080D88D6C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D80[] = {
+const EventScr EventScr_DeathQuote_Wallace[] = {
 	EvtTalk(MSG_7CD)
 	EvtClearTalk
 	EvtClearSkip
@@ -97,7 +97,7 @@ const EventScr EventScr_080D88D80[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88D94[] = {
+const EventScr EventScr_DeathQuote_Eliwood[] = {
 	EvtTalk(MSG_7CF)
 	EvtClearTalk
 	EvtClearSkip
@@ -105,7 +105,7 @@ const EventScr EventScr_080D88D94[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88DA8[] = {
+const EventScr EventScr_DeathQuote_Hector[] = {
 	EvtTalk(MSG_7D1)
 	EvtClearTalk
 	EvtClearSkip
@@ -113,7 +113,7 @@ const EventScr EventScr_080D88DA8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88DBC[] = {
+const EventScr EventScr_DeathQuote_LynTutorial[] = {
 	EvtTalk(MSG_7B5)
 	EvtClearTalk
 	EvtClearSkip
@@ -121,7 +121,7 @@ const EventScr EventScr_080D88DBC[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88DD0[] = {
+const EventScr EventScr_DeathQuote_Lyn[] = {
 	EvtTalk(MSG_7D2)
 	EvtClearTalk
 	EvtClearSkip
@@ -129,7 +129,7 @@ const EventScr EventScr_080D88DD0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88DE4[] = {
+const EventScr EventScr_DeathQuote_Zephiel[] = {
 	EvtTalk(MSG_D66)
 	EvtClearTalk
 	EvtClearSkip
@@ -137,16 +137,16 @@ const EventScr EventScr_080D88DE4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88DF8[] = {
+const EventScr EventScr_DeathQuote_Natalie[] = {
 	EvtTalk(MSG_918)
 	EvtClearTalk
-	EvtAsmc(sub_807DA3C)
+	EvtAsmc(SetFlag_17)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E14[] = {
+const EventScr EventScr_DeathQuote_Fargus[] = {
 	EvtTalk(MSG_B25)
 	EvtClearTalk
 	EvtClearSkip
@@ -154,7 +154,7 @@ const EventScr EventScr_080D88E14[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E28[] = {
+const EventScr EventScr_DeathQuote_Nils29[] = {
 	EvtTalk(MSG_BFD)
 	EvtClearTalk
 	EvtClearSkip
@@ -162,7 +162,7 @@ const EventScr EventScr_080D88E28[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E3C[] = {
+const EventScr EventScr_DeathQuote_Merlinus[] = {
 	EvtTalk(MSG_7DF)
 	EvtClearTalk
 	EvtClearSkip
@@ -170,7 +170,7 @@ const EventScr EventScr_080D88E3C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E50[] = {
+const EventScr EventScr_DeathQuote_Merlinus_Ch16[] = {
 	EvtTalk(MSG_A7C)
 	EvtClearTalk
 	EvtClearSkip
@@ -178,7 +178,7 @@ const EventScr EventScr_080D88E50[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E64[] = {
+const EventScr EventScr_DeathQuote_Marcus[] = {
 	EvtTalk(MSG_7D4)
 	EvtClearTalk
 	EvtClearSkip
@@ -186,7 +186,7 @@ const EventScr EventScr_080D88E64[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E78[] = {
+const EventScr EventScr_DeathQuote_Athos[] = {
 	EvtTalk(MSG_80A)
 	EvtClearTalk
 	EvtClearSkip
@@ -194,7 +194,7 @@ const EventScr EventScr_080D88E78[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88E8C[] = {
+const EventScr EventScr_DeathQuote_Oswin[] = {
 	EvtTalk(MSG_7DA)
 	EvtClearTalk
 	EvtClearSkip
@@ -202,7 +202,7 @@ const EventScr EventScr_080D88E8C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88EA0[] = {
+const EventScr EventScr_DeathQuote_Ninian[] = {
 	EvtTalk(MSG_7EE)
 	EvtClearTalk
 	EvtClearSkip
@@ -210,7 +210,7 @@ const EventScr EventScr_080D88EA0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88EB4[] = {
+const EventScr EventScr_DeathQuote_Ninian_Ch28[] = {
 	EvtTalk(MSG_7ED)
 	EvtClearTalk
 	EvtClearSkip
@@ -218,7 +218,7 @@ const EventScr EventScr_080D88EB4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D88EC8[] = {
+const EventScr EventScr_DeathQuote_Nils[] = {
 	EvtTalk(MSG_807)
 	EvtClearTalk
 	EvtClearSkip
@@ -433,7 +433,7 @@ const EventScr EventScr_DeathQuoteOnEnd[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89404[] = {
+const EventScr EventScr_DeathQuote_Nino[] = {
 	EvtTalkByFunc(IsNinoRecruited, MSG_802, MSG_D67)
 	EvtClearTalk
 	EvtClearSkip
@@ -441,15 +441,15 @@ const EventScr EventScr_080D89404[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89420[] = {
-	EvtTalkByFunc(sub_807AE6C, MSG_7E9, MSG_7E8)
+const EventScr EventScr_DeathQuote_Canas[] = {
+	EvtTalkByFunc(IsLinkedToFE6, MSG_7E9, MSG_7E8)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D8943C[] = {
+const EventScr EventScr_DeathQuote_Rath[] = {
 	EvtTalkByFunc(IsRathRecruited, MSG_7F1, MSG_BFE)
 	EvtClearTalk
 	EvtClearSkip
@@ -457,15 +457,15 @@ const EventScr EventScr_080D8943C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89458[] = {
-	EvtTalkByFunc(sub_807AE6C, MSG_7F6, MSG_7F5)
+const EventScr EventScr_DeathQuote_Hawkeye[] = {
+	EvtTalkByFunc(IsLinkedToFE6, MSG_7F6, MSG_7F5)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89474[] = {
+const EventScr EventScr_DeathQuote_Georg_Ch40[] = {
 	EvtTalkByFunc(IsAnyLordInCombat, MSG_DCF, MSG_DD0)
 	EvtClearTalk
 	EvtClearSkip
@@ -473,7 +473,7 @@ const EventScr EventScr_080D89474[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89490[] = {
+const EventScr EventScr_DeathQuote_Kaim_Ch41[] = {
 	EvtTalkByFunc(IsHectorInCombat, MSG_DF2, MSG_DF3)
 	EvtClearTalk
 	EvtClearSkip
@@ -481,31 +481,31 @@ const EventScr EventScr_080D89490[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D894AC[] = {
-	EvtTalkByFunc(sub_807AE94, MSG_ECF, MSG_ECE)
+const EventScr EventScr_BattleTalk_Nergal_VsEliwood[] = {
+	EvtTalkByFunc(IsHectorMode, MSG_ECF, MSG_ECE)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D894C8[] = {
-	EvtTalkByFunc(sub_807AE94, MSG_ED1, MSG_ED0)
+const EventScr EventScr_BattleTalk_Nergal_VsHector[] = {
+	EvtTalkByFunc(IsHectorMode, MSG_ED1, MSG_ED0)
 	EvtClearTalk
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D894E4[] = {
+const EventScr EventScr_SetFlag83[] = {
 	EvtSetFlag(0x83)
 	EvtEndLynCampaign
 	EvtEndB
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D894F0[] = {
-	EvtAsmc(sub_80B9270)
+const EventScr EventScr_CharacterEndings[] = {
+	EvtAsmc(StartCharacterEndings)
 	EvtSleep(0)
 	EvtSleep(0)
 	EvtClearSkip
@@ -513,11 +513,11 @@ const EventScr EventScr_080D894F0[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89508[] = {
-	EvtGotoIfnFunc(0xC8, sub_807CDEC)
+const EventScr EventScr_ZephielEpilogue[] = {
+	EvtGotoIfnFunc(0xC8, HasFE6Link)
 	EvtYesSkip
 	EvtNoSkipSlowUnlessNewGamePlus
-	EvtOnSkipFunc(sub_8004110)
+	EvtOnSkipFunc(FadeOutMusicOnEventSkip)
 	EvtCgBackground(0x33)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -563,7 +563,7 @@ const EventScr EventScr_080D89508[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_F2B)
-	EvtGotoIfyFunc(0x96, sub_807CE00)
+	EvtGotoIfyFunc(0x96, HasFE6LinkLevel2)
 	EvtSleep(80)
 	EvtFadeBgmOut(0x8)
 	EvtFadeToBlack(0x2)
@@ -612,12 +612,12 @@ const EventScr EventScr_080D89508[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89734[] = {
+const EventScr EventScr_EndingPlaceholder[] = {
 	EvtGotoIfnFlag(0xC9, 0x86)
-	EvtAsmc(sub_807FF7C)
+	EvtAsmc(ShowEnding8HXPlaceholder)
 	EvtGoto(0xCA)
 	EvtLabel(0xC9)
-	EvtAsmc(sub_807FF6C)
+	EvtAsmc(ShowEndingPlaceholder)
 	EvtLabel(0xCA)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -656,15 +656,15 @@ const struct ProcCmd ProcScr_NilsEpilogueOutro[] = {
 	PROC_CALL(NilsEpilogueOutro_ClearBg0),
 	PROC_SLEEP(30),
 	PROC_CALL(NilsEpilogueOutro_FadeNilsToWhite),
-	PROC_WHILE(sub_8013F3C),
+	PROC_WHILE(EventPaletteFadeExists),
 	PROC_SLEEP(30),
 	PROC_CALL(NilsEpilogueOutro_FadeDragonsGateToBlack),
-	PROC_WHILE(sub_8013F3C),
+	PROC_WHILE(EventPaletteFadeExists),
 	PROC_END,
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89864[] = {
+const EventScr EventScr_DragonsGateEpilogue[] = {
 	EvtFadeBgmOut(0x2)
 	EvtBackground(0x5C)
 	EvtAsmc2(EventCall_StartDragonGatefx)
@@ -701,7 +701,7 @@ const EventScr EventScr_080D89864[] = {
 	EvtEnterMap
 	EvtTalk(MSG_EF5)
 	EvtFadeBgmIn(0x3A, 0x4)
-	EvtGotoIfnFunc(0xA, sub_807AC44)
+	EvtGotoIfnFunc(0xA, AreEliwoodAndNinianAtMaxSupport)
 	EvtGotoIfnFlag(0x0, 0x86)
 	EvtTalkMore(MSG_EF7)
 	EvtGoto(0x1)
@@ -748,7 +748,7 @@ const EventScr EventScr_080D89864[] = {
 	EvtFadeBgmOut(0x8)
 	EvtFadeToBlack(0x2)
 	EvtExitMap
-	EvtAsmc(sub_807B448)
+	EvtAsmc(ResetAllBG)
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
 	EvtSleep(60)
@@ -759,7 +759,7 @@ const EventScr EventScr_080D89864[] = {
 	EvtPlayBgm(0x4B)
 	EvtBgFadeIn(0x2D, 0x4)
 	EvtSleep(30)
-	EvtGotoIfnFunc(0x14, sub_807AC44)
+	EvtGotoIfnFunc(0x14, AreEliwoodAndNinianAtMaxSupport)
 	EvtTalk(MSG_EFC)
 	EvtGoto(0x15)
 	EvtLabel(0x14)
@@ -772,10 +772,10 @@ const EventScr EventScr_080D89864[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89AF8[] = {
-	EvtGotoIfyFunc(0x1E, sub_807AC44)
-	EvtGotoIfyFunc(0x1F, sub_807AC30)
-	EvtGotoIfyFunc(0x20, sub_807AC58)
+const EventScr EventScr_EliwoodEndingBackground[] = {
+	EvtGotoIfyFunc(0x1E, AreEliwoodAndNinianAtMaxSupport)
+	EvtGotoIfyFunc(0x1F, AreEliwoodAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x20, AreEliwoodAndFioraAtMaxSupport)
 	EvtBgFade(0x2F, 0x2)
 	EvtGoto(0x32)
 	EvtLabel(0x1E)
@@ -797,10 +797,10 @@ const EventScr EventScr_080D89AF8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89BA4[] = {
-	EvtGotoIfyFunc(0x28, sub_807AC80)
-	EvtGotoIfyFunc(0x29, sub_807AC6C)
-	EvtGotoIfyFunc(0x2A, sub_807AC94)
+const EventScr EventScr_HectorEndingBackground[] = {
+	EvtGotoIfyFunc(0x28, AreHectorAndFlorinaAtMaxSupport)
+	EvtGotoIfyFunc(0x29, AreHectorAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x2A, AreHectorAndFarinaAtMaxSupport)
 	EvtBgFade(0x2F, 0x2)
 	EvtGoto(0x32)
 	EvtLabel(0x28)
@@ -822,7 +822,7 @@ const EventScr EventScr_080D89BA4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89C50[] = {
+const EventScr EventScr_EliwoodOneYearLater[] = {
 	EvtAsmc(LoadOneYearLaterCg)
 	EvtSleep(60)
 	EvtFadeFromBlack(0x2)
@@ -831,7 +831,7 @@ const EventScr EventScr_080D89C50[] = {
 	EvtFadeToBlack(0x2)
 	EvtExitMap
 	EvtBackground(0x12)
-	EvtGotoIfnFunc(0x3C, sub_807AE2C)
+	EvtGotoIfnFunc(0x3C, IsTacticianEnabled)
 	EvtPlayBgm(0x45)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -840,9 +840,9 @@ const EventScr EventScr_080D89C50[] = {
 	EvtExitMap
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtGotoIfyFunc(0x33, sub_807AC44)
-	EvtGotoIfyFunc(0x34, sub_807AC30)
-	EvtGotoIfyFunc(0x35, sub_807AC58)
+	EvtGotoIfyFunc(0x33, AreEliwoodAndNinianAtMaxSupport)
+	EvtGotoIfyFunc(0x34, AreEliwoodAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x35, AreEliwoodAndFioraAtMaxSupport)
 	EvtGoto(0x38)
 	EvtLabel(0x33)
 	EvtFadeFromBlack(0x4)
@@ -884,9 +884,9 @@ const EventScr EventScr_080D89C50[] = {
 	EvtExitMap
 	EvtAsmc(EventClearTalkDisplayed)
 	EvtSleep(0)
-	EvtGotoIfyFunc(0x3D, sub_807AC44)
-	EvtGotoIfyFunc(0x3E, sub_807AC30)
-	EvtGotoIfyFunc(0x3F, sub_807AC58)
+	EvtGotoIfyFunc(0x3D, AreEliwoodAndNinianAtMaxSupport)
+	EvtGotoIfyFunc(0x3E, AreEliwoodAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x3F, AreEliwoodAndFioraAtMaxSupport)
 	EvtGoto(0x42)
 	EvtLabel(0x3D)
 	EvtFadeFromBlack(0x4)
@@ -926,7 +926,7 @@ const EventScr EventScr_080D89C50[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D89EC4[] = {
+const EventScr EventScr_HectorOneYearLater[] = {
 	EvtAsmc(LoadOneYearLaterCg)
 	EvtSleep(60)
 	EvtFadeFromBlack(0x2)
@@ -935,14 +935,14 @@ const EventScr EventScr_080D89EC4[] = {
 	EvtFadeToBlack(0x2)
 	EvtExitMap
 	EvtBackground(0x12)
-	EvtGotoIfnFunc(0x50, sub_807AE2C)
+	EvtGotoIfnFunc(0x50, IsTacticianEnabled)
 	EvtPlayBgm(0x45)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_F16)
-	EvtGotoIfyFunc(0x47, sub_807AC80)
-	EvtGotoIfyFunc(0x48, sub_807AC6C)
-	EvtGotoIfyFunc(0x49, sub_807AC94)
+	EvtGotoIfyFunc(0x47, AreHectorAndFlorinaAtMaxSupport)
+	EvtGotoIfyFunc(0x48, AreHectorAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x49, AreHectorAndFarinaAtMaxSupport)
 	EvtGoto(0x4C)
 	EvtLabel(0x47)
 	EvtTalkMore(MSG_F17)
@@ -974,9 +974,9 @@ const EventScr EventScr_080D89EC4[] = {
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
 	EvtTalk(MSG_F1C)
-	EvtGotoIfyFunc(0x51, sub_807AC80)
-	EvtGotoIfyFunc(0x52, sub_807AC6C)
-	EvtGotoIfyFunc(0x53, sub_807AC94)
+	EvtGotoIfyFunc(0x51, AreHectorAndFlorinaAtMaxSupport)
+	EvtGotoIfyFunc(0x52, AreHectorAndLynAtMaxSupport)
+	EvtGotoIfyFunc(0x53, AreHectorAndFarinaAtMaxSupport)
 	EvtGoto(0x56)
 	EvtLabel(0x51)
 	EvtTalkMore(MSG_F1F)
@@ -1010,47 +1010,47 @@ const EventScr EventScr_080D89EC4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D8A0E0[] = {
+const EventScr EventScr_EliwoodEpilogue[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
-	EvtCall(EventScr_080D89864)
+	EvtCall(EventScr_DragonsGateEpilogue)
 	EvtClearOnSkipFunc
-	EvtCall(EventScr_080D89AF8)
+	EvtCall(EventScr_EliwoodEndingBackground)
 	EvtClearOnSkipFunc
-	EvtAsmc(sub_8080480)
+	EvtAsmc(StartEpilogueSaveOnce)
 	EvtSleep(0)
-	EvtAsmc(sub_807B448)
+	EvtAsmc(ResetAllBG)
 	EvtEndB
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D8A114[] = {
+const EventScr EventScr_HectorEpilogue[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
-	EvtCall(EventScr_080D89864)
+	EvtCall(EventScr_DragonsGateEpilogue)
 	EvtClearOnSkipFunc
-	EvtCall(EventScr_080D89BA4)
+	EvtCall(EventScr_HectorEndingBackground)
 	EvtClearOnSkipFunc
-	EvtAsmc(sub_8080480)
+	EvtAsmc(StartEpilogueSaveOnce)
 	EvtSleep(0)
-	EvtAsmc(sub_807B448)
+	EvtAsmc(ResetAllBG)
 	EvtEndB
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D8A148[] = {
+const EventScr EventScr_EliwoodAfterCredits[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
-	EvtCall(EventScr_080D89C50)
+	EvtCall(EventScr_EliwoodOneYearLater)
 	EvtClearOnSkipFunc
 	EvtLabel(0x0)
-	EvtAsmc(sub_80BAE58)
+	EvtAsmc(StartEndingCgScroll2)
 	EvtSleep(0)
-	EvtAsmc(sub_80BAACC)
+	EvtAsmc(StartEndingCgScroll)
 	EvtSleep(0)
 	EvtLabel(0x1)
-	EvtCall(EventScr_080D894F0)
+	EvtCall(EventScr_CharacterEndings)
 	EvtClearOnSkipFunc
 	EvtSleep(120)
 	EvtLabel(0x2)
-	EvtCall(EventScr_080D89508)
+	EvtCall(EventScr_ZephielEpilogue)
 	EvtClearOnSkipFunc
 	EvtLabel(0x3)
 	EvtSleep(30)
@@ -1058,21 +1058,21 @@ const EventScr EventScr_080D8A148[] = {
 };
 
 EVENT_DATA_SCRIPTS
-const EventScr EventScr_080D8A1B4[] = {
+const EventScr EventScr_HectorAfterCredits[] = {
 	EvtNoSkipTalkSlowUnlessNewGamePlus
-	EvtCall(EventScr_080D89EC4)
+	EvtCall(EventScr_HectorOneYearLater)
 	EvtClearOnSkipFunc
 	EvtLabel(0x0)
-	EvtAsmc(sub_80BAE58)
+	EvtAsmc(StartEndingCgScroll2)
 	EvtSleep(0)
-	EvtAsmc(sub_80BAACC)
+	EvtAsmc(StartEndingCgScroll)
 	EvtSleep(0)
 	EvtLabel(0x1)
-	EvtCall(EventScr_080D894F0)
+	EvtCall(EventScr_CharacterEndings)
 	EvtClearOnSkipFunc
 	EvtSleep(120)
 	EvtLabel(0x2)
-	EvtCall(EventScr_080D89508)
+	EvtCall(EventScr_ZephielEpilogue)
 	EvtClearOnSkipFunc
 	EvtLabel(0x3)
 	EvtSleep(30)

@@ -156,7 +156,7 @@ void sub_8083AC8(struct HelpBoxProc *proc);
 int sub_8083AD8(int item);
 void sub_8083B28(ProcPtr proc);
 s8 sub_8083B48(int msg, ProcPtr parent);
-s8 sub_8083B80(void);
+s8 BoxTalkActive(void);
 void SetDialogueBoxConfig(int config);
 u16 GetDialogueBoxConfig(void);
 void sub_8083BB4(int a, int b);

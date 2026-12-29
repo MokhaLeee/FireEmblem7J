@@ -54,8 +54,8 @@ extern struct NearTargetLinkOffset gUnk_08C09CB0[13];
 
 void BeginTargetList(int x, int y);
 void EnlistTarget(int x, int y, int uid, int extra);
-inline int sub_804B950(void);
-inline struct SelectTarget *sub_804B95C(int n);
+inline int CountTargets(void);
+inline struct SelectTarget *GetTarget(int n);
 void sub_804B52C(void);
 void sub_804B574(struct SelectTargetProc *proc, int *x, int *y);
 void sub_804B588(struct SelectTargetProc *proc);

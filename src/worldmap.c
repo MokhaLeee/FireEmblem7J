@@ -2118,7 +2118,7 @@ void sub_80B6444(void)
 }
 void sub_80B6450(void)
 {
-	sub_08004234();
+	FadeOutMusicOnEventSkip();
 	sub_80B5D78();
 	sub_80B3DE4(0);
 }
@@ -2568,7 +2568,7 @@ void sub_80B7018(void)
 
 	SetOnHBlankA(NULL);
 }
-void sub_80B7070(ProcPtr parent)
+void StartWorldMapFlush(ProcPtr parent)
 {
 	Proc_StartBlocking(ProcScr_WorldFlush, parent);
 }

@@ -265,7 +265,7 @@ s8 HasSelectTarget(struct Unit *unit, void (*func)(struct Unit *))
 {
 	func(unit);
 
-	return sub_804B950() != 0;
+	return CountTargets() != 0;
 }
 
 s8 CanUnitUseHealItem(struct Unit *unit)
@@ -310,7 +310,7 @@ s8 CanUnitUseChestKeyItem(struct Unit *unit)
 	if (gBmMapTerrain[unit->yPos][unit->xPos] != TERRAIN_CHEST)
 		return FALSE;
 
-	if (!sub_80796B0(unit->xPos, unit->yPos))
+	if (!CheckAvailableChestTileEvent(unit->xPos, unit->yPos))
 		return FALSE;
 
 	return TRUE;
@@ -319,13 +319,13 @@ s8 CanUnitUseChestKeyItem(struct Unit *unit)
 s8 CanUnitUseDoorKeyItem(struct Unit *unit)
 {
 	sub_8024724(unit, TERRAIN_DOOR);
-	return sub_804B950();
+	return CountTargets();
 }
 
 s8 CanUnitUseBridgeKeyItem(struct Unit *unit)
 {
 	sub_8024724(unit, TERRAIN_DRAWBRIDGE);
-	return sub_804B950();
+	return CountTargets();
 }
 
 s8 CanUnitUseLockpickItem(struct Unit *unit)

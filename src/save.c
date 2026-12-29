@@ -12,22 +12,22 @@ static inline struct PidStats *get_pid_stats_inline(u8 pid)
 
 void sub_809F344(void *sram_dest)
 {
-	WriteAndVerifySramFast(sub_807A100(), sram_dest, sub_807A108());
+	WriteAndVerifySramFast(GetChapterFlagBits(), sram_dest, GetChapterFlagBitsSize());
 }
 
 void sub_809F364(void *sram_dest)
 {
-	WriteAndVerifySramFast(GetPermanentFlagBits(), sram_dest, sub_807A0FC());
+	WriteAndVerifySramFast(GetPermanentFlagBits(), sram_dest, GetPermanentFlagBitsSize());
 }
 
 void sub_809F384(void const *sram_src)
 {
-	ReadSramFast(sram_src, sub_807A100(), sub_807A108());
+	ReadSramFast(sram_src, GetChapterFlagBits(), GetChapterFlagBitsSize());
 }
 
 void sub_809F3AC(void const *sram_src)
 {
-	ReadSramFast(sram_src, GetPermanentFlagBits(), sub_807A0FC());
+	ReadSramFast(sram_src, GetPermanentFlagBits(), GetPermanentFlagBitsSize());
 }
 
 void sub_809F3D4(void *sram_dest)
@@ -1317,7 +1317,7 @@ int sub_80A0B88(void)
 	return ret;
 }
 
-int sub_80A0BA8(u8 pid)
+int PidStatsGetExpGain(u8 pid)
 {
 	struct PidStats *bwl = get_pid_stats_inline(pid);
 	if (bwl == NULL)
@@ -2287,8 +2287,8 @@ u16 sub_80A236C(void)
 		ret += SramChecksum32(&gUnitArrayGreen[i], MULTIARENA_PACKEDUNIT_SIZE);
 	}
 
-	ret += SramChecksum32(GetPermanentFlagBits(), sub_807A0FC() / 2);
-	ret += SramChecksum32(sub_807A100(), sub_807A108() / 2);
+	ret += SramChecksum32(GetPermanentFlagBits(), GetPermanentFlagBitsSize() / 2);
+	ret += SramChecksum32(GetChapterFlagBits(), GetChapterFlagBitsSize() / 2);
 	ret += SramChecksum32(GetTrap(0), 0x100);
 
 	return ret;
@@ -2633,7 +2633,7 @@ void ReadExtraMapInfo(void)
 	gExtraMapInfo->battle_hits = gBattleHitArray;
 	gExtraMapInfo->traps = GetTrap(0);
 	gExtraMapInfo->permanent_flags = GetPermanentFlagBits();
-	gExtraMapInfo->chapter_frags = sub_807A100();
+	gExtraMapInfo->chapter_frags = GetChapterFlagBits();
 }
 
 bool sub_80A2BE0(u8 *buf)

@@ -379,9 +379,9 @@ bool BmMain_ChangePhase(void)
 
 bool sub_8015840(void)
 {
-    if (sub_80798D4() == true)
+    if (CheckTutorialEventD() == true)
     {
-        sub_8079894();
+        StartTutorialEventD();
         return false;
     }
 
@@ -450,7 +450,7 @@ void BmMain_StartIntroFx(struct ProcBmMain * proc)
 
 void sub_8015988(void)
 {
-    sub_807B2A8();
+    HideAllBlueUnits();
     ClearFlag(0x91);
 }
 

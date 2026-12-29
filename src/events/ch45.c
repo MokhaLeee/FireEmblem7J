@@ -302,7 +302,7 @@ static const EventScr EventScr_LoadUnits_Ch45_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D87194[] = {
+static const EventScr EventScr_Ch45_NextChapter46[] = {
 	EvtGoto(0x31)
 	EvtLabel(0x30)
 	EvtNextChapter(0x2E)
@@ -311,7 +311,7 @@ static const EventScr EventScr_080D87194[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D871B0[] = {
+static const EventScr EventScr_Ch45_EndBranch[] = {
 	EvtLabel(0x31)
 	EvtClearSkip
 	EvtEndA
@@ -325,7 +325,7 @@ static const EventScr EventScr_Ch45_Beginning[] = {
 	EvtWarpPos(10, 10, 0x1)
 	EvtLoadUnits(Units_Ch45_Beginning)
 	EvtWaitForMovement
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(128)
 	EvtTalk(MSG_E6A)
 	EvtClearTalk
@@ -371,7 +371,7 @@ static const EventScr EventScr_Ch45_Turn_1[] = {
 	EvtLoadUnitsParty(Units_Ch45_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x5, CHARACTER_RENAULT)
 	EvtFadeBgmOut(0x4)
 	EvtCameraPid(CHARACTER_RENAULT)
@@ -393,7 +393,7 @@ static const EventScr EventScr_Ch45_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch45_Turn_2[] = {
-	EvtGotoIfnFunc(0x7, sub_807AD64)
+	EvtGotoIfnFunc(0x7, IsBluePhase)
 	EvtGotoIfnFlag(0x2, 0xA)
 	EvtClearFlag(0xA)
 	EvtLoadUnitsByMode(0, 0, Units_Ch45_MorphSnipersHector, Units_Ch45_MorphBerserkersHectorHard)
@@ -430,14 +430,14 @@ static const EventScr EventScr_Ch45_Misc_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch45_Ending[] = {
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(LevelUpMerlinus)
 	EvtGotoIfnFlag(0x3, 0x6C)
 	EvtGotoIfnFlag(0x3, 0x6D)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x44)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -457,7 +457,7 @@ static const EventScr EventScr_Ch45_Ending[] = {
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x44)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -509,7 +509,7 @@ static const EventListScr EvList_Ch45_Misc[] = {
 	AFEV(0, EventScr_Ch45_Ending, 0x2),
 	AFEV(0, gEvent_GameOver, 0x65),
 	AFEV(0x9, EventScr_Ch45_Misc_1, 0x8),
-	ASME(0x9, EventScr_Ch45_Misc_2, sub_807E950),
+	ASME(0x9, EventScr_Ch45_Misc_2, Ch45_CheckBlueInTargetArea),
 	EVLIST_END
 };
 

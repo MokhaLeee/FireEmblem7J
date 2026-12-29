@@ -44,7 +44,7 @@ void sub_801DCB4(struct Unit *unit, int item, ProcPtr parent);
 // sub_801DE18
 // sub_801DE6C
 // sub_801DEB0
-void sub_801DEFC(int vision);
+void SetVisionWithFade(int vision);
 void sub_801DF38(int vision);
 // sub_801DF68
 // sub_801E110
@@ -81,7 +81,7 @@ void sub_801DF38(int vision);
 // StartFireTrapAnim1
 // StartFireTrapAnim2
 // sub_801F174
-void sub_801F208(ProcPtr proc, int, int, int, int);
+void StartUnkTrapAnim(ProcPtr proc, int, int, int, int);
 // sub_801F260
 // sub_801F2CC
 // sub_801F2E8
@@ -178,7 +178,7 @@ void ChapterIntro_SetFasten(struct ProcChapterIntrofx * proc);
 // sub_8020838
 // sub_8020870
 // sub_802089C
-void sub_80208E0(ProcPtr proc);
+void StartGameOverScreenEffect(ProcPtr proc);
 // sub_8020904
 // sub_80209D0
 // sub_8020A48
@@ -193,7 +193,7 @@ void sub_80208E0(ProcPtr proc);
 // ProcEventWrapAnim_End
 void StartEventWarpAnim(ProcPtr parent, int x, int y, s8 kind, s8 flag);
 void sub_8020ECC(ProcPtr parent, int x, int y, s8 kind);
-bool sub_8020F20(ProcPtr proc);
+bool WarpEffectExists(ProcPtr proc);
 // sub_8020F38
 // sub_8020FEC
 // sub_8021064
@@ -201,15 +201,15 @@ bool sub_8020F20(ProcPtr proc);
 // nullsub_40
 // sub_80210C8
 // sub_8021184
-void sub_80211D8(ProcPtr parent, int x, int y);
+void StartEventMapSpotlight(ProcPtr parent, int x, int y);
 // sub_80212A0
 // sub_80212D4
 // sub_8021348
 // sub_8021390
 // sub_80214E8
-void sub_8021550(ProcPtr parent, int x1, int y1, int x2, int y2);
-void sub_80215B8(void);
-void sub_80215D0(void);
+void StartEmitStarsAnim(ProcPtr parent, int x1, int y1, int x2, int y2);
+void ClearEmitedStars(void);
+void EndEmitStarsAnim(void);
 void SwingSwordfx_Init(struct ProcBmFx * proc);
 void SwingSwordfx_Loop(struct ProcBmFx * proc);
 void SwingSwordfx_End(struct ProcBmFx * proc);

@@ -24,8 +24,6 @@ void RenderMapForFade(void);
 void RefreshEntityMaps(void);
 void StartMapFade(bool locksGame);
 void RefreshUnitSprites(void);
-void sub_807B32C(void);
-void sub_80799E4(void);
 char *DecodeMsg(int id);
 void EnableAllLightRunes(void);
 void DisableAllLightRunes(void);
@@ -41,7 +39,7 @@ void PutUiHand(int x, int y);
 void DisplayBmTextShadow(int x, int y);
 void TryLockParentProc(ProcPtr);
 void TryUnlockParentProc(ProcPtr);
-struct Trap *sub_802C6DC(struct Trap *trap);
+struct Trap *RemoveTrapAndRestoreTerrain(struct Trap *trap);
 
 /* sprite-anim.h */
 /* game-ctrl.h */
@@ -220,7 +218,7 @@ void EndPrepScreen(void);
 // sub_80318EC
 // sub_803192C
 // sub_8031958
-void sub_8031994(struct Unit *unit);
+void BuildTutorialAttackTargets(struct Unit *unit);
 // GetChapterInfo
 // GetChapterMapPointer
 // GetChapterMapChanges
@@ -448,7 +446,7 @@ void ClearHelpBoxText(void);
 // sub_8083AD8
 // sub_8083B28
 // sub_8083B48
-bool sub_8083B80(void);
+bool BoxTalkActive(void);
 void SetDialogueBoxConfig(int a);
 u16 GetDialogueBoxConfig(void);
 void InitBoxDialogue(void *vram_dst, int pal);
@@ -872,9 +870,9 @@ int sub_80B10D4(int, int);
 // sub_80B1148
 // sub_80B1174
 // sub_80B11DC
-void sub_80B11FC(struct Unit *unit, u16 *shopItems);
-void sub_80B121C(struct Unit *unit, u16 *shopItems);
-void sub_80B123C(struct Unit *unit, u16 *shopItems);
+void StartArmoryScreenOrphaned(struct Unit *unit, u16 *shopItems);
+void StartVendorScreenOrphaned(struct Unit *unit, u16 *shopItems);
+void StartSecretShopScreenOrphaned(struct Unit *unit, u16 *shopItems);
 // sub_80B125C
 // sub_80B127C
 // sub_80B1348
@@ -972,7 +970,7 @@ u16 sub_80B2BB4(int item);
 // sub_80B3D4C
 // sub_80B3D64
 // sub_80B3D98
-// sub_80B3DB8
+// PostGameOverHandler
 // sub_80B3DD4
 // sub_80B3DE4
 // sub_80B3DF0
@@ -1081,7 +1079,6 @@ void sub_80B698C(void);
 // WorldFlushInit
 // WorldFlushOut
 // sub_80B7018
-void sub_80B7070(ProcPtr parent);
 int sub_80B7084(int x);
 int sub_80B7094(int y);
 // sub_80B70A4
@@ -1108,7 +1105,7 @@ int sub_80B73FC(int a, int b, int c, int d, int e);
 void ComputeChapterRankings(void);
 // sub_80B7968
 // nullsub_91
-void sub_80B7980(u16 *, int, int, int, int);
+void PutCgBackground(u16 *, int, int, int, int);
 // sub_80B79FC
 // sub_80B7A74
 // sub_80B7B30
@@ -1176,7 +1173,7 @@ void sub_80B7980(u16 *, int, int, int, int);
 // sub_80B91D8
 // sub_80B9244
 // sub_80B9250
-void sub_80B9270(ProcPtr parent);
+void StartCharacterEndings(ProcPtr parent);
 // sub_80B9284
 // sub_80B92E8
 // sub_80B94A0
@@ -1214,12 +1211,12 @@ void sub_80B9C0C(/* TODO */);
 // sub_80BAA80
 // sub_80BAA8C
 void sub_80BAAB8(/* TODO */);
-void sub_80BAACC(ProcPtr parent);
+void StartEndingCgScroll(ProcPtr parent);
 // sub_80BAAE0
 // sub_80BAC14
 // sub_80BAD64
 // sub_80BAE14
-void sub_80BAE58(ProcPtr parent);
+void StartEndingCgScroll2(ProcPtr parent);
 // sub_80BAE6C
 // sub_80BAEA8
 

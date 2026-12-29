@@ -119,7 +119,7 @@ s8 sub_802F900(ProcPtr proc)
 	int x = GetUnit(gActionSt.instigator)->xPos;
 	int y = GetUnit(gActionSt.instigator)->yPos;
 
-	sub_80793E4(x, y);
+	StartAvailableTileEvent(x, y);
 
 	return 0;
 }
@@ -164,7 +164,7 @@ s8 sub_802F990(ProcPtr proc)
 
 s8 sub_802F9E0(ProcPtr proc)
 {
-	sub_8079210(
+	StartAvailableTalkEvent(
 		GetUnit(gActionSt.instigator)->pCharacterData->number,
 		GetUnit(gActionSt.target)->pCharacterData->number);
 
@@ -345,7 +345,7 @@ void sub_802FD88(struct CombatActionProc *proc)
 
 	if (sub_802FD68(&gBattleActor.unit)) {
 		muProc = Proc_Find(gUnk_08D64F4C);
-		sub_806DD98(muProc);
+		StartMuDeathFade(muProc);
 		proc->unk_54 = muProc;
 
 		sub_8034C80(&gBattleActor.unit);
@@ -366,7 +366,7 @@ void sub_802FD88(struct CombatActionProc *proc)
 		gWorkingMoveScr[1] = MOVE_CMD_HALT;
 
 		SetMuMoveScript(muProc, gWorkingMoveScr);
-		sub_806DD98(muProc);
+		StartMuDeathFade(muProc);
 
 		proc->unk_54 = muProc;
 	}

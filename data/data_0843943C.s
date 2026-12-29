@@ -48,8 +48,8 @@ gUnk_0843F0E4:	@ 0x0843F0E4
 gUnk_0843F144:	@ 0x0843F144
 	.incbin "FireEmblem7J.base.gba", 0x43F144, 0x43F164 - 0x43F144
 
-	.global gUnk_0843F164
-gUnk_0843F164:	@ 0x0843F164
+	.global Pal_TutorialHighlight
+Pal_TutorialHighlight:	@ 0x0843F164
 	.incbin "FireEmblem7J.base.gba", 0x43F164, 0x43F1A4 - 0x43F164
 
 	.global gUnk_0843F1A4
@@ -156,20 +156,20 @@ Pal_CandleFlame:	@ 0x08452E70
 Tsa_CandleFlame:	@ 0x08452E90
 	.incbin "FireEmblem7J.base.gba", 0x452E90, 0x453438 - 0x452E90
 
-	.global gUnk_08453438
-gUnk_08453438:	@ 0x08453438
+	.global Pal_CandleFlameBlendTarget
+Pal_CandleFlameBlendTarget:	@ 0x08453438
 	.incbin "FireEmblem7J.base.gba", 0x453438, 0x453538 - 0x453438
 
-	.global gUnk_08453538
-gUnk_08453538:	@ 0x08453538
+	.global Pal_ZephielEpilogueBlendTarget
+Pal_ZephielEpilogueBlendTarget:	@ 0x08453538
 	.incbin "FireEmblem7J.base.gba", 0x453538, 0x57E570 - 0x453538
 
-	.global gUnk_0857E570
-gUnk_0857E570:	@ 0x0857E570
+	.global Pal_CandleFlameBlendSource
+Pal_CandleFlameBlendSource:	@ 0x0857E570
 	.incbin "FireEmblem7J.base.gba", 0x57E570, 0x583EE4 - 0x57E570
 
-	.global gUnk_08583EE4
-gUnk_08583EE4:	@ 0x08583EE4
+	.global Pal_ZephielEpilogueBlendSource
+Pal_ZephielEpilogueBlendSource:	@ 0x08583EE4
 	.incbin "FireEmblem7J.base.gba", 0x583EE4, 0x5AE7BC - 0x583EE4
 
 	.global gUnk_085AE7BC

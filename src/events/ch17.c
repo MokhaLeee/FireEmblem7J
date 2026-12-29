@@ -395,7 +395,7 @@ static const EventScr EventScr_LoadUnits_Ch17_Beginning_RedD[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77ED0[] = {
+static const EventScr EventScr_Ch17_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -449,7 +449,7 @@ static const EventScr EventScr_Ch17_Beginning[] = {
 	EvtLoadUnits(Units_Ch17_Beginning_BlueA)
 	EvtWaitForMovement
 	EvtMovePidInstant(CHARACTER_HECTOR, 16, 6)
-	EvtGotoIfnFunc(0x1, sub_807AE2C)
+	EvtGotoIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0xE, 0x5)
 	EvtLabel(0x1)
 	EvtTalk(MSG_A82)
@@ -574,7 +574,7 @@ static const EventScr EventScr_Ch17_Turn_1[] = {
 	EvtLoadUnitsPartyByMode(Units_Ch17_Player, Units_Ch17_Player, Units_Ch17_Player, Units_Ch17_Player)
 	EvtFadeFromOpening
 	EvtSleep(60)
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfyHectorMode(0x5)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_MARCUS)
 	EvtFadeBgmOut(0x4)
@@ -644,7 +644,7 @@ static const EventScr EventScr_Ch17_Turn_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch17_Turn_3[] = {
-	EvtGotoIfnFunc(0x9, sub_807AB20)
+	EvtGotoIfnFunc(0x9, IsErikNonBlue)
 	EvtPlayBgm(0xD)
 	EvtCameraPid(CHARACTER_ERIK)
 	EvtSleep(16)
@@ -822,7 +822,7 @@ static const EventScr EventScr_Ch17_Location_5[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D78620[] = {
+static const EventScr EventScr_Ch17_LowerAndRestoreBgm[] = {
 	EvtLowerBgmVolume
 	EvtRestoreBgmVolume
 	EvtClearSkip
@@ -881,17 +881,17 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch17_Ending[] = {
 	EvtClearMenuOverrides
 	EvtFadeBgmOut(0x2)
-	EvtAsmc(sub_807DAD4)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch17_CheckEndingFlags)
+	EvtAsmc(LevelUpMerlinus)
 	EvtFadeBgmOut(0x4)
 	EvtSleep(64)
-	EvtGotoIfnFunc(0x5, sub_807A890)
-	EvtGotoIfyFunc(0x5, sub_807A9E0)
-	EvtGotoIfnFunc(0x5, sub_807DAF4)
+	EvtGotoIfnFunc(0x5, IsErkBlue)
+	EvtGotoIfyFunc(0x5, IsPriscillaInBlueRoster)
+	EvtGotoIfnFunc(0x5, Ch17_CheckVillageAt6x14)
 	EvtPlayBgm(0x42)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch17_PriscillaEliwood)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch17_PriscillaHector)
 	EvtBackground(0x2)
@@ -903,7 +903,7 @@ static const EventScr EventScr_Ch17_Ending[] = {
 	EvtPlayBgm(0x39)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x10)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -995,7 +995,7 @@ static const EventListScr EvList_Ch17_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch17_Misc[] = {
-	ASME(0, EventScr_Ch17_Ending, sub_807AA5C),
+	ASME(0, EventScr_Ch17_Ending, AreAllEnemiesDead),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };

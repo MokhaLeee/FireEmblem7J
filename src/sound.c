@@ -429,7 +429,7 @@ void sub_80040F8(void)
     Proc_EndEach(gUnk_08BBFCD8);
 }
 
-void sub_8004110(void)
+void FadeOutMusicOnEventSkip(void)
 {
     sub_80040F8();
     m4aMPlayFadeOut(&gMPlayInfo_BGM1, 1);

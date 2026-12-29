@@ -39,12 +39,12 @@ void LoadUnitWrapper(struct UnitDefinition const *def, struct EventProc *proc)
 		unit = LoadUnit(def);
 		unit->state |= US_BIT22;
 	} else {
-		if (sub_807A124(unit)) {
+		if (IsPendingLynModeTransfer(unit)) {
 			UnitLoadItemsFromDefinition(unit, def);
 			unit->state &= ~US_BIT16;
 		}
 
-		if (!sub_807A1E4(unit) && (unit->state & US_DEAD))
+		if (!CanLoadDeadUnit(unit) && (unit->state & US_DEAD))
 			return;
 	}
 

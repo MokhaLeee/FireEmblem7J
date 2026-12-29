@@ -148,7 +148,7 @@ void sub_80A5A80(struct SaveMenuProc *proc);
 void sub_80A5A94(void);
 void StartMainMenu(ProcPtr parent);
 void sub_80A5AD8(struct SaveMenuProc *proc);
-void sub_80A5AF8(ProcPtr parent);
+void StartChapterSaveMenu(ProcPtr parent);
 void sub_80A5B0C(ProcPtr parent);
 void sub_80A5B20(s32 a, s32 b);
 
@@ -314,7 +314,7 @@ extern CONST_DATA u16 BgConfig_SaveMenu[];
 extern struct ProcCmd gUnk_08DAD354[];
 extern struct ProcCmd gUnk_08DAD384[];
 extern struct ProcCmd ProcScr_SaveMenu[];
-extern struct ProcCmd gUnk_08DAD674[];
+extern struct ProcCmd ProcScr_ChapterSaveMenu[];
 extern struct ProcCmd gUnk_08DAD784[];
 extern u16 gUnk_08432AE8[];
 extern struct ProcCmd gUnk_08D8D744[];

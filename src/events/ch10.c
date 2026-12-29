@@ -200,7 +200,7 @@ static const EventScr EventScr_LoadUnits_Ch10_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75924[] = {
+static const EventScr EventScr_Ch10_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -280,7 +280,7 @@ static const EventScr EventScr_Ch10_Beginning[] = {
 	EvtLabel(0x5)
 	EvtClearTalk
 	EvtSleep(32)
-	EvtAsmc(sub_8018C78)
+	EvtAsmc(ApplyPendingUnitDeaths)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch10_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
@@ -288,7 +288,7 @@ static const EventScr EventScr_Ch10_Beginning[] = {
 	EvtMovePidByFactionPositionSpeedScript(CHARACTER_SAIN_TUTORIAL, 0x10, 99, 0, MoveScr_Ch10_Sain)
 	EvtMovePidByFactionPositionSpeedScript(CHARACTER_FLORINA_TUTORIAL, 0x10, 99, 0, MoveScr_Ch10_Florina)
 	EvtWaitForMovement
-	EvtAsmc(sub_807B24C)
+	EvtAsmc(HideAllAlliesExceptLeader)
 	EvtClearSkipFadeToPrep
 	EvtEndA
 };
@@ -332,7 +332,7 @@ static const EventScr EventScr_Ch10_Turn_1[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x5, 0, 0, MSG_9E8)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtSetFlag(0x6)
 	EvtClearMenuOverrides
@@ -391,7 +391,7 @@ static const EventScr EventScr_Ch10_Turn_8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75BF4[] = {
+static const EventScr EventScr_Ch10_LoadCaelinReinforcements[] = {
 	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch10_Turn4Caelin)
@@ -423,7 +423,7 @@ static const EventScr EventScr_Ch10_Turn_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75C6C[] = {
+static const EventScr EventScr_Ch10_LoadCaelinReinforcements_2[] = {
 	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch10_Turn4Caelin)
@@ -439,7 +439,7 @@ static const EventScr EventScr_080D75C6C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D75CB0[] = {
+static const EventScr EventScr_Ch10_LoadCaelinReinforcements_3[] = {
 	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch10_Turn4Caelin)
@@ -496,15 +496,15 @@ static const EventScr EventScr_Ch10_TutorialA_1[] = {
 	EvtTutorialCursors(AreaList_Ch10_TutorialB)
 	EvtTalk(MSG_9E9)
 	EvtClearTalk
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtSetKeyIgnore(0x3F3)
-	EvtAsmc(sub_807AF3C)
+	EvtAsmc(NewForceAsyncButtonB)
 	EvtClearFlag(0x7)
 	EvtGoto(0x9)
 	EvtLabel(0x1)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 48, MSG_9EA)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtSetKeyIgnore(0x102)
 	EvtMenuOverrideHide(0x5F)
 	EvtMenuOverrideHide(0x64)
@@ -527,8 +527,8 @@ static const EventScr EventScr_Ch10_TutorialB_1[] = {
 	EvtTutorialCursors(AreaList_Ch10_TutorialB)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 48, MSG_9EB)
-	EvtAsmcWait2(sub_8083B80)
-	EvtAsmcWait2(sub_807B228)
+	EvtAsmcWait2(BoxTalkActive)
+	EvtAsmcWait2(Tutorial_EndHighlightAfterHelp)
 	EvtClearFlag(0x8)
 	EvtYesSkip
 	EvtClearSkip
@@ -553,7 +553,7 @@ static const EventScr EventScr_Ch10_Ending[] = {
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtBackground(0x21)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap

@@ -256,7 +256,7 @@ static const EventScr EventScr_Ch15_Turn_6[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77614[] = {
+static const EventScr EventScr_Ch15_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -319,7 +319,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 	EvtTalkContinue
 	EvtClearTalk
 	EvtFadeBgmOut(0x4)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x9, 0x3)
 	EvtGotoIfyHectorMode(0xB)
 	EvtLoadUnitsPartyIfScenario(0x2, Units_Ch15_Player)
@@ -364,7 +364,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 	EvtWaitForMovement
 	EvtCameraPid(CHARACTER_ELIWOOD)
 	EvtSleep(16)
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch15_Tactician_1)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
@@ -374,7 +374,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtLoadUnitsFiltered(0x2, 0x1, Units_Ch15_Beginning_RedD)
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_LOWEN)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
@@ -432,7 +432,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 	EvtWaitForMovement
 	EvtCameraPid(CHARACTER_ELIWOOD)
 	EvtSleep(16)
-	EvtGotoIfnFunc(0xF, sub_807AE2C)
+	EvtGotoIfnFunc(0xF, IsTacticianEnabled)
 	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch15_Tactician_2)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
@@ -441,7 +441,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 	EvtWaitForMovement
 	EvtSleep(16)
 	EvtLoadUnitsFiltered(0x3, 0x1, Units_Ch15_Beginning_RedE)
-	EvtGotoIfnFunc(0xC, sub_807AE2C)
+	EvtGotoIfnFunc(0xC, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0xC, CHARACTER_MATTHEW)
 	EvtSleep(60)
 	EvtFadeBgmOut(0x4)
@@ -456,7 +456,7 @@ static const EventScr EventScr_Ch15_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D779B4[] = {
+static const EventScr EventScr_Ch15_LoadTurn1Units[] = {
 	EvtLoadUnits(Units_Ch15_Turn_1)
 	EvtWaitForMovement
 	EvtSetAiPosition(0x8, 0x11, 0x0, 0x3, 0x0)
@@ -465,14 +465,14 @@ static const EventScr EventScr_080D779B4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D779D4[] = {
+static const EventScr EventScr_Ch15_SetAiAt8x17[] = {
 	EvtSetAiPosition(0x8, 0x11, 0x0, 0x4, 0x0)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D779E8[] = {
+static const EventScr EventScr_Ch15_LoadTurn2Units[] = {
 	EvtLoadUnits(Units_Ch15_Turn_2)
 	EvtWaitForMovement
 	EvtSetAiPosition(0xB, 0x12, 0x0, 0x3, 0x0)
@@ -482,7 +482,7 @@ static const EventScr EventScr_080D779E8[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77A14[] = {
+static const EventScr EventScr_Ch15_SetAiAt11x18[] = {
 	EvtSetAiPosition(0xB, 0x12, 0x0, 0x0, 0x0)
 	EvtSetAiPosition(0xC, 0x12, 0x0, 0x0, 0x0)
 	EvtClearSkip
@@ -490,7 +490,7 @@ static const EventScr EventScr_080D77A14[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77A34[] = {
+static const EventScr EventScr_Ch15_LoadTurn3Units[] = {
 	EvtLoadUnits(Units_Ch15_Turn_3)
 	EvtWaitForMovement
 	EvtSetAiPosition(0x0, 0xF, 0x0, 0x3, 0x0)
@@ -499,7 +499,7 @@ static const EventScr EventScr_080D77A34[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D77A54[] = {
+static const EventScr EventScr_Ch15_SetAiAt0x15[] = {
 	EvtSetAiPosition(0x0, 0xF, 0x0, 0x0, 0x0)
 	EvtClearSkip
 	EvtEndA
@@ -566,7 +566,7 @@ static const EventScr EventScr_Ch15_Location_3[] = {
 	EvtBackground(0x1)
 	EvtFadeFromBlack(0x10)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtGotoIfyFlag(0x5, 0xC)
 	EvtSetFlag(0xC)
 	EvtTalkByTactRank(0x0, TalkMsgs_Ch15_ByTactRank_1)
@@ -624,12 +624,12 @@ static const EventScr EventScr_Ch15_Location_5[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch15_Ending[] = {
-	EvtAsmc(sub_807DAA8)
+	EvtAsmc(Ch15_CheckEndingFlagsAndRout)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x13)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -653,7 +653,7 @@ static const EventScr EventScr_Ch15_Ending[] = {
 	EvtSleep(2)
 	EvtAsmc(ApplySystemObjectsGraphics)
 	EvtBoxTalk(0x7, 0, 0, MSG_A76)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtYesSkip
 	EvtGotoIfnTalkYes(0x6)
 	EvtNextChapter(0x10)

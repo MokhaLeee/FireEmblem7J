@@ -119,7 +119,7 @@ PROC_LABEL(0),
 	PROC_CALL(sub_80124BC),
 	PROC_WHILE_EXISTS(ProcScr_CamMove),
 	PROC_CALL(sub_80125A4),
-	PROC_WHILE(sub_8020F20),
+	PROC_WHILE(WarpEffectExists),
 	PROC_CALL(RefreshEntityMaps),
 	PROC_CALL(RefreshUnitSprites),
 	PROC_CALL(RenderMap),
@@ -178,7 +178,7 @@ void EventLoadUnit(int pid, int jid, int x_load, int y_load, int x_move, int y_m
 	LoadUnitWrapper(&sEventLoadUnitBuf, unk);
 }
 
-void sub_8012440(struct UnitDefinition const *def, int flag)
+void PrepareEventLoadUnitBuffer(struct UnitDefinition const *def, int flag)
 {
 	CpuFastFill(0, &sEventLoadUnitBuf, sizeof(sEventLoadUnitBuf));
 

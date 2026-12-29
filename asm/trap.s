@@ -597,8 +597,8 @@ _0802C2F8:
 	.align 2, 0
 _0802C2FC: .4byte gBmMapTerrain
 
-	thumb_func_start sub_802C300
-sub_802C300: @ 0x0802C300
+	thumb_func_start UpdateRoofedUnits
+UpdateRoofedUnits: @ 0x0802C300
 	push {r4, r5, lr}
 	movs r5, #1
 _0802C304:
@@ -1149,8 +1149,8 @@ sub_802C6A8: @ 0x0802C6A8
 	.align 2, 0
 _0802C6D8: .4byte gBmMapTerrain
 
-	thumb_func_start sub_802C6DC
-sub_802C6DC: @ 0x0802C6DC
+	thumb_func_start RemoveTrapAndRestoreTerrain
+RemoveTrapAndRestoreTerrain: @ 0x0802C6DC
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -1205,7 +1205,7 @@ _0802C738:
 	cmp r0, #0
 	bne _0802C74C
 	adds r0, r4, #0
-	bl sub_802C6DC
+	bl RemoveTrapAndRestoreTerrain
 _0802C74A:
 	subs r4, #8
 _0802C74C:

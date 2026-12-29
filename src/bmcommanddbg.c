@@ -18,7 +18,7 @@ s8 sub_8031758(void)
 			    gBmMapTerrain[iy][ix] != 0x38 && gBmMapTerrain[iy][ix] != 0x37)
 				continue;
 
-			if (sub_80793A0(ix, iy) == 0x0E)
+			if (GetAvailableTileEventCommand(ix, iy) == 0x0E)
 				return 1;
 		}
 	}
@@ -42,7 +42,7 @@ s8 sub_80317EC(void)
 			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
 				continue;
 
-			if (sub_80793A0(ix, iy) == 0x0F)
+			if (GetAvailableTileEventCommand(ix, iy) == 0x0F)
 				return 1;
 		}
 	}
@@ -57,19 +57,19 @@ s8 sub_803186C(void)
 	GenerateUnitCompleteAttackRange(gActiveUnit);
 	gSubjectUnit = gActiveUnit;
 	sub_8023E3C(sub_80240AC);
-	return sub_804B950() != 0;
+	return CountTargets() != 0;
 }
 
 s8 sub_80318B4(void)
 {
 	sub_80242C4(gActiveUnit);
-	return sub_804B950() != 0;
+	return CountTargets() != 0;
 }
 
 s8 sub_80318D0(void)
 {
 	sub_80241F0(gActiveUnit);
-	return sub_804B950() != 0;
+	return CountTargets() != 0;
 }
 
 int sub_80318EC(void)
@@ -101,7 +101,7 @@ int sub_8031958(void)
 	return sub_80318EC();
 }
 
-void sub_8031994(struct Unit *unit)
+void BuildTutorialAttackTargets(struct Unit *unit)
 {
 	int i;
 	int ix;

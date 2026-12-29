@@ -360,7 +360,7 @@ int PidStatsGetTotalLossAmt(void);
 int PidStatsGetTotalLevel(void);
 int PidStatsGetTotalExpGain(void);
 int PidStatsGetExpGain(u8 pid);
-int sub_80A0BA8(u8 pid);
+int PidStatsGetExpGain(u8 pid);
 int PidStatsGetFavval(u8 pid);
 void PidStatsAddFavval(u8 pid, int val);
 void PidStatsRecordBattleRes(void);

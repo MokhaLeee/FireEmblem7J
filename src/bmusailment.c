@@ -105,12 +105,12 @@ void sub_8032EF8(struct BmusAilmentProc *proc)
 	int x;
 	int y;
 
-	if (proc->unk_4C == sub_804B950()) {
+	if (proc->unk_4C == CountTargets()) {
 		Proc_Goto(proc, 99);
 		return;
 	}
 
-	unit = GetUnit(sub_804B95C(proc->unk_4C)->uid);
+	unit = GetUnit(GetTarget(proc->unk_4C)->uid);
 
 	HideUnitSprite(unit);
 	UnitKill(unit);
@@ -122,7 +122,7 @@ void sub_8032EF8(struct BmusAilmentProc *proc)
 		proc->unk_4C++;
 		Proc_Goto(proc, 0);
 	} else {
-		sub_806DD98(StartMu(unit));
+		StartMuDeathFade(StartMu(unit));
 		proc->unk_4C++;
 		Proc_Break(proc);
 	}
@@ -313,7 +313,7 @@ void TerrainHealDisplay_Init(struct BmusAilmentProc *proc)
 {
 	sub_8024774(gPlaySt.faction);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		Proc_End(proc);
 	else
 		proc->unk_4C = 0;
@@ -321,12 +321,12 @@ void TerrainHealDisplay_Init(struct BmusAilmentProc *proc)
 
 void MassEffectDisplay_Check(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	gActionSt.instigator = target->uid;
 
-	if (proc->unk_4C == sub_804B950()) {
+	if (proc->unk_4C == CountTargets()) {
 		Proc_End(proc);
 		return;
 	}
@@ -341,14 +341,14 @@ void MassEffectDisplay_Check(struct BmusAilmentProc *proc)
 
 void MassEffectDisplay_Watch(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 
 	EnsureCameraOntoPosition(proc, target->x, target->y);
 }
 
 void TerrainHealDisplay_Display(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	if (target->extra < 0) {
@@ -369,7 +369,7 @@ void FinishDamageDisplay(void)
 
 void TerrainHealDisplay_Next(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	if (target->extra < 0)
@@ -385,7 +385,7 @@ void PoisonDamageDisplay_Init(struct BmusAilmentProc *proc)
 	sub_8024848(gPlaySt.faction);
 	sub_8024F14(4);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		Proc_End(proc);
 	else
 		proc->unk_4C = 0;
@@ -393,7 +393,7 @@ void PoisonDamageDisplay_Init(struct BmusAilmentProc *proc)
 
 void sub_8033518(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	HideUnitSprite(unit);
@@ -403,7 +403,7 @@ void sub_8033518(struct BmusAilmentProc *proc)
 
 void sub_8033544(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	ApplyHazardHealing(proc, unit, -(target->extra), -1);
@@ -421,7 +421,7 @@ void sub_8033544(struct BmusAilmentProc *proc)
 
 void sub_80335B4(struct BmusAilmentProc *proc)
 {
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		Proc_End(proc);
 	else
 		proc->unk_4C = 0;
@@ -429,7 +429,7 @@ void sub_80335B4(struct BmusAilmentProc *proc)
 
 void sub_80335D8(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	int status = GetUnit(gActionSt.instigator)->statusIndex;
 
 	SetUnitStatus(GetUnit(gActionSt.instigator), UNIT_STATUS_NONE);
@@ -458,12 +458,12 @@ void sub_8033648(struct BmusAilmentProc *proc)
 
 void sub_8033650(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	gActionSt.instigator = target->uid;
 
-	if (proc->unk_4C == sub_804B950()) {
+	if (proc->unk_4C == CountTargets()) {
 		Proc_End(proc);
 		return;
 	}
@@ -481,7 +481,7 @@ void sub_8033650(struct BmusAilmentProc *proc)
 
 void sub_80336E0(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 
 	if (target->uid != 0 || target->extra != 6)
 		EnsureCameraOntoPosition(proc, target->x, target->y);
@@ -489,7 +489,7 @@ void sub_80336E0(struct BmusAilmentProc *proc)
 
 void sub_8033710(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 
 	if (target->uid == 0) {
 		switch (target->extra) {
@@ -540,7 +540,7 @@ void sub_8033710(struct BmusAilmentProc *proc)
 
 void sub_8033820(struct BmusAilmentProc *proc)
 {
-	struct SelectTarget *target = sub_804B95C(proc->unk_4C);
+	struct SelectTarget *target = GetTarget(proc->unk_4C);
 	struct Unit *unit = GetUnit(target->uid);
 
 	if (target->extra < 6)

@@ -1,6 +1,6 @@
 #include "gbafe.h"
 
-static const EventScr EventScr_080D799C8[];
+static const EventScr EventScr_Ch20_Flag11Scene[];
 
 EVENT_DATA_UNITS
 static const struct UnitDefinition Units_Ch20_Player[] = {
@@ -518,7 +518,7 @@ static const EventScr EventScr_LoadUnits_Ch20_Beginning_BlueD[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D79418[] = {
+static const EventScr EventScr_Ch20_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -554,7 +554,7 @@ static const EventScr EventScr_Ch20_Beginning[] = {
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch20_Beginning_BlueB)
 	EvtLoadUnitsFiltered(0x3, 0x0, Units_Ch20_Beginning_BlueA)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x16, 0x6)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -577,14 +577,14 @@ static const EventScr EventScr_Ch20_Beginning[] = {
 	EvtMovePidSpeed(CHARACTER_LYN, 21, 3, 0x30)
 	EvtWaitForMovement
 	EvtHidePid(CHARACTER_LYN)
-	EvtGotoIfnFunc(0x5, sub_807AE2C)
+	EvtGotoIfnFunc(0x5, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 21, 3, 0x30)
 	EvtWaitForMovement
 	EvtHidePid(CHARACTER_TACTICIAN)
 	EvtLabel(0x5)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetMapId(0x14)
 	EvtSetMap(0x14, 0xB, 0x1A)
 	EvtLoadUnitsFiltered(0x2, 0x0, Units_Ch20_Initial)
@@ -601,7 +601,7 @@ static const EventScr EventScr_Ch20_Beginning[] = {
 	EvtEnterMap
 	EvtLoadUnits(Units_Ch20_Beginning_BlueC)
 	EvtWaitForMovement
-	EvtGotoIfnFunc(0xA, sub_807AE2C)
+	EvtGotoIfnFunc(0xA, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0xC, 0x1B)
 	EvtLabel(0xA)
 	EvtGotoIfyHectorMode(0xC)
@@ -658,7 +658,7 @@ static const EventScr EventScr_Ch20_Turn_1[] = {
 	EvtLabel(0x0)
 	EvtPlayBgm(0xA)
 	EvtLabel(0x1)
-	EvtGotoIfnFunc(0xB, sub_807AE2C)
+	EvtGotoIfnFunc(0xB, IsTacticianEnabled)
 	EvtCameraPosition(16, 27)
 	EvtTalkByMode(MSG_AED, MSG_AEE)
 	EvtLabel(0xB)
@@ -751,7 +751,7 @@ static const EventScr EventScr_Ch20_Misc_1[] = {
 	EvtSetFlag(0x17)
 	EvtLabel(0x6)
 	EvtLabel(0x9)
-	EvtJump(EventScr_080D799C8)
+	EvtJump(EventScr_Ch20_Flag11Scene)
 	EvtClearSkip
 	EvtEndA
 };
@@ -768,13 +768,13 @@ static const EventScr EventScr_Ch20_Turn_3[] = {
 	EvtLowerBgmVolume
 	EvtTalkContinue
 	EvtRestoreBgmVolume
-	EvtJump(EventScr_080D799C8)
+	EvtJump(EventScr_Ch20_Flag11Scene)
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D799C8[] = {
+static const EventScr EventScr_Ch20_Flag11Scene[] = {
 	EvtGotoIfnFlag(0x5, 0x11)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -802,13 +802,13 @@ static const EventScr EventScr_080D799C8[] = {
 	EvtSilentSkip
 	EvtSleep(8)
 	EvtBoxTalk(0x5, 0, 0, MSG_AFB)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtLabel(0x32)
 	EvtSetAiPid(CHARACTER_LUCIUS, 0x6, 0x3, 0x0)
 	EvtSetAiPid(CHARACTER_CAELIN_75, 0x0, 0x0, 0x0)
 	EvtSetAiPid(CHARACTER_CAELIN_76, 0x0, 0x0, 0x0)
 	EvtSetAiPid(CHARACTER_CAELIN_77, 0x0, 0x0, 0x0)
-	EvtAsmc(sub_807DBC8)
+	EvtAsmc(GiveLuciusLightning)
 	EvtClearSkip
 	EvtEndA
 };
@@ -838,7 +838,7 @@ static const EventScr EventScr_Ch20_Character_2[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch20_Character_3[] = {
 	EvtLowerBgmVolume
-	EvtGotoIfnFunc(0x5, sub_807DC80)
+	EvtGotoIfnFunc(0x5, IsLuciusBlue)
 	EvtTalk(MSG_B03)
 	EvtGoto(0x7)
 	EvtLabel(0x5)
@@ -909,13 +909,13 @@ static const EventScr EventScr_Ch20_Turn_8[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch20_Ending[] = {
-	EvtAsmc(sub_807DC9C)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch20_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x10)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -938,7 +938,7 @@ static const EventScr EventScr_Ch20_Ending[] = {
 	EvtFadeBgmOut(0x2)
 	EvtSleep(32)
 	EvtRestoreBgm(0x4)
-	EvtGotoIfnFunc(0x0, sub_807A830)
+	EvtGotoIfnFunc(0x0, IsMatthewBlue)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSleep(64)
@@ -947,15 +947,15 @@ static const EventScr EventScr_Ch20_Ending[] = {
 	EvtEnterMap
 	EvtTalk(MSG_B09)
 	EvtLabel(0x0)
-	EvtGotoIfnFunc(0x5, sub_807DD3C)
+	EvtGotoIfnFunc(0x5, Ch20_CheckAtMostTwoObjectiveFlags)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtSleep(0)
 	EvtBackground(0x15)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
-	EvtGotoIfnFunc(0x3, sub_807DD24)
-	EvtGotoIfnFunc(0x2, sub_807DD0C)
+	EvtGotoIfnFunc(0x3, Ch20_CheckAtMostOneObjectiveFlag)
+	EvtGotoIfnFunc(0x2, Ch20_CheckNoObjectiveFlags)
 	EvtTalk(MSG_B0A)
 	EvtClearTalk
 	EvtNoSkip
@@ -980,7 +980,7 @@ static const EventScr EventScr_Ch20_Ending[] = {
 	EvtLabel(0x5)
 	EvtCall(EventScr_DeathQuoteOnEnd)
 	EvtClearOnSkipFunc
-	EvtGotoIfnFunc(0x7, sub_807DD3C)
+	EvtGotoIfnFunc(0x7, Ch20_CheckAtMostTwoObjectiveFlags)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
 	EvtNoSkipTalk
@@ -990,7 +990,7 @@ static const EventScr EventScr_Ch20_Ending[] = {
 	EvtSleep(2)
 	EvtAsmc(ApplySystemObjectsGraphics)
 	EvtBoxTalk(0x7, 0, 0, MSG_B0D)
-	EvtAsmcWait2(sub_8083B80)
+	EvtAsmcWait2(BoxTalkActive)
 	EvtYesSkip
 	EvtGotoIfnTalkYes(0x8)
 	EvtNextChapter(0x15)

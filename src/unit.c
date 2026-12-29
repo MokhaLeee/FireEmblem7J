@@ -1144,10 +1144,10 @@ void UpdatePrevDeployStates(void)
             unit->state &= ~US_BIT20;
     }
 
-    sub_807B32C();
+    ResetAllPlayerUnitState();
 }
 
-void sub_8018C78(void)
+void ApplyPendingUnitDeaths(void)
 {
     int i;
     for (i = 1; i < 0x40; ++i) {
@@ -1199,14 +1199,14 @@ void sub_8018CC4(void)
         }
     }
 
-    sub_807B32C();
+    ResetAllPlayerUnitState();
 }
 
 void sub_8018D70(void)
 {
     int i, j;
 
-    sub_807B32C();
+    ResetAllPlayerUnitState();
 
     for (i = 1; i < 0x40; ++i) {
         struct Unit *unit = GetUnit(i);
@@ -1256,5 +1256,5 @@ void sub_8018D70(void)
         ClearUnit(unit);
     }
 
-    sub_80799E4();
+    CreateInitialRedUnits();
 }

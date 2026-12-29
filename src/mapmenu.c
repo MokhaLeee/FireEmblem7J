@@ -65,7 +65,7 @@ u8 sub_8021A4C(void)
 
 u8 sub_8021A78(void)
 {
-	sub_80A5AF8(PROC_TREE_3);
+	StartChapterSaveMenu(PROC_TREE_3);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -178,7 +178,7 @@ u8 sub_8021C28(const struct MenuItemDef *def, int number)
 
 	sub_80242C4(gActiveUnit);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -210,7 +210,7 @@ u8 sub_8021C94(const struct MenuItemDef *def, int number)
 
 	sub_8024350(gActiveUnit);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -247,7 +247,7 @@ u8 sub_8021D10(const struct MenuItemDef *def, int number)
 
 	sub_80243F0(gActiveUnit);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -274,7 +274,7 @@ u8 sub_8021D78(const struct MenuItemDef *def, int number)
 
 	sub_80244A4(gActiveUnit);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -362,7 +362,7 @@ u8 sub_8021F5C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
 
-	sub_8079888();
+	TutorialEvent_FalseStub2();
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -402,7 +402,7 @@ u8 sub_8022020(const struct MenuItemDef *def, int number)
 
 	sub_80240E4(gActiveUnit, item);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -419,7 +419,7 @@ u8 sub_802206C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	sub_804B664(&gUnk_08C04F54);
 
-	sub_807988C();
+	TutorialEvent_FalseStub3();
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_ENDFACE;
 }
@@ -545,7 +545,7 @@ u8 sub_8022288(const struct MenuItemDef *def, int number)
 
 	sub_80241F0(gActiveUnit);
 
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;
@@ -578,7 +578,7 @@ u8 sub_8022330(const struct MenuItemDef *def, int number)
 	if (!sub_8034D5C(gActiveUnit))
 		return MENU_NOTSHOWN;
 
-	return sub_80793A0(gActiveUnit->xPos, gActiveUnit->yPos) == 0xF
+	return GetAvailableTileEventCommand(gActiveUnit->xPos, gActiveUnit->yPos) == 0xF
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
@@ -603,7 +603,7 @@ u8 sub_8022394(const struct MenuItemDef *def, int number)
 	if (!(terrain == TERRAIN_VILLAGE || terrain == TERRAIN_HOUSE || terrain == 0x38 || terrain == 0x37))
 		return MENU_NOTSHOWN;
 
-	if (sub_80793A0(gActiveUnit->xPos, gActiveUnit->yPos) != 0xE)
+	if (GetAvailableTileEventCommand(gActiveUnit->xPos, gActiveUnit->yPos) != 0xE)
 		return MENU_NOTSHOWN;
 
 	if (IsUnitMagicSealed(gActiveUnit))
@@ -633,7 +633,7 @@ u8 sub_802242C(const struct MenuItemDef *def)
 
 	sub_8024904(gActiveUnit);
 
-	if (sub_804B950() != 0)
+	if (CountTargets() != 0)
 		return MENU_ENABLED;
 
 	for (i = 0; i < UNIT_ITEM_COUNT; i++) {
@@ -684,7 +684,7 @@ u8 sub_802250C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	sub_8024904(gActiveUnit);
 
 	hasTargets = 0;
-	if (sub_804B950() != 0)
+	if (CountTargets() != 0)
 		hasTargets = 1;
 
 	for (i = 0; i < UNIT_ITEM_COUNT; i++) {
@@ -1226,7 +1226,7 @@ u8 sub_8022FAC(const struct MenuItemDef *def, int number)
 		return MENU_NOTSHOWN;
 
 	sub_8024520(gActiveUnit);
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	if (gActiveUnit->statusIndex == UNIT_STATUS_SILENCED)
@@ -1262,11 +1262,11 @@ u8 sub_8023038(const struct MenuItemDef *def, int number)
 		return MENU_NOTSHOWN;
 
 	sub_8024554(gActiveUnit);
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	sub_8024520(gActiveUnit);
-	if (sub_804B950() != 0)
+	if (CountTargets() != 0)
 		return MENU_NOTSHOWN;
 
 	if (gActiveUnit->statusIndex == UNIT_STATUS_SILENCED)
@@ -1306,7 +1306,7 @@ u8 sub_80230D0(const struct MenuItemDef *def, int number)
 
 	sub_8024724(gActiveUnit, TERRAIN_DOOR);
 
-	return sub_804B950() != 0
+	return CountTargets() != 0
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
@@ -1356,7 +1356,7 @@ u8 sub_8023198(const struct MenuItemDef *def, int number)
 	if (GetUnitItemCount(gActiveUnit) == 0 && GetConvoyItemCount() == 0)
 		return MENU_NOTSHOWN;
 
-	if (!sub_807A810())
+	if (!IsMerlinusBlue())
 		return MENU_NOTSHOWN;
 
 	unit = GetUnitFromCharId(CHARACTER_MERLINUS);
@@ -1384,14 +1384,14 @@ u8 sub_802324C(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	return sub_80793A0(gActiveUnit->xPos, gActiveUnit->yPos) == 0x13
+	return GetAvailableTileEventCommand(gActiveUnit->xPos, gActiveUnit->yPos) == 0x13
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
 
 u8 sub_8023280(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80793E4(gActiveUnit->xPos, gActiveUnit->yPos);
+	StartAvailableTileEvent(gActiveUnit->xPos, gActiveUnit->yPos);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -1401,14 +1401,14 @@ u8 sub_80232A0(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	return sub_80793A0(gActiveUnit->xPos, gActiveUnit->yPos) == 0x14
+	return GetAvailableTileEventCommand(gActiveUnit->xPos, gActiveUnit->yPos) == 0x14
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
 
 u8 sub_80232D4(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80793E4(gActiveUnit->xPos, gActiveUnit->yPos);
+	StartAvailableTileEvent(gActiveUnit->xPos, gActiveUnit->yPos);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -1418,14 +1418,14 @@ u8 sub_80232F4(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	return sub_80793A0(gActiveUnit->xPos, gActiveUnit->yPos) == 0x15
+	return GetAvailableTileEventCommand(gActiveUnit->xPos, gActiveUnit->yPos) == 0x15
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
 
 u8 sub_8023328(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80793E4(gActiveUnit->xPos, gActiveUnit->yPos);
+	StartAvailableTileEvent(gActiveUnit->xPos, gActiveUnit->yPos);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -1481,7 +1481,7 @@ u8 sub_8023404(const struct MenuItemDef *def, int number)
 		return MENU_NOTSHOWN;
 
 	sub_8024990(gActiveUnit);
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	if (GetUnitItemCount(gActiveUnit) == UNIT_ITEM_COUNT)
@@ -1791,7 +1791,7 @@ u8 sub_8023A08(const struct MenuItemDef *def, int number)
 			continue;
 
 		sub_80240E4(gActiveUnit, item);
-		if (sub_804B950() == 0)
+		if (CountTargets() == 0)
 			continue;
 
 		return MENU_ENABLED;
@@ -1813,7 +1813,7 @@ u8 sub_8023A84(const struct MenuItemDef *def, int number)
 		return MENU_NOTSHOWN;
 
 	sub_80240E4(gActiveUnit, trap->extra | 0x100);
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	if (sub_8034D14(trap) == 0)
@@ -1825,7 +1825,7 @@ u8 sub_8023A84(const struct MenuItemDef *def, int number)
 u8 sub_8023AE4(const struct MenuItemDef *def, int number)
 {
 	sub_8024904(gActiveUnit);
-	if (sub_804B950() == 0)
+	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
 	return MENU_ENABLED;

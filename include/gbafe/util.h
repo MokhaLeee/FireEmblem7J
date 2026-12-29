@@ -50,8 +50,8 @@ void ArchivePalette(int index);
 void WriteFadedPaletteFromArchive(int red, int green, int blue, u32 mask);
 // ??? sub_8013E84
 // ??? sub_8013E8C
-void sub_8013EF8(int a, int b, int c, int d, int e, int f, int g, int h, ProcPtr parent); // fe8u: sub_8013800
-bool sub_8013F3C(void); // fe8u: sub_8013844
+void StartEventPaletteFade(int a, int b, int c, int d, int e, int f, int g, int h, ProcPtr parent); // fe8u: sub_8013800
+bool EventPaletteFadeExists(void); // fe8u: sub_8013844
 // ??? SpacialSeTest_OnInit
 // ??? SpacialSeTest_OnLoop
 // ??? StartSpacialSeTest
@@ -142,7 +142,7 @@ void WaitForFade(ProcPtr proc);
 // ??? sub_80148E4
 // ??? sub_8014900
 // ??? sub_8014970
-void sub_80149B4(ProcPtr proc, int arg_1);
+void StartTemporaryLock(ProcPtr proc, int arg_1);
 // ??? sub_80149D0
 int sub_80149EC(int number, char *buf);
 // ??? sub_8014AB0

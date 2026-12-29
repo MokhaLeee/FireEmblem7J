@@ -17,12 +17,12 @@ void EnlistTarget(int x, int y, int uid, int extra)
 	sSelectTargetCount++;
 }
 
-inline int sub_804B950(void)
+inline int CountTargets(void)
 {
 	return sSelectTargetCount;
 }
 
-inline struct SelectTarget *sub_804B95C(int n)
+inline struct SelectTarget *GetTarget(int n)
 {
 	return &sSelectTargetList[n];
 }
@@ -31,15 +31,15 @@ void sub_804B52C(void)
 {
 	int i, last;
 
-	for (i = 0; i < sub_804B950(); i++) {
-		sub_804B95C(i)->prev = sub_804B95C(i - 1);
-		sub_804B95C(i)->next = sub_804B95C(i + 1);
+	for (i = 0; i < CountTargets(); i++) {
+		GetTarget(i)->prev = GetTarget(i - 1);
+		GetTarget(i)->next = GetTarget(i + 1);
 	}
 
-	last = sub_804B950() - 1;
+	last = CountTargets() - 1;
 
-	sub_804B95C(0)->prev = sub_804B95C(last);
-	sub_804B95C(last)->next = sub_804B95C(0);
+	GetTarget(0)->prev = GetTarget(last);
+	GetTarget(last)->next = GetTarget(0);
 }
 
 void sub_804B574(struct SelectTargetProc *proc, int *x, int *y)
@@ -200,7 +200,7 @@ int sub_804B824(void)
 	int i, result = 0;
 	struct SelectTarget *it = sSelectTargetList;
 
-	for (i = 0; i < sub_804B950(); i++, it++) {
+	for (i = 0; i < CountTargets(); i++, it++) {
 		int distance = ABS(sSelectTargetRoot.x - it->x) + ABS(sSelectTargetRoot.y - it->y);
 
 		if (result < distance)

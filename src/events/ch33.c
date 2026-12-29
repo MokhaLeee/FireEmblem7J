@@ -357,7 +357,7 @@ static const EventScr EventScr_LoadUnits_Ch33_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7FE5C[] = {
+static const EventScr EventScr_Ch33_NextChapter33[] = {
 	EvtGoto(0x31)
 	EvtLabel(0x30)
 	EvtNextChapter(0x21)
@@ -366,7 +366,7 @@ static const EventScr EventScr_080D7FE5C[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7FE78[] = {
+static const EventScr EventScr_Ch33_EndBranch[] = {
 	EvtLabel(0x31)
 	EvtClearSkip
 	EvtEndA
@@ -393,12 +393,12 @@ static const EventScr EventScr_Ch33_Beginning[] = {
 	EvtSleep(8)
 	EvtLoadUnits(Units_Ch33_Beginning)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x11, 0x14)
 	EvtMovePidSpeed(CHARACTER_ELIWOOD, 11, 14, 0x10)
 	EvtMovePidSpeed(CHARACTER_HECTOR, 12, 15, 0x10)
 	EvtMovePidSpeed(CHARACTER_LYN, 11, 16, 0x10)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 14, 15, 0x10)
 	EvtWaitForMovement
 	EvtPlayBgm(0x3AC)
@@ -428,7 +428,7 @@ static const EventScr EventScr_Ch33_Turn_1[] = {
 	EvtLoadUnitsParty(Units_Ch33_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
-	EvtGotoIfnFunc(0x7, sub_807AE2C)
+	EvtGotoIfnFunc(0x7, IsTacticianEnabled)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_FIORA)
 	EvtGotoIfxDeployed(0x0, 0x7, CHARACTER_FLORINA)
 	EvtFadeBgmOut(0x4)
@@ -470,7 +470,7 @@ static const EventScr EventScr_Ch33_Turn_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_1[] = {
-	EvtGotoIfyFunc(0x9, sub_807AD64)
+	EvtGotoIfyFunc(0x9, IsBluePhase)
 	EvtClearFlag(0xF)
 	EvtLabel(0x9)
 	EvtClearSkip
@@ -479,7 +479,7 @@ static const EventScr EventScr_Ch33_Misc_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_2[] = {
-	EvtGotoIfyFunc(0x9, sub_807AD64)
+	EvtGotoIfyFunc(0x9, IsBluePhase)
 	EvtClearFlag(0x13)
 	EvtLabel(0x9)
 	EvtClearSkip
@@ -488,7 +488,7 @@ static const EventScr EventScr_Ch33_Misc_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_3[] = {
-	EvtGotoIfyFunc(0x9, sub_807AD64)
+	EvtGotoIfyFunc(0x9, IsBluePhase)
 	EvtClearFlag(0x17)
 	EvtLabel(0x9)
 	EvtClearSkip
@@ -592,7 +592,7 @@ static const u32 TalkMsgs_Ch33_ByVisitGroup_3[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D80358[] = {
+static const EventScr EventScr_Ch33_VisitGroupTalk[] = {
 	EvtLowerBgmVolume
 	EvtGotoIfyFlag(0x2, 0x1E)
 	EvtTalkGeneric(TalkMsgs_Ch33_ByVisitGroup_1)
@@ -617,9 +617,9 @@ static const EventScr EventScr_080D80358[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_4[] = {
-	EvtGotoIfyFunc(0x9, sub_807AEA8)
-	EvtGotoIfnFunc(0x9, sub_807AD64)
-	EvtJump(EventScr_080D80358)
+	EvtGotoIfyFunc(0x9, IsActiveUnitAtZeroHp)
+	EvtGotoIfnFunc(0x9, IsBluePhase)
+	EvtJump(EventScr_Ch33_VisitGroupTalk)
 	EvtLabel(0x9)
 	EvtClearFlag(0x1B)
 	EvtClearSkip
@@ -628,9 +628,9 @@ static const EventScr EventScr_Ch33_Misc_4[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_5[] = {
-	EvtGotoIfyFunc(0x9, sub_807AEA8)
-	EvtGotoIfnFunc(0x9, sub_807AD64)
-	EvtJump(EventScr_080D80358)
+	EvtGotoIfyFunc(0x9, IsActiveUnitAtZeroHp)
+	EvtGotoIfnFunc(0x9, IsBluePhase)
+	EvtJump(EventScr_Ch33_VisitGroupTalk)
 	EvtLabel(0x9)
 	EvtClearFlag(0x1C)
 	EvtClearSkip
@@ -639,9 +639,9 @@ static const EventScr EventScr_Ch33_Misc_5[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Misc_6[] = {
-	EvtGotoIfyFunc(0x9, sub_807AEA8)
-	EvtGotoIfnFunc(0x9, sub_807AD64)
-	EvtJump(EventScr_080D80358)
+	EvtGotoIfyFunc(0x9, IsActiveUnitAtZeroHp)
+	EvtGotoIfnFunc(0x9, IsBluePhase)
+	EvtJump(EventScr_Ch33_VisitGroupTalk)
 	EvtLabel(0x9)
 	EvtClearFlag(0x1D)
 	EvtClearSkip
@@ -654,8 +654,8 @@ static const EventScr EventScr_Ch33_Character_1[] = {
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CAD)
 	EvtSetAiPid(CHARACTER_FARINA, 0x3, 0x3, 0x0)
-	EvtGotoIfnFunc(0x3, sub_807E074)
-	EvtTalkMoreByFunc(sub_807AE2C, MSG_CAF, MSG_CAE)
+	EvtGotoIfnFunc(0x3, HasTwentyThousandGold)
+	EvtTalkMoreByFunc(IsTacticianEnabled, MSG_CAF, MSG_CAE)
 	EvtClearTalkBubble
 	EvtSleep(60)
 	EvtGotoIfnTalkYes(0x4)
@@ -665,20 +665,20 @@ static const EventScr EventScr_Ch33_Character_1[] = {
 	EvtClearTalk
 	EvtGoto(0x9)
 	EvtLabel(0x4)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtTalkMore(MSG_CB0)
 	EvtTalkMore(MSG_CB2)
 	EvtClearTalk
 	EvtGoto(0x9)
 	EvtLabel(0x5)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtTalkMore(MSG_CB0)
 	EvtOverrideBgm(0x42)
 	EvtTalkMore(MSG_CB5)
 	EvtRestoreBgm(0x6)
 	EvtClearTalk
 	EvtSetFlag(0xC)
-	EvtAsmc(sub_807E090)
+	EvtAsmc(RemoveTwentyThousandGold)
 	EvtLabel(0x9)
 	EvtRestoreBgmVolume
 	EvtYesSkip
@@ -691,20 +691,20 @@ static const EventScr EventScr_Ch33_Character_2[] = {
 	EvtNoSkipTalk
 	EvtLowerBgmVolume
 	EvtTalk(MSG_CB3)
-	EvtGotoIfnFunc(0x4, sub_807E074)
-	EvtTalkMoreByFunc(sub_807AE2C, MSG_CAF, MSG_CB4)
+	EvtGotoIfnFunc(0x4, HasTwentyThousandGold)
+	EvtTalkMoreByFunc(IsTacticianEnabled, MSG_CAF, MSG_CB4)
 	EvtGotoIfnTalkYes(0x4)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtTalkMore(MSG_CB0)
 	EvtPlayBgm(0x42)
 	EvtTalkMore(MSG_CB5)
 	EvtClearTalk
 	EvtSetFlag(0xD)
 	EvtSetFaction(CHARACTER_FARINA, 0x0)
-	EvtAsmc(sub_807E090)
+	EvtAsmc(RemoveTwentyThousandGold)
 	EvtGoto(0x9)
 	EvtLabel(0x4)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtTalkMore(MSG_CB0)
 	EvtTalkMore(MSG_CB6)
 	EvtClearTalk
@@ -760,13 +760,13 @@ static const EventScr EventScr_Ch33_Location_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch33_Ending[] = {
-	EvtAsmc(sub_807E0C4)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(Ch33_CheckEndingFlagsAndRout)
+	EvtAsmc(LevelUpMerlinus)
 	EvtPlayBgm(0x38)
 	EvtSleep(64)
 	EvtFadeToBlack(0x4)
 	EvtExitMap
-	EvtAsmc(sub_807B2DC)
+	EvtAsmc(ClearNonBlueUnits)
 	EvtBackground(0x1C)
 	EvtFadeFromBlack(0x4)
 	EvtEnterMap
@@ -804,7 +804,7 @@ static const EventListScr EvList_Ch33_Turn[] = {
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch33_Character[] = {
 	CHAR(0x7, EventScr_Ch33_Character_1, CHARACTER_FARINA, CHARACTER_HECTOR, 0, 0),
-	CHAR_ASM(0x8, EventScr_Ch33_Character_2, CHARACTER_HECTOR, CHARACTER_FARINA, sub_807E0A0),
+	CHAR_ASM(0x8, EventScr_Ch33_Character_2, CHARACTER_HECTOR, CHARACTER_FARINA, CheckFlag07WithoutFlag0D),
 	CHAR(0x9, EventScr_Ch33_Character_3, CHARACTER_FLORINA, CHARACTER_FARINA, 3, 0xD),
 	CHAR(0x9, EventScr_Ch33_Character_3, CHARACTER_FARINA, CHARACTER_FLORINA, 3, 0xD),
 	CHAR(0xA, EventScr_Ch33_Character_4, CHARACTER_FIORA, CHARACTER_FARINA, 3, 0xD),

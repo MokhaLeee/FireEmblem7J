@@ -30,20 +30,20 @@ static const EventScr EventScr_LoadUnits_Ch67_Initial[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D888F8[] = {
+static const EventScr EventScr_Ch67_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88900[] = {
+static const EventScr EventScr_Ch67_NextChapter00[] = {
 	EvtNextChapter(0x0)
 	EvtSleep(1)
 	EvtEndB
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D8890C[] = {
+static const EventScr EventScr_Ch67_ClearSkip_2[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -51,7 +51,7 @@ static const EventScr EventScr_080D8890C[] = {
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch67_Beginning[] = {
 	EvtUnitCameraOff
-	EvtAsmc(sub_800FC88)
+	EvtAsmc(InitTutorialEventIndices)
 	EvtLoadUnits(Units_Ch67_Player)
 	EvtTutorialLoadUnits(TutorialEvents_Ch67_0, 0x0)
 	EvtTutorialLoadUnits(TutorialEvents_Ch67_1, 0x1)
@@ -67,7 +67,7 @@ static const EventScr EventScr_Ch67_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D88988[] = {
+static const EventScr EventScr_Ch67_ClearSkip_3[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -154,7 +154,7 @@ static const EventListScr EvList_Ch67_Location[] = {
 
 EVENT_DATA_LISTS
 static const EventListScr EvList_Ch67_Misc[] = {
-	ASME(0, EventScr_Ch67_Ending, sub_807AAEC),
+	ASME(0, EventScr_Ch67_Ending, AreAllGreenUnitsUnselectable),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };

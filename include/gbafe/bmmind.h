@@ -58,8 +58,8 @@ void sub_801D880(struct Unit *unit, int facing, int kind, ProcPtr parent);
 void sub_8026540(int layer, int x, int y, struct Unit *unit);
 void sub_8034C80(struct Unit *unit);
 void sub_806F8C8(void);
-void sub_8079210(u8 pidA, u8 pidB);
-void sub_80793E4(s8 x, s8 y);
+void StartAvailableTalkEvent(u8 pidA, u8 pidB);
+void StartAvailableTileEvent(s8 x, s8 y);
 
 s8 DoAction(ProcPtr proc);
 s8 sub_802F7F4(ProcPtr proc);

@@ -276,7 +276,7 @@ static const EventScr EventScr_LoadUnits_Ch25_Ending_GreenA[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7B8F4[] = {
+static const EventScr EventScr_Ch25_NextChapter26[] = {
 	EvtGoto(0x9)
 	EvtLabel(0x5)
 	EvtFadeToBlack(0x4)
@@ -289,7 +289,7 @@ static const EventScr EventScr_080D7B8F4[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7B924[] = {
+static const EventScr EventScr_Ch25_EndBranch[] = {
 	EvtLabel(0x9)
 	EvtClearSkip
 	EvtEndA
@@ -311,10 +311,10 @@ static const u8 Padding_Ch25_Scripts_1[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch25_Beginning[] = {
-	EvtAsmc(sub_807B4E8)
+	EvtAsmc(EventDarkenScreen)
 	EvtSetVisionInstant(0x0)
 	EvtSetMap(0x36, 0x0, 0xE)
-	EvtAsmc(sub_802516C)
+	EvtAsmc(ApplyUnitSpritePalette14)
 	EvtFadeFromBlack(0x2)
 	EvtEnterMap
 	EvtSleep(64)
@@ -367,16 +367,16 @@ static const EventScr EventScr_Ch25_Beginning[] = {
 	EvtWaitForMovement
 	EvtLoadUnits(Units_Ch25_Beginning_BlueA)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x3, sub_807AE2C)
+	EvtSkipNIfnFunc(0x3, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0x1, 0x10)
 	EvtMovePid(CHARACTER_TACTICIAN, 1, 15)
 	EvtWaitForMovement
-	EvtTalkByFunc(sub_807AE2C, MSG_B98, MSG_B97)
+	EvtTalkByFunc(IsTacticianEnabled, MSG_B98, MSG_B97)
 	EvtClearTalk
 	EvtWarpPos(10, 14, 0x1)
 	EvtLoadUnits(Units_Ch25_Beginning_RedA)
 	EvtWaitForMovement
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtMovePidSpeed(CHARACTER_TEODOR, 4, 14, 0x10)
 	EvtWaitForMovement
 	EvtPlayBgm(0x4F)
@@ -387,7 +387,7 @@ static const EventScr EventScr_Ch25_Beginning[] = {
 	EvtSleep(32)
 	EvtMovePidSpeed(CHARACTER_ELIWOOD, 2, 14, 0x8)
 	EvtMovePidSpeed(CHARACTER_LYN, 3, 14, 0x8)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 2, 15, 0x8)
 	EvtWaitForMovement
 	EvtTalk(MSG_B9A)
@@ -398,7 +398,7 @@ static const EventScr EventScr_Ch25_Beginning[] = {
 	EvtClearTalk
 	EvtWarpPos(7, 14, 0x0)
 	EvtRemovePid(CHARACTER_TEODOR)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtRemovePid(CHARACTER_NINIAN)
 	EvtSetVisionInstant(0x2)
 	EvtTalk(MSG_B9B)
@@ -418,7 +418,7 @@ static const EventScr EventScr_Ch25_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_080D7BC44[] = {
+static const EventScr EventScr_Ch25_ClearSkip[] = {
 	EvtClearSkip
 	EvtEndA
 };
@@ -427,17 +427,17 @@ EVENT_DATA_SCRIPTS
 static const EventScr EventScr_Ch25_Ending[] = {
 	EvtFadeBgmOut(0x6)
 	EvtAsmc(nullsub_69)
-	EvtAsmc(sub_807A5D0)
+	EvtAsmc(LevelUpMerlinus)
 	EvtFadeToBlack(0x10)
 	EvtExitMap
 	EvtSleep(80)
 	EvtUnitCameraOff
 	EvtCameraPosition(21, 0)
-	EvtAsmc(sub_807B32C)
+	EvtAsmc(ResetAllPlayerUnitState)
 	EvtSetVisionInstant(0x0)
 	EvtLoadUnits(Units_Ch25_Ending_MixedA)
 	EvtWaitForMovement
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtLoadUnit(CHARACTER_TACTICIAN, 0x51, 0xC, 0x8)
 	EvtFadeBgmIn(0x4F, 0x4)
 	EvtBackground(0x42)
@@ -457,7 +457,7 @@ static const EventScr EventScr_Ch25_Ending[] = {
 	EvtTalk(MSG_BA0)
 	EvtClearTalk
 	EvtFadeBgmOut(0x6)
-	EvtSkipNIfnFunc(0x1, sub_807AE2C)
+	EvtSkipNIfnFunc(0x1, IsTacticianEnabled)
 	EvtMovePidSpeed(CHARACTER_TACTICIAN, 14, 12, 0x10)
 	EvtMovePidSpeed(CHARACTER_HECTOR, 11, 12, 0x10)
 	EvtMovePidSpeed(CHARACTER_LYN, 12, 12, 0x10)
@@ -473,7 +473,7 @@ static const EventScr EventScr_Ch25_Ending[] = {
 	EvtWarpPos(15, 6, 0x1)
 	EvtLoadUnits(Units_Ch25_Ending_GreenA)
 	EvtWaitForMovement
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(128)
 	EvtTalk(MSG_BA1)
 	EvtClearTalk
@@ -483,7 +483,7 @@ static const EventScr EventScr_Ch25_Ending[] = {
 	EvtClearTalk
 	EvtWarpPos(12, 7, 0x0)
 	EvtRemovePid(CHARACTER_NERGAL)
-	EvtAsmcWait2(sub_8020F20)
+	EvtAsmcWait2(WarpEffectExists)
 	EvtSleep(128)
 	EvtFadeToBlack(0x2)
 	EvtExitMap

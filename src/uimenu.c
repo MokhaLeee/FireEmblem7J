@@ -412,7 +412,7 @@ u8 sub_804B28C(struct MenuProc *proc)
 	sub_8004634(proc, gUnk_08C09C64);
 }
 
-void sub_804B29C(void)
+void FreezeActiveMenu(void)
 {
 	struct MenuProc *proc = Proc_Find(gUnk_08C09BF4);
 
@@ -420,7 +420,7 @@ void sub_804B29C(void)
 		proc->state |= MENU_STATE_FROZEN;
 }
 
-void sub_804B2BC(void)
+void UnfreezeActiveMenu(void)
 {
 	struct MenuProc *proc = Proc_Find(gUnk_08C09BF4);
 
