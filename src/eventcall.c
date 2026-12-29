@@ -1916,7 +1916,7 @@ void sub_807A568(void)
 
 	pid = gPlaySt.chapterModeIndex == CHAPTER_MODE_ELIWOOD ? 1 : 2;
 
-	sub_802D148(GetUnitFromCharId(pid), 0);
+	GeneratePromotionBattle(GetUnitFromCharId(pid), 0);
 }
 
 int sub_807A590(void)

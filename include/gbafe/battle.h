@@ -248,7 +248,6 @@ void BattleInitTargetCanCounter(void);
 void ComputeBattleObstacleStats(void);
 void UpdateObstacleFromBattle(struct BattleUnit *bu);
 void BeginBattleAnimations(void);
-void sub_802D06C(struct Unit *unit, int slot, int unused);
 // GetUnitSoloBattleAnimType
 // GetBattleAnimType
 void BattlePrintDebugUnitInfo(struct BattleUnit *actor, struct BattleUnit *target);

@@ -1408,7 +1408,7 @@ sub_8035870: @ 0x08035870
 	ldrb r0, [r3, #7]
 	strb r0, [r1, #0x12]
 	adds r0, r5, #0
-	bl sub_802D4CC
+	bl DoItemAction
 	b _080358E8
 	.align 2, 0
 _080358AC: .4byte 0x0203A978
@@ -1463,7 +1463,7 @@ sub_80358F8: @ 0x080358F8
 	strb r1, [r2, #0xd]
 	ldrb r1, [r3, #7]
 	strb r1, [r2, #0x12]
-	bl sub_802D4CC
+	bl DoItemAction
 	movs r0, #1
 	pop {r4}
 	pop {r1}
@@ -1489,7 +1489,7 @@ sub_8035930: @ 0x08035930
 	strb r1, [r2, #0x11]
 	ldrb r1, [r3, #7]
 	strb r1, [r2, #0x12]
-	bl sub_802D4CC
+	bl DoItemAction
 	movs r0, #1
 	pop {r4}
 	pop {r1}

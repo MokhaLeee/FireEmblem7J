@@ -52,7 +52,7 @@ s8 DoAction(ProcPtr proc)
 	case ACTION_DOOR:
 	case ACTION_CHEST:
 	case ACTION_USEITEM:
-		sub_802D4CC(proc);
+		DoItemAction(proc);
 		return 0;
 
 	default:

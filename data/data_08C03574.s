@@ -44,13 +44,11 @@ gUnk_08C037D8:	@ 0x08C037D8
 ProcScr_UpdateTraps:	@ 0x08C03834
 	.incbin "FireEmblem7J.base.gba", 0xC03834, 0xC03884 - 0xC03834
 
-	.global gUnk_08C03884
-gUnk_08C03884:	@ 0x08C03884
-	.incbin "FireEmblem7J.base.gba", 0xC03884, 0xC038A4 - 0xC03884
+	.section .data.after_item_action
+	.incbin "FireEmblem7J.base.gba", 0xC038BC, 0xC03CD0 - 0xC038BC
 
-	.global gUnk_08C038A4
-gUnk_08C038A4:	@ 0x08C038A4
-	.incbin "FireEmblem7J.base.gba", 0xC038A4, 0xC04B04 - 0xC038A4
+	.section .data.after_repair_entries
+	.incbin "FireEmblem7J.base.gba", 0xC03DA8, 0xC04B04 - 0xC03DA8
 
 	.global gUnk_08C04B04
 gUnk_08C04B04:	@ 0x08C04B04
@@ -72,9 +70,7 @@ gUnk_08C04B70:	@ 0x08C04B70
 gUnk_08C04B94:	@ 0x08C04B94
 	.incbin "FireEmblem7J.base.gba", 0xC04B94, 0xC04BB8 - 0xC04B94
 
-	.global gUnk_08C04BB8
-gUnk_08C04BB8:	@ 0x08C04BB8
-	.incbin "FireEmblem7J.base.gba", 0xC04BB8, 0xC04BDC - 0xC04BB8
+	.section .data.after_repair_menu
 
 	.global gUnk_08C04BDC
 gUnk_08C04BDC:	@ 0x08C04BDC
@@ -128,33 +124,13 @@ gUnk_08C04D8C:	@ 0x08C04D8C
 gMapMenuDef:	@ 0x08C04DB0
 	.incbin "FireEmblem7J.base.gba", 0xC04DB0, 0xC04DD4 - 0xC04DB0
 
-	.global gUnk_08C04DD4
-gUnk_08C04DD4:	@ 0x08C04DD4
-	.incbin "FireEmblem7J.base.gba", 0xC04DD4, 0xC04DF4 - 0xC04DD4
-
-	.global gUnk_08C04DF4
-gUnk_08C04DF4:	@ 0x08C04DF4
-	.incbin "FireEmblem7J.base.gba", 0xC04DF4, 0xC04E14 - 0xC04DF4
-
-	.global gUnk_08C04E14
-gUnk_08C04E14:	@ 0x08C04E14
-	.incbin "FireEmblem7J.base.gba", 0xC04E14, 0xC04E34 - 0xC04E14
-
-	.global gUnk_08C04E34
-gUnk_08C04E34:	@ 0x08C04E34
-	.incbin "FireEmblem7J.base.gba", 0xC04E34, 0xC04E54 - 0xC04E34
+	.section .data.after_staff_select
 
 	.global gUnk_08C04E54
 gUnk_08C04E54:	@ 0x08C04E54
 	.incbin "FireEmblem7J.base.gba", 0xC04E54, 0xC04E74 - 0xC04E54
 
-	.global gUnk_08C04E74
-gUnk_08C04E74:	@ 0x08C04E74
-	.incbin "FireEmblem7J.base.gba", 0xC04E74, 0xC04E94 - 0xC04E74
-
-	.global gUnk_08C04E94
-gUnk_08C04E94:	@ 0x08C04E94
-	.incbin "FireEmblem7J.base.gba", 0xC04E94, 0xC04EB4 - 0xC04E94
+	.section .data.after_trap_select
 
 	.global gUnk_08C04EB4
 gUnk_08C04EB4:	@ 0x08C04EB4
@@ -168,9 +144,7 @@ gUnk_08C04ED4:	@ 0x08C04ED4
 gUnk_08C04EF4:	@ 0x08C04EF4
 	.incbin "FireEmblem7J.base.gba", 0xC04EF4, 0xC04F14 - 0xC04EF4
 
-	.global gUnk_08C04F14
-gUnk_08C04F14:	@ 0x08C04F14
-	.incbin "FireEmblem7J.base.gba", 0xC04F14, 0xC04F34 - 0xC04F14
+	.section .data.after_repair_select
 
 	.global gUnk_08C04F34
 gUnk_08C04F34:	@ 0x08C04F34

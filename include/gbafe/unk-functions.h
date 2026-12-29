@@ -33,7 +33,6 @@ void PidStatsRecordBattleRes(void);
 void PidStatsAddBattleAmt(struct Unit *unit);
 int GetBallistaItemAt(int xPos, int yPos);
 int GetUnitSupportBonuses(struct Unit *unit, struct SupportBonuses *bonuses);
-bool sub_8028620(struct Unit *unit);
 void PidStatsAddExpGained(u8 pid, int expGain);
 int GetMapChangeIdAt(int x, int y);
 void StartBattleManim(void);
@@ -42,8 +41,6 @@ void PutUiHand(int x, int y);
 void DisplayBmTextShadow(int x, int y);
 void TryLockParentProc(ProcPtr);
 void TryUnlockParentProc(ProcPtr);
-int sub_802D1E8(struct Unit *unit, int slot);
-void sub_802D148(struct Unit *unit, int item);
 struct Trap *sub_802C6DC(struct Trap *trap);
 
 /* sprite-anim.h */

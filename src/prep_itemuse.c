@@ -485,7 +485,7 @@ void PrepItemUse_ExecPromotionItem(struct ProcPrepItemUse *proc)
 	EndFaceById(0);
 
 	DisableUiCursorHand(0);
-	sub_802D06C(proc->unit, proc->slot, 0);
+	GenerateItemPromotionBattle(proc->unit, proc->slot, 0);
 	gBattleStats.config = 0x110;
 	BeginBattleAnimations();
 }

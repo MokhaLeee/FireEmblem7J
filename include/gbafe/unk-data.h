@@ -1777,8 +1777,6 @@ extern struct ProcCmd ProcScr_NinianTransformToHunman[];
 // ??? gUnk_08C03426
 // ??? gUnk_08C0342E
 // ??? gUnk_08C03436
-// ??? gUnk_08C03450
-// ??? gUnk_08C034D0
 
 // ??? gUnk_08C03574
 // ??? gUnk_08C035B4
@@ -1791,14 +1789,11 @@ extern struct ProcCmd ProcScr_NinianTransformToHunman[];
 // ??? gUnk_08C03784
 // ??? gUnk_08C037D8
 extern struct ProcCmd ProcScr_UpdateTraps[];
-// ??? gUnk_08C03884
-// ??? gUnk_08C038A4
 // ??? gUnk_08C04B04
 // ??? gUnk_08C04B28
 // ??? gUnk_08C04B4C
 // ??? gUnk_08C04B70
 // ??? gUnk_08C04B94
-// ??? gUnk_08C04BB8
 // ??? gUnk_08C04BDC
 // ??? gUnk_08C04C00
 // ??? gUnk_08C04C24
@@ -1812,17 +1807,10 @@ extern struct ProcCmd ProcScr_UpdateTraps[];
 extern const struct MenuDef gUnitActionMenuDef;
 // ??? gUnk_08C04D8C
 extern const struct MenuDef gMapMenuDef;
-// ??? gUnk_08C04DD4
-// ??? gUnk_08C04DF4
-// ??? gUnk_08C04E14
-// ??? gUnk_08C04E34
 // ??? gUnk_08C04E54
-// ??? gUnk_08C04E74
-// ??? gUnk_08C04E94
 // ??? gUnk_08C04EB4
 // ??? gUnk_08C04ED4
 // ??? gUnk_08C04EF4
-// ??? gUnk_08C04F14
 // ??? gUnk_08C04F34
 // ??? gUnk_08C04F54
 // ??? gUnk_08C04F74
@@ -1945,16 +1933,6 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? gUnk_08C542F0
 // ??? FaceInfoTable
 // ??? gUnk_08D5FB8A
-// ??? gUnk_08D5FB95
-// ??? gUnk_08D5FB9B
-// ??? gUnk_08D5FBA0
-// ??? gUnk_08D5FBA5
-// ??? gUnk_08D5FBA9
-// ??? gUnk_08D5FBB5
-// ??? gUnk_08D5FBCE
-// ??? gUnk_08D5FBD9
-// ??? gUnk_08D5FBDC
-// ??? gUnk_08D5FBE1
 // ??? gUnk_08D6136C
 // ??? gUnk_08D613B8
 // ??? gUnk_08D6164A

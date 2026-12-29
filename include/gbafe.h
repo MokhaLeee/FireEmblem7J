@@ -103,3 +103,4 @@
 #include "gbafe/colorfade.h"
 
 #include "gbafe/bmmenu.h"
+#include "gbafe/itemuse.h"

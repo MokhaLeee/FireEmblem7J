@@ -6,7 +6,11 @@ gUnk_081C94C8:	@ 0x081C94C8
 
 	.global gUnk_081C94CA
 gUnk_081C94CA:	@ 0x081C94CA
-	.incbin "FireEmblem7J.base.gba", 0x1C94CA, 0x1C97A8 - 0x1C94CA
+	.incbin "FireEmblem7J.base.gba", 0x1C94CA, 0x1C9570 - 0x1C94CA
+
+	.global gRepairItemEmptyName
+gRepairItemEmptyName:
+	.incbin "FireEmblem7J.base.gba", 0x1C9570, 0x1C97A8 - 0x1C9570
 
 	.global gUnk_081C97A8
 gUnk_081C97A8:	@ 0x081C97A8

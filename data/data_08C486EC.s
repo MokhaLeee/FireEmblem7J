@@ -427,45 +427,17 @@ FaceInfoTable:	@ 0x08D5E23C
 gUnk_08D5FB8A:	@ 0x08D5FB8A
 	.incbin "FireEmblem7J.base.gba", 0xD5FB8A, 0xD5FB95 - 0xD5FB8A
 
-	.global gUnk_08D5FB95
-gUnk_08D5FB95:	@ 0x08D5FB95
-	.incbin "FireEmblem7J.base.gba", 0xD5FB95, 0xD5FB9B - 0xD5FB95
+	.section .data.after_promotion0
+	.incbin "FireEmblem7J.base.gba", 0xD5FBB1, 0xD5FBB5 - 0xD5FBB1
 
-	.global gUnk_08D5FB9B
-gUnk_08D5FB9B:	@ 0x08D5FB9B
-	.incbin "FireEmblem7J.base.gba", 0xD5FB9B, 0xD5FBA0 - 0xD5FB9B
+	.section .data.after_promotion1
+	.incbin "FireEmblem7J.base.gba", 0xD5FBD1, 0xD5FBD9 - 0xD5FBD1
 
-	.global gUnk_08D5FBA0
-gUnk_08D5FBA0:	@ 0x08D5FBA0
-	.incbin "FireEmblem7J.base.gba", 0xD5FBA0, 0xD5FBA5 - 0xD5FBA0
+	.section .data.after_promotion2
+	.incbin "FireEmblem7J.base.gba", 0xD5FBDE, 0xD5FBE1 - 0xD5FBDE
 
-	.global gUnk_08D5FBA5
-gUnk_08D5FBA5:	@ 0x08D5FBA5
-	.incbin "FireEmblem7J.base.gba", 0xD5FBA5, 0xD5FBA9 - 0xD5FBA5
-
-	.global gUnk_08D5FBA9
-gUnk_08D5FBA9:	@ 0x08D5FBA9
-	.incbin "FireEmblem7J.base.gba", 0xD5FBA9, 0xD5FBB5 - 0xD5FBA9
-
-	.global gUnk_08D5FBB5
-gUnk_08D5FBB5:	@ 0x08D5FBB5
-	.incbin "FireEmblem7J.base.gba", 0xD5FBB5, 0xD5FBCE - 0xD5FBB5
-
-	.global gUnk_08D5FBCE
-gUnk_08D5FBCE:	@ 0x08D5FBCE
-	.incbin "FireEmblem7J.base.gba", 0xD5FBCE, 0xD5FBD9 - 0xD5FBCE
-
-	.global gUnk_08D5FBD9
-gUnk_08D5FBD9:	@ 0x08D5FBD9
-	.incbin "FireEmblem7J.base.gba", 0xD5FBD9, 0xD5FBDC - 0xD5FBD9
-
-	.global gUnk_08D5FBDC
-gUnk_08D5FBDC:	@ 0x08D5FBDC
-	.incbin "FireEmblem7J.base.gba", 0xD5FBDC, 0xD5FBE1 - 0xD5FBDC
-
-	.global gUnk_08D5FBE1
-gUnk_08D5FBE1:	@ 0x08D5FBE1
-	.incbin "FireEmblem7J.base.gba", 0xD5FBE1, 0xD6136C - 0xD5FBE1
+	.section .data.after_promotion3
+	.incbin "FireEmblem7J.base.gba", 0xD5FBE3, 0xD6136C - 0xD5FBE3
 
 	.global gUnk_08D6136C
 gUnk_08D6136C:	@ 0x08D6136C

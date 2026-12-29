@@ -365,11 +365,11 @@ SECTIONS
 		asm/target-sel.o(.text);
 		asm/unit-sprite.o(.text);
 		src/support.o(.text);
-		asm/item-use.o(.text);
+		src/item-use.o(.text);
 		src/battle.o(.text);
 		asm/trade-menu.o(.text);
 		asm/trap.o(.text);
-		asm/item-action.o(.text);
+		src/item-action.o(.text);
 		src/bmio.o(.text);
 		src/bmcontainer.o(.text);
 		src/bmusort.o(.text);
@@ -631,9 +631,21 @@ SECTIONS
 		. = ALIGN(4); src/bmfx-niniantransform.o(.data)
 		. = ALIGN(4); data/data_08C03060.o(.data)
 		. = ALIGN(4); src/support.o(.data)
-		. = ALIGN(4); data/data_08C03450.o(.data)
+		. = ALIGN(4); src/item-use.o(.data)
 		. = ALIGN(4); src/battle.o(.data)
 		. = ALIGN(4); data/data_08C03574.o(.data)
+		. = ALIGN(4); src/item-action.o(.data)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_item_action)
+		. = ALIGN(4); src/item-use.o(.data.repair_entries)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_entries)
+		. = ALIGN(4); src/item-use.o(.data.repair_menu)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_menu)
+		. = ALIGN(4); src/item-use.o(.data.staff_select)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_staff_select)
+		. = ALIGN(4); src/item-use.o(.data.trap_select)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_trap_select)
+		. = ALIGN(4); src/item-use.o(.data.repair_select)
+		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_select)
 		. = ALIGN(4); data/data_ai.o(.data)
 		. = ALIGN(4); src/banim-mainutils.o(.data)
 		. = ALIGN(4); data/data_banim.o(.data)
@@ -643,6 +655,14 @@ SECTIONS
 		. = ALIGN(4); src/banim-ekrdragonfx.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx-data.o(.data)
 		. = ALIGN(4); data/data_08C486EC.o(.data)
+		src/item-use.o(.data.promotion0)
+		data/data_08C486EC.o(.data.after_promotion0)
+		src/item-use.o(.data.promotion1)
+		data/data_08C486EC.o(.data.after_promotion1)
+		src/item-use.o(.data.promotion2)
+		data/data_08C486EC.o(.data.after_promotion2)
+		src/item-use.o(.data.promotion3)
+		data/data_08C486EC.o(.data.after_promotion3)
 		. = ALIGN(4); src/chapterdata.o(.data)
 		. = ALIGN(4); data/data_08D64CE4.o(.data)
 		. = ALIGN(4); src/events/ch67_tutorial.o(.rodata.events.lists)
@@ -927,6 +947,7 @@ SECTIONS
 	sBmMapMovementPool = 0x03000440;
 	sBmMapRangePool = 0x03000BF8;
 	gMovMapFillStPool1 = 0x03004110;
+	gStatGainSimUnit = 0x03004360;
 	gMovMapFillStPool2 = 0x030043B0;
 	gMovMapFillState = 0x030045C0;
 	gWorkingTerrainMoveCosts = 0x03004310;

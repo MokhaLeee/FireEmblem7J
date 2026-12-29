@@ -958,13 +958,13 @@ u8 sub_8022A68(const struct MenuItemDef *def, int number)
 u8 sub_8022A9C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	if (menuItem->availability == MENU_DISABLED) {
-		sub_804B210(menu, GetItemCantUseMsgid(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]));
+		sub_804B210(menu, GetUnitItemCantUseMsg(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]));
 		return MENU_ACT_SND6B;
 	}
 
 	ClearUi();
 
-	DoItemUse(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
+	DoUseUnitItem(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
 
 	PlaySoundEffect(SONG_38A);
 
@@ -1186,7 +1186,7 @@ u8 sub_8022EF4(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	ClearUi();
 
-	DoItemUse(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
+	DoUseUnitItem(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
@@ -1330,7 +1330,7 @@ u8 sub_8023138(const struct MenuItemDef *def, int number)
 	if (GetUnitKeyItemSlotForTerrain(gActiveUnit, TERRAIN_CHEST) < 0)
 		return MENU_NOTSHOWN;
 
-	return sub_80277E0(gActiveUnit)
+	return CanUnitUseChestKeyItem(gActiveUnit)
 		       ? MENU_ENABLED
 		       : MENU_NOTSHOWN;
 }
@@ -1878,7 +1878,7 @@ u8 sub_8023BF8(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	ClearUi();
 
-	DoItemUse(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
+	DoUseUnitItem(gActiveUnit, gActiveUnit->items[gActionSt.item_slot]);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }

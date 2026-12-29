@@ -41,7 +41,6 @@ extern void InitObstacleBattleUnit(void);
 extern void BattleApplyMiscAction(ProcPtr proc);
 extern int GetFacingFromTo(int x1, int y1, int x2, int y2);
 extern int GetUnitLastItem(struct Unit *unit);
-extern void sub_802D4CC(ProcPtr proc);
 extern void BattleGenerateBallistaReal(struct Unit *actor, struct Unit *target);
 extern void BattleGenerateReal(struct Unit *actor, struct Unit *target);
 extern void BattleInitItemEffect(struct Unit *actor, int itemSlot);

@@ -1567,8 +1567,8 @@ _08024A0E:
 	.align 2, 0
 _08024A14: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024A18
-sub_8024A18: @ 0x08024A18
+	thumb_func_start ListAdjacentHealTargets
+ListAdjacentHealTargets: @ 0x08024A18
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -1592,8 +1592,8 @@ _08024A40: .4byte 0x02033E3C
 _08024A44: .4byte gBmMapRange
 _08024A48: .4byte sub_80249C4
 
-	thumb_func_start sub_8024A4C
-sub_8024A4C: @ 0x08024A4C
+	thumb_func_start ListRangedHealTargets
+ListRangedHealTargets: @ 0x08024A4C
 	push {r4, r5, r6, lr}
 	movs r5, #0x10
 	ldrsb r5, [r0, r5]
@@ -1667,8 +1667,8 @@ _08024ADE:
 	.align 2, 0
 _08024AE4: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024AE8
-sub_8024AE8: @ 0x08024AE8
+	thumb_func_start ListRestoreTargets
+ListRestoreTargets: @ 0x08024AE8
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -1733,8 +1733,8 @@ _08024B60:
 	.align 2, 0
 _08024B68: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024B6C
-sub_8024B6C: @ 0x08024B6C
+	thumb_func_start ListBarrierTargets
+ListBarrierTargets: @ 0x08024B6C
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -1788,8 +1788,8 @@ _08024BCE:
 	.align 2, 0
 _08024BD4: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024BD8
-sub_8024BD8: @ 0x08024BD8
+	thumb_func_start ListRescueStaffTargets
+ListRescueStaffTargets: @ 0x08024BD8
 	push {lr}
 	ldr r1, _08024BF4 @ =0x02033E3C
 	str r0, [r1]
@@ -1926,8 +1926,8 @@ _08024CD8:
 	.align 2, 0
 _08024CE0: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024CE4
-sub_8024CE4: @ 0x08024CE4
+	thumb_func_start ListSilenceTargets
+ListSilenceTargets: @ 0x08024CE4
 	push {lr}
 	ldr r1, _08024D00 @ =0x02033E3C
 	str r0, [r1]
@@ -1944,8 +1944,8 @@ _08024D00: .4byte 0x02033E3C
 _08024D04: .4byte gBmMapRange
 _08024D08: .4byte sub_8024C00
 
-	thumb_func_start sub_8024D0C
-sub_8024D0C: @ 0x08024D0C
+	thumb_func_start ListSleepTargets
+ListSleepTargets: @ 0x08024D0C
 	push {lr}
 	ldr r1, _08024D28 @ =0x02033E3C
 	str r0, [r1]
@@ -1962,8 +1962,8 @@ _08024D28: .4byte 0x02033E3C
 _08024D2C: .4byte gBmMapRange
 _08024D30: .4byte sub_8024C4C
 
-	thumb_func_start sub_8024D34
-sub_8024D34: @ 0x08024D34
+	thumb_func_start ListBerserkTargets
+ListBerserkTargets: @ 0x08024D34
 	push {lr}
 	ldr r1, _08024D50 @ =0x02033E3C
 	str r0, [r1]
@@ -2010,8 +2010,8 @@ _08024D8A:
 	.align 2, 0
 _08024D90: .4byte 0x02033E3C
 
-	thumb_func_start sub_8024D94
-sub_8024D94: @ 0x08024D94
+	thumb_func_start ListWarpTargets
+ListWarpTargets: @ 0x08024D94
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -2035,8 +2035,8 @@ _08024DBC: .4byte 0x02033E3C
 _08024DC0: .4byte gBmMapRange
 _08024DC4: .4byte sub_8024D5C
 
-	thumb_func_start sub_8024DC8
-sub_8024DC8: @ 0x08024DC8
+	thumb_func_start ListUnlockTargets
+ListUnlockTargets: @ 0x08024DC8
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -2107,8 +2107,8 @@ _08024E4C:
 	bx r0
 	.align 2, 0
 
-	thumb_func_start sub_8024E54
-sub_8024E54: @ 0x08024E54
+	thumb_func_start ListRepairTargets
+ListRepairTargets: @ 0x08024E54
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -2132,8 +2132,8 @@ _08024E7C: .4byte 0x02033E3C
 _08024E80: .4byte gBmMapRange
 _08024E84: .4byte sub_8024DFC
 
-	thumb_func_start sub_8024E88
-sub_8024E88: @ 0x08024E88
+	thumb_func_start ListSaintsStaffTargets
+ListSaintsStaffTargets: @ 0x08024E88
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2311,8 +2311,8 @@ _08024FE4: .4byte 0x0202E3E8
 _08024FE8: .4byte 0x02033E3C
 _08024FEC: .4byte gBmMapTerrain
 
-	thumb_func_start MakeTargetListForDanceRing
-MakeTargetListForDanceRing: @ 0x08024FF0
+	thumb_func_start MakeTargetListForMine
+MakeTargetListForMine: @ 0x08024FF0
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -2380,8 +2380,8 @@ _08025070: .4byte gBmMapUnit
 _08025074: .4byte MoveTable_Flying
 _08025078: .4byte gBmMapTerrain
 
-	thumb_func_start MakeTargetListForMine
-MakeTargetListForMine: @ 0x0802507C
+	thumb_func_start MakeTargetListForLightRune
+MakeTargetListForLightRune: @ 0x0802507C
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]
@@ -2432,8 +2432,8 @@ _080250DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_80250E0
-sub_80250E0: @ 0x080250E0
+	thumb_func_start MakeTargetListForDanceRing
+MakeTargetListForDanceRing: @ 0x080250E0
 	push {r4, r5, lr}
 	movs r4, #0x10
 	ldrsb r4, [r0, r4]

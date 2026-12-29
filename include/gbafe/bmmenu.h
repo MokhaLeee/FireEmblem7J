@@ -213,6 +213,5 @@ void BattleGenerateBallistaSimulation(struct Unit *actor, struct Unit *target, i
 void BattleGenerateSimulation(struct Unit *actor, struct Unit *target, int x, int y, int itemSlot);
 void sub_802BB28(struct Unit *unit, struct Unit *other, int unk);
 void sub_8024904(struct Unit *unit);
-s8 sub_80277E0(struct Unit *unit);
 void sub_8024990(struct Unit *unit);
 void sub_80B34A0(void);

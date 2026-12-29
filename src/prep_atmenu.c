@@ -994,7 +994,7 @@ void ConvoyPromotion_Init(ProcPtr _proc)
 	proc->game_lock = GetGameLock();
 	SetWinEnable(0, 0, 0);
 
-	sub_802D06C(unit, -1, 0);
+	GenerateItemPromotionBattle(unit, -1, 0);
 	gBattleStats.config = BATTLE_CONFIG_PROMOTION | BATTLE_CONFIG_PROMOTION_PREP;
 	gBattleActor.weaponBefore = 0;
 	gBattleTarget.weaponBefore = 0;

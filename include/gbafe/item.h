@@ -105,9 +105,7 @@ int GetItemResBonus(int item);
 int GetItemLckBonus(int item);
 int MakeNewItem(int item);
 bool CanUnitUseWeapon(struct Unit *unit, int item);
-s8 CanUnitUseItemPrepScreen(struct Unit *unit, int item);
 bool CanUnitUseWeaponNow(struct Unit *unit, int item);
-s8 CanUnitUseItem(struct Unit *unit, int item);
 bool CanUnitUseStaff(struct Unit *unit, int item);
 // sub_80168A4
 // sub_80168EC
@@ -173,5 +171,3 @@ void SetGold(s32 amount);
 
 int sub_8017844(int item);
 int sub_8017364(struct Unit *unit, int slot);
-int GetItemCantUseMsgid(struct Unit *unit, int item);
-void DoItemUse(struct Unit *unit, int item);

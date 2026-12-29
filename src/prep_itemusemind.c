@@ -44,7 +44,7 @@ void PrepItemUseBooster_OnInit(struct ProcPrepItemUseBooster *proc)
 
 	item = parent->unit->items[parent->slot];
 
-	msg = sub_802D1E8(parent->unit, parent->slot);
+	msg = ApplyStatBoostItem(parent->unit, parent->slot);
 
 	DrawPrepScreenItemUseStatBars(parent->unit, 0);
 	DrawPrepScreenItemUseStatValues(parent->unit);

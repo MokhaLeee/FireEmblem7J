@@ -530,7 +530,7 @@ void ComputeBattleUnitHitRate(struct BattleUnit *bu)
         bu->battleHitRate += ret;
     }
 
-    if (sub_8028620(&bu->unit))
+    if (UnitHasEmblemSeal(&bu->unit))
         bu->battleHitRate += 10;
 }
 
@@ -549,7 +549,7 @@ void ComputeBattleUnitAvoidRate(struct BattleUnit *bu)
             bu->battleAvoidRate += ret;
         }
 
-        if (sub_8028620(&bu->unit))
+        if (UnitHasEmblemSeal(&bu->unit))
             bu->battleAvoidRate += 10;
     }
 
