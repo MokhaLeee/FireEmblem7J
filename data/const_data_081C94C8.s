@@ -688,52 +688,72 @@ gUnk_081DDA48:	@ 0x081DDA48
 Img_SysGrayBox:	@ 0x081DDAC8
 	.incbin "FireEmblem7J.base.gba", 0x1DDAC8, 0x1DDB58 - 0x1DDAC8
 
-	.global gUnk_081DDB58
-gUnk_081DDB58:	@ 0x081DDB58
+	.global gEfxNoDmgBgShakeOff
+gEfxNoDmgBgShakeOff:	@ 0x081DDB58
 	.incbin "FireEmblem7J.base.gba", 0x1DDB58, 0x1DDB74 - 0x1DDB58
 
-	.global gUnk_081DDB74
-gUnk_081DDB74:	@ 0x081DDB74
+	.global gEfxQuakeVecs0
+gEfxQuakeVecs0:	@ 0x081DDB74
 	.incbin "FireEmblem7J.base.gba", 0x1DDB74, 0x1DDB96 - 0x1DDB74
 
 	.global gEfxQuakeVecs
 gEfxQuakeVecs:	@ 0x081DDB96
 	.incbin "FireEmblem7J.base.gba", 0x1DDB96, 0x1DDBE0 - 0x1DDB96
 
-	.global gUnk_081DDBE0
-gUnk_081DDBE0:	@ 0x081DDBE0
+	.global gEfxQuakeVecs1
+gEfxQuakeVecs1:	@ 0x081DDBE0
 	.incbin "FireEmblem7J.base.gba", 0x1DDBE0, 0x1DDC2A - 0x1DDBE0
 
-	.global gUnk_081DDC2A
-gUnk_081DDC2A:	@ 0x081DDC2A
+	.global gEfxQuakeVecs2
+gEfxQuakeVecs2:	@ 0x081DDC2A
 	.incbin "FireEmblem7J.base.gba", 0x1DDC2A, 0x1DDC74 - 0x1DDC2A
 
-	.global gUnk_081DDC74
-gUnk_081DDC74:	@ 0x081DDC74
+	.global gEfxQuakeVecs3
+gEfxQuakeVecs3:	@ 0x081DDC74
 	.incbin "FireEmblem7J.base.gba", 0x1DDC74, 0x1DDCBE - 0x1DDC74
 
-	.global gUnk_081DDCBE
-gUnk_081DDCBE:	@ 0x081DDCBE
+	.global gEfxQuakeVecs4
+gEfxQuakeVecs4:	@ 0x081DDCBE
 	.incbin "FireEmblem7J.base.gba", 0x1DDCBE, 0x1DDD28 - 0x1DDCBE
 
-	.global gUnk_081DDD28
-gUnk_081DDD28:	@ 0x081DDD28
-	.incbin "FireEmblem7J.base.gba", 0x1DDD28, 0x1DDE44 - 0x1DDD28
+	.global gEfxQuakeVecs5
+gEfxQuakeVecs5:	@ 0x081DDD28
+	.incbin "FireEmblem7J.base.gba", 0x1DDD28, 0x1DDDDA - 0x1DDD28
 
-	.global gUnk_081DDE44
-gUnk_081DDE44:	@ 0x081DDE44
+	.global gEfxQuakePureVecs_0C
+gEfxQuakePureVecs_0C:	@ 0x081DDDDA
+	.incbin "FireEmblem7J.base.gba", 0x1DDDDA, 0x1DDDEC - 0x1DDDDA
+
+	.global gEfxQuakePureVecs_0E
+gEfxQuakePureVecs_0E:	@ 0x081DDDEC
+	.incbin "FireEmblem7J.base.gba", 0x1DDDEC, 0x1DDE0E - 0x1DDDEC
+
+	.global gEfxQuakePureVecs_10
+gEfxQuakePureVecs_10:	@ 0x081DDE0E
+	.incbin "FireEmblem7J.base.gba", 0x1DDE0E, 0x1DDE20 - 0x1DDE0E
+
+	.global gEfxQuakePureVecs_12
+gEfxQuakePureVecs_12:	@ 0x081DDE20
+	.incbin "FireEmblem7J.base.gba", 0x1DDE20, 0x1DDE32 - 0x1DDE20
+
+	.global gEfxQuakePureVecs_14
+gEfxQuakePureVecs_14:	@ 0x081DDE32
+	.incbin "FireEmblem7J.base.gba", 0x1DDE32, 0x1DDE44 - 0x1DDE32
+
+	.global gEfxHitQuakeVecs4
+gEfxHitQuakeVecs4:	@ 0x081DDE44
 	.incbin "FireEmblem7J.base.gba", 0x1DDE44, 0x1DDEDA - 0x1DDE44
 
-	.global gUnk_081DDEDA
-gUnk_081DDEDA:	@ 0x081DDEDA
+	.global gEfxHitQuakeVecs5
+gEfxHitQuakeVecs5:	@ 0x081DDEDA
 	.incbin "FireEmblem7J.base.gba", 0x1DDEDA, 0x1DE00C - 0x1DDEDA
 
-	.global gUnk_081DE00C
-gUnk_081DE00C:	@ 0x081DE00C
+	.global gFrameLut_EfxHPBarColorChange1
+gFrameLut_EfxHPBarColorChange1:	@ 0x081DE00C
 	.incbin "FireEmblem7J.base.gba", 0x1DE00C, 0x1DE036 - 0x1DE00C
 
-	.global gUnk_081DE036
-gUnk_081DE036:	@ 0x081DE036
+	.global gFrameLut_EfxHPBarColorChange2
+gFrameLut_EfxHPBarColorChange2:	@ 0x081DE036
 	.incbin "FireEmblem7J.base.gba", 0x1DE036, 0x1DE058 - 0x1DE036
 
 	.global FrameLut_EfxStatusUnit
@@ -744,9 +764,57 @@ FrameLut_EfxStatusUnit:	@ 0x081DE058
 FrameLut_EfxWeaponIcon:	@ 0x081DE07A
 	.incbin "FireEmblem7J.base.gba", 0x1DE07A, 0x1DE0A8 - 0x1DE07A
 
-	.global gUnk_081DE0A8
-gUnk_081DE0A8:	@ 0x081DE0A8
-	.incbin "FireEmblem7J.base.gba", 0x1DE0A8, 0x1DE17C - 0x1DE0A8
+	.global gFrameLut_EfxSpellCastBg
+gFrameLut_EfxSpellCastBg:	@ 0x081DE0A8
+	.incbin "FireEmblem7J.base.gba", 0x1DE0A8, 0x1DE0BC - 0x1DE0A8
+
+	.global Angle_EkrBaseKaitenCloseW
+Angle_EkrBaseKaitenCloseW:	@ 0x081DE0BC
+	.short 160, 184, 224, 240, 1, 48, 96, -1
+
+	.global Angle_EkrBaseKaitenCloseE
+Angle_EkrBaseKaitenCloseE:	@ 0x081DE0CC
+	.short 0, 0, 0, 0, 0, 0, 0, -1
+
+	.global Angle_EkrBaseKaitenCloseS
+Angle_EkrBaseKaitenCloseS:	@ 0x081DE0DC
+	.short 192, 216, 240, 1, 16, 40, 64, -1
+
+	.global Angle_EkrBaseKaitenCloseN
+Angle_EkrBaseKaitenCloseN:	@ 0x081DE0EC
+	.short 64, 40, 16, 1, 232, 208, 192, -1
+
+	.global Angle_EkrBaseKaitenFarSecondE
+Angle_EkrBaseKaitenFarSecondE:	@ 0x081DE0FC
+	.short 0, 0, 0, 0, 0, 0, 0, -1
+
+	.global Angle_EkrBaseKaitenFarFirstE
+Angle_EkrBaseKaitenFarFirstE:	@ 0x081DE10C
+	.short 0, 0, 0, 0, 0, 0, 0, -1
+
+	.global Angle_EkrBaseKaitenFarSecondSE
+Angle_EkrBaseKaitenFarSecondSE:	@ 0x081DE11C
+	.short 64, 64, 76, 88, 100, 112, 128, -1
+
+	.global Angle_EkrBaseKaitenFarSecondNW
+Angle_EkrBaseKaitenFarSecondNW:	@ 0x081DE12C
+	.short 64, 48, 32, 16, 232, 208, 192, -1
+
+	.global Angle_EkrBaseKaitenFarFirstSE
+Angle_EkrBaseKaitenFarFirstSE:	@ 0x081DE13C
+	.short 192, 200, 208, 216, 224, 240, 248, -1
+
+	.global Angle_EkrBaseKaitenFarFirstNW
+Angle_EkrBaseKaitenFarFirstNW:	@ 0x081DE14C
+	.short 200, 192, 184, 176, 160, 144, 128, -1
+
+	.global Angle_EkrBaseKaitenFarSecondW
+Angle_EkrBaseKaitenFarSecondW:	@ 0x081DE15C
+	.short 240, 192, 144, 96, 48, 0, 208, -1
+
+	.global Angle_EkrBaseKaitenFarFirstW
+Angle_EkrBaseKaitenFarFirstW:	@ 0x081DE16C
+	.short 112, 64, 16, 224, 176, 128, 80, -1
 
 	.global gUnk_081DE17C
 gUnk_081DE17C:	@ 0x081DE17C

@@ -721,8 +721,8 @@ void sub_80B07EC(struct OpInfoClassDisplayProc *proc)
 	gOpInfoTerrainConf.unk1C = (void *)OBJ_VRAM0;
 	gOpInfoTerrainConf.unk20 = gOpInfoTerrainBuf;
 
-	sub_08054F30(&gOpInfoTerrainConf);
-	sub_08055308(&gOpInfoTerrainConf, 0xD0, 0x68, 0x130, 0x68);
+	NewEkrTerrainfx(&gOpInfoTerrainConf);
+	EkrTerrainfx_SetPosition(&gOpInfoTerrainConf, 0xD0, 0x68, 0x130, 0x68);
 
 	SetOnHBlankA(sub_80B06B4);
 }
@@ -765,8 +765,8 @@ void sub_80B0C30(struct OpInfoClassDisplayProc *proc)
 		proc->timer += 4;
 	}
 
-	sub_08054E10(&gOpInfoData, proc->x, 88);
-	sub_08055308(&gOpInfoTerrainConf, proc->x - 48, 104, proc->x + 48, 104);
+	EkrMainMini_SetAnimPosition(&gOpInfoData, proc->x, 88);
+	EkrTerrainfx_SetPosition(&gOpInfoTerrainConf, proc->x - 48, 104, proc->x + 48, 104);
 
 	sub_80B10CC(proc->statsProc, 120);
 }
@@ -779,27 +779,27 @@ void sub_80B0D64(struct OpInfoClassDisplayProc *proc)
 
 	case 1:
 		gOpInfoData.roundType = 0;
-		sub_08054C8C(&gOpInfoData);
+		EkrMainMini_LoadAnim(&gOpInfoData);
 		break;
 
 	case 2:
 		gOpInfoData.roundType = 1;
-		sub_08054C8C(&gOpInfoData);
+		EkrMainMini_LoadAnim(&gOpInfoData);
 		break;
 
 	case 3:
 	case 7:
-		sub_08054E5C(&gOpInfoData);
+		EkrMainMini_EndBlock(&gOpInfoData);
 		break;
 
 	case 4:
 		gOpInfoData.roundType = 2;
-		sub_08054C8C(&gOpInfoData);
+		EkrMainMini_LoadAnim(&gOpInfoData);
 		break;
 
 	case 6:
 		gOpInfoData.roundType = 4;
-		sub_08054C8C(&gOpInfoData);
+		EkrMainMini_LoadAnim(&gOpInfoData);
 		break;
 
 	case 5:
@@ -833,7 +833,7 @@ void sub_80B0DF8(struct OpInfoClassDisplayProc *proc)
 		break;
 
 	case 8:
-		if (sub_08054E3C(&gOpInfoData) != 0) {
+		if (EkrMainMini_CheckBlocking(&gOpInfoData) != 0) {
 			proc->script += 2;
 			Proc_Break(proc);
 		}
@@ -845,9 +845,9 @@ void sub_80B0E7C(struct OpInfoClassDisplayProc *proc)
 
 	EndTalk();
 	EndActiveClassReelBgColorProc();
-	sub_080552DC(&gOpInfoTerrainConf);
+	EndEkrTerrainfx(&gOpInfoTerrainConf);
 	EndActiveClassReelSpell();
-	sub_08054EF0(&gOpInfoData);
+	EndEkrMainMini(&gOpInfoData);
 
 	if (proc->statsProc != NULL)
 		Proc_End(proc->statsProc);

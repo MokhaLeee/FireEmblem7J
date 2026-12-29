@@ -43,7 +43,7 @@ void sub_806F404(int actor, int target, int facing)
 
 void InitManimActorFacings(void)
 {
-	int facing = sub_806C218(gManimSt.actor[0].bu->weaponBefore);
+	int facing = GetSpellAssocFacing(gManimSt.actor[0].bu->weaponBefore);
 	sub_806F598();
 
 	switch (gManimSt.main_actor_count) {

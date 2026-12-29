@@ -372,22 +372,22 @@ s8 HandlePostActionTraps(ProcPtr proc);
 /* sio.h */
 /* banim.h */
 
-// sub_806BFD0
-// sub_806BFE4
-// sub_806C044
-// sub_806C064
-// sub_806C0C8
-// sub_806C0D4
-// sub_806C0E8
-// sub_806C114
-// sub_806C178
-// sub_806C1A4
+// NewEkrHenseiInitPROC
+// EkrHenseiInit_InitScreen
+// EkrHenseiInit_InitTimer
+// EkrHenseiInit_FadeIn
+// EkrHenseiInit_End
+// NewEkrHenseiEnd
+// EkrHenseiEnd_InitTimer
+// EkrHenseiEnd_FadeOut
+// EkrHenseiEnd_End
+// GetSpellAssocStructPtr
 // GetWeaponAnimActorCount
-// sub_806C1E8
+// GetSpellAssocEfxIndex
 // GetWeaponAnimManimSpecialScr
-// sub_806C208
-// sub_806C218
-// sub_806C228
+// GetSpellAssocReturnBool
+// GetSpellAssocFacing
+// GetSpellAssocFlashColor
 
 /*mu.h */
 

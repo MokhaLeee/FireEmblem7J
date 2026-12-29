@@ -149,7 +149,7 @@ GBA_SIZE_CHECK(struct ClassDisplayFont, 0x8);
 struct ClassDisplayFont const *GetClassDisplayFontInfo(u8 chr);
 
 extern struct AnimBuffer gOpInfoData;
-extern struct BanimUnkStructComm gOpInfoTerrainConf;
+extern struct EkrTerrainfxConfig gOpInfoTerrainConf;
 extern struct ClassReelEnt const *const *const *const gClassReelSetLut[];
 extern const struct ProcCmd ProcScr_ClassInfoDisplay[];
 extern const struct ProcCmd ProcScr_ClassStatsDisplay[];

@@ -115,7 +115,7 @@ m4aSoundInit: @ 0x080BF054
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	beq _080BF0A2
-	ldr r5, _080BF0C4 @ =gUnk_086EA858
+	ldr r5, _080BF0C4 @ =gMPlayTable
 	adds r6, r0, #0
 _080BF086:
 	ldr r4, [r5]
@@ -143,7 +143,7 @@ _080BF0B4: .4byte 0x03004A00
 _080BF0B8: .4byte 0x03005B00
 _080BF0BC: .4byte 0x0094D700
 _080BF0C0: .4byte 0x00000009
-_080BF0C4: .4byte gUnk_086EA858
+_080BF0C4: .4byte gMPlayTable
 _080BF0C8: .4byte 0x03005D00
 
 	thumb_func_start m4aSoundMain
@@ -158,7 +158,7 @@ m4aSoundMain: @ 0x080BF0CC
 m4aSongNumStart: @ 0x080BF0D8
 	push {lr}
 	lsls r0, r0, #0x10
-	ldr r2, _080BF0FC @ =gUnk_086EA858
+	ldr r2, _080BF0FC @ =gMPlayTable
 	ldr r1, _080BF100 @ =gSongTable
 	lsrs r0, r0, #0xd
 	adds r0, r0, r1
@@ -174,14 +174,14 @@ m4aSongNumStart: @ 0x080BF0D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080BF0FC: .4byte gUnk_086EA858
+_080BF0FC: .4byte gMPlayTable
 _080BF100: .4byte gSongTable
 
 	thumb_func_start m4aSongNumStartOrChange
 m4aSongNumStartOrChange: @ 0x080BF104
 	push {lr}
 	lsls r0, r0, #0x10
-	ldr r2, _080BF130 @ =gUnk_086EA858
+	ldr r2, _080BF130 @ =gMPlayTable
 	ldr r1, _080BF134 @ =gSongTable
 	lsrs r0, r0, #0xd
 	adds r0, r0, r1
@@ -200,7 +200,7 @@ m4aSongNumStartOrChange: @ 0x080BF104
 	bl MPlayStart_rev01
 	b _080BF14C
 	.align 2, 0
-_080BF130: .4byte gUnk_086EA858
+_080BF130: .4byte gMPlayTable
 _080BF134: .4byte gSongTable
 _080BF138:
 	ldr r2, [r1, #4]
@@ -221,7 +221,7 @@ _080BF14C:
 m4aSongNumStartOrContinue: @ 0x080BF150
 	push {lr}
 	lsls r0, r0, #0x10
-	ldr r2, _080BF17C @ =gUnk_086EA858
+	ldr r2, _080BF17C @ =gMPlayTable
 	ldr r1, _080BF180 @ =gSongTable
 	lsrs r0, r0, #0xd
 	adds r0, r0, r1
@@ -240,7 +240,7 @@ m4aSongNumStartOrContinue: @ 0x080BF150
 	bl MPlayStart_rev01
 	b _080BF1A0
 	.align 2, 0
-_080BF17C: .4byte gUnk_086EA858
+_080BF17C: .4byte gMPlayTable
 _080BF180: .4byte gSongTable
 _080BF184:
 	ldr r2, [r1, #4]
@@ -264,7 +264,7 @@ _080BF1A0:
 m4aSongNumStop: @ 0x080BF1A4
 	push {lr}
 	lsls r0, r0, #0x10
-	ldr r2, _080BF1D0 @ =gUnk_086EA858
+	ldr r2, _080BF1D0 @ =gMPlayTable
 	ldr r1, _080BF1D4 @ =gSongTable
 	lsrs r0, r0, #0xd
 	adds r0, r0, r1
@@ -284,14 +284,14 @@ _080BF1CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080BF1D0: .4byte gUnk_086EA858
+_080BF1D0: .4byte gMPlayTable
 _080BF1D4: .4byte gSongTable
 
 	thumb_func_start m4aSongNumContinue
 m4aSongNumContinue: @ 0x080BF1D8
 	push {lr}
 	lsls r0, r0, #0x10
-	ldr r2, _080BF204 @ =gUnk_086EA858
+	ldr r2, _080BF204 @ =gMPlayTable
 	ldr r1, _080BF208 @ =gSongTable
 	lsrs r0, r0, #0xd
 	adds r0, r0, r1
@@ -311,7 +311,7 @@ _080BF1FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080BF204: .4byte gUnk_086EA858
+_080BF204: .4byte gMPlayTable
 _080BF208: .4byte gSongTable
 
 	thumb_func_start m4aMPlayAllStop
@@ -322,7 +322,7 @@ m4aMPlayAllStop: @ 0x080BF20C
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	beq _080BF22A
-	ldr r5, _080BF234 @ =gUnk_086EA858
+	ldr r5, _080BF234 @ =gMPlayTable
 	adds r4, r0, #0
 _080BF21C:
 	ldr r0, [r5]
@@ -337,7 +337,7 @@ _080BF22A:
 	bx r0
 	.align 2, 0
 _080BF230: .4byte 0x00000009
-_080BF234: .4byte gUnk_086EA858
+_080BF234: .4byte gMPlayTable
 
 	thumb_func_start m4aMPlayContinue
 m4aMPlayContinue: @ 0x080BF238
@@ -355,7 +355,7 @@ m4aMPlayAllContinue: @ 0x080BF244
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	beq _080BF262
-	ldr r5, _080BF26C @ =gUnk_086EA858
+	ldr r5, _080BF26C @ =gMPlayTable
 	adds r4, r0, #0
 _080BF254:
 	ldr r0, [r5]
@@ -370,7 +370,7 @@ _080BF262:
 	bx r0
 	.align 2, 0
 _080BF268: .4byte 0x00000009
-_080BF26C: .4byte gUnk_086EA858
+_080BF26C: .4byte gMPlayTable
 
 	thumb_func_start m4aMPlayFadeOut
 m4aMPlayFadeOut: @ 0x080BF270

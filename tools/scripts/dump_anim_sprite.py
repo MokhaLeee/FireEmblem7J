@@ -42,7 +42,9 @@ def dump_one_part(rom_data, off):
         if (oam0 & (3 << 14)) == (2 << 14):
             OAM0 = "ATTR0_TALL"
 
-        if oam0 & (1 << 8):
+        if (oam0 & (3 << 8)) == (3 << 8):
+            OAM0 += " + ATTR0_ROTSCALE_DOUBLE"
+        elif oam0 & (1 << 8):
             OAM0 = OAM0 + " + OBJ_ROT_SCALE_ON"
 
         if oam1 & (1 << 12): # ATTR1_FLIP_X

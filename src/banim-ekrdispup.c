@@ -108,12 +108,12 @@ void EkrDispUP_Loop(struct ProcEkrDispUP *proc)
 	if (height > 0) {
 		if (proc->hide_left == 0) {
 			EfxTmCpyBG(&Tsa_EkrDispUpLeft[map_idx], gBg0Tm + iy + ix1, 15, height, -1, -1);
-			sub_8067128(gBg0Tm + iy + ix1, 15, height, 2, 0x80);
+			EfxTmSetPaletteAndChr(gBg0Tm + iy + ix1, 15, height, 2, 0x80);
 		}
 
 		if (proc->hide_right == 0) {
 			EfxTmCpyBG(&Tsa_EkrDispUpRight[map_idx], gBg0Tm + iy + ix2, ix2, height, -1, -1);
-			sub_8067128(gBg0Tm + iy + ix2, 15, height, 3, 0x80);
+			EfxTmSetPaletteAndChr(gBg0Tm + iy + ix2, 15, height, 3, 0x80);
 		}
 	}
 
@@ -165,7 +165,7 @@ void EfxClearScreenFx(void)
 
 void EkrDispUp_PutTerrainfx(void)
 {
-	struct BanimUnkStructComm *conf = &EkrMainMiniConf_0201FAD0;
+	struct EkrTerrainfxConfig *conf = &EkrMainMiniConf_0201FAD0;
 	struct BattleAnimTerrain *terrain1 = &battle_terrain_table[gBanimFloorfx[0]];
 	struct BattleAnimTerrain *terrain2 = &battle_terrain_table[gBanimFloorfx[1]];
 
@@ -210,7 +210,7 @@ void EkrDispUp_PutTerrainfx(void)
 	conf->unk1C = 0;
 	conf->unk20 = &gBanimTerrainfxBufObj[0];
 	conf->unk10 = (u16)gEkrSnowWeather;
-	sub_8055718(conf);
+	NewEkrTerrainfx(conf);
 }
 
 void EfxPrepareScreenFx(void)
@@ -269,8 +269,8 @@ void EfxPrepareScreenFx(void)
 
 	TmFill(gBg0Tm, 0x9F);
 	EfxTmCpyBG(Tsa_EkrDispUpSide, gBg0Tm + 0x1E, 2, 20, -1, -1);
-	sub_8067128(gBg0Tm + 0x1F, 1, 20, 2, 0x80);
-	sub_8067128(gBg0Tm + 0x1E, 1, 20, 3, 0x80);
+	EfxTmSetPaletteAndChr(gBg0Tm + 0x1F, 1, 20, 2, 0x80);
+	EfxTmSetPaletteAndChr(gBg0Tm + 0x1E, 1, 20, 3, 0x80);
 	EnableBgSync(BG0_SYNC_BIT);
 
 	CpuFastCopy(&PAL_BUF_COLOR(Pal_EkrDispUp, gBanimFactionPal[EKR_POS_L], 0), PAL_BG(0x2), 0x20);

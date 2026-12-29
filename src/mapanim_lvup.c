@@ -64,7 +64,7 @@ void sub_80753F4(struct ManimLevelUpLabelColorProc *proc)
 void sub_807540C(struct ManimLevelUpLabelColorProc *proc)
 {
 	int color_offset;
-	u16 const *colors = gUnk_083F9AF0;
+	u16 const *colors = Pal_ManimLevelUpStatGainCycling;
 
 	proc->clock++;
 
@@ -146,7 +146,7 @@ void sub_80756F0(struct ManimLevelUpProc *proc)
 	int x, y;
 
 	Decompress(gUnk_083F9CB8, OBJ_VRAM0 + 0x1C0 * 0x20);
-	ApplyPalettes(gUnk_083F9ECC, 0x10 + 3, 3);
+	ApplyPalettes(Pal_ManimLevelUp, 0x10 + 3, 3);
 
 	x = (SCREEN_TILE_X(gManimSt.actor[proc->actor].unit->xPos) << 1) * 8 + 16;
 	y = (SCREEN_TILE_Y(gManimSt.actor[proc->actor].unit->yPos) << 1) * 8 - 8;

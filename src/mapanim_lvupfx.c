@@ -6,10 +6,10 @@ void sub_80747F4(int actor, int x, int y)
 
 	TmFill(gBg1Tm, 0);
 
-	Decompress(gUnk_081E0C60, (void *)(VRAM) + GetBgChrOffset(1) + 0x200 * 0x20);
-	Decompress(gUnk_081E0EAC, gBuf);
+	Decompress(Img_LevelUpBoxFrame, (void *)(VRAM) + GetBgChrOffset(1) + 0x200 * 0x20);
+	Decompress(Tsa_LevelUpBoxFrame, gBuf);
 	sub_80150CC((u16 const *)gBuf, gBg1Tm, 0x20 * 0x1C, TILEREF(0x200, 5));
-	ApplyPalette(gUnk_081E0FA8, 5);
+	ApplyPalette(Pal_LevelUpBoxFrame, 5);
 
 	sub_8014B14(
 		gBg0Tm + ((y << 5) + (x + 1)), 0,
@@ -121,9 +121,9 @@ void sub_8074C70(int chr, int pal, int sprite_layer, ProcPtr parent)
 	proc_a->pal = pal;
 	proc_a->sprite_layer = sprite_layer;
 
-	Decompress(gUnk_083F9F2C, OBJ_VRAM0 + (OAM2_CHR(chr) << 5));
-	ApplyPalette(gUnk_083F9ECC, 0x10 + pal);
-	ApplyPalette(gUnk_083F9ECC, 0x10 + pal + 1);
+	Decompress(Img_ManimLevelUpStatGain, OBJ_VRAM0 + (OAM2_CHR(chr) << 5));
+	ApplyPalette(Pal_ManimLevelUp, 0x10 + pal);
+	ApplyPalette(Pal_ManimLevelUp, 0x10 + pal + 1);
 
 	proc_b = Proc_Start(gUnk_08D65D7C, proc_a);
 	proc_b->pal = pal;
@@ -139,7 +139,7 @@ void sub_8074D50(int x, int y, int stat_num, int stat_gain)
 	int stat_loss;
 	int chr_common, chr_this_stat;
 	struct ManimLevelUpStatGainLabelProc *proc;
-	u8 const *digits_chr = gUnk_083FA1B8;
+	u8 const *digits_chr = Img_ManimLevelUpStatGainDigits;
 
 	proc = Proc_Find(gUnk_08D65D6C);
 	chr_common = proc->chr;
@@ -190,7 +190,7 @@ void sub_8074F40(int x, int y, int stat_gain)
 {
 	int chr_common, chr_this_stat;
 	struct ManimLevelUpStatGainLabelProc *proc;
-	u8 const *digits_chr = gUnk_083FA1B8;
+	u8 const *digits_chr = Img_ManimLevelUpStatGainDigits;
 
 	proc = Proc_Find(gUnk_08D65D6C);
 	chr_common = proc->chr;

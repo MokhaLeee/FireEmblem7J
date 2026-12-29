@@ -268,7 +268,7 @@ void EkrDragon_StartDragonTailIntro(struct ProcEkrDragon *proc)
 	LZ77UnCompWram(Tsa_EkrDragon_DragonTail, gEkrTsaBuffer);
 	CpuFastCopy(Pals_EkrDragonFlashingWingBg, PAL_BG(6), 0x20);
 
-	EfxTmFill(0x001F001F);
+	EfxTmFillB(0x001F001F);
 	TmFill(gBg3Tm, 0x1F);
 	EkrDragonTmCpyHFlip(0, 0x78);
 	EkrDragonTmCpyExt(-0xF8, 0);
@@ -384,7 +384,7 @@ void EkrDragon_StartMainBodyFallIn(struct ProcEkrDragon *proc)
 		NewEkrDragonFireBg3(proc->anim, 0x13A);
 		LZ77UnCompWram(Tsa_EkrDragon_MainBg, gEkrTsaBuffer);
 		CpuFill32(0x001F001F, gEkrTsaBuffer + 0x3C0, 0x80);
-		EfxTmFill(0x001F001F);
+		EfxTmFillB(0x001F001F);
 		TmFill(gBg3Tm, 0x1F);
 
 		EkrDragonTmCpyWithDistance();
@@ -470,7 +470,7 @@ void EkrDragon_PreBattleBark(struct ProcEkrDragon *proc)
 	if (gEkrDistanceType == EKR_DISTANCE_FARFAR) {
 		SetAnimStateUnHidden(GetAnimPosition(proc->anim));
 		LZ77UnCompWram(Tsa_EkrDragon_MainBg, gEkrTsaBuffer);
-		EfxTmFill(0x001F001F);
+		EfxTmFillB(0x001F001F);
 		TmFill(gBg3Tm, 0x1F);
 		EkrDragonTmCpyWithDistance();
 		EkrDragonTmCpyExt(gEkrBgPosition, 0);
@@ -489,7 +489,7 @@ void EkrDragon_PreBattleBark(struct ProcEkrDragon *proc)
 
 		SetAnimStateUnHidden(GetAnimPosition(proc->anim));
 		LZ77UnCompWram(Tsa_EkrDragon_MainBg, gEkrTsaBuffer);
-		EfxTmFill(0x001F001F);
+		EfxTmFillB(0x001F001F);
 		TmFill(gBg3Tm, 0x1F);
 		EkrDragonTmCpyWithDistance();
 		EkrDragonTmCpyExt(gEkrBgPosition, 0);

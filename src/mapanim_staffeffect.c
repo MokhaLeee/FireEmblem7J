@@ -488,7 +488,7 @@ void sub_8073584(struct ManimEffectProc *proc)
 	SetBlendAlpha(0x10, 0x10);
 
 	Decompress(gUnk_083FDEF0, (void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20);
-	ApplyPalette(gUnk_08278A30, 4);
+	ApplyPalette(Pal_HammerneBg, 4);
 
 	proc->unk_48 = 0;
 	proc->frame_idx = 0;
@@ -550,7 +550,7 @@ void sub_807384C(struct Unit *unit)
 void sub_80738B4(struct ManimEffectProc *proc)
 {
 	PlaySeSpacial(0x82, proc->x);
-	ApplyPalette(gUnk_08275ECC, 4);
+	ApplyPalette(Pal_MapAnimRestore, 4);
 }
 
 void sub_80738E0(struct ManimEffectProc *proc)
@@ -588,8 +588,8 @@ void sub_80739EC(struct ManimEffectProc *proc)
 	SetBgOffset(2, 0, 0);
 	sub_807456C();
 
-	Decompress(gUnk_0827BC24, OBJ_VRAM0 + 0x1C0 * 0x20);
-	ApplyPalette(gUnk_0827BE0C, 0x10 + 4);
+	Decompress(Img_SleepSprites, OBJ_VRAM0 + 0x1C0 * 0x20);
+	ApplyPalette(Pal_SleepSprites, 0x10 + 4);
 
 	StartSpriteAnimProc(gUnk_083FEE30, proc->x, proc->y - 16, TILEREF(0x1C0, 4), 0, 2);
 }
@@ -722,7 +722,7 @@ void sub_80740CC(struct ManimEffectProc *proc)
 	SetBlendAlpha(0x10, 0x10);
 
 	Decompress(gUnk_083FFCA0, (void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20);
-	ApplyPalette(gUnk_0827D0F0, 4);
+	ApplyPalette(Pal_BarrierBg, 4);
 
 	proc->unk_48 = 0;
 	proc->frame_idx = 0;

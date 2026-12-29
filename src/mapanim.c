@@ -225,7 +225,7 @@ void sub_806F0C4(ProcPtr proc)
 		break;
 	}
 
-	if (!sub_806C208(gManimSt.actor[0].bu->weaponBefore))
+	if (!GetSpellAssocReturnBool(gManimSt.actor[0].bu->weaponBefore))
 		return;
 
 	if (gManimSt.main_actor_count == 1) {

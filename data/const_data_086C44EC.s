@@ -42,8 +42,8 @@ gUnk_086C47D4:	@ 0x086C47D4
 gUnk_086C4808:	@ 0x086C4808
 	.incbin "FireEmblem7J.base.gba", 0x6C4808, 0x6EA858 - 0x6C4808
 
-	.global gUnk_086EA858
-gUnk_086EA858:	@ 0x086EA858
+	.global gMPlayTable
+gMPlayTable:	@ 0x086EA858
 	.incbin "FireEmblem7J.base.gba", 0x6EA858, 0x6EA8D0 - 0x6EA858
 
 	.global gSongTable

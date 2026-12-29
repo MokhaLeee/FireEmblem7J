@@ -54,7 +54,7 @@ ProcPtr NewEkrDragonBaseAppear(struct Anim *anim)
 	proc->done = false;
 	proc->timer = 0;
 	FillBGRect(gBg2Tm, 0x20, 0x20, 0, 0);
-	sub_8055718(&EkrMainMiniConf_0201FAD0);
+	NewEkrTerrainfx(&EkrMainMiniConf_0201FAD0);
 	CpuFastCopy(PAL_BG(4), gEkrBgPaletteBackup, 0x40);
 	EfxPalBlackInOut(PAL_BG(0), 4, 2, 0x10);
 	return proc;
@@ -1022,7 +1022,7 @@ void EkrDragonTunk_Loop1(struct ProcEkrDragon *proc)
 		proc->procfx->y = proc->anim->yPosition - proc->y_lo + 0xD8;
 
 		LZ77UnCompWram(Tsa_EkrDragon_MainBg, gEkrTsaBuffer);
-		EfxTmFill(0x001F001F);
+		EfxTmFillB(0x001F001F);
 		TmFill(gBg3Tm, 0x1F);
 		sub_80668B8(proc->x, 0xF0);
 		sub_8066950(0, 0x100);

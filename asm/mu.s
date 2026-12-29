@@ -4738,7 +4738,7 @@ sub_806E564: @ 0x0806E564
 	adds r1, #0x4a
 	ldrh r2, [r1]
 	adds r0, r2, #0
-	bl sub_806C218
+	bl GetSpellAssocFacing
 	lsls r1, r0, #0x18
 	lsrs r2, r1, #0x18
 	adds r0, r4, #0

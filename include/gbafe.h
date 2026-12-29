@@ -104,3 +104,5 @@
 
 #include "gbafe/bmmenu.h"
 #include "gbafe/itemuse.h"
+
+#include "gbafe/banim_effects.h"

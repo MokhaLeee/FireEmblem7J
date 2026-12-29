@@ -132,7 +132,7 @@ void sub_8076460(ProcPtr proc)
 	else
 		map_target = gManimSt.defender_actor;
 
-	if (FALSE == sub_806C208(gManimSt.actor[map_actor].bu->weaponBefore)) {
+	if (FALSE == GetSpellAssocReturnBool(gManimSt.actor[map_actor].bu->weaponBefore)) {
 		if (gManimSt.hit_attributes & BATTLE_HIT_ATTR_MISS)
 			sub_8071C10(gManimSt.actor[map_target].unit);
 
@@ -182,7 +182,7 @@ void sub_8076460(ProcPtr proc)
 		PlaySeSpacial(sfx, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
 
 		sub_806E630(gManimSt.actor[map_target].mu,
-			    sub_806C228(gManimSt.actor[map_actor].bu->weaponBefore));
+			    GetSpellAssocFlashColor(gManimSt.actor[map_actor].bu->weaponBefore));
 
 		sub_80759B0();
 		PlaySeSpacial(0xD8, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
@@ -192,7 +192,7 @@ void sub_8076460(ProcPtr proc)
 		PlaySeSpacial(sfx, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
 
 		sub_806E840(gManimSt.actor[map_target].mu,
-			    sub_806C228(gManimSt.actor[map_actor].bu->weaponBefore));
+			    GetSpellAssocFlashColor(gManimSt.actor[map_actor].bu->weaponBefore));
 	}
 }
 

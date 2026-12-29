@@ -60,24 +60,24 @@ gUnk_083F9820:	@ 0x083F9820
 gUnk_083F9964:	@ 0x083F9964
 	.incbin "FireEmblem7J.base.gba", 0x3F9964, 0x3F9AF0 - 0x3F9964
 
-	.global gUnk_083F9AF0
-gUnk_083F9AF0:	@ 0x083F9AF0
+	.global Pal_ManimLevelUpStatGainCycling
+Pal_ManimLevelUpStatGainCycling:	@ 0x083F9AF0
 	.incbin "FireEmblem7J.base.gba", 0x3F9AF0, 0x3F9CB8 - 0x3F9AF0
 
 	.global gUnk_083F9CB8
 gUnk_083F9CB8:	@ 0x083F9CB8
 	.incbin "FireEmblem7J.base.gba", 0x3F9CB8, 0x3F9ECC - 0x3F9CB8
 
-	.global gUnk_083F9ECC
-gUnk_083F9ECC:	@ 0x083F9ECC
+	.global Pal_ManimLevelUp
+Pal_ManimLevelUp:	@ 0x083F9ECC
 	.incbin "FireEmblem7J.base.gba", 0x3F9ECC, 0x3F9F2C - 0x3F9ECC
 
-	.global gUnk_083F9F2C
-gUnk_083F9F2C:	@ 0x083F9F2C
+	.global Img_ManimLevelUpStatGain
+Img_ManimLevelUpStatGain:	@ 0x083F9F2C
 	.incbin "FireEmblem7J.base.gba", 0x3F9F2C, 0x3FA1B8 - 0x3F9F2C
 
-	.global gUnk_083FA1B8
-gUnk_083FA1B8:	@ 0x083FA1B8
+	.global Img_ManimLevelUpStatGainDigits
+Img_ManimLevelUpStatGainDigits:	@ 0x083FA1B8
 	.incbin "FireEmblem7J.base.gba", 0x3FA1B8, 0x3FA9B8 - 0x3FA1B8
 
 	.global gUnk_083FA9B8

@@ -225,7 +225,7 @@ void EndModeSelectAnims(s32 count)
 
     for (i = 0; i < count; i++)
     {
-        sub_80556D8(&gUnk_0201E8D4[i]);
+        EndEkrMainMini(&gUnk_0201E8D4[i]);
     }
 
     return;
@@ -489,7 +489,7 @@ void ModeSelectSpriteDraw_Loop(struct ModeSelectSpriteDrawProc * proc)
             s32 x = (proc->unk_34 << 0xc) + (SIN_Q12(angle) * 0x46);
             s32 y = (((proc->unk_38 << 0xc) + (COS_Q12(angle) * 0x1c)) >> 0xc) - 0x10;
 
-            sub_80555F8(&gUnk_0201E8D4[i], x >> 0xc, y);
+            EkrMainMini_SetAnimPosition(&gUnk_0201E8D4[i], x >> 0xc, y);
 
             sub_80A8850(i, (proc->unk_3e >> 4) + i * proc->unk_44);
         }
@@ -872,7 +872,7 @@ void sub_80A9034(struct ModeSelectProc * proc)
 
     for (i = 0; i < proc->activeLordCount; i++)
     {
-        sub_8055644(&gUnk_0201E8D4[i]);
+        EkrMainMini_EndBlock(&gUnk_0201E8D4[i]);
     }
 
     proc->unk_50 = 0;
@@ -963,7 +963,7 @@ void ModeSelect_Loop_KeyHandler(struct ModeSelectProc * proc)
         Proc_Goto(proc, 3);
 
         gUnk_0201E8D4[proc->unk_41].roundType = 0;
-        sub_8055474(&gUnk_0201E8D4[proc->unk_41]);
+        EkrMainMini_LoadAnim(&gUnk_0201E8D4[proc->unk_41]);
 
         if ((proc->unk_42 & 1) != 0)
         {
@@ -1010,7 +1010,7 @@ void ModeSelect_Loop_KeyHandler(struct ModeSelectProc * proc)
     if ((proc->unk_50 & 0x1ff) == 0x20)
     {
         gUnk_0201E8D4[proc->unk_41].roundType = 2;
-        sub_8055474(&gUnk_0201E8D4[proc->unk_41]);
+        EkrMainMini_LoadAnim(&gUnk_0201E8D4[proc->unk_41]);
     }
 
     if ((proc->unk_50 & 0x1ff) != 0x80)
@@ -1018,7 +1018,7 @@ void ModeSelect_Loop_KeyHandler(struct ModeSelectProc * proc)
         return;
     }
 
-    sub_8055644(&gUnk_0201E8D4[proc->unk_41]);
+    EkrMainMini_EndBlock(&gUnk_0201E8D4[proc->unk_41]);
 
     return;
 }

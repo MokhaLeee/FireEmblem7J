@@ -80,6 +80,7 @@ SECTIONS
     ewram_overlay_banim (NOLOAD) : ALIGN(4)
     {
 		. = 0x000000; gAnims = .;
+		. = 0x000010; gUnknown_02000010 = .;
 		. = 0x000018; gEkrDebugTimer = .;
 		. = 0x00001C; gEkrDebugUnk1 = .;
 		. = 0x000020; gEkrDebugUnk2 = .;
@@ -98,6 +99,10 @@ SECTIONS
 		. = 0x000064; gpProcEkrBattle = .;
 		. = 0x000068; gpProcEkrGauge = .;
 		. = 0x00006C; gpProcEkrDispUP = .;
+		. = 0x000088; gBanimLeftImgSheetBuf = .;
+		. = 0x001088; gEkrKakudaiSomeBufLeft = .;
+		. = 0x002088; gBanimRightImgSheetBuf = .;
+		. = 0x003088; gEkrKakudaiSomeBufRight = .;
 		. = 0x004088; gBanimPaletteLeft = .;
 		. = 0x004128; gBanimPaletteRight = .;
 		. = 0x0041C8; gBanimOaml = .;
@@ -106,6 +111,7 @@ SECTIONS
 		. = 0x011BC8; gBanimScrRight = .;
 		. = 0x0145C8; gBanimTerrainfxBufObj = .;
 		. = 0x0165C8; gEfxPal = .;
+		. = 0x016828; gEfxTerrainPalette = .;
 		. = 0x0169C8; Buf_EkrGaugeNumImg = .;
 		. = 0x016DC8; gEkrGaugeHpNumImgBuf = .;
 		. = 0x016E48; gEkrUpperBarLeft = .;
@@ -119,6 +125,7 @@ SECTIONS
 		. = 0x017728; gEkrHpBarCount = .;
 		. = 0x01772C; gEfxSpellAnimExists = .;
 		. = 0x017730; gUnknown_02017730 = .;
+		. = 0x017734; gEkrDeadExist = .;
 		. = 0x017738; gEkrDeadEventExist = .;
 		. = 0x01773C; gEfxQuakeExist = .;
 		. = 0x017740; gEfxHitQuakeExist = .;
@@ -137,13 +144,31 @@ SECTIONS
 		. = 0x017778; gpProcEfxSpellCast = .;
 		. = 0x01777C; gpProcEfxHpBarColorChange = .;
 		. = 0x017780; gEkrHitEfxBool = .;
+		. = 0x017784; gSpellAnimBgfx = .;
 		. = 0x019484; gEkrBarfxBuf = .;
 		. = 0x019784; gEkrTsaBuffer = .;
+		. = 0x01A784; gBuf_Banim = .;
+		. = 0x01B784; gEkrTmBuf_0201B784 = .;
+		. = 0x01C784; gPal_Banim = .;
+		. = 0x01C8C4; gTmA_Banim = .;
 		. = 0x01D41C; gEfxFrameTmap = .;
+		. = 0x01F93C; gEfxSplitedColorBufA = .;
+		. = 0x01F96C; gEfxSplitedColorBufB = .;
+		. = 0x01F99C; gEfxSplitedColorBufC = .;
+		. = 0x01F9FC; gEfxSplitedColorBufD = .;
+		. = 0x01FA2C; gEfxSplitedColorBufE = .;
+		. = 0x01FA5C; gEfxSplitedColorBufF = .;
+		. = 0x01FABC; gEfxSpdQuakeState = .;
+		. = 0x01FAC0; gEkrWindowAppearExist = .;
+		. = 0x01FAC4; gEkrNamewinAppearExist = .;
+		. = 0x01FAC8; gProcEkrBaseAppearExist = .;
+		. = 0x01FACC; gUnknown_0201FACC = .;
 		. = 0x01FAD0; EkrMainMiniConf_0201FAD0 = .;
 		. = 0x01FAF8; gBanimDoneFlag = .;
 		. = 0x01FB00; gEkrBgPosition = .;
+		. = 0x01FB0C; gpProcEfxAnimeDrv = .;
 		. = 0x01FB10; gpImgSheet = .;
+		. = 0x01FB18; gpProcEkrTogiColor = .;
 		. = 0x01FB20; gEkrBg2ScrollFlip = .;
 		. = 0x01FB24; gpBg2ScrollOffsetStart = .;
 		. = 0x01FB28; gpBg2ScrollOffset = .;
@@ -154,13 +179,31 @@ SECTIONS
 		. = 0x01FDB4; gpBg1ScrollOffset = .;
 		. = 0x01FDB8; gpBg1ScrollOffsetList2 = .;
 		. = 0x01FEF8; gpBg1ScrollOffsetList1 = .;
+		. = 0x020038; gUnknown_02020038 = .;
+		. = 0x02003C; gUnknown_0202003C = .;
 		. = 0x020040; gEkrDragonStatusLeft = .;
 		. = 0x020050; gEkrDragonStatusRight = .;
 		. = 0x020060; gEkrBgPaletteBackup = .;
+		. = 0x0200A0; gEkrMainBgmPlaying = .;
+		. = 0x0200A4; gEfxSoundSeExist = .;
+		. = 0x0200A8; gpProcEkrClasschg = .;
+		. = 0x0200AC; gpProcEkrLevelup = .;
+		. = 0x0200B0; gUnknown_020200B0 = .;
 		. = 0x0200D0; gpProcEfxPartsofScroll = .;
 		. = 0x0200D4; gpProcEfxleveluphb = .;
+		. = 0x0200D8; gUnknown_020200D8 = .;
+		. = 0x020100; gpEkrLvupUnit = .;
+		. = 0x020104; gpEkrLvupBattleUnit = .;
+		. = 0x020108; gEkrLvupPreLevel = .;
+		. = 0x02010A; gEkrLvupPostLevel = .;
+		. = 0x02010C; gEkrLvupBaseStatus = .;
+		. = 0x02011C; gEkrLvupPostStatus = .;
 		. = 0x02012C; gEkrLvupScrollPos1 = .;
 		. = 0x02012E; gEkrLvupScrollPos2 = .;
+		. = 0x020130; gEkrLvupApfxUnexist = .;
+		. = 0x020134; gEkrTriangleInvalid = .;
+		. = 0x020138; gpProcEkrPopup = .;
+		. = 0x02013C; gEkrPopupEnded = .;
     }
     __ewram_overlay_end = MAX(., __ewram_overlay_end);
 
@@ -242,15 +285,18 @@ SECTIONS
 		. = 0x03DFD8; gBattleDeamonActive = .;
 		. = 0x03DFDC; gpProcEkrBattleDeamon = .;
 		. = 0x03DFE0; gEkrDebugModeMaybe = .;
+		. = 0x03DFE2; gBanimBackgroundIndex = .;
 		. = 0x03DFE4; gEkrInitialHitSide = .;
 		. = 0x03DFE6; gEkrSnowWeather = .;
 		. = 0x03DFE8; gBanimValid = .;
 		. = 0x03DFEC; Unk_0203DFEC = .;
+		. = 0x03DFF0; gBanimIdx_bak = .;
 		. = 0x03DFF4; gBanimUniquePal = .;
 		. = 0x03DFF8; gBanimFactionPal = .;
 		. = 0x03DFFC; gEkrSpellAnimIndex = .;
 		. = 0x03E000; gBanimFloorfx = .;
 		. = 0x03E004; gEkrDistanceType = .;
+		. = 0x03E006; gEkrBmLocation = .;
 		. = 0x03E00E; gAnimRoundData = .;
 		. = 0x03E036; gEfxPairHpBufOffset = .;
 		. = 0x03E03A; gEfxHpLut = .;
@@ -269,9 +315,13 @@ SECTIONS
 		. = 0x03E0A4; gEkrGaugeCrt = .;
 		. = 0x03E0A8; gEkrPairExpPrevious = .;
 		. = 0x03E0AC; gEkrPairExpGain = .;
+		. = 0x03E0B0; gBanimTerrain = .;
+		. = 0x03E0B4; gBanimCon = .;
 		. = 0x03E0B8; gBanimWtaBonus = .;
 		. = 0x03E0BC; gBanimEffectiveness = .;
 		. = 0x03E0C0; gBanimUniquePaletteDisabled = .;
+		. = 0x03E0C4; gBattleScripted = .;
+		. = 0x03E0C8; gBaArenaFlag = .;
 		. = 0x03E0CC; gpActiveClassReelSpellProc = .;
 		. = 0x03E0D0; gpActiveCRSpellBgColorProc = .;
 		. = 0x03E0D4; gManimSt = .;
@@ -314,6 +364,7 @@ SECTIONS
 		. = 0x000110;
 		. = ALIGN(4); src/sprite-anim.o(.bss);
 		. = 0x001458; sMenuOverrides = .;
+		. = 0x0014D8; gUnknown_030014D8 = .;
 		. = 0x002778; gArenaLevelBackup = .;
 		. = 0x002780; gOamLoPutIt = .;
 		. = 0x002790; gDispIo = .;
@@ -438,16 +489,68 @@ SECTIONS
 		src/banim-ekrbattle.o(.text);
 		src/banim-ekrgauge.o(.text);
 		src/banim-ekrdispup.o(.text);
-		asm/banim-efxbattle.o(.text);
-		asm/code-banim1.o(.text);
+		src/banim-efxhpbar.o(.text);
+		src/banim-efxdeath.o(.text);
+		src/banim-efxbattle.o(.text);
+		src/banim-efxflashbg.o(.text);
+		src/banim-efxflashunit.o(.text);
+		src/banim-efxstatusunit.o(.text);
+		src/banim-efxflashobj.o(.text);
+		src/banim-ekrutils.o(.text);
+		src/banim-ekrbattlestarting.o(.text);
+		src/banim-ekrbattleending.o(.text);
+		src/banim-ekrbattleintro.o(.text);
+		src/banim-battleparse.o(.text);
+		src/banim-ekrcmd.o(.text);
 		src/banim-main.o(.text);
 		src/banim-mainutils.o(.text);
-		asm/code-banim.o(.text);
+		src/banim-mainframes.o(.text);
+		src/banim-ekrmainmini.o(.text);
+		src/banim-ekrarena.o(.text);
+		src/banim-efxmagic.o(.text);
+		src/banim-efxmagic-phywpn.o(.text);
+		src/banim-efxmagic-refresh.o(.text);
+		src/banim-efxmagic-ballista.o(.text);
+		src/banim-efxmagic-spell11.o(.text);
+		src/banim-efxmagic-hurtmut.o(.text);
+		src/banim-efxmagic-breath.o(.text);
+		src/banim-efxmagic-thunder.o(.text);
+		src/banim-efxmagic-fire.o(.text);
+		src/banim-efxmagic-fimbulvetr.o(.text);
+		src/banim-efxmagic-bolting.o(.text);
+		src/banim-efxmagic-flux.o(.text);
+		src/banim-efxmagic-nosferatu.o(.text);
+		src/banim-efxmagic-light.o(.text);
+		src/banim-efxmagic-bolganone.o(.text);
+		src/banim-efxmagic-divine.o(.text);
+		src/banim-efxmagic-spell21.o(.text);
+		src/banim-efxmagic-eclipse.o(.text);
+		src/banim-efxmagic-fenrir.o(.text);
+		src/banim-efxmagic-healstaves.o(.text);
+		src/banim-efxmagic-effectstaves.o(.text);
+		src/banim-efxmagic-shine.o(.text);
+		src/banim-efxmagic-luna.o(.text);
+		src/banim-efxmagic-excalibur.o(.text);
+		src/banim-efxmagic-gespenst.o(.text);
+		src/banim-efxmagic-aura.o(.text);
+		src/banim-efxmagic-luce.o(.text);
+		src/banim-efxmagic-ereshkigal.o(.text);
+		src/banim-efxmagic-dancerings.o(.text);
+		src/banim-efxhit.o(.text);
+		src/banim-efxmisc.o(.text);
 		src/banim-efxdrsmmoya.o(.text);
 		src/banim-efxop.o(.text);
 		src/banim-ekrdragon.o(.text);
 		src/banim-ekrdragonfx.o(.text);
-		asm/code-banim2.o(.text);
+		src/banim-efxutils.o(.text);
+		src/banim-efxsound.o(.text);
+		src/banim-ekrclasschg.o(.text);
+		src/banim-ekrlvup.o(.text);
+		src/banim-efxlvup.o(.text);
+		src/banim-ekrtriangle.o(.text);
+		src/banim-ekrpopup.o(.text);
+		src/banim-ekrhensei.o(.text);
+		src/spellassoc.o(.text);
 		asm/mu.o(.text);
 		src/mapanim.o(.text);
 		src/mapanim_api.o(.text);
@@ -698,15 +801,67 @@ SECTIONS
 		. = ALIGN(4); src/banim-ekrgauge.o(.data)
 		. = ALIGN(4); src/banim-ekrgauge-data.o(.data)
 		. = ALIGN(4); src/banim-ekrdispup.o(.data)
-		. = ALIGN(4); data/data_banim_battle.o(.data)
+		. = ALIGN(4); src/banim-efxhpbar.o(.data)
+		. = ALIGN(4); src/banim-efxdeath.o(.data)
+		. = ALIGN(4); src/banim-efxbattle.o(.data)
+		. = ALIGN(4); src/banim-efxflashbg.o(.data)
+		. = ALIGN(4); src/banim-efxflashunit.o(.data)
+		. = ALIGN(4); src/banim-efxstatusunit.o(.data)
+		. = ALIGN(4); src/banim-efxflashobj.o(.data)
+		. = ALIGN(4); src/banim-ekrutils.o(.data)
+		. = ALIGN(4); src/banim-ekrbattlestarting.o(.data)
+		. = ALIGN(4); src/banim-ekrbattleending.o(.data)
+		. = ALIGN(4); src/banim-ekrbattleintro.o(.data)
 		. = ALIGN(4); src/banim-mainutils.o(.data)
+		. = ALIGN(4); src/banim-ekrmainmini.o(.data)
+		. = ALIGN(4); src/banim-ekrarena.o(.data)
 		. = ALIGN(4); data/data_banim.o(.data)
+		. = ALIGN(4); src/banim-efxmagic.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-phywpn.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-refresh.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-ballista.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-spell11.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-hurtmut.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-breath.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-thunder.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-fire.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-fimbulvetr.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-bolting.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-flux.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-nosferatu.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-light.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-bolganone.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-divine.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-spell21.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-eclipse.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-fenrir.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-healstaves.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-effectstaves.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-shine.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-luna.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-excalibur.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-gespenst.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-aura.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-luce.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-ereshkigal.o(.data)
+		. = ALIGN(4); src/banim-efxmagic-dancerings.o(.data)
+		. = ALIGN(4); src/banim-efxhit.o(.data)
+		. = ALIGN(4); src/banim-efxmisc.o(.data)
 		. = ALIGN(4); src/banim-efxdrsmmoya.o(.data)
 		. = ALIGN(4); src/banim-efxop.o(.data)
 		. = ALIGN(4); data/data_08C13A64.o(.data)
 		. = ALIGN(4); src/banim-ekrdragon.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx-data.o(.data)
+		. = ALIGN(4); src/banim-efxutils.o(.data)
+		. = ALIGN(4); src/banim-efxsound.o(.data)
+		. = ALIGN(4); src/banim-ekrclasschg.o(.data)
+		. = ALIGN(4); src/banim-ekrlvup.o(.data)
+		. = ALIGN(4); src/banim-efxlvup.o(.data)
+		. = ALIGN(4); src/banim-ekrtriangle.o(.data)
+		. = ALIGN(4); src/banim-ekrtriangle-data.o(.data)
+		. = ALIGN(4); src/banim-ekrpopup.o(.data)
+		. = ALIGN(4); src/banim-ekrhensei.o(.data)
 		. = ALIGN(4); data/data_08C486EC.o(.data)
 		src/item.o(.data.flying_effectiveness)
 		data/data_08C486EC.o(.data.after_flying_effectiveness)
@@ -1139,7 +1294,7 @@ gManimSpellAssocPalBackup = 0x030048B0;
 	gEpilogueEndScroll = gUnk_08DB7C54;
 	gEpilogueUnitInfo = gUnk_08DB7D14;
 	gGameSurvivalRankThresholds = gUnk_08622C44;
-	gMPlayTable = gUnk_086EA858;
+	gMPlayTable = gMPlayTable;
 	gMid_Lv = gUnk_08D8AC98;
 	gOpInfoData = gAnims;
 	gOverallRankLookup = gUnk_08DB6ED6;
@@ -1185,14 +1340,6 @@ gManimSpellAssocPalBackup = 0x030048B0;
 	gpEpilogueEnts = gUnk_08DB7DCC;
 	gpEpilogueStrBuf = gUnk_08DB7DC8;
 	gpTurnRecordTexts = gUnk_08DB8B60;
-	sub_08054E10 = sub_80555F8;
-	sub_08055308 = sub_8055AF0;
-	sub_08054C8C = sub_8055474;
-	sub_08054E5C = sub_8055644;
-	sub_08054E3C = sub_8055624;
-	sub_08054F30 = sub_8055718;
-	sub_080552DC = sub_8055AC4;
-	sub_08054EF0 = sub_80556D8;
 	ShowMu = sub_806E2C8;
 	HideMu = sub_806E2A0;
 	SetMuPal = sub_806EA0C;

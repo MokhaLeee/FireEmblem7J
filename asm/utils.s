@@ -4137,7 +4137,7 @@ PlaySeSpacial: @ 0x080151FC
 	lsrs r0, r0, #0x10
 	bl m4aSongNumStart
 _08015216:
-	ldr r2, _08015250 @ =gUnk_086EA858
+	ldr r2, _08015250 @ =gMPlayTable
 	ldr r0, _08015254 @ =gSongTable
 	lsls r1, r4, #3
 	adds r1, r1, r0
@@ -4163,7 +4163,7 @@ _08015216:
 	bx r0
 	.align 2, 0
 _0801524C: .4byte gPlaySt
-_08015250: .4byte gUnk_086EA858
+_08015250: .4byte gMPlayTable
 _08015254: .4byte gSongTable
 _08015258: .4byte 0x0000FFFF
 

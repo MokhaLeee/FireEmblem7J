@@ -307,12 +307,12 @@ void EkrGauge_Loop(struct ProcEkrGauge *proc)
 
 		if (0 == proc->hide_left) {
 			EfxTmCpyBG(Tsa_EkrGaugeLeft + map_offset, gBg0Tm + tile_offset + left_x, 15, height, -1, -1);
-			sub_8067128(gBg0Tm + tile_offset + left_x, 15, height, 2, 0x80);
+			EfxTmSetPaletteAndChr(gBg0Tm + tile_offset + left_x, 15, height, 2, 0x80);
 		}
 
 		if (0 == proc->hide_right) {
 			EfxTmCpyBG(Tsa_EkrGaugeRight + map_offset, gBg0Tm + tile_offset + right_x, 16, height, -1, -1);
-			sub_8067128(gBg0Tm + tile_offset + right_x, 16, height, 3, 0x80);
+			EfxTmSetPaletteAndChr(gBg0Tm + tile_offset + right_x, 16, height, 3, 0x80);
 		}
 
 		EnableBgSync(BG0_SYNC_BIT);
@@ -473,7 +473,7 @@ void EkrGauge_Loop(struct ProcEkrGauge *proc)
 
 	if (proc->hide_left == 0) {
 		if (upper_max != 0) {
-			sub_806748C(bar_tiles, upper_hp, upper_max);
+			EkrGauge_BuildHpBarTiles(bar_tiles, upper_hp, upper_max);
 			if (hp_changed == 1)
 				EkrGauge_CopyBarTiles(bar_tiles, gEkrUpperBarLeft);
 
@@ -485,7 +485,7 @@ void EkrGauge_Loop(struct ProcEkrGauge *proc)
 			AnimDisplay(&anim);
 		}
 
-		sub_806748C(bar_tiles, lower_hp, lower_max);
+		EkrGauge_BuildHpBarTiles(bar_tiles, lower_hp, lower_max);
 
 		if (hp_changed == 1)
 			EkrGauge_CopyBarTiles(bar_tiles, gEkrLowerBarLeft);
@@ -535,7 +535,7 @@ void EkrGauge_Loop(struct ProcEkrGauge *proc)
 
 	if (proc->hide_right == 0) {
 		if (upper_max != 0) {
-			sub_806748C(bar_tiles, upper_hp, upper_max);
+			EkrGauge_BuildHpBarTiles(bar_tiles, upper_hp, upper_max);
 			if (hp_changed == 1)
 				EkrGauge_CopyBarTiles(bar_tiles, gEkrUpperBarRight);
 
@@ -547,7 +547,7 @@ void EkrGauge_Loop(struct ProcEkrGauge *proc)
 			AnimDisplay(&anim);
 		}
 
-		sub_806748C(bar_tiles, lower_hp, lower_max);
+		EkrGauge_BuildHpBarTiles(bar_tiles, lower_hp, lower_max);
 
 		if (hp_changed == 1)
 			EkrGauge_CopyBarTiles(bar_tiles, gEkrLowerBarRight);
