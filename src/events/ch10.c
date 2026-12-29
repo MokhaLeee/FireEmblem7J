@@ -1,9 +1,9 @@
 #include "gbafe.h"
 
-static const u8 AreaList_Ch0A_TutorialB[][4];
+static const u8 AreaList_Ch10_TutorialB[][4];
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Player[] = {
+static const struct UnitDefinition Units_Ch10_Player[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 8, 1, 8, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 8, 2, 6, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 9, 2, 11, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -18,7 +18,7 @@ static const struct UnitDefinition Units_Ch0A_Player[] = {
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_PlayerHard[] = {
+static const struct UnitDefinition Units_Ch10_PlayerHard[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 8, 1, 8, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 8, 2, 6, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 9, 2, 11, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -33,13 +33,13 @@ static const struct UnitDefinition Units_Ch0A_PlayerHard[] = {
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Beginning_GreenA[] = {
+static const struct UnitDefinition Units_Ch10_Beginning_GreenA[] = {
 	UNIT(CHARACTER_ELIWOOD, CLASS_LORD_ELIWOOD, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 5, 1, 5, ITEM_SWORD_STEEL, ITEM_SWORD_RAPIER, ITEM_SWORD_KILLER, ITEM_LANCE_IRON, 0, 0, 0, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Beginning_MixedA[] = {
+static const struct UnitDefinition Units_Ch10_Beginning_MixedA[] = {
 	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 5, 1, 8, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 1, 5, 2, 8, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
 	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 5, 0, 9, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
@@ -50,7 +50,7 @@ static const struct UnitDefinition Units_Ch0A_Beginning_MixedA[] = {
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Initial[] = {
+static const struct UnitDefinition Units_Ch10_Initial[] = {
 	UNIT(CHARACTER_EAGLER, CLASS_PALADIN, CHARACTER_NONE, 1, FACTION_ID_RED, 0, 17, 13, 17, 13, ITEM_LANCE_JAVELIN, ITEM_AXE_HANDAXE, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0x20),
 	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_EAGLER, 3, FACTION_ID_RED, 1, 16, 14, 16, 14, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
 	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_EAGLER, 3, FACTION_ID_RED, 1, 18, 14, 18, 14, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
@@ -60,140 +60,140 @@ static const struct UnitDefinition Units_Ch0A_Initial[] = {
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn3Caelin[] = {
+static const struct UnitDefinition Units_Ch10_Turn3Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 1, 14, 1, 14, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn4Caelin[] = {
+static const struct UnitDefinition Units_Ch10_Turn4Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 7, 5, 7, 5, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn5Caelin[] = {
+static const struct UnitDefinition Units_Ch10_Turn5Caelin[] = {
 	UNIT(CHARACTER_CAELIN_BF, CLASS_BRIGAND, CHARACTER_EAGLER, 2, FACTION_ID_RED, 1, 9, 13, 9, 13, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn6Caelin[] = {
+static const struct UnitDefinition Units_Ch10_Turn6Caelin[] = {
 	UNIT(CHARACTER_CAELIN_C2, CLASS_ARCHER, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 18, 1, 18, 1, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn7Caelin[] = {
+static const struct UnitDefinition Units_Ch10_Turn7Caelin[] = {
 	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_EAGLER, 2, FACTION_ID_RED, 1, 1, 1, 1, 1, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn_8[] = {
+static const struct UnitDefinition Units_Ch10_Turn_8[] = {
 	UNIT(CHARACTER_CAELIN_C4, CLASS_CAVALIER, CHARACTER_EAGLER, 1, FACTION_ID_RED, 1, 14, 7, 14, 7, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Turn_1[] = {
+static const struct UnitDefinition Units_Ch10_Turn_1[] = {
 	UNIT(CHARACTER_WALLACE, CLASS_KNIGHT, CHARACTER_LYN_TUTORIAL, 12, FACTION_ID_BLUE, 0, 4, 6, 2, 8, ITEM_LANCE_IRON, ITEM_AXE_IRON, ITEM_VULNERARY, ITEM_KNIGHTCREST, 0, 0, 0, 0),
 	UNIT_END,
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Player[] = {
-	EvtLoadUnits(Units_Ch0A_Player)
+static const EventScr EventScr_LoadUnits_Ch10_Player[] = {
+	EvtLoadUnits(Units_Ch10_Player)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_PlayerHard[] = {
-	EvtLoadUnits(Units_Ch0A_PlayerHard)
+static const EventScr EventScr_LoadUnits_Ch10_PlayerHard[] = {
+	EvtLoadUnits(Units_Ch10_PlayerHard)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Beginning_GreenA[] = {
-	EvtLoadUnits(Units_Ch0A_Beginning_GreenA)
+static const EventScr EventScr_LoadUnits_Ch10_Beginning_GreenA[] = {
+	EvtLoadUnits(Units_Ch10_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Beginning_MixedA[] = {
-	EvtLoadUnits(Units_Ch0A_Beginning_MixedA)
+static const EventScr EventScr_LoadUnits_Ch10_Beginning_MixedA[] = {
+	EvtLoadUnits(Units_Ch10_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Initial[] = {
+static const EventScr EventScr_LoadUnits_Ch10_Initial[] = {
 	EvtUnitCameraOff
 	EvtNoSkip
-	EvtLoadUnits(Units_Ch0A_Initial)
+	EvtLoadUnits(Units_Ch10_Initial)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn3Caelin[] = {
-	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
+static const EventScr EventScr_LoadUnits_Ch10_Turn3Caelin[] = {
+	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn4Caelin[] = {
-	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
+static const EventScr EventScr_LoadUnits_Ch10_Turn4Caelin[] = {
+	EvtLoadUnits(Units_Ch10_Turn4Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn5Caelin[] = {
-	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
+static const EventScr EventScr_LoadUnits_Ch10_Turn5Caelin[] = {
+	EvtLoadUnits(Units_Ch10_Turn5Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn6Caelin[] = {
-	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
+static const EventScr EventScr_LoadUnits_Ch10_Turn6Caelin[] = {
+	EvtLoadUnits(Units_Ch10_Turn6Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn7Caelin[] = {
-	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
+static const EventScr EventScr_LoadUnits_Ch10_Turn7Caelin[] = {
+	EvtLoadUnits(Units_Ch10_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn_8[] = {
-	EvtLoadUnits(Units_Ch0A_Turn_8)
+static const EventScr EventScr_LoadUnits_Ch10_Turn_8[] = {
+	EvtLoadUnits(Units_Ch10_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_UNITS
-static const EventScr EventScr_LoadUnits_Ch0A_Turn_1[] = {
-	EvtLoadUnits(Units_Ch0A_Turn_1)
+static const EventScr EventScr_LoadUnits_Ch10_Turn_1[] = {
+	EvtLoadUnits(Units_Ch10_Turn_1)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -206,7 +206,7 @@ static const EventScr EventScr_080D75924[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 MoveScr_Ch0A_Kent[] = {
+static const u8 MoveScr_Ch10_Kent[] = {
 	MOVE_CMD_SET_SPEED, 24,
 	MOVE_CMD_MOVE_RIGHT,
 	MOVE_CMD_MOVE_DOWN,
@@ -214,7 +214,7 @@ static const u8 MoveScr_Ch0A_Kent[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 MoveScr_Ch0A_Sain[] = {
+static const u8 MoveScr_Ch10_Sain[] = {
 	MOVE_CMD_SET_SPEED, 24,
 	MOVE_CMD_MOVE_LEFT,
 	MOVE_CMD_MOVE_DOWN,
@@ -222,14 +222,14 @@ static const u8 MoveScr_Ch0A_Sain[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 MoveScr_Ch0A_Florina[] = {
+static const u8 MoveScr_Ch10_Florina[] = {
 	MOVE_CMD_SET_SPEED, 24,
 	MOVE_CMD_MOVE_DOWN,
 	MOVE_CMD_HALT,
 };
 
 EVENT_DATA_SCRIPTS
-static const u8 MoveScr_Ch0A_Tactician[] = {
+static const u8 MoveScr_Ch10_Tactician[] = {
 	MOVE_CMD_SET_SPEED, 24,
 	MOVE_CMD_MOVE_LEFT,
 	MOVE_CMD_HALT,
@@ -241,7 +241,7 @@ static const u8 gUnk_08D7593E[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Beginning[] = {
+static const EventScr EventScr_Ch10_Beginning[] = {
 	EvtUnitCameraOff
 	EvtAsmc(UpdatePrevDeployStates)
 	EvtCameraPosition(0, 0)
@@ -256,13 +256,13 @@ static const EventScr EventScr_Ch0A_Beginning[] = {
 	EvtEnterMap
 	EvtTalk(MSG_9E1)
 	EvtClearTalk
-	EvtLoadUnits(Units_Ch0A_Beginning_GreenA)
+	EvtLoadUnits(Units_Ch10_Beginning_GreenA)
 	EvtWaitForMovement
 	EvtMovePidSpeed(CHARACTER_ELIWOOD, -1, 6, 0x12)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_ELIWOOD)
 	EvtSleep(64)
-	EvtLoadUnits(Units_Ch0A_Beginning_MixedA)
+	EvtLoadUnits(Units_Ch10_Beginning_MixedA)
 	EvtWaitForMovement
 	EvtFadeBgmOut(0x6)
 	EvtCameraPid(CHARACTER_LYN_TUTORIAL)
@@ -281,12 +281,12 @@ static const EventScr EventScr_Ch0A_Beginning[] = {
 	EvtClearTalk
 	EvtSleep(32)
 	EvtAsmc(sub_8018C78)
-	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch0A_Tactician)
+	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch10_Tactician)
 	EvtWaitForMovement
 	EvtRemovePid(CHARACTER_TACTICIAN)
-	EvtMovePidByFactionPositionSpeedScript(CHARACTER_KENT_TUTORIAL, 0x10, 99, 0, MoveScr_Ch0A_Kent)
-	EvtMovePidByFactionPositionSpeedScript(CHARACTER_SAIN_TUTORIAL, 0x10, 99, 0, MoveScr_Ch0A_Sain)
-	EvtMovePidByFactionPositionSpeedScript(CHARACTER_FLORINA_TUTORIAL, 0x10, 99, 0, MoveScr_Ch0A_Florina)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_KENT_TUTORIAL, 0x10, 99, 0, MoveScr_Ch10_Kent)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_SAIN_TUTORIAL, 0x10, 99, 0, MoveScr_Ch10_Sain)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_FLORINA_TUTORIAL, 0x10, 99, 0, MoveScr_Ch10_Florina)
 	EvtWaitForMovement
 	EvtAsmc(sub_807B24C)
 	EvtClearSkipFadeToPrep
@@ -294,8 +294,8 @@ static const EventScr EventScr_Ch0A_Beginning[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_1[] = {
-	EvtLoadUnitsParty(Units_Ch0A_Player)
+static const EventScr EventScr_Ch10_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch10_Player)
 	EvtWaitForMovement
 	EvtFadeFromOpening
 	EvtSleep(64)
@@ -306,7 +306,7 @@ static const EventScr EventScr_Ch0A_Turn_1[] = {
 	EvtLabel(0x2)
 	EvtFadeBgmOut(0x6)
 	EvtSleep(64)
-	EvtLoadUnits(Units_Ch0A_Turn_1)
+	EvtLoadUnits(Units_Ch10_Turn_1)
 	EvtWaitForMovement
 	EvtPlayBgm(0x32)
 	EvtFadeToBlack(0x10)
@@ -343,48 +343,48 @@ static const EventScr EventScr_Ch0A_Turn_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_3[] = {
-	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
+static const EventScr EventScr_Ch10_Turn_3[] = {
+	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_4[] = {
-	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
+static const EventScr EventScr_Ch10_Turn_4[] = {
+	EvtLoadUnits(Units_Ch10_Turn4Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_5[] = {
-	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
+static const EventScr EventScr_Ch10_Turn_5[] = {
+	EvtLoadUnits(Units_Ch10_Turn5Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_6[] = {
-	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
+static const EventScr EventScr_Ch10_Turn_6[] = {
+	EvtLoadUnits(Units_Ch10_Turn6Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_7[] = {
-	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
+static const EventScr EventScr_Ch10_Turn_7[] = {
+	EvtLoadUnits(Units_Ch10_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_8[] = {
-	EvtLoadUnits(Units_Ch0A_Turn_8)
+static const EventScr EventScr_Ch10_Turn_8[] = {
+	EvtLoadUnits(Units_Ch10_Turn_8)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -392,22 +392,22 @@ static const EventScr EventScr_Ch0A_Turn_8[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_080D75BF4[] = {
-	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
+	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
+	EvtLoadUnits(Units_Ch10_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
+	EvtLoadUnits(Units_Ch10_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
+	EvtLoadUnits(Units_Ch10_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
+	EvtLoadUnits(Units_Ch10_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Turn_2[] = {
+static const EventScr EventScr_Ch10_Turn_2[] = {
 	EvtSetFlag(0x4)
 	EvtSetVision(0x3)
 	EvtPlayBgm(0x7)
@@ -424,15 +424,15 @@ static const EventScr EventScr_Ch0A_Turn_2[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_080D75C6C[] = {
-	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
+	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
+	EvtLoadUnits(Units_Ch10_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
+	EvtLoadUnits(Units_Ch10_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
+	EvtLoadUnits(Units_Ch10_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
+	EvtLoadUnits(Units_Ch10_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
@@ -440,22 +440,22 @@ static const EventScr EventScr_080D75C6C[] = {
 
 EVENT_DATA_SCRIPTS
 static const EventScr EventScr_080D75CB0[] = {
-	EvtLoadUnits(Units_Ch0A_Turn3Caelin)
+	EvtLoadUnits(Units_Ch10_Turn3Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn4Caelin)
+	EvtLoadUnits(Units_Ch10_Turn4Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn5Caelin)
+	EvtLoadUnits(Units_Ch10_Turn5Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn6Caelin)
+	EvtLoadUnits(Units_Ch10_Turn6Caelin)
 	EvtWaitForMovement
-	EvtLoadUnits(Units_Ch0A_Turn7Caelin)
+	EvtLoadUnits(Units_Ch10_Turn7Caelin)
 	EvtWaitForMovement
 	EvtClearSkip
 	EvtEndA
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Location_2[] = {
+static const EventScr EventScr_Ch10_Location_2[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -470,7 +470,7 @@ static const EventScr EventScr_Ch0A_Location_2[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Location_1[] = {
+static const EventScr EventScr_Ch10_Location_1[] = {
 	EvtLowerBgmVolume
 	EvtFadeToBlack(0x10)
 	EvtExitMap
@@ -488,12 +488,12 @@ static const EventScr EventScr_Ch0A_Location_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_TutorialA_1[] = {
+static const EventScr EventScr_Ch10_TutorialA_1[] = {
 	EvtSilentSkip
 	EvtGotoIfyActive(0x1, 0x1, CHARACTER_WALLACE)
 	EvtAsmc(HideMoveRangeGraphics)
 	EvtCameraPid(CHARACTER_WALLACE)
-	EvtTutorialCursors(AreaList_Ch0A_TutorialB)
+	EvtTutorialCursors(AreaList_Ch10_TutorialB)
 	EvtTalk(MSG_9E9)
 	EvtClearTalk
 	EvtAsmcWait2(sub_807B228)
@@ -521,10 +521,10 @@ static const EventScr EventScr_Ch0A_TutorialA_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_TutorialB_1[] = {
+static const EventScr EventScr_Ch10_TutorialB_1[] = {
 	EvtSilentSkip
 	EvtCameraPid(CHARACTER_WALLACE)
-	EvtTutorialCursors(AreaList_Ch0A_TutorialB)
+	EvtTutorialCursors(AreaList_Ch10_TutorialB)
 	EvtSleep(8)
 	EvtBoxTalk(0x0, 64, 48, MSG_9EB)
 	EvtAsmcWait2(sub_8083B80)
@@ -536,7 +536,7 @@ static const EventScr EventScr_Ch0A_TutorialB_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Misc_1[] = {
+static const EventScr EventScr_Ch10_Misc_1[] = {
 	EvtSilentSkip
 	EvtSetKeyIgnore(0x0)
 	EvtTalk(MSG_9EC)
@@ -547,7 +547,7 @@ static const EventScr EventScr_Ch0A_Misc_1[] = {
 };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Ending[] = {
+static const EventScr EventScr_Ch10_Ending[] = {
 	EvtClearMenuOverrides
 	EvtPlayBgm(0x39)
 	EvtSleep(64)
@@ -591,88 +591,88 @@ static const EventScr EventScr_Ch0A_Ending[] = {
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_Turn[] = {
-	TURN(0, EventScr_Ch0A_Turn_1, 1, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_Ch0A_Turn_2, 3, 0, FACTION_BLUE, 0),
-	TURN(0, EventScr_Ch0A_Turn_3, 1, 4, FACTION_RED, 0),
-	TURN(0, EventScr_Ch0A_Turn_4, 1, 3, FACTION_RED, 0),
-	TURN(0, EventScr_Ch0A_Turn_5, 1, 2, FACTION_RED, 0),
-	TURN(0, EventScr_Ch0A_Turn_6, 1, 2, FACTION_RED, 0),
-	TURN(0, EventScr_Ch0A_Turn_7, 1, 4, FACTION_RED, 0),
-	TURN(0, EventScr_Ch0A_Turn_8, 1, 3, FACTION_RED, 0),
+static const EventListScr EvList_Ch10_Turn[] = {
+	TURN(0, EventScr_Ch10_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch10_Turn_2, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch10_Turn_3, 1, 4, FACTION_RED, 0),
+	TURN(0, EventScr_Ch10_Turn_4, 1, 3, FACTION_RED, 0),
+	TURN(0, EventScr_Ch10_Turn_5, 1, 2, FACTION_RED, 0),
+	TURN(0, EventScr_Ch10_Turn_6, 1, 2, FACTION_RED, 0),
+	TURN(0, EventScr_Ch10_Turn_7, 1, 4, FACTION_RED, 0),
+	TURN(0, EventScr_Ch10_Turn_8, 1, 3, FACTION_RED, 0),
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_TutorialD[] = {
+static const EventListScr EvList_Ch10_TutorialD[] = {
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_Character[] = {
+static const EventListScr EvList_Ch10_Character[] = {
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_Location[] = {
+static const EventListScr EvList_Ch10_Location[] = {
 	LOCA(0x3, EVENT_NOSCRIPT, 17, 13, 0xF),
-	VILL(0xE, EventScr_Ch0A_Location_1, 1, 5, 0xE),
+	VILL(0xE, EventScr_Ch10_Location_1, 1, 5, 0xE),
 	LOCA(0xE, EVENT_NOSCRIPT, 1, 4, 0x1D),
-	LOCA(0, EventScr_Ch0A_Location_2, 14, 1, 0xE),
+	LOCA(0, EventScr_Ch10_Location_2, 14, 1, 0xE),
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_TutorialA[] = {
-	AFEV(0x7, EventScr_Ch0A_TutorialA_1, 0x6),
+static const EventListScr EvList_Ch10_TutorialA[] = {
+	AFEV(0x7, EventScr_Ch10_TutorialA_1, 0x6),
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const u8 AreaList_Ch0A_TutorialB[][4] = {
+static const u8 AreaList_Ch10_TutorialB[][4] = {
 	{ 2, 8, 0, 0 },
 	{ 0xFF, 0, 0, 0 },
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_TutorialB[] = {
-	TUTORIAL_POS(0x8, AreaList_Ch0A_TutorialB, EventScr_Ch0A_TutorialB_1, 0x7),
+static const EventListScr EvList_Ch10_TutorialB[] = {
+	TUTORIAL_POS(0x8, AreaList_Ch10_TutorialB, EventScr_Ch10_TutorialB_1, 0x7),
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_TutorialC[] = {
+static const EventListScr EvList_Ch10_TutorialC[] = {
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_Misc[] = {
-	AFEV(0x9, EventScr_Ch0A_Misc_1, 0x8),
+static const EventListScr EvList_Ch10_Misc[] = {
+	AFEV(0x9, EventScr_Ch10_Misc_1, 0x8),
 	AFEV(0, gEvent_GameOver, 0x65),
 	EVLIST_END
 };
 
 EVENT_DATA_LISTS
-const struct ChapterEventGroup ChapterEvents_Ch0A = {
-	EvList_Ch0A_Turn,
-	EvList_Ch0A_Character,
-	EvList_Ch0A_Location,
-	EvList_Ch0A_Misc,
-	Traps_Ch0A,
-	Traps_Ch0A_Hector,
+const struct ChapterEventGroup ChapterEvents_Ch10 = {
+	EvList_Ch10_Turn,
+	EvList_Ch10_Character,
+	EvList_Ch10_Location,
+	EvList_Ch10_Misc,
+	Traps_Ch10,
+	Traps_Ch10_Hector,
 	{
-		Units_Ch0A_Initial,
-		Units_Ch0A_Initial,
-		Units_Ch0A_Initial,
-		Units_Ch0A_Initial,
+		Units_Ch10_Initial,
+		Units_Ch10_Initial,
+		Units_Ch10_Initial,
+		Units_Ch10_Initial,
 	},
 	{
-		Units_Ch0A_Player,
-		Units_Ch0A_PlayerHard,
-		Units_Ch0A_Player,
-		Units_Ch0A_Player,
+		Units_Ch10_Player,
+		Units_Ch10_PlayerHard,
+		Units_Ch10_Player,
+		Units_Ch10_Player,
 	},
-	EventScr_Ch0A_Beginning,
-	EventScr_Ch0A_Ending,
+	EventScr_Ch10_Beginning,
+	EventScr_Ch10_Ending,
 };
 

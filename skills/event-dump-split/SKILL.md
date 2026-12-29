@@ -34,20 +34,19 @@ description: 临时工作流：从 FireEmblem7J 的 base ROM dump 事件数据�
 
 ## 1. 当前文件布局（接手前先看一眼）
 
-`src/events` 已按章节拆出（文件名的数字是**十进制章节号**）：
+`src/events` 已按章节拆出（文件名和符号里的章节号都是**十进制**）：
 
 | 章节符号 | 文件 |
 |---|---|
 | `Ch00`（Prologue） | `src/events/prologue.c` |
 | `Ch01` ~ `Ch09` | `src/events/ch01.c` ~ `ch09.c` |
-| `Ch0A`（十进制 10） | `src/events/ch10.c` |
-| `Ch0B`（十进制 11，尚未拆） | 预计 `ch11.c` |
-| `Ch0C`（十进制 12，尚未拆） | 预计 `ch12.c` |
+| `Ch10`（十进制 10） | `src/events/ch10.c` |
+| `Ch11`（十进制 11） | `src/events/ch11.c` |
+| `Ch12`（十进制 12） | `src/events/ch12.c` |
 
-规则：文件名 = `ch{(int)章节符号的十六进制值:02d}.c`。
-例如 `Ch0A` -> `ch10.c`，`Ch0B` -> `ch11.c`，`Ch0C` -> `ch12.c`。
-**代码里的符号名仍保留 ROM 原有的十六进制写法**，例如 `EventScr_Ch0A_*`
-就在 `ch10.c` 中。
+规则：文件名 = `ch{章节编号:02d}.c`，符号里的章节号也使用十进制。
+例如 `Ch10` -> `ch10.c`，`Ch11` -> `ch11.c`，`Ch12` -> `ch12.c`。
+例如 `EventScr_Ch10_*` 就在 `ch10.c` 中，不再使用十六进制章节号。
 
 拆章时只处理下面三个共享文件的数据：
 
@@ -67,17 +66,17 @@ description: 临时工作流：从 FireEmblem7J 的 base ROM dump 事件数据�
 #include "gbafe.h"
 
 /* 只有“先用后定义”的 static 数据才需要前向声明，通常是 AreaList */
-static const u8 AreaList_Ch0A_TutorialB[][4];
+static const u8 AreaList_Ch10_TutorialB[][4];
 
 EVENT_DATA_UNITS
-static const struct UnitDefinition Units_Ch0A_Player[] = { ... };
+static const struct UnitDefinition Units_Ch10_Player[] = { ... };
 
 EVENT_DATA_SCRIPTS
-static const EventScr EventScr_Ch0A_Beginning[] = { ... };
+static const EventScr EventScr_Ch10_Beginning[] = { ... };
 
 EVENT_DATA_LISTS
-static const EventListScr EvList_Ch0A_Turn[] = { ... };
-const struct ChapterEventGroup ChapterEvents_Ch0A = { ... };
+static const EventListScr EvList_Ch10_Turn[] = { ... };
+const struct ChapterEventGroup ChapterEvents_Ch10 = { ... };
 ```
 
 约定：
@@ -255,7 +254,7 @@ static const EventScr EventScr_Ch02_Beginning[] = {
 - 位置移动（`EvtMovePositionScript`，没有 pid）：`MoveScr_ChXX_<Event>_Position`
 - 未使用：`MoveScr_ChXX_Unused_<n>`
 - 跨章节的共享结局：`MoveScr_Ending_<Character>`
-- 符号里的章节号仍是源文件的十六进制名（如 `Ch0A`），只有文件名用十进制。
+- 符号和文件名里的章节号都使用十进制（如 `Ch10`）。
 
 改名必须同步所有出现位置：
 
@@ -280,8 +279,8 @@ Units_08D8E104:	@ 0x08D8E104
 3. 头文件中补合适类型的声明：
 
 ```c
-extern struct UnitDefinition const Units_Ch0B_Player[];
-extern u8 const MoveScr_Ch0B_Kent[];
+extern struct UnitDefinition const Units_Ch11_Player[];
+extern u8 const MoveScr_Ch11_Kent[];
 ```
 
 4. 类型不要写错：
@@ -364,7 +363,7 @@ static，或说明 block 边界拿错了。
    如果第一次出现早于定义，就需要在文件头补前向声明：
 
 ```c
-static const u8 AreaList_Ch0A_TutorialB[][4];
+static const u8 AreaList_Ch10_TutorialB[][4];
 ```
 
    常见的是脚本先用 `AreaList_*`、lists 段后定义；Ch06 曾出现过
@@ -441,13 +440,13 @@ EvtRemovePid(CHARACTER_CITIZEN_DA)
 
 拆章命名示例：
 
-- `Ch04` -> `src/events/ch04.c`，`Ch0A` -> `src/events/ch10.c`
-- `Ch0B` -> 之后应为 `src/events/ch11.c`
-- 符号 `EventScr_Ch0A_Beginning` 仍在 `ch10.c` 中，不改 hex 名
+- `Ch04` -> `src/events/ch04.c`，`Ch10` -> `src/events/ch10.c`
+- `Ch11` -> `src/events/ch11.c`，`Ch12` -> `src/events/ch12.c`
+- 符号 `EventScr_Ch10_Beginning` 仍在 `ch10.c` 中，保留十进制章节名
 - `MoveScr_08D712B4` 最后变成 `MoveScr_Ch02_Glass`
 
-当前已拆到 `Ch0A`（`ch10.c`）；继续拆应从 `Ch0B`
-（预计 `ch11.c`）开始，方法见 §5。
+当前已拆到 `Ch12`（`ch12.c`）；后续章节仍留在共享文件中，继续拆应从
+`Ch13`（预计 `ch13.c`）开始，方法见 §5。
 
 ## 8. 常见坑
 
@@ -458,7 +457,7 @@ EvtRemovePid(CHARACTER_CITIZEN_DA)
 - 占位符号不要写进 lds；要在 data 的 `.s` 里切 `.incbin`。
 - dump 前先确认 ELF 是最新的；否则新加的 data 标签和函数符号查不到。
 - 对尚未 dump 的数据，只建占位并保留原内容，不要顺手改数据布局。
-- 章节文件名用十进制（`Ch0A` -> `ch10.c`），但符号仍用 `Ch0A`。
+- 章节文件名和符号中的章节号都用十进制（如 `Ch10` -> `ch10.c`）。
 - 不要用 `CONST_DATA` 定义 events 数据；用 `const` + `EVENT_DATA_*`。
 - 把定义改 static 后必须删掉头文件里的 `extern`，并补必要的 static
   前向声明。`ChapterEvents_ChXX` 是唯一例外，必须保持全局。

@@ -1,0 +1,504 @@
+#include "gbafe.h"
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_Beginning[] = {
+	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 1, 1, 1, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 2, 2, 2, 2, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 3, 1, 3, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_WIL_TUTORIAL, CLASS_ARCHER, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 2, 1, 2, 1, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 3, 3, 3, 3, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 2, 3, 2, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_TACTICIAN, CLASS_PRINCE_51, CHARACTER_NONE, 1, FACTION_ID_GREEN, 0, 0, 2, 0, 2, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_Player[] = {
+	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 4, 3, 4, 3, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 1, 1, 1, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 2, 2, 2, 2, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_WIL_TUTORIAL, CLASS_ARCHER, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 2, 3, 2, 3, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 3, 2, 3, 2, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 4, 1, 4, 1, ITEM_ANIMA_FIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_RATH_TUTORIAL, CLASS_NOMAD, CHARACTER_LYN_TUTORIAL, 7, FACTION_ID_BLUE, 0, 4, 5, 4, 5, ITEM_BOW_SHORTBOW, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 5, 2, 5, 2, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_LUCIUS, CLASS_MONK, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 5, 4, 5, 4, ITEM_LIGHT_LIGHTNING, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 6, 1, 6, 1, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_WALLACE, CLASS_GENERAL, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 6, 3, 6, 3, ITEM_AXE_IRON, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_PlayerHard[] = {
+	UNIT(CHARACTER_LYN_TUTORIAL, CLASS_LORD_LYN, CHARACTER_NONE, 1, FACTION_ID_BLUE, 0, 4, 3, 4, 3, ITEM_SWORD_IRON, ITEM_SWORD_MKATTI, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_KENT_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 1, 1, 1, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_SAIN_TUTORIAL, CLASS_CAVALIER, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 1, 2, 1, 2, ITEM_SWORD_IRON, ITEM_LANCE_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_FLORINA_TUTORIAL, CLASS_PEGASUS_KNIGHT, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 2, 2, 2, 2, ITEM_LANCE_SLIM, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_WIL_TUTORIAL, CLASS_ARCHER, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 2, 3, 2, 3, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_DORCAS, CLASS_FIGHTER, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 3, 2, 3, 2, ITEM_AXE_IRON, ITEM_AXE_HANDAXE, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_SERRA, CLASS_CLERIC, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 3, 4, 3, 4, ITEM_STAFF_HEAL, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_ERK, CLASS_MAGE, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 4, 1, 4, 1, ITEM_ANIMA_FIRE, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_RATH_TUTORIAL, CLASS_NOMAD, CHARACTER_LYN_TUTORIAL, 7, FACTION_ID_BLUE, 0, 4, 5, 4, 5, ITEM_BOW_SHORTBOW, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_MATTHEW, CLASS_THIEF, CHARACTER_LYN_TUTORIAL, 2, FACTION_ID_BLUE, 0, 5, 2, 5, 2, ITEM_SWORD_IRON, ITEM_LOCKPICK, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_LUCIUS, CLASS_MONK, CHARACTER_LYN_TUTORIAL, 3, FACTION_ID_BLUE, 0, 5, 4, 5, 4, ITEM_LIGHT_LIGHTNING, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_NILS, CLASS_BARD, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 6, 1, 6, 1, ITEM_VULNERARY, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 0, 0),
+	UNIT(CHARACTER_WALLACE, CLASS_GENERAL, CHARACTER_LYN_TUTORIAL, 1, FACTION_ID_BLUE, 0, 6, 3, 6, 3, ITEM_AXE_IRON, ITEM_BOW_IRON, ITEM_VULNERARY, ITEM_NONE, 0, 0, 0, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_Initial[] = {
+	UNIT(CHARACTER_LUNDGREN, CLASS_GENERAL, CHARACTER_NONE, 5, FACTION_ID_RED, 0, 2, 16, 2, 16, ITEM_LANCE_SILVER, ITEM_LANCE_JAVELIN, ITEM_NONE, ITEM_NONE, 3, 3, 9, 0x20),
+	UNIT(CHARACTER_CAELIN_C6, CLASS_BRIGAND, CHARACTER_LUNDGREN, 2, FACTION_ID_RED, 1, 1, 9, 1, 9, ITEM_AXE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 4, 9, 0),
+	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 14, 3, 14, 3, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_CC, CLASS_MAGE, CHARACTER_LUNDGREN, 1, FACTION_ID_RED, 1, 15, 2, 15, 2, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
+	UNIT(CHARACTER_CAELIN_CB, CLASS_SHAMAN, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 15, 14, 15, 14, ITEM_DARK_FLUX, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
+	UNIT(CHARACTER_CAELIN_C8, CLASS_ARCHER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 14, 8, 14, 8, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_C8, CLASS_ARCHER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 7, 13, 7, 13, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_C8, CLASS_ARCHER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 16, 4, 16, 4, ITEM_BOW_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_C7, CLASS_MERCENARY, CHARACTER_LUNDGREN, 2, FACTION_ID_RED, 1, 8, 9, 8, 9, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_C7, CLASS_MERCENARY, CHARACTER_LUNDGREN, 2, FACTION_ID_RED, 1, 9, 10, 9, 10, ITEM_SWORD_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
+	UNIT(CHARACTER_CAELIN_C9, CLASS_KNIGHT, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 2, 17, 2, 17, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 3, 9, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_Turn_2[] = {
+	UNIT(CHARACTER_CAELIN_CA, CLASS_CAVALIER, CHARACTER_LUNDGREN, 1, FACTION_ID_RED, 1, 5, 16, 5, 16, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const struct UnitDefinition Units_Ch11_Unused_RedA[] = {
+	UNIT(CHARACTER_CAELIN_C9, CLASS_SOLDIER, CHARACTER_LUNDGREN, 3, FACTION_ID_RED, 1, 5, 13, 5, 13, ITEM_LANCE_IRON, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT(CHARACTER_CAELIN_CC, CLASS_MAGE, CHARACTER_LUNDGREN, 1, FACTION_ID_RED, 1, 6, 14, 6, 14, ITEM_ANIMA_FIRE, ITEM_NONE, ITEM_NONE, ITEM_NONE, 0, 0, 9, 0),
+	UNIT_END,
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_LoadUnits_Ch11_Beginning[] = {
+	EvtLoadUnits(Units_Ch11_Beginning)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_LoadUnits_Ch11_Player[] = {
+	EvtLoadUnits(Units_Ch11_Player)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_LoadUnits_Ch11_PlayerHard[] = {
+	EvtLoadUnits(Units_Ch11_PlayerHard)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_LoadUnits_Ch11_Initial[] = {
+	EvtUnitCameraOff
+	EvtNoSkip
+	EvtLoadUnits(Units_Ch11_Initial)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_Ch11_Turn_2[] = {
+	EvtLoadUnits(Units_Ch11_Turn_2)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_UNITS
+static const EventScr EventScr_LoadUnits_Ch11_Unused_RedA[] = {
+	EvtLoadUnits(Units_Ch11_Unused_RedA)
+	EvtWaitForMovement
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_080D75F60[] = {
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Kent[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_DOWN,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Sain[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Florina[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_UP,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Wil[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_MOVE_DOWN,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Matthew[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_UP,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Nils[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_MOVE_LEFT,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const u8 MoveScr_Ch11_Tactician[] = {
+	MOVE_CMD_SET_SPEED, 24,
+	MOVE_CMD_MOVE_RIGHT,
+	MOVE_CMD_HALT,
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Beginning[] = {
+	EvtUnitCameraOff
+	EvtAsmc(UpdatePrevDeployStates)
+	EvtLoadUnits(Units_Ch11_Beginning)
+	EvtWaitForMovement
+	EvtLoadUnits(Units_Ch11_Initial)
+	EvtWaitForMovement
+	EvtCameraPosition(0, 0)
+	EvtFadeFromOpening
+	EvtSleep(64)
+	EvtFlashCursorPid(CHARACTER_LYN_TUTORIAL)
+	EvtSleep(32)
+	EvtPlayBgm(0x2)
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x20)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_9F8)
+	EvtClearTalk
+	EvtAsmc(sub_8018C78)
+	EvtMovePidScript(CHARACTER_TACTICIAN, MoveScr_Ch11_Tactician)
+	EvtWaitForMovement
+	EvtRemovePid(CHARACTER_TACTICIAN)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_KENT_TUTORIAL, 0x10, 99, 0, MoveScr_Ch11_Kent)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_SAIN_TUTORIAL, 0x10, 99, 0, MoveScr_Ch11_Sain)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_FLORINA_TUTORIAL, 0x10, 99, 0, MoveScr_Ch11_Florina)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_WIL_TUTORIAL, 0x10, 99, 0, MoveScr_Ch11_Wil)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_MATTHEW, 0x10, 99, 0, MoveScr_Ch11_Matthew)
+	EvtMovePidByFactionPositionSpeedScript(CHARACTER_NILS, 0x10, 99, 0, MoveScr_Ch11_Nils)
+	EvtWaitForMovement
+	EvtAsmc(sub_807B24C)
+	EvtClearSkipFadeToPrep
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_1[] = {
+	EvtLoadUnitsParty(Units_Ch11_Player)
+	EvtWaitForMovement
+	EvtFadeFromOpening
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_3[] = {
+	EvtTalk(MSG_9F9)
+	EvtClearTalk
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_5[] = {
+	EvtTalk(MSG_9FB)
+	EvtClearTalk
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_7[] = {
+	EvtTalk(MSG_9FA)
+	EvtClearTalk
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_4[] = {
+	EvtPlaySe(0x3A2)
+	EvtSetWeatherWithFade(0x4)
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Turn_6[] = {
+	EvtSetWeatherWithFade(0x0)
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Location_2[] = {
+	EvtLowerBgmVolume
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x1)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_9FD)
+	EvtClearTalk
+	EvtRestoreBgmVolume
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Location_3[] = {
+	EvtLowerBgmVolume
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x1)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_9FE)
+	EvtClearTalk
+	EvtRestoreBgmVolume
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Location_4[] = {
+	EvtLowerBgmVolume
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x1)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_9FF)
+	EvtClearTalk
+	EvtRestoreBgmVolume
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Location_1[] = {
+	EvtLowerBgmVolume
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x2)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_9FC)
+	EvtClearTalk
+	EvtRestoreBgmVolume
+	EvtNoSkip
+	EvtEnterMap
+	EvtGiveItem(0x5B)
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_SCRIPTS
+static const EventScr EventScr_Ch11_Ending[] = {
+	EvtClearMenuOverrides
+	EvtFadeBgmOut(0x2)
+	EvtSleep(30)
+	EvtPlayBgm(0x38)
+	EvtFadeToBlack(0x4)
+	EvtExitMap
+	EvtAsmc(sub_807B2DC)
+	EvtBackground(0x10)
+	EvtFadeFromBlack(0x4)
+	EvtEnterMap
+	EvtTalk(MSG_A05)
+	EvtFadeBgmOut(0x4)
+	EvtFadeToBlack(0x4)
+	EvtExitMap
+	EvtSleep(60)
+	EvtPlaySe(0x2DB)
+	EvtSleep(32)
+	EvtBackground(0x13)
+	EvtFadeFromBlack(0x4)
+	EvtEnterMap
+	EvtTalk(MSG_A06)
+	EvtPlayBgm(0x54)
+	EvtTalkMore(MSG_A07)
+	EvtAsmc(EventClearTalkDisplayed)
+	EvtSleep(0)
+	EvtBgFade(0x8, 0x2)
+	EvtSleep(60)
+	EvtCgTalk(MSG_A08, 0x1)
+	EvtCgTalkMore(MSG_A09, 0x1)
+	EvtCgTalkMore(MSG_A0A, 0x1)
+	EvtBgFadeIn(0x13, 0x2)
+	EvtTalk(MSG_A0B)
+	EvtFadeBgmOut(0x2)
+	EvtSleep(30)
+	EvtPlayBgm(0x4B)
+	EvtTalkMore(MSG_A0C)
+	EvtFadeToBlack(0x10)
+	EvtExitMap
+	EvtBackground(0x17)
+	EvtSleep(32)
+	EvtFadeFromBlack(0x10)
+	EvtEnterMap
+	EvtTalk(MSG_A0D)
+	EvtFadeBgmOut(0x6)
+	EvtFadeToBlack(0x4)
+	EvtExitMap
+	EvtSleep(32)
+	EvtBackground(0x1E)
+	EvtPlayBgm(0x5B)
+	EvtFadeFromBlack(0x4)
+	EvtEnterMap
+	EvtTalk(MSG_A0E)
+	EvtAsmc(EventClearTalkDisplayed)
+	EvtSleep(0)
+	EvtBgFade(0x9, 0x4)
+	EvtSleep(60)
+	EvtCgTalk(MSG_A0F, 0x1)
+	EvtSleepText(60)
+	EvtFadeToBlack(0x2)
+	EvtExitMap
+	EvtSleep(50)
+	EvtAsmc(ImmediateDisplayMap)
+	EvtSleep(100)
+	EvtJump(EventScr_080D894E4)
+	EvtClearSkip
+	EvtEndA
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_Turn[] = {
+	TURN(0, EventScr_Ch11_Turn_1, 1, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_2, 5, 7, FACTION_RED, 0),
+	TURN(0, EventScr_Ch11_Turn_2, 8, 9, FACTION_RED, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 2, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 3, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_5, 4, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 5, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 8, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 9, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_7, 9, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 10, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 14, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 15, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_7, 15, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 16, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 19, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 20, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_7, 20, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 21, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 24, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 25, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_5, 26, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_6, 27, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_3, 30, 0, FACTION_BLUE, 0),
+	TURN(0, EventScr_Ch11_Turn_4, 31, 0, FACTION_BLUE, 0),
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_TutorialD[] = {
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_Character[] = {
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_Location[] = {
+	VILL(0x9, EventScr_Ch11_Location_1, 15, 12, 0xE),
+	LOCA(0x9, EVENT_NOSCRIPT, 15, 11, 0x1D),
+	LOCA(0, EventScr_Ch11_Location_2, 3, 1, 0xE),
+	LOCA(0, EventScr_Ch11_Location_3, 13, 16, 0xE),
+	LOCA(0, EventScr_Ch11_Location_4, 16, 2, 0xE),
+	LOCA(0x3, EVENT_NOSCRIPT, 2, 16, 0xF),
+	SHOP(0, ShopList_Ch11_Armory, 12, 15, 0x13),
+	SHOP(0, ShopList_Ch11_Vendor, 11, 15, 0x14),
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_TutorialA[] = {
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_TutorialB[] = {
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_TutorialC[] = {
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+static const EventListScr EvList_Ch11_Misc[] = {
+	AFEV(0, gEvent_GameOver, 0x65),
+	EVLIST_END
+};
+
+EVENT_DATA_LISTS
+const struct ChapterEventGroup ChapterEvents_Ch11 = {
+	EvList_Ch11_Turn,
+	EvList_Ch11_Character,
+	EvList_Ch11_Location,
+	EvList_Ch11_Misc,
+	Traps_Ch11,
+	Traps_Ch11_Hector,
+	{
+		Units_Ch11_Initial,
+		Units_Ch11_Initial,
+		Units_Ch11_Initial,
+		Units_Ch11_Initial,
+	},
+	{
+		Units_Ch11_Player,
+		Units_Ch11_PlayerHard,
+		Units_Ch11_Player,
+		Units_Ch11_Player,
+	},
+	EventScr_Ch11_Beginning,
+	EventScr_Ch11_Ending,
+};
