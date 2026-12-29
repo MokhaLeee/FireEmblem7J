@@ -29,72 +29,72 @@ TsaConf_BanimTmA3:	@ 0x081DE3F8
 TsaConf_BanimTmA4:	@ 0x081DE490
 	.incbin "FireEmblem7J.base.gba", 0x1DE490, 0x1DE528 - 0x1DE490
 
-	.global gUnk_081DE528
-gUnk_081DE528:	@ 0x081DE528
+	.global Img_EkrDispUpBase
+Img_EkrDispUpBase:	@ 0x081DE528
 	.incbin "FireEmblem7J.base.gba", 0x1DE528, 0x1DE730 - 0x1DE528
 
-	.global gUnk_081DE730
-gUnk_081DE730:	@ 0x081DE730
+	.global Img_EfxLeftNameBox
+Img_EfxLeftNameBox:	@ 0x081DE730
 	.incbin "FireEmblem7J.base.gba", 0x1DE730, 0x1DE780 - 0x1DE730
 
-	.global gUnk_081DE780
-gUnk_081DE780:	@ 0x081DE780
+	.global Img_EfxLeftItemBox
+Img_EfxLeftItemBox:	@ 0x081DE780
 	.incbin "FireEmblem7J.base.gba", 0x1DE780, 0x1DE7EC - 0x1DE780
 
-	.global gUnk_081DE7EC
-gUnk_081DE7EC:	@ 0x081DE7EC
+	.global Img_EfxRightNameBox
+Img_EfxRightNameBox:	@ 0x081DE7EC
 	.incbin "FireEmblem7J.base.gba", 0x1DE7EC, 0x1DE83C - 0x1DE7EC
 
-	.global gUnk_081DE83C
-gUnk_081DE83C:	@ 0x081DE83C
+	.global Img_EfxRightItemBox
+Img_EfxRightItemBox:	@ 0x081DE83C
 	.incbin "FireEmblem7J.base.gba", 0x1DE83C, 0x1DE8A8 - 0x1DE83C
 
-	.global gUnk_081DE8A8
-gUnk_081DE8A8:	@ 0x081DE8A8
+	.global Tsa_EkrDispUpLeft
+Tsa_EkrDispUpLeft:	@ 0x081DE8A8
 	.incbin "FireEmblem7J.base.gba", 0x1DE8A8, 0x1DE95C - 0x1DE8A8
 
-	.global gUnk_081DE95C
-gUnk_081DE95C:	@ 0x081DE95C
+	.global Tsa_EkrDispUpRight
+Tsa_EkrDispUpRight:	@ 0x081DE95C
 	.incbin "FireEmblem7J.base.gba", 0x1DE95C, 0x1DEA10 - 0x1DE95C
 
-	.global gUnk_081DEA10
-gUnk_081DEA10:	@ 0x081DEA10
+	.global Tsa_EkrGaugeLeft
+Tsa_EkrGaugeLeft:	@ 0x081DEA10
 	.incbin "FireEmblem7J.base.gba", 0x1DEA10, 0x1DEAE4 - 0x1DEA10
 
-	.global gUnk_081DEAE4
-gUnk_081DEAE4:	@ 0x081DEAE4
+	.global Tsa_EkrGaugeRight
+Tsa_EkrGaugeRight:	@ 0x081DEAE4
 	.incbin "FireEmblem7J.base.gba", 0x1DEAE4, 0x1DEBC4 - 0x1DEAE4
 
-	.global gUnk_081DEBC4
-gUnk_081DEBC4:	@ 0x081DEBC4
+	.global Tsa_EkrDispUpSide
+Tsa_EkrDispUpSide:	@ 0x081DEBC4
 	.incbin "FireEmblem7J.base.gba", 0x1DEBC4, 0x1DEC14 - 0x1DEBC4
 
-	.global gUnk_081DEC14
-gUnk_081DEC14:	@ 0x081DEC14
+	.global Pal_EkrDispUp
+Pal_EkrDispUp:	@ 0x081DEC14
 	.incbin "FireEmblem7J.base.gba", 0x1DEC14, 0x1DEC94 - 0x1DEC14
 
-	.global gUnk_081DEC94
-gUnk_081DEC94:	@ 0x081DEC94
+	.global Img_EkrGaugeChar1
+Img_EkrGaugeChar1:	@ 0x081DEC94
 	.incbin "FireEmblem7J.base.gba", 0x1DEC94, 0x1DED34 - 0x1DEC94
 
-	.global gUnk_081DED34
-gUnk_081DED34:	@ 0x081DED34
+	.global Img_EkrGaugeChar2
+Img_EkrGaugeChar2:	@ 0x081DED34
 	.incbin "FireEmblem7J.base.gba", 0x1DED34, 0x1DEDE4 - 0x1DED34
 
-	.global gUnk_081DEDE4
-gUnk_081DEDE4:	@ 0x081DEDE4
+	.global Img_EkrGaugeNum
+Img_EkrGaugeNum:	@ 0x081DEDE4
 	.incbin "FireEmblem7J.base.gba", 0x1DEDE4, 0x1DEFA4 - 0x1DEDE4
 
-	.global gUnk_081DEFA4
-gUnk_081DEFA4:	@ 0x081DEFA4
+	.global Pal_EkrGaugeChar
+Pal_EkrGaugeChar:	@ 0x081DEFA4
 	.incbin "FireEmblem7J.base.gba", 0x1DEFA4, 0x1DF024 - 0x1DEFA4
 
-	.global gUnk_081DF024
-gUnk_081DF024:	@ 0x081DF024
+	.global Img_EkrGaugeHpBar
+Img_EkrGaugeHpBar:	@ 0x081DF024
 	.incbin "FireEmblem7J.base.gba", 0x1DF024, 0x1DF224 - 0x1DF024
 
-	.global gUnk_081DF224
-gUnk_081DF224:	@ 0x081DF224
+	.global Pal_EkrGaugeHpBar1
+Pal_EkrGaugeHpBar1:	@ 0x081DF224
 	.incbin "FireEmblem7J.base.gba", 0x1DF224, 0x1DF2A4 - 0x1DF224
 
 	.global gUnk_081DF2A4
@@ -105,8 +105,8 @@ gUnk_081DF2A4:	@ 0x081DF2A4
 gUnk_081DF2E4:	@ 0x081DF2E4
 	.incbin "FireEmblem7J.base.gba", 0x1DF2E4, 0x1DF3A4 - 0x1DF2E4
 
-	.global gUnk_081DF3A4
-gUnk_081DF3A4:	@ 0x081DF3A4
+	.global Pal_EfxHpBarPurple
+Pal_EfxHpBarPurple:	@ 0x081DF3A4
 	.incbin "FireEmblem7J.base.gba", 0x1DF3A4, 0x1DF444 - 0x1DF3A4
 
 .global Pal_EkrDragon

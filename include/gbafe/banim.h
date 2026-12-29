@@ -333,46 +333,143 @@ extern struct Unit * gpEkrTriangleUnits[2];
 extern u16 * gBanimTriAtkPalettes[2];
 extern s16 gBanimUniquePaletteDisabled[2];
 
+struct ProcEkrLvupFan
+{
+	PROC_HEADER;
+	STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ s16 timer;
+};
+
+struct ProcEkrGauge
+{
+	PROC_HEADER;
+
+	/* 29 */ u8 battle_init;
+	/* 2A */ u8 valid;
+	STRUCT_PAD(0x2B, 0x32);
+	/* 32 */ s16 x;
+	STRUCT_PAD(0x34, 0x3A);
+	/* 3A */ s16 y;
+	STRUCT_PAD(0x3C, 0x44);
+	/* 44 */ int oam2_layer;
+	/* 48 */ int unused_48;
+	/* 4C */ int hide_left;
+	/* 50 */ int hide_right;
+};
+
+struct ProcEkrDispUP
+{
+	PROC_HEADER;
+
+	/* 29 */ u8 sync;
+	/* 2A */ u8 async;
+	STRUCT_PAD(0x2B, 0x32);
+	/* 32 */ u16 x;
+	STRUCT_PAD(0x34, 0x3A);
+	/* 3A */ u16 y;
+	STRUCT_PAD(0x3C, 0x4C);
+	/* 4C */ int hide_left;
+	/* 50 */ int hide_right;
+};
+
+extern struct ProcEkrGauge *gpProcEkrGauge;
+extern u16 gEkrGaugeHpBak[2];
+extern s16 gEkrGaugeHit[2];
+extern s16 gEkrGaugeDmg[2];
+extern s16 gEkrGaugeCrt[2];
+extern u16 gEkrGaugeDecoder[];
+extern u16 Buf_EkrGaugeNumImg[];
+extern const u16 Img_EkrGaugeHpBar[];
+extern const u16 Img_EkrGaugeNum[];
+extern const u16 Pal_EfxHpBarPurple[];
+extern const u16 Pal_EkrGaugeHpBar1[];
+extern const u16 Pal_EkrGaugeChar[];
+extern const u8 Img_EkrGaugeChar1[];
+extern const u8 Img_EkrGaugeChar2[];
+extern const u8 Tsa_EkrGaugeLeft[];
+extern const u8 Tsa_EkrGaugeRight[];
+extern s16 gBanimMaxHP[2];
+extern s16 gBanimWtaBonus[2];
+extern u8 gEkrGaugeHpNumImgBuf[];
+extern u16 gEkrUpperBarLeft[];
+extern u16 gEkrUpperBarRight[];
+extern u16 gEkrLowerBarLeft[];
+extern u16 gEkrLowerBarRight[];
+extern struct ProcEkrDispUP *gpProcEkrDispUP;
+extern s16 gBanimFloorfx[2];
+extern s16 gEkrSnowWeather;
+extern u8 gBanimTerrainfxBufObj[];
+extern void *gpBanimTerrainfxBufs[2];
+extern u16 *gpBanimTerrainPalBufs[2];
+extern const void *gpBanimTerrainTsaBufs[2];
+extern void *TsaConfs_BanimTmA[];
+extern struct Font gBanimFont;
+extern struct Text gBanimText[];
+extern const char gNopStr[];
+extern const u8 Tsa_EkrDispUpLeft[];
+extern const u8 Tsa_EkrDispUpRight[];
+extern const u8 Img_EkrDispUpBase[];
+extern const u8 Img_EfxLeftNameBox[];
+extern const u8 Img_EfxLeftItemBox[];
+extern const u8 Img_EfxRightNameBox[];
+extern const u8 Img_EfxRightItemBox[];
+extern const u16 Tsa_EkrDispUpSide[];
+extern const u16 Pal_EkrDispUp[];
+extern u32 gEfxSpellAnimExists;
+extern int gUnknown_02017730;
+extern int gEfxQuakeExist;
+extern int gEfxHitQuakeExist;
+extern int gEfxFarAttackExist;
+extern int gEfxBgSemaphore;
+extern u32 gEfxHpBarResireFlag;
+extern int gUnknown_02017754;
+extern u32 gUnknown_0201775C;
+extern s16 gUnknown_02017764[2];
+extern s16 gEfxSpecialEffectExist[2];
+extern s16 gEkrHitEfxBool[2];
+extern ProcPtr gpProcEfxSpellCast;
+extern ProcPtr gpProcEfxHpBarColorChange;
+
 void NewEkrLvlupFan(void);
-// ??? EkrLvupFanMain
-// ??? sub_804C8F4
-// ??? sub_804C944
+void EkrLvupFanMain(struct ProcEkrLvupFan *proc);
+void EkrGauge_CopyBarTiles(u16 *src, u16 *dst);
+void EkrGaugeModDec(s16 val, u16 buf[]);
 void NewEkrGauge(void);
 void EndEkrGauge(void);
-void EkrGauge_0804CC28(void);
-void EkrGauge_0804CC38(void);
-void EkrGauge_0804CC48(void);
-void EkrGauge_0804CC58(void);
-void EkrGauge_0804CC68(u16 val);
-void EkrGauge_0804CC78(s16 x, s16 y);
-void EkrGauge_0804CC8C(s16 x, s16 y);
+void EkrGauge_ShowBoth(void);
+void EkrGauge_HideBoth(void);
+void EkrGauge_HideLeft(void);
+void EkrGauge_HideRight(void);
+void EkrGauge_SetOam2Layer(u16 layer);
+void EkrGauge_SetPositionIntro(s16 x, s16 y);
+void EkrGauge_SetPositionBattle(s16 x, s16 y);
 void EkrGauge_SetInitFlag(void);
 void EkrGauge_ClrInitFlag(void);
 void EnableEkrGauge(void);
 void DisableEkrGauge(void);
-// ??? sub_804CCE0
-// ??? ekrGaugeMain
-// ??? sub_804D13C
+void EkrGauge_SetWtaIconSprite(struct Anim *anim, int bonus, int frame);
+void EkrGauge_Loop(struct ProcEkrGauge *proc);
 void NewEkrDispUP(void);
 void EndEkrDispUP(void);
-// ??? EkrDispUP_0804D584
-// ??? EkrDispUP_0804D594
-// ??? EkrDispUP_0804D5A4
-// ??? EkrDispUP_0804D5B4
+void EkrDispUP_ShowBoth(void);
+void EkrDispUP_HideBoth(void);
+void EkrDispUP_HideLeft(void);
+void EkrDispUP_HideRight(void);
 void EkrDispUP_SetPositionUnsync(u16 x, u16 y);
 void EkrDispUP_SetPositionSync(u16 x, u16 y);
 void SyncEkrDispUP(void);
 void UnsyncEkrDispUP(void);
 void AsyncEkrDispUP(void);
 void UnAsyncEkrDispUP(void);
-// ??? ekrDispUPMain
-// ??? sub_804D738
-// ??? sub_804D894
+void EkrDispUP_Loop(struct ProcEkrDispUP *proc);
+void EfxClearScreenFx(void);
+void EkrDispUp_PutTerrainfx(void);
 void EfxPrepareScreenFx(void);
-// ??? sub_804DC18
+int GetBanimInitPosReal(void);
 void EkrEfxStatusClear(void);
+s16 EkrEfxIsUnitHittedNow(int pos);
+
 int CheckEkrHitDone(void);
-// ??? EkrEfxIsUnitHittedNow
 // ??? NewEfxHPBar
 // ??? sub_804DE4C
 // ??? sub_804DF64
@@ -1717,22 +1814,21 @@ void NewEkrPopup(void);
 // ??? sub_806BF94
 // ??? sub_806BFB8
 
-// ??? gUnk_08C09CE4
-// ??? gUnk_08C09D30
-// ??? gUnk_08C09D48
-// ??? gUnk_08C09D60
-// ??? gUnk_08C09D90
-// ??? gUnk_08C09DA8
-// ??? gUnk_08C09DD8
-// ??? gUnk_08C09E14
-// ??? gUnk_08C09E50
-// ??? gUnk_08C09E68
-// ??? gUnk_08C09E80
-// ??? gUnk_08C09E98
-// ??? gUnk_08C09EB0
-// ??? gUnk_08C09EC8
-// ??? gUnk_08C09EE0
-extern struct ProcCmd ProcScr_ekrDispUP[];
+extern struct ProcCmd ProcScr_ekrLvupFan[];
+extern struct ProcCmd ProcScr_EkrGauge[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeHpBar[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeHpNum[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeReadout[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeStatsL[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeStatsR[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeItemIcon[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaUp1[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaUp2[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaUp3[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaDown1[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaDown2[];
+extern const struct AnimSpriteData AnimSprite_EkrGaugeWtaDown3[];
+extern struct ProcCmd ProcScr_EkrDispUP[];
 extern struct ProcCmd ProcScr_efxHPBar[];
 // ??? gUnk_08C09F38
 // ??? gUnk_08C09F70
@@ -1780,7 +1876,6 @@ extern struct ProcCmd ProcScr_EfxWeaponIcon[];
 // ??? gUnk_08C0A5A0
 // ??? gUnk_08C0A5C0
 extern CONST_DATA AnimScr AnimScr_DefaultAnim[];
-// ??? TsaConfs_BanimTmA
 extern struct ProcCmd ProcScr_EkrChienCHR[];
 // ??? ProcScr_EfxAnimeDrvProc
 // ??? gUnk_08C0A640

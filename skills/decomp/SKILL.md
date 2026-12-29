@@ -1,6 +1,6 @@
 ---
 name: fe7-decompilation
-description: 把 FireEmblem7J 的 asm 逆向成字节匹配的 C：参考 FE7U 实现、按 FE6 → FE8U → FE7U 顺序命名符号、迁移 proc/数据到 C、调整 lds，并用 clean `make compare` 验证。修改 src、include、data、asm 或 FireEmblem7J.lds 时使用。
+description: 把 FireEmblem7J 的 asm 逆向成字节匹配的 C：函数实现参考 FE7U、数据导出优先参考 FE6 和 FE8U、按 FE6 → FE8U → FE7U 顺序命名符号、迁移 proc/数据到 C、调整 lds，并用 clean `make compare` 验证。修改 src、include、data、asm 或 FireEmblem7J.lds 时使用。
 ---
 
 # FireEmblem7J 逆向流程
@@ -9,7 +9,7 @@ description: 把 FireEmblem7J 的 asm 逆向成字节匹配的 C：参考 FE7U �
 
 1. 代码风格遵循 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 和
    `skills/style/SKILL.md`（kernel style）。
-2. 参考 C 代码主要来自 `~/fireemblem7u`。
+2. 函数逻辑主要参考 `~/fireemblem7u`。导出数据时优先参考 `~/fe6` 和 `~/fireemblem8u`，详见第 4 节。
 3. 符号命名优先级：
    1. `~/fe6`
    2. `~/fireemblem8u`
@@ -168,6 +168,25 @@ src/event-engine.o(.text);
 
 ## 4. 提取数据和脚本
 
+### 数据导出的参考顺序
+
+先查看 `~/fe6`，再查看 `~/fireemblem8u`，确认数据类型、宏、分组方式和提取工具。
+只有两者都缺少对应信息时才参考 `~/fireemblem7u`。数据内容、地址、长度和排列顺序
+以日版 `FireEmblem7J.base.gba`、本地标签和调用点为准。
+
+### `AnimSprite` 精灵数据
+
+按 FE6 的做法，用本仓库的 `dump_anim_sprite.py` 从日版 ROM 导出。例如战斗信息栏：
+
+```bash
+python3 tools/scripts/dump_anim_sprite.py 0x08C09D60 0x08C09EF8
+```
+
+- 结束地址为下一段数据的起点。核对输出的 `End at` 和每组 `ANIM_SPRITE_END`。
+  本例应有 12 组，最后一组结束于 `0x08C09EF8`。
+- 按 `src/banim-ekrgauge-data.s` 的形式保留 `ANIM_SPRITE` 系列宏和语义标签，
+  在头文件中声明，并在链接脚本中按原地址顺序放置数据对象。不要照搬 FE7U 的原始字节数组。
+
 ### `dump-proc.py`
 
 ```bash
@@ -198,7 +217,7 @@ src/event-engine.o(.text);
 
 ### 小的 const 数据
 
-小数组也直接从 base ROM 读取字节，在 C 中定义并删除原 `.incbin`：
+没有专用格式的小数组直接从 base ROM 读取字节，在 C 中定义并删除原 `.incbin`：
 
 ```bash
 xxd -s 0xBFFE8C -l 4 FireEmblem7J.base.gba
@@ -399,6 +418,9 @@ FE6 (~/fe6) > FE8U (~/fireemblem8u) > FE7U (~/fireemblem7u) > 本地描述性名
 | `NewPopup_Simple` | `StartPopup` |
 | `NewPopupCore` | `StartPopupExt` |
 | `EndPopups` | `EndPopup` |
+
+遇到用字段偏移命名的 banim 函数，结合调用点和 `~/fe6-rebuild` 的语义名确认用途。
+例如设置战斗阶段信息栏位置的函数命名为 `EkrGauge_SetPositionBattle`，避免把字段偏移写进名字。
 
 改名时**全局替换**并同步：
 

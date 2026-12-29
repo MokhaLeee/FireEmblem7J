@@ -280,7 +280,7 @@ _08054A78:
 	movs r0, #8
 	movs r1, #8
 	bl InitBattleAnimFrame
-	bl sub_804DC18
+	bl GetBanimInitPosReal
 	cmp r0, #0
 	bne _08054A9C
 	ldr r1, _08054A98 @ =gAnims
@@ -2662,7 +2662,7 @@ sub_8055D58: @ 0x08055D58
 	push {lr}
 	bl NewEkrBattleDeamon
 	bl AnimClearAll
-	bl sub_804DC18
+	bl GetBanimInitPosReal
 	ldr r1, _08055D78 @ =gEkrInitPosReal
 	str r0, [r1]
 	bl sub_8055D94
@@ -2709,7 +2709,7 @@ sub_8055DA8: @ 0x08055DA8
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	str r0, [r1]
-	bl sub_804D738
+	bl EfxClearScreenFx
 	bl UpdateBanimFrame
 	bl NewEkrGauge
 	bl NewEkrDispUP
@@ -4313,7 +4313,7 @@ Loop6C_efxMagicQUAKE: @ 0x080569FC
 	rsbs r1, r1, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r3, [r5]
 	ldrh r1, [r4]
 	adds r0, r3, r1
@@ -4424,7 +4424,7 @@ _08056AA0:
 	rsbs r1, r2, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r3, [r4]
 	rsbs r0, r3, #0
 	lsls r0, r0, #0x10

@@ -28,7 +28,7 @@ _08051190:
 _0805119E:
 	bl NewEkrBattleDeamon
 	bl AnimClearAll
-	bl sub_804DC18
+	bl GetBanimInitPosReal
 	ldr r1, _080511D4 @ =gEkrInitPosReal
 	str r0, [r1]
 	bl sub_8051288
@@ -423,23 +423,23 @@ _080514EC:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	bne _080514FE
-	bl EkrGauge_0804CC48
-	bl EkrDispUP_0804D5A4
+	bl EkrGauge_HideLeft
+	bl EkrDispUP_HideLeft
 _080514FE:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	bne _0805151C
-	bl EkrGauge_0804CC58
-	bl EkrDispUP_0804D5B4
+	bl EkrGauge_HideRight
+	bl EkrDispUP_HideRight
 	b _0805151C
 	.align 2, 0
 _08051510: .4byte gBanimValid
 _08051514:
-	bl EkrGauge_0804CC48
-	bl EkrDispUP_0804D5A4
+	bl EkrGauge_HideLeft
+	bl EkrDispUP_HideLeft
 _0805151C:
-	bl sub_804D738
+	bl EfxClearScreenFx
 	movs r0, #0
 	bl NewEkrUnitKakudai
 	movs r0, #0
@@ -2121,7 +2121,7 @@ _0805229A:
 	adds r1, r1, r2
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC78
+	bl EkrGauge_SetPositionIntro
 	ldr r1, _080522C4 @ =0x0201FAC0
 	movs r0, #1
 	str r0, [r1]
@@ -2206,7 +2206,7 @@ _08052338:
 	adds r1, r1, r2
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC78
+	bl EkrGauge_SetPositionIntro
 _08052350:
 	add sp, #4
 	pop {r4}

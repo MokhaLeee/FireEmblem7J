@@ -200,7 +200,7 @@ void EkrBattleStartBattleQuote(struct ProcEkrBattle *proc)
 	SetBgOffset(BG_0, gEkrBg0QuakeVec.x, gEkrBg0QuakeVec.y);
 	SetBgOffset(BG_1, 0, 0);
 	EnableBgSync(BG0_SYNC_BIT);
-	EkrGauge_0804CC38();
+	EkrGauge_HideBoth();
 
 	if (proc->quote == true) {
 		if (gEkrInitialHitSide == EKR_POS_L)
@@ -225,7 +225,7 @@ void EkrBattleWaitBattleQuote(struct ProcEkrBattle *proc)
 	NewEkrNamewinAppear(0, 7, 0);
 	DisableEkrGauge();
 	UnAsyncEkrDispUP();
-	EkrGauge_0804CC28();
+	EkrGauge_ShowBoth();
 	proc->proc_idleCb = (ProcFunc)EkrBattleWaitWindowAppear;
 }
 
@@ -515,7 +515,7 @@ void EkrBattleExecExpGain(struct ProcEkrBattle *proc)
 	gDispIo.bg2_ct.priority = 2;
 	gDispIo.bg3_ct.priority = 3;
 
-	EkrGauge_0804CC68(1);
+	EkrGauge_SetOam2Layer(1);
 
 	if (gEkrPairExpGain[EKR_POS_L] != 0)
 		previous_exp = gEkrPairExpPrevious[EKR_POS_L];
@@ -638,7 +638,7 @@ void EkrBattleLvupHanlder(struct ProcEkrBattle *proc)
 		return;
 
 	SpellFx_ClearBG1();
-	EkrGauge_0804CC68(0);
+	EkrGauge_SetOam2Layer(0);
 
 	gDispIo.bg0_ct.priority = 0;
 	gDispIo.bg1_ct.priority = 1;

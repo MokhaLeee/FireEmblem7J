@@ -5238,7 +5238,7 @@ _0806994A:
 	str r0, [r1]
 	bl sub_806A2EC
 	movs r0, #2
-	bl EkrGauge_0804CC68
+	bl EkrGauge_SetOam2Layer
 	mov r2, sb
 	ldr r0, [r2, #0x5c]
 	bl DisableEfxStatusUnits
@@ -6212,7 +6212,7 @@ _0806A1F0:
 	movs r0, #2
 	bl EnableBgSync
 	movs r0, #0
-	bl EkrGauge_0804CC68
+	bl EkrGauge_SetOam2Layer
 	ldr r3, _0806A294 @ =gDispIo
 	movs r1, #4
 	rsbs r1, r1, #0
@@ -8754,7 +8754,7 @@ sub_806B5F8: @ 0x0806B5F8
 	rsbs r1, r1, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r3, [r4]
 	ldrh r1, [r6]
 	adds r0, r3, r1
@@ -8837,7 +8837,7 @@ sub_806B5F8: @ 0x0806B5F8
 	rsbs r1, r2, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r3, [r6]
 	rsbs r0, r3, #0
 	lsls r0, r0, #0x10
@@ -9912,7 +9912,7 @@ sub_806BF94: @ 0x0806BF94
 	push {lr}
 	bl NewEkrBattleDeamon
 	bl AnimClearAll
-	bl sub_804DC18
+	bl GetBanimInitPosReal
 	ldr r1, _0806BFB4 @ =gEkrInitPosReal
 	str r0, [r1]
 	bl sub_806BFD0
@@ -9952,7 +9952,7 @@ sub_806BFE4: @ 0x0806BFE4
 	adds r5, r0, #0
 	movs r0, #0
 	bl InitOam
-	bl sub_804D738
+	bl EfxClearScreenFx
 	bl UpdateBanimFrame
 	bl NewEkrGauge
 	bl NewEkrDispUP
@@ -9988,8 +9988,8 @@ _0806C040: .4byte gEfxPal
 sub_806C044: @ 0x0806C044
 	push {r4, lr}
 	adds r4, r0, #0
-	bl EkrGauge_0804CC48
-	bl EkrDispUP_0804D5A4
+	bl EkrGauge_HideLeft
+	bl EkrDispUP_HideLeft
 	movs r0, #0
 	strh r0, [r4, #0x2c]
 	movs r0, #0x10

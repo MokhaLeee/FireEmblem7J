@@ -89,10 +89,14 @@ SECTIONS
 		. = 0x000030; gEkrXPosBase = .;
 		. = 0x000034; gEkrYPosBase = .;
 		. = 0x000038; gEkrBg0QuakeVec = .;
+		. = 0x00003C; gpBanimTerrainfxBufs = .;
+		. = 0x000044; gpBanimTerrainTsaBufs = .;
+		. = 0x00004C; gpBanimTerrainPalBufs = .;
 		. = 0x000054; gpEfxUnitPaletteBackup = .;
 		. = 0x00005C; gpBanimModesLeft = .;
 		. = 0x000060; gpBanimModesRight = .;
 		. = 0x000064; gpProcEkrBattle = .;
+		. = 0x000068; gpProcEkrGauge = .;
 		. = 0x00006C; gpProcEkrDispUP = .;
 		. = 0x004088; gBanimPaletteLeft = .;
 		. = 0x004128; gBanimPaletteRight = .;
@@ -100,15 +104,34 @@ SECTIONS
 		. = 0x0099C8; gBanimOamr2 = .;
 		. = 0x00F1C8; gBanimScrLeft = .;
 		. = 0x011BC8; gBanimScrRight = .;
+		. = 0x0145C8; gBanimTerrainfxBufObj = .;
 		. = 0x0165C8; gEfxPal = .;
+		. = 0x0169C8; Buf_EkrGaugeNumImg = .;
+		. = 0x016DC8; gEkrGaugeHpNumImgBuf = .;
+		. = 0x016E48; gEkrUpperBarLeft = .;
+		. = 0x017048; gEkrUpperBarRight = .;
+		. = 0x017248; gEkrLowerBarLeft = .;
+		. = 0x017448; gEkrLowerBarRight = .;
+		. = 0x017648; gBanimFont = .;
+		. = 0x017660; gBanimText = .;
+		. = 0x017700; gEkrGaugeDecoder = .;
 		. = 0x017724; gEkrBattleEndFlag = .;
 		. = 0x017728; gEkrHpBarCount = .;
 		. = 0x01772C; gEfxSpellAnimExists = .;
+		. = 0x017730; gUnknown_02017730 = .;
 		. = 0x017738; gEkrDeadEventExist = .;
+		. = 0x01773C; gEfxQuakeExist = .;
+		. = 0x017740; gEfxHitQuakeExist = .;
 		. = 0x017744; gEkrInitPosReal = .;
+		. = 0x017748; gEfxFarAttackExist = .;
 		. = 0x01774C; gEfxBgSemaphore = .;
+		. = 0x017750; gEfxHpBarResireFlag = .;
+		. = 0x017754; gUnknown_02017754 = .;
 		. = 0x017758; Unk_02017758 = .;
+		. = 0x01775C; gUnknown_0201775C = .;
 		. = 0x017760; gEkrBg2QuakeVec = .;
+		. = 0x017764; gUnknown_02017764 = .;
+		. = 0x017768; gEfxSpecialEffectExist = .;
 		. = 0x01776C; gpProcEfxStatusUnits = .;
 		. = 0x017774; gpProcEfxWeaponIcon = .;
 		. = 0x017778; gpProcEfxSpellCast = .;
@@ -220,11 +243,13 @@ SECTIONS
 		. = 0x03DFDC; gpProcEkrBattleDeamon = .;
 		. = 0x03DFE0; gEkrDebugModeMaybe = .;
 		. = 0x03DFE4; gEkrInitialHitSide = .;
+		. = 0x03DFE6; gEkrSnowWeather = .;
 		. = 0x03DFE8; gBanimValid = .;
 		. = 0x03DFEC; Unk_0203DFEC = .;
 		. = 0x03DFF4; gBanimUniquePal = .;
 		. = 0x03DFF8; gBanimFactionPal = .;
 		. = 0x03DFFC; gEkrSpellAnimIndex = .;
+		. = 0x03E000; gBanimFloorfx = .;
 		. = 0x03E004; gEkrDistanceType = .;
 		. = 0x03E00E; gAnimRoundData = .;
 		. = 0x03E036; gEfxPairHpBufOffset = .;
@@ -237,8 +262,14 @@ SECTIONS
 		. = 0x03E080; gBanimTriAtkPalettes = .;
 		. = 0x03E088; Unk_0203E088 = .;
 		. = 0x03E090; gEkrPairHpInitial = .;
+		. = 0x03E094; gBanimMaxHP = .;
+		. = 0x03E098; gEkrGaugeHpBak = .;
+		. = 0x03E09C; gEkrGaugeHit = .;
+		. = 0x03E0A0; gEkrGaugeDmg = .;
+		. = 0x03E0A4; gEkrGaugeCrt = .;
 		. = 0x03E0A8; gEkrPairExpPrevious = .;
 		. = 0x03E0AC; gEkrPairExpGain = .;
+		. = 0x03E0B8; gBanimWtaBonus = .;
 		. = 0x03E0BC; gBanimEffectiveness = .;
 		. = 0x03E0C0; gBanimUniquePaletteDisabled = .;
 		. = 0x03E0CC; gpActiveClassReelSpellProc = .;
@@ -405,7 +436,8 @@ SECTIONS
 		src/uimenu.o(.text);
 		src/uiselecttarget.o(.text);
 		src/banim-ekrbattle.o(.text);
-		asm/banim-ekrgauge.o(.text);
+		src/banim-ekrgauge.o(.text);
+		src/banim-ekrdispup.o(.text);
 		asm/banim-efxbattle.o(.text);
 		asm/code-banim1.o(.text);
 		src/banim-main.o(.text);
@@ -663,6 +695,9 @@ SECTIONS
 		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_select)
 		. = ALIGN(4); data/data_ai.o(.data)
 		. = ALIGN(4); src/banim-ekrbattle.o(.data)
+		. = ALIGN(4); src/banim-ekrgauge.o(.data)
+		. = ALIGN(4); src/banim-ekrgauge-data.o(.data)
+		. = ALIGN(4); src/banim-ekrdispup.o(.data)
 		. = ALIGN(4); data/data_banim_battle.o(.data)
 		. = ALIGN(4); src/banim-mainutils.o(.data)
 		. = ALIGN(4); data/data_banim.o(.data)

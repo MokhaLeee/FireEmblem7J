@@ -1459,7 +1459,7 @@ sub_804E8CC: @ 0x0804E8CC
 	bl SetBgOffset
 	movs r0, #1
 	bl EnableBgSync
-	bl EkrGauge_0804CC38
+	bl EkrGauge_HideBoth
 	ldr r4, _0804E940 @ =gEkrPids
 	ldr r0, [r5, #0x5c]
 	bl GetAnimPosition
@@ -1510,7 +1510,7 @@ sub_804E944: @ 0x0804E944
 	bl NewEkrNamewinAppear
 	bl DisableEkrGauge
 	bl UnAsyncEkrDispUP
-	bl EkrGauge_0804CC28
+	bl EkrGauge_ShowBoth
 	adds r0, r4, #0
 	bl Proc_Break
 _0804E99C:
@@ -2984,7 +2984,7 @@ _0804F53A:
 	rsbs r1, r6, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r1, [r4]
 	rsbs r0, r1, #0
 	lsls r0, r0, #0x10
@@ -3125,7 +3125,7 @@ _0804F656:
 	rsbs r1, r1, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl EkrGauge_0804CC8C
+	bl EkrGauge_SetPositionBattle
 	ldrh r1, [r5]
 	ldrh r2, [r4]
 	adds r0, r1, r2
@@ -3601,11 +3601,11 @@ _0804FA50: .4byte gEkrPairHpInitial
 _0804FA54: .4byte gUnk_081DF2A4
 _0804FA58: .4byte gPal + 0x360
 _0804FA5C:
-	ldr r0, _0804FA64 @ =gUnk_081DF3A4
+	ldr r0, _0804FA64 @ =Pal_EfxHpBarPurple
 	ldr r1, _0804FA68 @ =gPal + 0x360
 	b _0804FA7A
 	.align 2, 0
-_0804FA64: .4byte gUnk_081DF3A4
+_0804FA64: .4byte Pal_EfxHpBarPurple
 _0804FA68: .4byte gPal + 0x360
 _0804FA6C:
 	ldr r0, _0804FA84 @ =gEkrPairHpInitial
@@ -3624,7 +3624,7 @@ _0804FA84: .4byte gEkrPairHpInitial
 _0804FA88: .4byte gUnk_081DF2A4
 _0804FA8C: .4byte gPal + 0x380
 _0804FA90:
-	ldr r0, _0804FABC @ =gUnk_081DF3A4
+	ldr r0, _0804FABC @ =Pal_EfxHpBarPurple
 	ldr r1, _0804FAC0 @ =gPal + 0x380
 	movs r2, #0x10
 	bl CpuSet
@@ -3645,7 +3645,7 @@ _0804FAB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804FABC: .4byte gUnk_081DF3A4
+_0804FABC: .4byte Pal_EfxHpBarPurple
 _0804FAC0: .4byte gPal + 0x380
 
 	thumb_func_start sub_804FAC4
@@ -3665,20 +3665,20 @@ sub_804FAC4: @ 0x0804FAC4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	lsls r0, r0, #5
-	ldr r1, _0804FAF4 @ =gUnk_081DF224
+	ldr r1, _0804FAF4 @ =Pal_EkrGaugeHpBar1
 	adds r0, r0, r1
 	ldr r1, _0804FAF8 @ =gPal + 0x360
 	b _0804FB1C
 	.align 2, 0
 _0804FAEC: .4byte gEkrPairHpInitial
 _0804FAF0: .4byte gBanimFactionPal
-_0804FAF4: .4byte gUnk_081DF224
+_0804FAF4: .4byte Pal_EkrGaugeHpBar1
 _0804FAF8: .4byte gPal + 0x360
 _0804FAFC:
-	ldr r0, _0804FB00 @ =gUnk_081DF3A4
+	ldr r0, _0804FB00 @ =Pal_EfxHpBarPurple
 	b _0804FB1A
 	.align 2, 0
-_0804FB00: .4byte gUnk_081DF3A4
+_0804FB00: .4byte Pal_EfxHpBarPurple
 _0804FB04:
 	ldr r0, _0804FB24 @ =gEkrPairHpInitial
 	movs r1, #2
@@ -3689,7 +3689,7 @@ _0804FB04:
 	movs r1, #2
 	ldrsh r0, [r0, r1]
 	lsls r0, r0, #5
-	ldr r1, _0804FB2C @ =gUnk_081DF224
+	ldr r1, _0804FB2C @ =Pal_EkrGaugeHpBar1
 	adds r0, r0, r1
 _0804FB1A:
 	ldr r1, _0804FB30 @ =gPal + 0x380
@@ -3700,10 +3700,10 @@ _0804FB1C:
 	.align 2, 0
 _0804FB24: .4byte gEkrPairHpInitial
 _0804FB28: .4byte gBanimFactionPal
-_0804FB2C: .4byte gUnk_081DF224
+_0804FB2C: .4byte Pal_EkrGaugeHpBar1
 _0804FB30: .4byte gPal + 0x380
 _0804FB34:
-	ldr r0, _0804FB50 @ =gUnk_081DF3A4
+	ldr r0, _0804FB50 @ =Pal_EfxHpBarPurple
 	ldr r1, _0804FB54 @ =gPal + 0x380
 	movs r2, #0x10
 	bl CpuSet
@@ -3715,7 +3715,7 @@ _0804FB3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804FB50: .4byte gUnk_081DF3A4
+_0804FB50: .4byte Pal_EfxHpBarPurple
 _0804FB54: .4byte gPal + 0x380
 
 	thumb_func_start NewEfxHpBarColorChange
@@ -3751,7 +3751,7 @@ NewEfxHpBarColorChange: @ 0x0804FB58
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	lsls r0, r0, #5
-	ldr r1, _0804FC28 @ =gUnk_081DF224
+	ldr r1, _0804FC28 @ =Pal_EkrGaugeHpBar1
 	mov sl, r1
 	add r0, sl
 	ldr r6, _0804FC2C @ =0x0201F93C
@@ -3813,7 +3813,7 @@ _0804FC18: .4byte gUnk_08C0A218
 _0804FC1C: .4byte gUnk_081DE00C
 _0804FC20: .4byte gUnk_081DE036
 _0804FC24: .4byte gBanimFactionPal
-_0804FC28: .4byte gUnk_081DF224
+_0804FC28: .4byte Pal_EkrGaugeHpBar1
 _0804FC2C: .4byte 0x0201F93C
 _0804FC30: .4byte gUnk_081DF2E4
 _0804FC34: .4byte 0x0201F96C
@@ -3917,7 +3917,7 @@ _0804FCF4: .4byte gPal + 0x360
 _0804FCF8:
 	ldr r0, [r4, #0x58]
 	lsls r0, r0, #5
-	ldr r1, _0804FD34 @ =gUnk_081DF3A4
+	ldr r1, _0804FD34 @ =Pal_EfxHpBarPurple
 	adds r0, r0, r1
 	ldr r1, _0804FD38 @ =gPal + 0x360
 	movs r2, #8
@@ -3944,7 +3944,7 @@ _0804FD08:
 	bl EfxDecodeSplitedPalette
 	b _0804FD60
 	.align 2, 0
-_0804FD34: .4byte gUnk_081DF3A4
+_0804FD34: .4byte Pal_EfxHpBarPurple
 _0804FD38: .4byte gPal + 0x360
 _0804FD3C: .4byte gEkrPairHpInitial
 _0804FD40: .4byte 0x0201F9FC
@@ -3954,7 +3954,7 @@ _0804FD4C: .4byte gPal + 0x380
 _0804FD50:
 	ldr r0, [r4, #0x58]
 	lsls r0, r0, #5
-	ldr r1, _0804FD6C @ =gUnk_081DF3A4
+	ldr r1, _0804FD6C @ =Pal_EfxHpBarPurple
 	adds r0, r0, r1
 	ldr r1, _0804FD70 @ =gPal + 0x380
 	movs r2, #8
@@ -3967,7 +3967,7 @@ _0804FD64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804FD6C: .4byte gUnk_081DF3A4
+_0804FD6C: .4byte Pal_EfxHpBarPurple
 _0804FD70: .4byte gPal + 0x380
 
 	thumb_func_start NewEfxFlashUnit

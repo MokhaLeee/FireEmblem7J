@@ -655,6 +655,6 @@ gUnk_08C09C80:	@ 0x08C09C80
 gUnk_08C09CB0:	@ 0x08C09CB0
 	.incbin "FireEmblem7J.base.gba", 0xC09CB0, 0xC09CE4 - 0xC09CB0
 
-	.global gUnk_08C09CE4
-gUnk_08C09CE4:	@ 0x08C09CE4
+	.global gNopStr
+gNopStr:	@ 0x08C09CE4
 	.incbin "FireEmblem7J.base.gba", 0xC09CE4, 0xC09CE8 - 0xC09CE4
