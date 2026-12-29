@@ -2,339 +2,415 @@
 
 #include "global.h"
 #include "proc.h"
+#include "types.h"
+
+struct AiPerformProc;
+struct AiEscapePt;
+struct Unit;
+struct UnitDefinition;
+struct Trap;
+struct MuProc;
+struct PopupInstruction;
+
+struct AiState
+{
+	/* 00 */ u8 units[116];
+	/* 74 */ u8 *unitIt;
+	/* 78 */ u8 orderState;
+	/* 79 */ u8 decideState;
+	/* 7A */ s8 dangerMapFilled; // bool
+	/* 7B */ u8 flags;
+	/* 7C */ u8 unk7C;
+	/* 7D */ u8 combatWeightTableId;
+	/* 7E */ u8 unk7E;
+	/* 7F */ u8 unk7F;
+	/* 80 */ u32 specialItemFlags;
+	/* 84 */ u8 unk84;
+	/* 85 */ u8 bestBlueMov;
+	/* 86 */ u8 cmd_result[8];
+};
 
 struct AiDecision
 {
-	u8 actionId;
-	u8 unitId;
-	u8 xMove;
-	u8 yMove;
-	u8 unk04;
-	u8 unk05;
-	u8 targetId;
-	u8 itemSlot;
-	u8 xTarget;
-	u8 yTarget;
-	s8 actionPerformed;
+	/* 00 */ u8 actionId;
+	/* 01 */ u8 unitId;
+	/* 02 */ u8 xMove;
+	/* 03 */ u8 yMove;
+	/* 04 */ u8 unk04;
+	/* 05 */ u8 unk05;
+	/* 06 */ u8 targetId;
+	/* 07 */ u8 itemSlot;
+	/* 08 */ u8 xTarget;
+	/* 09 */ u8 yTarget;
+	/* 0A */ s8 actionPerformed;
 };
 
+enum
+{
+	// gAiState.flags
+	AI_FLAGS_NONE = 0,
+
+	AI_FLAG_0 = (1 << 0),
+	AI_FLAG_STAY = (1 << 1),
+	AI_FLAG_BERSERKED = (1 << 2),
+	AI_FLAG_3 = (1 << 3),
+};
+
+enum
+{
+	// Unit::aiFlags
+	AI_UNIT_FLAG_0 = (1 << 0),
+	AI_UNIT_FLAG_1 = (1 << 1),
+	AI_UNIT_FLAG_2 = (1 << 2),
+	AI_UNIT_FLAG_3 = (1 << 3),
+	AI_UNIT_FLAG_4 = (1 << 4),
+	AI_UNIT_FLAG_5 = (1 << 5),
+	AI_UNIT_FLAG_6 = (1 << 6),
+};
+
+enum
+{
+	AI_UNIT_CONFIG_HEALTHRESHOLD_SHIFT = 0,
+	AI_UNIT_CONFIG_HEALTHRESHOLD_BITS = 3,
+	AI_UNIT_CONFIG_HEALTHRESHOLD_MASK = ((1 << AI_UNIT_CONFIG_HEALTHRESHOLD_BITS) - 1) << AI_UNIT_CONFIG_HEALTHRESHOLD_SHIFT,
+
+	AI_UNIT_CONFIG_COMBATWEIGHT_SHIFT = 3,
+	AI_UNIT_CONFIG_COMBATWEIGHT_BITS = 5,
+	AI_UNIT_CONFIG_COMBATWEIGHT_MASK = ((1 << AI_UNIT_CONFIG_COMBATWEIGHT_BITS) - 1) << AI_UNIT_CONFIG_COMBATWEIGHT_SHIFT,
+
+	AI_UNIT_CONFIG_FLAG_STAY = 1 << 13,
+};
+
+enum
+{
+	AI_ACTION_NONE = 0, // move only
+	AI_ACTION_COMBAT = 1,
+	AI_ACTION_ESCAPE = 2,
+	AI_ACTION_STEAL = 3,
+	AI_ACTION_PILLAGE = 4,
+	AI_ACTION_STAFF = 5,
+	AI_ACTION_USEITEM = 6,
+	AI_ACTION_REFRESH = 7,
+	AI_ACTION_TALK = 8,
+	AI_ACTION_RIDEBALLISTA = 9,
+	AI_ACTION_EXITBALLISTA = 10,
+};
+
+enum
+{
+	AI_COMPARE_GT,
+	AI_COMPARE_GE,
+	AI_COMPARE_EQ,
+	AI_COMPARE_LE,
+	AI_COMPARE_LT,
+	AI_COMPARE_NE,
+};
+
+struct AiCombatSimulationSt
+{
+	/* 00 */ u8 xMove;
+	/* 01 */ u8 yMove;
+	/* 02 */ u8 targetId;
+	/* 04 */ u16 itemSlot;
+	/* 08 */ u32 score;
+};
+
+struct AiScr
+{
+	/* 00 */ u8 cmd;
+	/* 01 */ u8 unk_01;
+	/* 02 */ u8 unk_02;
+	/* 03 */ u8 unk_03;
+	/* 04 */ u32 unk_04;
+	/* 08 */ const void *unk_08;
+	/* 0C */ const void *unk_0C;
+};
+GBA_SIZE_CHECK(struct AiScr, 0x10);
+
+typedef s8 (*AiScrFunc)(const void *arg);
+
+extern struct AiState gAiState;
 extern struct AiDecision gAiDecision;
 
-// AiPhase_Begin
-// sub_8034E24
-// sub_8034E84
-// sub_8034E94
-// sub_8034EBC
-// sub_8034F64
-// sub_8034FA4
-// sub_8035044
-// sub_80350BC
-// sub_803515C
-// sub_80351C8
-// sub_80351D4
-// sub_8035208
-// sub_8035308
-// AiSetDecision
-// sub_803536C
-// sub_80353B4
-// sub_8035418
-// sub_80354C8
-// sub_80354E4
-// sub_803551C
-// sub_8035578
-// sub_80355BC
-// sub_80355E4
-// sub_80355FC
-// sub_803569C
-void sub_8035714(void);
-// sub_803576C
-// sub_80357E4
-// sub_8035824
-// sub_8035870
-// sub_80358F8
-// sub_8035930
-// sub_8035964
-// sub_8035968
-// sub_80359AC
-// sub_80359D4
-// sub_80359FC
-// sub_8035B0C
-// sub_8035BEC
-// sub_8035C30
-// sub_8035C68
-// sub_8035C6C
-// sub_8035C90
-// sub_8035CC4
-// sub_8035D10
-// sub_8035D74
-// sub_8035E64
-// sub_8035F10
-// sub_803602C
-// sub_8036148
-// AiReachesByBirdsEyeDistance
-// sub_803627C
-// sub_80362E4
-// sub_8036300
-// sub_803631C
-// sub_8036420
-// sub_8036478
-// sub_80365C0
-// sub_80367F4
-// sub_8036868
-// sub_80368E4
-// sub_8036960
-// sub_80369EC
-// sub_8036A88
-// sub_8036B28
-// sub_8036BC8
-// sub_8036C48
-// sub_8036CE8
-// sub_8036D64
-// sub_8036D98
-// sub_8036DD8
-// sub_8036ECC
-// sub_8036F64
-void AiTryMoveTowards(short x, short y, u8 action, u8 maxDanger, u8 arg_4);
-// sub_80371C4
-void AiGetUnitClosestValidPosition(struct Unit *unit, s16 x, s16 y, struct Vec2 *out);
-// sub_80374F8
-// sub_8037530
-// sub_803757C
-// sub_80375C0
+// ai_phase
+void AiPhase_Begin(ProcPtr proc);
+void AiPhase_Berserk_Begin(ProcPtr proc);
+void AiPhase_Finish(ProcPtr proc);
+extern struct ProcCmd ProcScr_AiPhase[];
+extern struct ProcCmd ProcScr_AiPhase_Berserk[];
+
+// ai_order
+void AiOrder_Main(ProcPtr proc);
+void AiOrder_Berserk_Init(ProcPtr proc);
+void AiOrder_Init(ProcPtr proc);
+int GetUnitBattleAiScore(struct Unit *unit);
+int GetUnitAiScore(struct Unit *unit);
+int BuildAiUnitList(void);
+void SortAiUnitList(int count);
+void AiOrder_End(ProcPtr proc);
+
+// ai_decide
+typedef void (*DecideFunc)(void);
+
+void AiDecide_Suspend(ProcPtr proc);
+void AiDecide_NextUnit(ProcPtr proc);
+void AiDecideAll(void);
+void AiDecideHealOrEscape(void);
+void AiDecideSpecialItems(void);
+void AiDecideScriptA(void);
+void AiDecideScriptB(void);
+void AiClearDecision(void);
+void AiSetDecision(s16 xMove, s16 yMove, u8 actionId, u8 targetId, u8 itemSlot, u8 xTarget, u8 yTarget);
+void AiUpdateDecision(u8 actionId, u8 targetId, u8 itemSlot, u8 xTarget, u8 yTarget);
+
+// ai_perform
+void AiPerform_MoveCameraOntoUnit(struct AiPerformProc *proc);
+void AiPerform_BeginUnitMovement(struct AiPerformProc *proc);
+void AiStartCombatAction(struct AiPerformProc *proc);
+void AiStartEscapeAction(struct AiPerformProc *proc);
+void AiStartStealAction(struct AiPerformProc *proc);
+s8 AiPillageAction(struct AiPerformProc *proc);
+s8 AiStaffAction(struct AiPerformProc *proc);
+s8 AiUseItemAction(struct AiPerformProc *proc);
+s8 AiRefreshAction(struct AiPerformProc *proc);
+s8 AiTalkAction(struct AiPerformProc *proc);
+s8 AiRideBallistaAction(struct AiPerformProc *proc);
+s8 AiExitBallistaAction(struct AiPerformProc *proc);
+void AiPerform_MoveCameraOntoTarget(struct AiPerformProc *proc);
+void AiPerform_PerformAction(struct AiPerformProc *proc);
+void AiPerform_WaitAction(struct AiPerformProc *proc);
+void AiPerform_Cleanup(struct AiPerformProc *proc);
+s8 AiDummyAction(struct AiPerformProc *proc);
+s8 AiEscapeAction(struct AiPerformProc *proc);
+s8 AiWaitAndClearScreenAction(struct AiPerformProc *proc);
+void AiPerform_EquipBest(struct AiPerformProc *proc);
+void AiTargetCursor_Main(ProcPtr proc);
+void StartAiTargetCursor(int x, int y, int kind, ProcPtr parent);
+void AiPerform_UpdateMapMusic(void);
+void AiEndMuAndRefreshUnits(void);
+
+// ai_utility
+s8 AiCompare(const u8 *left, u8 op, u32 right);
+s8 AiFindTargetInReachByCharId(int uid, struct Vec2 *out);
+s8 AiFindTargetInReachByClassId(int classId, struct Vec2 *out);
+s8 AiFindTargetInReachByFunc(s8 (*func)(struct Unit *unit), struct Vec2 *out);
+s8 AiFindTargetInReachNeglectWallByFunc(s8 (*func)(struct Unit *unit), struct Vec2 *out);
+void AiRandomMove(void);
+s8 AiReachesByBirdsEyeDistance(struct Unit *unit, struct Unit *other, u16 item);
+s8 AiCouldReachByBirdsEyeDistance(struct Unit *unit, struct Unit *other, u16 item);
+s8 AiIsInShortList(const u16 *list, u16 item);
+s8 AiIsInByteList(const u8 *list, u8 item);
+s8 AiFindClosestTerrainPosition(const u8 *terrainList, int flags, struct Vec2 *out);
+u8 AiGetPositionRange(int x, int y);
+s8 AiFindClosestTerrainAdjacentPosition(const u8 *terrainList, int flags, struct Vec2 *out);
+s8 AiFindClosestUnlockPosition(int flags, struct Vec2 *out);
+int AiCountUnitsInRange(void);
+int AiCountEnemyUnitsInRange(void);
+int AiCountAlliedUnitsInRange(void);
+int AiCountNearbyUnits(s16 x, s16 y);
+int AiCountNearbyEnemyUnits(s16 x, s16 y);
+int AiCountNearbyAlliedUnits(s16 x, s16 y);
+void AiMakeMoveRangeMapsForUnitAndWeapon(struct Unit *unit, u16 item);
+void AiMakeMoveRangeUnitPowerMaps(struct Unit *unit);
+void sub_8036C48(struct Unit *unit, u16 item);
+s8 AiFindBestAdjacentPositionByFunc(int x, int y, u8 (*func)(int x, int y), struct Vec2 *out);
+int AiGetItemStealRank(u16 item);
+s8 AiGetUnitStealItemSlot(struct Unit *unit);
+s8 AiFindSafestReachableLocation(struct Unit *unit, struct Vec2 *out);
+s8 AiFindPillageLocation(struct Vec2 *out, u8 *outItemSlot);
+s8 AiGetChestUnlockItemSlot(u8 *out);
+void AiTryMoveTowards(s16 x, s16 y, u8 action, u8 maxDanger, u8 unk);
+void AiTryMoveTowardsNeglectWall(s16 x, s16 y, u8 action, u8 maxDanger, u8 unk);
+s8 AiGetUnitClosestValidPosition(struct Unit *unit, s16 x, s16 y, struct Vec2 *out);
+u8 AiGetClassRank(u8 classId);
+s8 AiUnitWithCharIdExists(u16 uid);
+s8 AiIsWithinRectDistance(s16 x, s16 y, u8 x2, u8 y2, u8 maxDistance);
+s8 AiLocationIsPillageTarget(u8 x, u8 y);
 void SetupUnitInventoryAIFlags(void);
-// sub_80376CC
-// sub_8037714
-// sub_8037760
-// CharStoreAI
-// sub_8037834
-// sub_8037914
-// sub_8037960
-// sub_80379FC
-// sub_8037A40
-// sub_8037A6C
-// sub_8037AC0
-// sub_8037AFC
-// sub_8037B50
-// sub_8037B8C
-// sub_8037BF8
-// sub_8037C9C
-// sub_8037CCC
-// sub_8037D3C
-// sub_8037DC8
-// sub_8037DF8
-// sub_8037E0C
-// sub_8037E54
-// sub_8037E9C
-// sub_8037EDC
-// sub_8037F1C
-// sub_8037FB4
-// sub_8038024
-// sub_803802C
-// sub_803808C
-// sub_80380DC
-// sub_80380F8
-// sub_8038114
-// sub_8038130
-// sub_803817C
-// sub_8038238
-// sub_8038240
-// sub_8038284
-// sub_803837C
-// sub_80383C0
-// sub_8038440
-// sub_80384C0
-// sub_80384C8
-// sub_80384D0
-// sub_80384E4
-// sub_8038508
-// sub_803855C
-// sub_80386CC
-// sub_80387D0
-// sub_8038894
-// sub_8038910
-// sub_803898C
-// sub_80389A0
-// sub_80389C0
-// sub_80389F8
-// sub_80389FC
-// sub_8038A0C
-// sub_8038C64
-// AiFillReversedAttackRangeMap
-// sub_8038E6C
-// AiAttemptBallistaCombat
-// sub_80390A0
-// sub_80390F8
-// sub_8039258
-// AiSimulateBestBallistaBattleAgainstTarget
-// sub_80393EC
-// sub_8039454
-// sub_8039458
-// sub_80394C4
-// sub_8039524
-// sub_8039548
-// sub_80395EC
-// sub_8039620
-// sub_8039638
-// sub_8039698
-// sub_80396D0
-// sub_80396F4
-// sub_8039768
-// sub_80397B8
-// sub_80397F8
-// sub_8039870
-// sub_803989C
-// sub_80399C4
-// sub_80399E8
+void SetupUnitStatusStaffAIFlags(struct Unit *unit, u16 item);
+void SetupUnitHealStaffAIFlags(struct Unit *unit, u16 item);
+void SaveNumberOfAlliedUnitsIn0To8Range(struct Unit *unit);
+void CharStoreAI(struct Unit *unit, const struct UnitDefinition *uDef);
+s8 AiFindGoodMovePositionWithinRange(struct Vec2 *out);
+int sub_8037914(void);
+int sub_8037960(void);
+s8 AiUnitHasAnyStaff(struct Unit *unit);
+void AiStayAwareMapFlood_UpToMove(struct Unit *unit);
+
+// ai_script
+extern s8 gAiScriptEnded;
+extern int gAiScriptKind;
+extern const struct AiScr *gpAiScriptCurrent;
+extern AiScrFunc gpCurrentAiFunctionCall;
+
+extern const struct AiScr *const *const gpAi1Table[];
+extern const struct AiScr *const *const gpAi2Table[];
+
+extern const struct AiScr gAiScript_FallbackAi1[];
+extern const struct AiScr gAiScript_FallbackAi2[];
+
+extern u8 const gAiTerrainList_SnagWall[];
+
+void AiScriptCmd_00_ConditionalGoto(u8 *pc);
+void AiScriptCmd_01_FunctionCall(u8 *pc);
+void AiScriptCmd_02_ChangeAi(u8 *pc);
+void AiScriptCmd_03_Goto(u8 *pc);
+void AiScriptCmd_04_ActionOnSelectedCharacter(u8 *pc);
+void AiScriptCmd_05_DoStandardAction(u8 *pc);
+void AiScriptCmd_06_DoNothing(u8 *pc);
+void AiScriptCmd_07_DoStandardActionNoMove(u8 *pc);
+void AiScriptCmd_08_DoStandardActionAgainstClass(u8 *pc);
+void AiScriptCmd_09_DoStaffAction(u8 *pc);
+void AiScriptCmd_0A_DoStaffAction(u8 *pc);
+void AiScriptCmd_0B_DoStaffAction(u8 *pc);
+void AiScriptCmd_0C_MoveTowardsSetPoint(u8 *pc);
+void AiScriptCmd_0D_MoveTowardsCharacterUntilInRange(u8 *pc);
+void AiScriptCmd_0E_DoNothing(u8 *pc);
+void AiScriptCmd_0F_MoveTowardsUnitWithClass(u8 *pc);
+void AiScriptCmd_10_DoLooting(u8 *pc);
+void AiScriptCmd_11_MoveTowardsSafety(u8 *pc);
+void AiScriptCmd_12_MoveTowardsEnemy(u8 *pc);
+void AiScriptCmd_13(u8 *pc);
+void AiScriptCmd_14_DoNothing(u8 *pc);
+void AiScriptCmd_15_DoNothing(u8 *pc);
+void AiScriptCmd_16_RandomMovement(u8 *pc);
+void AiScriptCmd_17_DoEscape(u8 *pc);
+void AiScriptCmd_18_TryAttackSnagWall(u8 *pc);
+void AiScriptCmd_19_MoveTowardsTerrain(u8 *pc);
+void AiScriptCmd_1A_MoveTowardsTerrain(u8 *pc);
+void AiScriptCmd_1B_NoOp(u8 *pc);
+
+s8 AiTryExecScriptA(void);
+s8 AiExecFallbackScriptA(void);
+s8 AiTryExecScriptB(void);
+s8 AiExecFallbackScriptB(void);
+void AiScript_Exec(u8 *pc);
+s8 AiIsUnitEnemy(struct Unit *unit);
+s8 AiIsUnitNonActive(struct Unit *unit);
+s8 AiIsUnitEnemyAndNotInScrList(struct Unit *unit);
+s8 AiIsUnitEnemyOrInScrList(struct Unit *unit);
+s8 AiIsUnitEnemyAndScrCharId(struct Unit *unit);
+s8 AiIsUnitEnemyAndScrClassId(struct Unit *unit);
+int sub_8038508(int x, int y);
+s8 sub_803855C(int x, int y, struct Vec2 *out, u8 *itemSlotOut);
+s8 sub_80386CC(const u8 *terrainList, u32 flags, struct Vec2 *out);
+void AiDoBerserkAction(void);
+void AiDoBerserkMove(void);
+s8 sub_80389F8(void);
+s8 sub_80389FC(u8 *arg);
+
+// ai_battle
+s8 AiAttemptOffensiveAction(s8 (*isEnemy)(struct Unit *unit));
+s8 AiAttemptCombatWithinMovement(s8 (*isEnemy)(struct Unit *unit));
+void AiFillReversedAttackRangeMap(struct Unit *unit, u16 item);
+void AiFloodMovementAndRange(struct Unit *unit, u16 move, u16 item);
+s8 AiAttemptBallistaCombat(s8 (*isEnemy)(struct Unit *unit), struct AiCombatSimulationSt *st);
+u8 AiAttemptStealAction_GetMovementAt(int x, int y);
+s8 AiAttemptStealActionWithinMovement(void);
+s8 AiSimulateBestBattleAgainstTarget(struct AiCombatSimulationSt *st);
+s8 AiSimulateBestBallistaBattleAgainstTarget(struct AiCombatSimulationSt *st, u16 item);
+u32 AiGetCombatPositionScore(int x, int y, struct AiCombatSimulationSt *st);
+s8 AiIsBadFight(struct AiCombatSimulationSt *st);
+s8 AiSimulateBattleAgainstTargetAtPosition(struct AiCombatSimulationSt *st);
+int AiGetDamageDealtCombatScoreComponent(void);
+int AiGetOpponentLowHpScoreComponent(void);
+int AiGetFriendZoneCombatScoreComponent(void);
+int AiGetTargetClassCombatScoreComponent(void);
+int AiGetTurnCombatScoreComponent(void);
+int AiGetDamageTakenScoreComponent(void);
+int AiGetDangerScoreComponent(void);
+int AiGetLowHpScoreComponent(void);
+void AiComputeCombatScore(struct AiCombatSimulationSt *st);
+int AiGetInRangeCombatPositionScoreComponent(int x, int y, struct Unit *unit);
+int AiGetTerrainCombatPositionScoreComponent(int x, int y);
+int AiGetFriendZoneCombatPositionScoreComponent(int x, int y);
+
+// ai_action
+const struct AiEscapePt *AiGetClosestEscapePoint(void);
+void AiRefreshDangerMap(void);
+void AiFillDangerMap(void);
+s8 AiCheckDangerAt(int x, int y, u8 threshold);
+s8 AiTryGetNearestHealPoint(struct Vec2 *out);
 void AiUpdateUnitsSeekHealing(void);
-// sub_8039C10
-// sub_8039C90
-// sub_8039D48
-// sub_8039DF0
-// sub_8039E78
-// sub_8039EAC
-// sub_8039FB8
-// sub_803A10C
-// sub_803A158
-// sub_803A180
-// sub_803A1B8
-// sub_803A1FC
-// sub_803A228
-// sub_803A254
-// sub_803A28C
-// sub_803A3B0
-// sub_803A414
-// sub_803A544
-// sub_803A574
-// sub_803A6B8
-// sub_803A888
-// sub_803A8A4
-// sub_803A8D4
-// sub_803A904
-// sub_803A98C
-// sub_803A9FC
-// sub_803AA40
-// sub_803AA70
-// sub_803AB34
-// sub_803AB70
-// sub_803ABD0
-// sub_803AC08
-// sub_803AC7C
-// sub_803ACDC
-// sub_803AD28
-// sub_803AD78
-// sub_803AEF4
-// sub_803AF14
-// sub_803AF24
-// sub_803AF8C
-// sub_803B034
-// sub_803B104
-// sub_803B27C
-// sub_803B44C
-// sub_803B558
-// sub_803B6B0
-// sub_803B7F4
-// sub_803B84C
-// sub_803B8A0
-// sub_803BA2C
-// sub_803BBB0
-// sub_803BCF0
-// sub_803BE78
-// sub_803BECC
-// sub_803BF5C
-// sub_803BFF4
-// sub_803C0DC
-// sub_803C144
-// sub_803C19C
-// sub_803C1F0
-// sub_803C218
-// sub_803C2B8
-// sub_803C2F0
-// sub_803C320
-// sub_803C354
-// sub_803C384
-// sub_803C3B4
-// sub_803C3E4
-// sub_803C414
-// sub_803C440
-// sub_803C474
-// sub_803C4A8
-// sub_803C4D8
-// sub_803C50C
-// sub_803C540
-// sub_803C57C
-// AiMapFloodRangeFrom
+s8 AiUpdateGetUnitIsHealing(struct Unit *unit);
+s8 AiTryHealSelf(void);
+s8 AiTryMoveTowardsEscape(void);
+s8 AiCanEquip(void);
+s8 AiEquipGetFlags(u16 *out);
+void AiEquipGetDanger(int x, int y, u16 *rangeDangerOut, u16 *meleeDangerOut, u16 *combinedDangerOut);
+void AiEquipBestMatch(int equipFlag, u16 *equipFlags);
+void AiEquipBestConsideringDanger(u16 rangeDanger, u16 meleeDanger, u16 combinedDanger, u16 *equipFlags);
+void sub_803A180(u16 item);
+s8 AiIsWithinFlyingDistance(struct Unit *unit, int x, int y);
+int StoreItemAndGetUnitAttack(struct Unit *unit, u16 *itemOut);
+void AiTryDanceOrStealAfterMove(void);
+void AiTryActionAfterMove(void);
+s8 AiTryDoDanceAdjacent(int x, int y);
+s8 AiTryDoStealAdjacent(int x, int y);
+s8 sub_803A414(int x, int y);
+s8 AiIsUnitAtPositionDifferentAllegiance(int x, int y);
+s8 AiFunc_CountEnemiesInRange(const void *arg);
+s8 sub_803A888(const void *input);
+s8 sub_803A8A4(const void *input);
+s8 sub_803A8D4(const void *input);
+s8 AiTryMoveToSpecificPosition(struct Vec2 *out);
+s8 AiCountEnemyInRangeOrTryMoveToSpecificPosition(const void *input);
+s8 sub_803A9FC(const void *input);
+s8 sub_803AA40(const void *input);
+s8 sub_803AA70(const void *input);
+s8 sub_803AB34(struct Unit *unit);
+s8 sub_803AB70(const void *input);
+s8 sub_803ABD0(struct Unit *unit);
+s8 sub_803AC08(struct Unit *unit);
+s8 sub_803AC7C(const void *input);
+s8 sub_803ACDC(const void *input);
+s8 sub_803AD28(const void *input);
+s8 AiBallistaRideExit(const void *input);
+s8 sub_803AEF4(const void *input);
+s8 sub_803AF14(const void *input);
 
-// ??? gUnk_081D83B0
-// ??? gUnk_081D83D0
-// ??? gUnk_081D8E2C
-// ??? gUnk_081D8EEC
-// ??? gUnk_081D8EF8
-// ??? gUnk_081D8F04
-// ??? gUnk_081D8F0C
-// ??? gUnk_081D8F88
-extern u32 const AiItemConfigTable[];
-// ??? gUnk_081D93F8
-// ??? gUnk_081D93FC
-// ??? gUnk_081D9408
-// ??? gUnk_081D940C
-// ??? gUnk_081D9470
-// ??? gUnk_081D9474
-// ??? gUnk_081D9490
-// ??? gUnk_081D94A0
-// ??? gUnk_081DABC8
-// ??? gUnk_081DACFE
-// ??? gUnk_081DADEC
+// ai_staff
+int GetAiStaffFuncIndex(u16 item);
+s8 AiTryDoStaff(s8 (*isEnemy)(struct Unit *unit));
+s8 GetAiSafestAccessibleAdjacentPosition(int x, int y, struct Vec2 *out);
+void AiStaffHealMendRecover(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffPhysicRescue(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffFortify(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffWarp(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffRestore(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+s8 sub_803B7F4(struct Unit *unit);
+u8 GetAiSilenceEffectivenessScore(struct Unit *unit);
+void AiStaffSilence(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffSleepBerserk(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+void AiStaffBarrier(int itemIdx, s8 (*isEnemy)(struct Unit *unit));
+s8 sub_803BCF0(struct Vec2 *out);
 
+// ai_extra
+int GetSpecialItemFuncIndex(u16 item);
+s8 AiTryDoSpecialItems(void);
+void AiSpecialItemDoorKey(int item);
+void AiSpecialItemLockpick(int item);
+void AiSpecialItemAntitoxin(int item);
+u8 sub_803C144(int x, int y);
+s8 sub_803C19C(struct Unit *unit, struct Vec2 *pos);
+s8 sub_803C1F0(struct Unit *unit, struct Vec2 *pos);
+s8 sub_803C218(struct Unit *unit, u32 flags, struct Vec2 *pos);
+void AiSetMovCostTableWithPassableWalls(const s8 *cost);
+void sub_803C2F0(const s8 *cost, int terrainId);
+void sub_803C320(const s8 *cost, int terrainIdA, int terrainIdB);
+void InitAiMoveMapForUnit(struct Unit *unit);
+void sub_803C384(struct Unit *unit);
+void sub_803C3B4(struct Unit *unit);
+void sub_803C3E4(struct Unit *unit);
+void GenerateExtendedMovementMapOnRangeNeglectWall(int x, int y, const s8 *cost);
+void sub_803C440(int x, int y, struct Unit *unit);
+void sub_803C474(struct Unit *unit);
+void sub_803C4A8(struct Unit *unit);
+void sub_803C4D8(struct Unit *unit);
+void sub_803C50C(struct Unit *unit);
+void sub_803C540(struct Unit *unit);
+void AiUpdateNoMoveFlag(struct Unit *unit);
+void AiMapFloodRangeFrom(int x, int y, struct Unit *unit);
+
+extern const u32 AiItemConfigTable[];
 extern struct ProcCmd ProcScr_AiOrder[];
-// ??? gUnk_08C061C0
-// ??? gUnk_08C061E0
-// ??? gUnk_08C061E8
-// ??? gUnk_08C06218
-// ??? gUnk_08C06250
-// ??? gUnk_08C06270
-// ??? gUnk_08C062F0
-// ??? gUnk_08C06308
-// ??? gUnk_08C0636C
-// ??? gUnk_08C06370
-// ??? gUnk_08C06378
-// ??? gUnk_08C06388
-// ??? gUnk_08C06398
-// ??? gUnk_08C0639C
-// ??? gUnk_08C063D4
-// ??? gUnk_08C06494
-// ??? gUnk_08C06550
-// ??? gUnk_08C06564
-// ??? gUnk_08C065BC
-// ??? gUnk_08C07CA4
-// ??? gUnk_08C07CB0
-// ??? gUnk_08C07CBC
-// ??? gUnk_08C07D20
-// ??? gUnk_08C07D84
-// ??? gUnk_08C07D88
-// ??? gUnk_08C07DA8
-// ??? gUnk_08C07DAA
-// ??? gSioSt
-// ??? gUnk_08C07DB0
-// ??? gUnk_08C07DD0
-// ??? gUnk_08C07DF8
-// ??? gUnk_08C07E20
-// ??? gUnk_08C07E48
-// ??? gUnk_08C07E68
-// ??? gUnk_08C07E80
-// ??? gUnk_08C07E98
-// ??? gUnk_08C07EB0
-// ??? gUnk_08C07EC0
-// ??? gUnk_08C07ED0
-// ??? gUnk_08C07F80
-// ??? gUnk_08C07F8C
-// ??? gUnk_08C07F98
-// ??? ProcScr_TacticianNameSelection
-// ??? gUnk_08C081B8
-// ??? gUnk_08C081C8
-// ??? gUnk_08C081D8
-// ??? gUnk_08C08258
-// ??? gUnk_08C08348
-// ??? gUnk_08C08368
-// ??? gUnk_08C08844
-// ??? gUnk_08C088E4
-// ??? gUnk_08C08904

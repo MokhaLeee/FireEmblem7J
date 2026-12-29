@@ -21185,7 +21185,7 @@ _0804705E:
 	ldrb r0, [r4, #0x11]
 	strb r0, [r6, #1]
 	add r0, sp, #4
-	bl sub_8039458
+	bl AiSimulateBattleAgainstTargetAtPosition
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x18]
 	cmp r1, r0
@@ -21231,7 +21231,7 @@ _080470D8:
 	subs r0, #1
 	strb r0, [r6, #1]
 	add r0, sp, #4
-	bl sub_8039458
+	bl AiSimulateBattleAgainstTargetAtPosition
 	ldr r0, [sp, #0xc]
 	ldr r2, [sp, #0x18]
 	cmp r2, r0
@@ -21320,7 +21320,7 @@ sub_804717C: @ 0x0804717C
 	lsls r1, r1, #4
 	movs r2, #2
 	adds r3, r4, #0
-	bl sub_80355BC
+	bl StartAiTargetCursor
 	pop {r4}
 	pop {r0}
 	bx r0

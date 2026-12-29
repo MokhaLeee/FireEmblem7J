@@ -312,7 +312,9 @@ SECTIONS
 		. = 0x03A810; gArenaOpponent = .;
 		. = 0x03A858; gActionSt = .;
 		. = 0x03A8E0; sRescueUnitInfoWindows = .;
+		. = 0x03A8E8; gAiState = .;
 		. = 0x03A978; gAiDecision = .;
+		. = 0x03A984; gAiUnk_0203A984 = .;
 		. = 0x03DCC4; sPrevHandPosition = .;
 		. = 0x03DCC8; sPrevHandClock = .;
 		. = 0x03DCCC; sSelectTargetRoot = .;
@@ -414,6 +416,11 @@ SECTIONS
 		. = 0x000438; sInitializingMap = .;
 		. = 0x000440; sBmMapMovementPool = .;
 		. = 0x000BF8; sBmMapRangePool = .;
+		. = 0x0013B0; gAiScriptEnded = .;
+		. = 0x0013B4; gAiScriptKind = .;
+		. = 0x0013B8; gpAiScriptCurrent = .;
+		. = 0x0013BC; gpCurrentAiFunctionCall = .;
+		. = 0x0013C0; sCombatScoreCoefficients = .;
 		. = 0x001458; sMenuOverrides = .;
 		. = 0x0014D8; gUnknown_030014D8 = .;
 		. = 0x001618; gText_GoldBox = .;
@@ -441,6 +448,7 @@ SECTIONS
 		. = 0x0043B0; gMovMapFillStPool2 = .;
 		. = 0x0045B0; gActiveUnit = .;
 		. = 0x0045C0; gMovMapFillState = .;
+		. = 0x0046C0; AiDecideMainFunc = .;
 		. = 0x004750; Unk_03004750 = .;
 		. = 0x004830; gManimStarfxConfs = .;
 		. = 0x0048B0; gManimSpellAssocPalBackup = .;
@@ -557,7 +565,16 @@ SECTIONS
 		src/bmtrap.o(.text);
 		src/bmarch.o(.text);
 		src/bmdifficulty.o(.text);
-		asm/code-ai.o(.text);
+		src/ai_phase.o(.text);
+		src/ai_order.o(.text);
+		src/ai_decide.o(.text);
+		src/ai_perform.o(.text);
+		src/ai_utility.o(.text);
+		src/ai_script.o(.text);
+		src/ai_battle.o(.text);
+		src/ai_action.o(.text);
+		src/ai_staff.o(.text);
+		src/ai_extra.o(.text);
 		asm/code-sio.o(.text);
 		src/ui.o(.text);
 		src/uimenu.o(.text);
@@ -770,6 +787,14 @@ SECTIONS
 		. = ALIGN(4); src/support.o(.rodata)
 		. = ALIGN(4); src/battle.o(.rodata)
 		. = ALIGN(4); data/const_data_081C94C8.o(.rodata)
+		. = ALIGN(4); src/ai_perform.o(.rodata)
+		. = ALIGN(4); src/ai_utility.o(.rodata)
+		. = ALIGN(4); src/ai_script.o(.rodata)
+		. = ALIGN(4); data/const_data_ai.o(.rodata)
+		. = ALIGN(4); src/ai_action.o(.rodata)
+		. = ALIGN(4); src/ai_staff.o(.rodata)
+		. = ALIGN(4); src/ai_extra.o(.rodata)
+		. = ALIGN(4); data/const_data_081D9490.o(.rodata)
 		. = ALIGN(4); src/banim-mainutils.o(.rodata)
 		. = ALIGN(4); data/const_data_banimekrmain.o(.rodata)
 		. = ALIGN(4); src/banim-efxdrsmmoya.o(.rodata)
@@ -886,7 +911,14 @@ SECTIONS
 		. = ALIGN(4); data/data_08C04BDC.o(.data)
 		. = ALIGN(4); src/item-use.o(.rodata)
 		. = ALIGN(4); data/data_08C04F34.o(.data)
+		. = ALIGN(4); src/ai_phase.o(.data)
+		. = ALIGN(4); src/ai_data.o(.rodata)
 		. = ALIGN(4); data/data_ai.o(.data)
+		. = ALIGN(4); src/ai_battle.o(.data)
+		. = ALIGN(4); src/ai_action.o(.data)
+		. = ALIGN(4); src/ai_staff.o(.data)
+		. = ALIGN(4); src/ai_extra.o(.data)
+		. = ALIGN(4); data/data_08C07DAC.o(.data)
 		. = ALIGN(4); src/banim-ekrbattle.o(.data)
 		. = ALIGN(4); src/banim-ekrgauge.o(.data)
 		. = ALIGN(4); src/banim-ekrgauge-data.o(.data)

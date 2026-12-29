@@ -195,15 +195,3 @@ gUnk_08C060B4:	@ 0x08C060B4
 	.global gUnk_08C06104
 gUnk_08C06104:	@ 0x08C06104
 	.incbin "FireEmblem7J.base.gba", 0xC06104, 0xC06154 - 0xC06104
-
-	.global ProcScr_AiPhase
-ProcScr_AiPhase:	@ 0x08C06154
-	.incbin "FireEmblem7J.base.gba", 0xC06154, 0xC0617C - 0xC06154
-
-	.global ProcScr_08C0617C
-ProcScr_08C0617C:	@ 0x08C0617C
-	.incbin "FireEmblem7J.base.gba", 0xC0617C, 0xC061A4 - 0xC0617C
-
-	.global gUnk_08C061A4
-gUnk_08C061A4:	@ 0x08C061A4
-	.incbin "FireEmblem7J.base.gba", 0xC061A4, 0xC061A8 - 0xC061A4

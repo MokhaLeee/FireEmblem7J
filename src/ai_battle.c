@@ -1,0 +1,769 @@
+#include "gbafe.h"
+
+#include <string.h>
+
+struct AiCombatScoreCoefficients
+{
+	/* 00 */ u8 coeffDamageDealt;
+	/* 01 */ u8 coeffLowHpOpponent;
+	/* 02 */ u8 coeffFriendZone;
+	/* 03 */ u8 coeffClassRankBonus;
+	/* 04 */ u8 coeffTurnNumber;
+	/* 05 */ u8 coeffDamageTaken;
+	/* 06 */ u8 coeffDanger;
+	/* 07 */ u8 coeffLowHpSelf;
+	/* 08 */ u8 classRankBonuses[12];
+};
+GBA_SIZE_CHECK(struct AiCombatScoreCoefficients, 0x14);
+
+struct RangeScore
+{
+	/* 00 */ s8 x;
+	/* 01 */ s8 y;
+	/* 02 */ s8 score;
+};
+GBA_SIZE_CHECK(struct RangeScore, 0x4);
+
+extern const struct AiCombatScoreCoefficients gAiCombatScoreCoefficientTable[];
+extern const struct AiCombatScoreCoefficients *sCombatScoreCoefficients;
+extern const u8 gAiBallistaItemIdsInit[];
+
+#define gMapRangeSigned ((s8 **)gBmMapRange)
+#define gMapMovementSigned ((s8 **)gBmMapMovement)
+
+CONST_DATA struct RangeScore sFriendZoneRangeScoreLut[] = {
+	{ 0, -3, 1 },
+	{ -3, 1, 0 },
+	{ 0, -2, 2 },
+	{ 1, -2, 1 },
+	{ -2, -1, 1 },
+	{ -1, -1, 2 },
+	{ 0, -1, 3 },
+	{ 1, -1, 2 },
+	{ 2, -1, 1 },
+	{ -3, 0, 1 },
+	{ -2, 0, 2 },
+	{ -1, 0, 3 },
+	{ 1, 0, 3 },
+	{ 2, 0, 2 },
+	{ 3, 0, 1 },
+	{ -2, 1, 1 },
+	{ -1, 1, 2 },
+	{ 0, 1, 3 },
+	{ 1, 1, 2 },
+	{ 2, 1, 1 },
+	{ -1, 2, 1 },
+	{ 0, 2, 2 },
+	{ 1, 2, 1 },
+	{ 0, 3, 1 },
+	{ 127, 0, 0 },
+};
+
+CONST_DATA struct Vec2 sRange3OffsetLut_[] = {
+	{ 0, -3 },
+	{ -1, -2 },
+	{ 0, -2 },
+	{ 1, -2 },
+	{ -2, -1 },
+	{ -1, -1 },
+	{ 0, -1 },
+	{ 1, -1 },
+	{ 2, -1 },
+	{ -3, 0 },
+	{ -2, 0 },
+	{ -1, 0 },
+	{ 1, 0 },
+	{ 2, 0 },
+	{ 3, 0 },
+	{ -2, 1 },
+	{ -1, 1 },
+	{ 0, 1 },
+	{ 1, 1 },
+	{ 2, 1 },
+	{ -1, 2 },
+	{ 0, 2 },
+	{ 1, 2 },
+	{ 0, 3 },
+	{ 9999, 9999 },
+};
+
+s8 AiAttemptOffensiveAction(s8 (*isEnemy)(struct Unit *unit))
+{
+	struct AiCombatSimulationSt tmpResult;
+	struct AiCombatSimulationSt finalResult;
+
+	int i, uid;
+
+	finalResult.targetId = 0;
+	finalResult.score = 0;
+
+	if (gActiveUnit->state & US_IN_BALLISTA) {
+		BmMapFill(gBmMapMovement, -1);
+		gBmMapMovement[gActiveUnit->yPos][gActiveUnit->xPos] = 0;
+
+		if (sub_8034B70(gActiveUnit->xPos, gActiveUnit->yPos) != 0)
+			goto try_ballist_combat;
+
+		sub_8034C80(gActiveUnit);
+	} else {
+		if (UNIT_CATTRIBUTES(gActiveUnit) & CA_STEAL) {
+			if (GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT) {
+				RevertMapChange(gActiveUnit);
+				sub_801A4DC();
+
+				if (AiAttemptStealActionWithinMovement() == 1)
+					return 0;
+			}
+		}
+
+		if (gAiState.flags & AI_FLAG_STAY) {
+			BmMapFill(gBmMapMovement, -1);
+			gBmMapMovement[gActiveUnit->yPos][gActiveUnit->xPos] = 0;
+		} else
+			RevertMapChange(gActiveUnit);
+
+		if (UnitHasMagicRank(gActiveUnit))
+			GenerateMagicSealMap(-1);
+	}
+
+	SetWorkingBmMap(gBmMapRange);
+
+	for (i = 0; i < UNIT_ITEM_COUNT; i++) {
+		u16 item = gActiveUnit->items[i];
+
+		if (item == 0)
+			break;
+
+		if (!CanUnitUseWeapon(gActiveUnit, item))
+			continue;
+
+		tmpResult.itemSlot = i;
+
+		for (uid = 1; uid < 0xC0; uid++) {
+			struct Unit *unit = GetUnit(uid);
+
+			if (!UNIT_IS_VALID(unit))
+				continue;
+
+			if (unit->state & (US_HIDDEN | US_DEAD | US_RESCUED | US_BIT16))
+				continue;
+
+			if (!isEnemy(unit))
+				continue;
+
+			if (!AiReachesByBirdsEyeDistance(gActiveUnit, unit, item))
+				continue;
+
+			AiFillReversedAttackRangeMap(unit, item);
+
+			tmpResult.targetId = unit->index;
+
+			if (!AiSimulateBestBattleAgainstTarget(&tmpResult))
+				continue;
+
+			if (tmpResult.score >= finalResult.score) {
+				finalResult = tmpResult;
+				finalResult.itemSlot = i;
+			}
+		}
+	}
+
+try_ballist_combat:
+	if (UNIT_CATTRIBUTES(gActiveUnit) & CA_BALLISTAE) {
+		if (AiAttemptBallistaCombat(isEnemy, &tmpResult) == 1)
+			if (tmpResult.score >= finalResult.score)
+				finalResult = tmpResult;
+	}
+
+	if ((finalResult.score != 0) || (finalResult.targetId != 0)) {
+		AiSetDecision(finalResult.xMove, finalResult.yMove, AI_ACTION_COMBAT, finalResult.targetId, finalResult.itemSlot, 0, 0);
+
+		if ((s8)finalResult.itemSlot != -1)
+			sub_8034C80(gActiveUnit);
+	}
+}
+
+s8 AiAttemptCombatWithinMovement(s8 (*isEnemy)(struct Unit *unit))
+{
+	struct AiCombatSimulationSt tmpResult;
+	struct AiCombatSimulationSt finalResult;
+
+	int i;
+
+	finalResult.targetId = 0;
+	finalResult.score = 0;
+
+	if (gActiveUnit->state & US_IN_BALLISTA) {
+		BmMapFill(gBmMapMovement, -1);
+		gBmMapMovement[gActiveUnit->yPos][gActiveUnit->xPos] = 0;
+
+		if (sub_8034B70(gActiveUnit->xPos, gActiveUnit->yPos) == 0) {
+			sub_8034C80(gActiveUnit);
+			goto else_stmt;
+		}
+	} else {
+	else_stmt:
+		SetWorkingBmMap(gBmMapRange);
+
+		for (i = 0; i < UNIT_ITEM_COUNT; i++) {
+			u16 item = gActiveUnit->items[i];
+
+			if (item == 0)
+				break;
+
+			if (!CanUnitUseWeapon(gActiveUnit, item))
+				continue;
+
+			tmpResult.itemSlot = i;
+
+			{
+				int uid;
+
+				for (uid = 1; uid < 0xC0; uid++) {
+					struct Unit *unit = GetUnit(uid);
+
+					if (!UNIT_IS_VALID(unit))
+						continue;
+
+					if (unit->state & (US_HIDDEN | US_DEAD | US_RESCUED | US_BIT16))
+						continue;
+
+					if (!isEnemy(unit))
+						continue;
+
+					if (!AiReachesByBirdsEyeDistance(gActiveUnit, unit, item))
+						continue;
+
+					AiFillReversedAttackRangeMap(unit, item);
+
+					tmpResult.targetId = unit->index;
+
+					if (!AiSimulateBestBattleAgainstTarget(&tmpResult))
+						continue;
+
+					if (tmpResult.score >= finalResult.score) {
+						finalResult = tmpResult;
+						finalResult.itemSlot = i;
+					}
+				}
+			}
+		}
+	}
+
+	if (UNIT_CATTRIBUTES(gActiveUnit) & CA_BALLISTAE) {
+		if (AiAttemptBallistaCombat(isEnemy, &tmpResult) == 1) {
+			if (tmpResult.score >= finalResult.score)
+				finalResult = tmpResult;
+		}
+	}
+
+	if ((finalResult.score != 0) || (finalResult.targetId != 0)) {
+		AiSetDecision(finalResult.xMove, finalResult.yMove, AI_ACTION_COMBAT, finalResult.targetId, finalResult.itemSlot, 0, 0);
+
+		if ((s8)finalResult.itemSlot != -1)
+			sub_8034C80(gActiveUnit);
+	}
+}
+
+void AiFillReversedAttackRangeMap(struct Unit *unit, u16 item)
+{
+	BmMapFill(gBmMapRange, 0);
+	MapAddInBoundedRange(unit->xPos, unit->yPos, GetItemMinRange(item), GetItemMaxRange(item));
+}
+
+void AiFloodMovementAndRange(struct Unit *unit, u16 move, u16 item)
+{
+	int ix;
+	int iy;
+
+	sub_801A0C0(GetUnitMovementCost(unit));
+
+	SetWorkingBmMap(gBmMapMovement);
+	sub_801A0E0(unit->xPos, unit->yPos, move, unit->index);
+
+	BmMapFill(gBmMapRange, 0);
+
+	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
+		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
+			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
+				continue;
+
+			MapAddInBoundedRange(ix, iy, GetItemMinRange(item), GetItemMaxRange(item));
+		}
+	}
+}
+
+s8 AiAttemptBallistaCombat(s8 (*isEnemy)(struct Unit *unit), struct AiCombatSimulationSt *st)
+{
+	struct AiCombatSimulationSt tmpResult;
+
+	int iy;
+	int ix;
+	int i;
+
+	u16 item;
+
+	int ballistaCount = 0;
+
+	u8 ballistaItemIds[3];
+
+	memcpy(ballistaItemIds, gAiBallistaItemIdsInit, 3);
+
+	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
+		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
+			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
+				continue;
+
+			item = GetBallistaItemAt(ix, iy);
+
+			if (item != 0) {
+				ballistaCount++;
+				gMapMovementSigned[iy][ix] = item;
+			} else {
+				gMapMovementSigned[iy][ix] = -1;
+			}
+		}
+	}
+
+	if (ballistaCount == 0)
+		return 0;
+
+	st->targetId = 0;
+	st->score = 0;
+
+	for (i = 0; i < 3; i++) {
+		item = ballistaItemIds[i];
+		st->itemSlot = -1;
+
+		{
+			int uid;
+
+			for (uid = 1; uid < 0xC0; uid++) {
+				struct Unit *unit = GetUnit(uid);
+
+				if (!UNIT_IS_VALID(unit))
+					continue;
+
+				if (unit->state & (US_HIDDEN | US_DEAD | US_RESCUED | US_BIT16))
+					continue;
+
+				if (!isEnemy(unit))
+					continue;
+
+				if (!AiReachesByBirdsEyeDistance(gActiveUnit, unit, item))
+					continue;
+
+				AiFillReversedAttackRangeMap(unit, item);
+
+				tmpResult.targetId = unit->index;
+
+				if (!AiSimulateBestBallistaBattleAgainstTarget(&tmpResult, item))
+					continue;
+
+				if (tmpResult.score >= st->score) {
+					st->xMove = tmpResult.xMove;
+					st->yMove = tmpResult.yMove;
+					st->targetId = tmpResult.targetId;
+					st->score = tmpResult.score;
+				}
+			}
+		}
+	}
+
+	if ((st->score != 0) || (st->targetId != 0))
+		return 1;
+
+	return 0;
+}
+
+u8 AiAttemptStealAction_GetMovementAt(int x, int y)
+{
+	if (gMapMovementSigned[y][x] >= MAP_MOVEMENT_MAX)
+		return -1;
+
+	if ((gBmMapUnit[y][x] != 0) && (gBmMapUnit[y][x] != gActiveUnitId))
+		return -1;
+
+	return gBmMapMovement[y][x];
+}
+
+s8 AiAttemptStealActionWithinMovement(void)
+{
+	int ix;
+	int iy;
+
+	struct Vec2 pos;
+
+	u8 itemSlot = 0;
+	u8 rank = 0xff;
+	u8 target = 0;
+
+	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
+		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
+			struct Vec2 posTmp;
+			struct Unit *unit;
+			s8 slotTmp;
+			u8 rankTmp;
+
+			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
+				continue;
+
+			if (gBmMapUnit[iy][ix] == 0)
+				continue;
+
+			if (AreUnitIdsAllied(gActiveUnitId, gBmMapUnit[iy][ix]) == 1)
+				continue;
+
+			if (!AiFindBestAdjacentPositionByFunc(ix, iy, AiAttemptStealAction_GetMovementAt, &posTmp))
+				continue;
+
+			unit = GetUnit(gBmMapUnit[iy][ix]);
+
+			if (gActiveUnit->spd < unit->spd)
+				continue;
+
+			slotTmp = AiGetUnitStealItemSlot(unit);
+
+			if (slotTmp < 0)
+				continue;
+
+			rankTmp = AiGetItemStealRank(ITEM_INDEX(unit->items[slotTmp]));
+
+			if (rank < rankTmp)
+				continue;
+
+			rank = rankTmp;
+			pos.x = posTmp.x;
+			pos.y = posTmp.y;
+			target = gBmMapUnit[iy][ix];
+			itemSlot = slotTmp;
+		}
+	}
+
+	if (rank != 0xFF) {
+		gActiveUnit->_u46++;
+		AiSetDecision(pos.x, pos.y, AI_ACTION_STEAL, target, itemSlot, 0, 0);
+
+		return 1;
+	}
+
+	return 0;
+}
+
+s8 AiSimulateBestBattleAgainstTarget(struct AiCombatSimulationSt *st)
+{
+	int ix;
+	int iy;
+
+	u32 score = 0;
+
+	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
+		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
+			u32 scoreTmp;
+
+			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
+				continue;
+
+			if (gMapRangeSigned[iy][ix] == 0)
+				continue;
+
+			if (gBmMapUnit[iy][ix] != 0 && gBmMapUnit[iy][ix] != gActiveUnitId)
+				continue;
+
+			scoreTmp = AiGetCombatPositionScore(ix, iy, st);
+
+			if (scoreTmp <= score)
+				continue;
+
+			st->xMove = ix;
+			st->yMove = iy;
+			score = scoreTmp;
+		}
+	}
+
+	if (score == 0)
+		return 0;
+
+	return AiSimulateBattleAgainstTargetAtPosition(st);
+}
+
+s8 AiSimulateBestBallistaBattleAgainstTarget(struct AiCombatSimulationSt *st, u16 item)
+{
+	int ix;
+	int iy;
+
+	u32 score = 0;
+
+	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
+		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
+			u32 scoreTmp;
+
+			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
+				continue;
+
+			if (gMapMovementSigned[iy][ix] != (u8)item)
+				continue;
+
+			if (gMapRangeSigned[iy][ix] == 0)
+				continue;
+
+			if (gBmMapUnit[iy][ix] != 0 && gBmMapUnit[iy][ix] != gActiveUnitId)
+				continue;
+
+			scoreTmp = AiGetCombatPositionScore(ix, iy, st);
+
+			if (scoreTmp <= score)
+				continue;
+
+			st->xMove = ix;
+			st->yMove = iy;
+			score = scoreTmp;
+		}
+	}
+
+	if (score == 0)
+		return 0;
+
+	return AiSimulateBattleAgainstTargetAtPosition(st);
+}
+
+u32 AiGetCombatPositionScore(int x, int y, struct AiCombatSimulationSt *st)
+{
+	int score;
+
+	score = AiGetInRangeCombatPositionScoreComponent(x, y, GetUnit(st->targetId));
+	score += AiGetTerrainCombatPositionScoreComponent(x, y);
+	score += AiGetFriendZoneCombatPositionScoreComponent(x, y);
+	score -= gMapMovementSigned[y][x];
+	score -= gBmMapOther[y][x] / 8;
+
+	score += 0x7FFFFFFF;
+
+	return score;
+}
+
+s8 AiIsBadFight(struct AiCombatSimulationSt *st)
+{
+	return 0;
+}
+
+s8 AiSimulateBattleAgainstTargetAtPosition(struct AiCombatSimulationSt *st)
+{
+	if (st->itemSlot != 0xFFFF)
+		BattleGenerateSimulation(gActiveUnit, GetUnit(st->targetId), st->xMove, st->yMove, st->itemSlot);
+	else
+		BattleGenerateBallistaSimulation(gActiveUnit, GetUnit(st->targetId), st->xMove, st->yMove);
+
+	if (!AiIsBadFight(st)) {
+		AiComputeCombatScore(st);
+		return 1;
+	}
+
+	return 0;
+}
+
+int AiGetDamageDealtCombatScoreComponent(void)
+{
+	int score;
+
+	if (gBattleTarget.unit.curHP == 0)
+		return 50;
+
+	score = (gBattleActor.battleAttack - gBattleTarget.battleDefense) * gBattleActor.battleEffectiveHitRate;
+
+	if (score < 0)
+		score = 0;
+
+	score = Div(score, 100);
+	score = sCombatScoreCoefficients->coeffDamageDealt * score;
+
+	if (score > 40)
+		score = 40;
+
+	return score;
+}
+
+int AiGetOpponentLowHpScoreComponent(void)
+{
+	int score;
+
+	score = 20 - gBattleTarget.unit.curHP;
+	score = sCombatScoreCoefficients->coeffLowHpOpponent * score;
+
+	if (score < 0)
+		score = 0;
+
+	return score;
+}
+
+int AiGetFriendZoneCombatScoreComponent(void)
+{
+	struct RangeScore *it;
+	int score = 0;
+
+	for (it = sFriendZoneRangeScoreLut; it->x != 0x7f; it++) {
+		u8 x = gBattleActor.unit.xPos + it->x;
+		u8 y = gBattleActor.unit.yPos + it->y;
+
+		u8 uid = gBmMapUnit[y][x];
+
+		if (x >= gBmMapSize.x)
+			continue;
+
+		if (y >= gBmMapSize.y)
+			continue;
+
+		if (uid == 0)
+			continue;
+
+		if (AreUnitIdsAllied(gBattleActor.unit.index, uid) == 1)
+			score += it->score;
+	}
+
+	score = sCombatScoreCoefficients->coeffFriendZone * score;
+
+	if (score > 10)
+		score = 10;
+
+	return score;
+}
+
+int AiGetTargetClassCombatScoreComponent(void)
+{
+	u8 rank = AiGetClassRank(gBattleTarget.unit.pClassData->number);
+
+	int score;
+
+	score = sCombatScoreCoefficients->classRankBonuses[rank];
+	score = sCombatScoreCoefficients->coeffClassRankBonus * score;
+
+	if (score > 20)
+		score = 20;
+
+	return score;
+}
+
+int AiGetTurnCombatScoreComponent(void)
+{
+	int ret = gPlaySt.chapterTurnNumber;
+
+	ret *= sCombatScoreCoefficients->coeffTurnNumber;
+	return ret;
+}
+
+int AiGetDamageTakenScoreComponent(void)
+{
+	int score;
+
+	if (gBattleTarget.weapon == 0)
+		return -10;
+
+	score = (gBattleTarget.battleAttack - gBattleActor.battleDefense);
+	score = gBattleTarget.battleEffectiveHitRate * score;
+
+	if (score < 0)
+		score = 0;
+
+	score = Div(score, 100);
+	score = sCombatScoreCoefficients->coeffDamageTaken * score;
+
+	if (score > 40)
+		score = 40;
+
+	return score;
+}
+
+int AiGetDangerScoreComponent(void)
+{
+	int score;
+
+	score = gBmMapOther[gBattleActor.unit.yPos][gBattleActor.unit.xPos] / 8;
+	score = sCombatScoreCoefficients->coeffDanger * score;
+
+	if (score > 20)
+		score = 20;
+
+	return score;
+}
+
+int AiGetLowHpScoreComponent(void)
+{
+	int score;
+
+	score = 20 - gBattleActor.unit.curHP;
+	score = sCombatScoreCoefficients->coeffLowHpSelf * score;
+
+	if (score < 0)
+		score = 0;
+
+	return score;
+}
+
+void AiComputeCombatScore(struct AiCombatSimulationSt *st)
+{
+	int score;
+	int backup;
+
+	sCombatScoreCoefficients = gAiCombatScoreCoefficientTable + gAiState.combatWeightTableId;
+
+	score = AiGetDamageDealtCombatScoreComponent();
+	backup = score;
+
+	score += AiGetOpponentLowHpScoreComponent();
+	score += AiGetFriendZoneCombatScoreComponent();
+	score += AiGetTargetClassCombatScoreComponent();
+	score += AiGetTurnCombatScoreComponent();
+	score -= AiGetDamageTakenScoreComponent();
+	score -= AiGetDangerScoreComponent();
+	score -= AiGetLowHpScoreComponent();
+
+	if (score < 0)
+		score = 0;
+
+	if (score != 0)
+		score = score * 40;
+	else
+		score = backup;
+
+	st->score = score;
+}
+
+int AiGetInRangeCombatPositionScoreComponent(int x, int y, struct Unit *unit)
+{
+	int dist = RECT_DISTANCE(unit->xPos, unit->yPos, x, y);
+	int item = (u16)GetUnitEquippedWeapon(unit);
+
+	if (item == 0)
+		return 0;
+
+	if ((dist > GetItemMaxRange(item)) || (dist < GetItemMinRange(item)))
+		return 50;
+
+	return 0;
+}
+
+int AiGetTerrainCombatPositionScoreComponent(int x, int y)
+{
+	int terrainId = gBmMapTerrain[y][x];
+
+	return gActiveUnit->pClassData->pTerrainAvoidLookup[terrainId] + gActiveUnit->pClassData->pTerrainDefenseLookup[terrainId] + gActiveUnit->pClassData->pTerrainResistanceLookup[terrainId];
+}
+
+int AiGetFriendZoneCombatPositionScoreComponent(int x, int y)
+{
+	struct Vec2 *it;
+
+	int score = 0;
+
+	for (it = sRange3OffsetLut_; it->x != 9999; it++) {
+		if (gBmMapUnit[y + it->y][x + it->x] == 0)
+			continue;
+
+		if (AreUnitIdsAllied(gActiveUnitId, gBmMapUnit[y + it->y][x + it->x]) == 1)
+			score += 5;
+		else
+			score -= 5;
+	}
+
+	return score;
+}

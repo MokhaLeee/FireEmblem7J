@@ -1725,9 +1725,6 @@ extern struct ProcCmd ProcScr_BmMain_08C05F30[];
 // ??? gUnk_08C060A8
 // ??? gUnk_08C060B4
 // ??? gUnk_08C06104
-extern struct ProcCmd ProcScr_AiPhase[];
-extern struct ProcCmd ProcScr_08C0617C[];
-// ??? gUnk_08C061A4
 
 /* ai.h */
 

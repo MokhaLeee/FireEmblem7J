@@ -58,7 +58,7 @@ PROC_LABEL(7),
 PROC_LABEL(3),
     PROC_REPEAT(BmMain_StartPhase),
 
-    PROC_START_CHILD_BLOCKING(ProcScr_08C0617C),
+    PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
     PROC_CALL_2(BmMain_UpdateTraps),
 
     PROC_GOTO(1),
@@ -80,14 +80,14 @@ PROC_LABEL(4),
     PROC_REPEAT(WaitForFade),
 
     PROC_REPEAT(BmMain_ResumePlayerPhase),
-    PROC_START_CHILD_BLOCKING(ProcScr_08C0617C),
+    PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
 
     PROC_GOTO(1),
 
 PROC_LABEL(8),
     PROC_YIELD,
     PROC_REPEAT(BmMain_ResumePlayerPhase),
-    PROC_START_CHILD_BLOCKING(ProcScr_08C0617C),
+    PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
 
     PROC_GOTO(1),
 
@@ -107,7 +107,7 @@ PROC_LABEL(5),
     PROC_CALL(StartMidLockingFadeToBlack),
     PROC_REPEAT(WaitForFade),
 
-    PROC_START_CHILD_BLOCKING(ProcScr_08C0617C),
+    PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
 
     PROC_GOTO(1),
 

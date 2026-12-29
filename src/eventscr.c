@@ -2969,7 +2969,7 @@ void EventScriptedBattleWaitB(struct EventProc *proc)
 {
 	proc->idle_func = NULL;
 	Proc_Mark(proc, 6);
-	sub_8035714();
+	AiEndMuAndRefreshUnits();
 }
 
 int EvtCmd_SetNoReloadGfx(struct EventProc *proc)
