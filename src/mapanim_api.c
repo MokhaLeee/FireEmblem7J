@@ -13,7 +13,7 @@ void InitManimActor(int actor, struct BattleUnit *bu, struct Unit *unit)
 	gManimSt.actor[actor].mu->sprite_anim->clock_interval_q8 = 0;
 
 	if (bu->terrainId == TERRAIN_WALL_BREAKABLE || bu->terrainId == TERRAIN_SNAG)
-		sub_806E2A0(gManimSt.actor[actor].mu);
+		HideMu(gManimSt.actor[actor].mu);
 }
 
 void sub_806F404(int actor, int target, int facing)

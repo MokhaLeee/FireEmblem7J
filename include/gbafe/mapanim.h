@@ -512,7 +512,7 @@ void Manim_SpellAssocResetPal(ProcPtr proc);
 /* external helpers used by the map animations */
 void PutDigits_int(u16 *tm, char *str, int tileref, int len) asm("PutDigits");
 void sub_8014AB0(u16 *tm, int color, int width, char const *str);
-void sub_8014B14(u16 *tm, int color, char const *str);
+void PutString(u16 *tm, int color, char const *str);
 void sub_8014B58(void);
 void sub_8014BA4(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
 void sub_8014BBC(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
@@ -528,8 +528,6 @@ s8 DidBattleUnitBreakWeapon(struct BattleUnit *bu);
 void ResetMuAnims(void);
 void SetMuFacing(struct MuProc *proc, int facing);
 void sub_806C790(struct MuProc *proc);
-void sub_806E2A0(struct MuProc *proc);
-void sub_806E2C8(struct MuProc *proc);
 void sub_806E380(struct MuProc *proc, int flash);
 void sub_806E400(struct MuProc *proc);
 void sub_806E4A0(struct MuProc *proc);

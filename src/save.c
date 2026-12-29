@@ -854,7 +854,7 @@ bool sub_80A0270(struct LinkArenaSaveData2 *buf, int val)
 		return FALSE;
 }
 
-void sub_80A02A8(struct LinkArenaSaveData2 *buf, int val)
+void ModifySaveLinkArenaStruct2B(struct LinkArenaSaveData2 *buf, int val)
 {
 	struct LinkArenaSaveData2 tmp;
 	u32 _val = val;
@@ -982,7 +982,7 @@ int sub_80A053C(void)
 	int ret;
 
 	for (ret = 0; cur->chapter_turn; cur++) {
-		if (sub_80A0654(cur->chapter_index))
+		if (IsChapterPartOfCurrentMode(cur->chapter_index))
 			ret++;
 	}
 
@@ -1017,7 +1017,7 @@ void RegisterChapterStats(struct PlaySt *play_st)
 	chstat->chapter_time = time;
 }
 
-int sub_80A05FC(void)
+int GetGameTotalTime_unused(void)
 {
 	int time = 0;
 	int index = GetNextChapterStatsSlot();
@@ -1030,7 +1030,7 @@ int sub_80A05FC(void)
 	return time;
 }
 
-int sub_80A0628(void)
+int GetGameTotalTurnCount(void)
 {
 	int ret = 0;
 	int index = GetNextChapterStatsSlot();
@@ -1043,7 +1043,7 @@ int sub_80A0628(void)
 	return ret;
 }
 
-bool sub_80A0654(int ch_index)
+bool IsChapterPartOfCurrentMode(int ch_index)
 {
 	switch (gPlaySt.chapterModeIndex) {
 	case CHAPTER_MODE_LYN:
@@ -1071,14 +1071,14 @@ int sub_80A067C(void)
 	for (; i < ch_index; i++) {
 		cur = GetChapterStats(i);
 
-		if (sub_80A0654(cur->chapter_index))
+		if (IsChapterPartOfCurrentMode(cur->chapter_index))
 			time += cur->chapter_time * 180;
 	}
 
 	return time;
 }
 
-int sub_80A06BC(void)
+int GetTotalTurnCountUpUntilNow(void)
 {
 	int count = 0;
 	int ch_index = GetNextChapterStatsSlot();
@@ -1088,7 +1088,7 @@ int sub_80A06BC(void)
 	for (; i < ch_index; i++) {
 		cur = GetChapterStats(i);
 
-		if (sub_80A0654(cur->chapter_index))
+		if (IsChapterPartOfCurrentMode(cur->chapter_index))
 			count += cur->chapter_turn;
 	}
 
@@ -1267,7 +1267,7 @@ void sub_80A0ADC(u8 pid)
 	sub_80A0C14(pid, -0x100);
 }
 
-int sub_80A0AF0(void)
+int PidStatsGetTotalBattleAmt(void)
 {
 	int i, ret = 0;
 
@@ -1277,7 +1277,7 @@ int sub_80A0AF0(void)
 	return ret;
 }
 
-int sub_80A0B14(void)
+int PidStatsGetTotalWinAmt(void)
 {
 	int i, ret = 0;
 
@@ -1307,7 +1307,7 @@ int sub_80A0B5C(void)
 	return ret;
 }
 
-int sub_80A0B88(void)
+int PidStatsGetTotalExpGain(void)
 {
 	int i, ret = 0;
 

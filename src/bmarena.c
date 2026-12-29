@@ -50,7 +50,7 @@ void sub_802EE6C(struct Unit *unit)
 	sub_802F6A0();
 }
 
-void sub_802EF4C(struct Unit *unit)
+void ArenaBegin(struct Unit *unit)
 {
 	RandGetSt(gActionSt.arena_begin_rand_st);
 	sub_802EE6C(unit);
@@ -421,12 +421,12 @@ void sub_802F578(void)
 	gArenaSt.matchup_gold_value = value;
 }
 
-int sub_802F5A0(void)
+int ArenaGetMatchupGoldValue(void)
 {
 	return gArenaSt.matchup_gold_value;
 }
 
-int sub_802F5AC(void)
+int ArenaGetResult(void)
 {
 	return gArenaSt.result;
 }

@@ -95,7 +95,6 @@ extern struct ShopState *CONST_DATA gShopState;
 
 extern u8 Tsa_ShopWindows[];
 extern u8 Img_ShopGoldBox[];
-extern u8 Img_UiVArrow[];
 
 extern struct Text gShopItemTexts[];
 extern struct ShopState sShopState;
@@ -186,7 +185,6 @@ extern char const gUnk_0844BFA0[];
 
 // FE8U: bmshop.c (compiled at -O0 in FE7)
 
-extern struct ProcCmd CONST_DATA ProcScr_Mu[];
 
 #define SHOP_HAND_Y(proc) ((proc)->head_loc * 16 - ({ (proc)->hand_loc * 16 - 72; }))
 

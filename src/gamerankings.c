@@ -18,10 +18,10 @@ int sub_80B7100(void)
 		struct ChapterStats *ent = GetChapterStats(i);
 
 		if (IsChapterPartOfCurrentMode(ent->chapter_index) != 0) {
-			rankThresholds[0] += gChapterDataTable[ent->chapter_index].turnsForTacticsRankDInEliwoodStory[IsDifficultMode()];
-			rankThresholds[1] += gChapterDataTable[ent->chapter_index].turnsForTacticsRankCInEliwoodStory[IsDifficultMode()];
-			rankThresholds[2] += gChapterDataTable[ent->chapter_index].turnsForTacticsRankBInEliwoodStory[IsDifficultMode()];
-			rankThresholds[3] += gChapterDataTable[ent->chapter_index].turnsForTacticsRankAInEliwoodStory[IsDifficultMode()];
+			rankThresholds[0] += gChapterInfo[ent->chapter_index].turnsForTacticsRankDInEliwoodStory[IsDifficultMode()];
+			rankThresholds[1] += gChapterInfo[ent->chapter_index].turnsForTacticsRankCInEliwoodStory[IsDifficultMode()];
+			rankThresholds[2] += gChapterInfo[ent->chapter_index].turnsForTacticsRankBInEliwoodStory[IsDifficultMode()];
+			rankThresholds[3] += gChapterInfo[ent->chapter_index].turnsForTacticsRankAInEliwoodStory[IsDifficultMode()];
 		}
 	}
 
@@ -66,10 +66,10 @@ int sub_80B7230(void)
 		struct ChapterStats *ent = GetChapterStats(i);
 
 		if (IsChapterPartOfCurrentMode(ent->chapter_index)) {
-			rankThresholds[0] += gChapterDataTable[ent->chapter_index].gainedExpForExpRankDInEliwoodStory[IsDifficultMode()];
-			rankThresholds[1] += gChapterDataTable[ent->chapter_index].gainedExpForExpRankCInEliwoodStory[IsDifficultMode()];
-			rankThresholds[2] += gChapterDataTable[ent->chapter_index].gainedExpForExpRankBInEliwoodStory[IsDifficultMode()];
-			rankThresholds[3] += gChapterDataTable[ent->chapter_index].gainedExpForExpRankAInEliwoodStory[IsDifficultMode()];
+			rankThresholds[0] += gChapterInfo[ent->chapter_index].gainedExpForExpRankDInEliwoodStory[IsDifficultMode()];
+			rankThresholds[1] += gChapterInfo[ent->chapter_index].gainedExpForExpRankCInEliwoodStory[IsDifficultMode()];
+			rankThresholds[2] += gChapterInfo[ent->chapter_index].gainedExpForExpRankBInEliwoodStory[IsDifficultMode()];
+			rankThresholds[3] += gChapterInfo[ent->chapter_index].gainedExpForExpRankAInEliwoodStory[IsDifficultMode()];
 		}
 	}
 
@@ -111,7 +111,7 @@ int sub_80B735C(void)
 		struct ChapterStats *ent = GetChapterStats(i);
 
 		if (IsChapterPartOfCurrentMode(ent->chapter_index) != 0)
-			overallFundsRequirement += gChapterDataTable[ent->chapter_index].goldForFundsRankInEliwoodStory[IsDifficultMode()];
+			overallFundsRequirement += gChapterInfo[ent->chapter_index].goldForFundsRankInEliwoodStory[IsDifficultMode()];
 	}
 
 	totalGoldComp = totalGold * 100;
@@ -149,13 +149,13 @@ int sub_80B7448(int param_1, int param_2, int param_3)
 {
 	int i;
 
-	u16 tmp = gUnknown_08CED69E[0][param_1];
+	u16 tmp = gUnk_08DB6EE2[0][param_1];
 
-	tmp += gUnknown_08CED69E[1][param_2];
-	tmp += gUnknown_08CED69E[2][param_3];
+	tmp += gUnk_08DB6EE2[1][param_2];
+	tmp += gUnk_08DB6EE2[2][param_3];
 
 	for (i = 0; i < 5; i++) {
-		if ((u32)tmp < gUnknown_08CED6AE[i])
+		if ((u32)tmp < gUnk_08DB6EF2[i])
 			return i;
 	}
 
@@ -176,7 +176,7 @@ int sub_80B74C0(void)
 	int rankThresholds[4];
 
 	u16 turn = gPlaySt.chapterTurnNumber;
-	struct ChapterInfo const *chapter = &gChapterDataTable[gPlaySt.chapterIndex];
+	struct ChapterInfo const *chapter = &gChapterInfo[gPlaySt.chapterIndex];
 
 	rankThresholds[0] = chapter->turnsForTacticsRankDInEliwoodStory[IsDifficultMode()];
 	rankThresholds[1] = chapter->turnsForTacticsRankCInEliwoodStory[IsDifficultMode()];
@@ -211,12 +211,12 @@ int sub_80B7578(int param_1, int param_2)
 {
 	int i;
 
-	u16 tmp = gUnknown_08CED6BA[0][param_1];
+	u16 tmp = gUnk_08DB6EFE[0][param_1];
 
-	tmp += gUnknown_08CED6BA[1][param_2];
+	tmp += gUnk_08DB6EFE[1][param_2];
 
 	for (i = 0; i < 5; i++) {
-		if ((u32)tmp < gUnknown_08CED6C4[i])
+		if ((u32)tmp < gUnk_08DB6F08[i])
 			return i;
 	}
 
@@ -289,7 +289,7 @@ int sub_80B7654(void)
 
 	ent = GetChapterStats(GetNextChapterStatsSlot() - 1);
 
-	goldForFundsRank = gChapterDataTable[ent->chapter_index].goldForFundsRankInEliwoodStory[IsDifficultMode()];
+	goldForFundsRank = gChapterInfo[ent->chapter_index].goldForFundsRankInEliwoodStory[IsDifficultMode()];
 
 	if (goldInChapter * 100 >= goldForFundsRank * 80)
 		return 4;
@@ -377,10 +377,10 @@ int sub_80B77A0(void)
 
 	ent = GetChapterStats(GetNextChapterStatsSlot() - 1);
 
-	rankThresholds[0] = gChapterDataTable[ent->chapter_index].gainedExpForExpRankDInEliwoodStory[IsDifficultMode()];
-	rankThresholds[1] = gChapterDataTable[ent->chapter_index].gainedExpForExpRankCInEliwoodStory[IsDifficultMode()];
-	rankThresholds[2] = gChapterDataTable[ent->chapter_index].gainedExpForExpRankBInEliwoodStory[IsDifficultMode()];
-	rankThresholds[3] = gChapterDataTable[ent->chapter_index].gainedExpForExpRankAInEliwoodStory[IsDifficultMode()];
+	rankThresholds[0] = gChapterInfo[ent->chapter_index].gainedExpForExpRankDInEliwoodStory[IsDifficultMode()];
+	rankThresholds[1] = gChapterInfo[ent->chapter_index].gainedExpForExpRankCInEliwoodStory[IsDifficultMode()];
+	rankThresholds[2] = gChapterInfo[ent->chapter_index].gainedExpForExpRankBInEliwoodStory[IsDifficultMode()];
+	rankThresholds[3] = gChapterInfo[ent->chapter_index].gainedExpForExpRankAInEliwoodStory[IsDifficultMode()];
 
 	for (i = 0; i < 4; i++) {
 		if (expInChapter < rankThresholds[i])

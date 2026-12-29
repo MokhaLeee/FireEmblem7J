@@ -330,7 +330,7 @@ void sub_8004634(ProcPtr proc, const struct ProcCmd * script)
     p->proc_idleCb = 0;
 }
 
-void sub_800463C(ProcPtr proc, u8 mark)
+void Proc_Mark(ProcPtr proc, u8 mark)
 {
     struct Proc * p = ((struct Proc*)proc);
 

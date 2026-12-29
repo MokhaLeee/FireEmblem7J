@@ -45,7 +45,7 @@ char *sub_80B8C5C(int pid)
 	.thumb\n\
 		push {r4, r5, r6, r7, lr}\n\
 		adds r5, r0, #0\n\
-		ldr r0, _080B8CDC @ =gUnk_08DB8118\n\
+		ldr r0, _080B8CDC @ =gpDefeatedEndingLocString\n\
 		ldr r4, [r0]\n\
 		adds r0, r5, #0\n\
 		bl sub_80B8C38\n\
@@ -69,7 +69,7 @@ char *sub_80B8C5C(int pid)
 		adds r0, r6, #0\n\
 		adds r1, r4, #0\n\
 		movs r2, #1\n\
-		bl sub_80AB970\n\
+		bl AppendChapterNumberString\n\
 		adds r4, r0, #0\n\
 		adds r0, r6, #0\n\
 		bl GetChapterInfo\n\
@@ -101,7 +101,7 @@ char *sub_80B8C5C(int pid)
 		ldr r0, [r0]\n\
 		mov pc, r0\n\
 		.align 2, 0\n\
-	_080B8CDC: .4byte gUnk_08DB8118\n\
+	_080B8CDC: .4byte gpDefeatedEndingLocString\n\
 	_080B8CE0: .4byte gPlaySt\n\
 	_080B8CE4: .4byte _080B8CE8\n\
 	_080B8CE8: @ jump table\n\
@@ -160,14 +160,14 @@ char *sub_80B8C5C(int pid)
 		movs r0, #0\n\
 		b _080B8D58\n\
 	_080B8D54:\n\
-		ldr r0, _080B8D60 @ =gUnk_08DB8118\n\
+		ldr r0, _080B8D60 @ =gpDefeatedEndingLocString\n\
 		ldr r0, [r0]\n\
 	_080B8D58:\n\
 		pop {r4, r5, r6, r7}\n\
 		pop {r1}\n\
 		bx r1\n\
 		.align 2, 0\n\
-	_080B8D60: .4byte gUnk_08DB8118\n\
+	_080B8D60: .4byte gpDefeatedEndingLocString\n\
 	.syntax divided\n\
 	");
 }
@@ -192,9 +192,9 @@ void sub_80B8DFC(int a, int b)
 {
 	TmFill(gBg1Tm, 0);
 
-	sub_080A8838(gSoloEndingBattleDispConf[2], 0, 1, 2, a, b + 2, 30, 16);
-	sub_080A8838(gSoloEndingBattleDispConf[1], 0, 1, 1, a, b + 2, 30, 18);
-	sub_080A8838(gSoloEndingBattleDispConf[0], 0, 0, 0, a, b, 30, 20);
+	sub_80A974C(gSoloEndingBattleDispConf[2], 0, 1, 2, a, b + 2, 30, 16);
+	sub_80A974C(gSoloEndingBattleDispConf[1], 0, 1, 1, a, b + 2, 30, 18);
+	sub_80A974C(gSoloEndingBattleDispConf[0], 0, 0, 0, a, b, 30, 20);
 
 	EnableBgSync(BG0_SYNC_BIT | BG1_SYNC_BIT | BG2_SYNC_BIT);
 }
@@ -473,7 +473,7 @@ void sub_80B92E8(struct EndingBattleDisplayProc *proc)
 		str = DecodeMsg(sub_80B8C14(proc->pCharacterEnding->pidA));
 		PutDrawText(gpCharacterEndingTexts + 5, gSoloEndingBattleDispConf[0] + TM_OFFSET(1, 3), 0, GetStringTextCenteredPos(120, str), 0, str);
 
-		PutDrawText(gpCharacterEndingTexts + 8, gSoloEndingBattleDispConf[0] + 0x34, 0, 0, 0, gUnk_08622C5C);
+		PutDrawText(gpCharacterEndingTexts + 8, gSoloEndingBattleDispConf[0] + 0x34, 0, 0, 0, gStr_EndingQuote);
 		PutNumber(gSoloEndingBattleDispConf[0] + 0x33, 2, proc->battleAmounts[0]);
 		PutNumber(gSoloEndingBattleDispConf[0] + 0x37, 2, proc->winAmounts[0]);
 		PutNumber(gSoloEndingBattleDispConf[0] + 0x3B, 2, proc->lossAmounts[0]);
@@ -528,14 +528,14 @@ void sub_80B950C(struct EndingBattleDisplayProc *proc)
 
 	str = DecodeMsg(sub_80B8C14(proc->pCharacterEnding->pidA));
 	PutDrawText(gpCharacterEndingTexts + 5, gSoloEndingBattleDispConf[0] + TM_OFFSET(1, 3), 0, GetStringTextCenteredPos(120, str), 0, str);
-	PutDrawText(gpCharacterEndingTexts + 7, gSoloEndingBattleDispConf[0] + 0x223, 0, 0, 0, gUnk_08622C5C);
+	PutDrawText(gpCharacterEndingTexts + 7, gSoloEndingBattleDispConf[0] + 0x223, 0, 0, 0, gStr_EndingQuote);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x222, 2, proc->battleAmounts[0]);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x226, 2, proc->winAmounts[0]);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x22A, 2, proc->lossAmounts[0]);
 
 	str = DecodeMsg(sub_80B8C14(proc->pCharacterEnding->pidB));
 	PutDrawText(gpCharacterEndingTexts + 6, gSoloEndingBattleDispConf[0] + 0x22E, 0, GetStringTextCenteredPos(120, str), 0, str);
-	PutDrawText(gpCharacterEndingTexts + 8, gSoloEndingBattleDispConf[0] + 0x34, 0, 0, 0, gUnk_08622C5C);
+	PutDrawText(gpCharacterEndingTexts + 8, gSoloEndingBattleDispConf[0] + 0x34, 0, 0, 0, gStr_EndingQuote);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x33, 2, proc->battleAmounts[1]);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x37, 2, proc->winAmounts[1]);
 	PutNumber(gSoloEndingBattleDispConf[0] + 0x3B, 2, proc->lossAmounts[1]);
@@ -900,7 +900,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		bl TmFillRect_thm\n\
 		movs r0, #2\n\
 		bl EnableBgSync\n\
-		ldr r2, _080B9F54 @ =gUnk_08DB8B60\n\
+		ldr r2, _080B9F54 @ =gpTurnRecordTexts\n\
 		mov sb, r2\n\
 		ldr r3, [sp, #0xc]\n\
 		lsls r4, r3, #3\n\
@@ -918,7 +918,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		ldr r2, [sp, #8]\n\
 		cmp r2, r0\n\
 		bne _080B9F5C\n\
-		bl sub_80A0628\n\
+		bl GetGameTotalTurnCount\n\
 		adds r4, r0, #0\n\
 		mov r3, sb\n\
 		ldr r0, [r3]\n\
@@ -953,7 +953,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		b _080BA140\n\
 		.align 2, 0\n\
 	_080B9F50: .4byte gBg1Tm\n\
-	_080B9F54: .4byte gUnk_08DB8B60\n\
+	_080B9F54: .4byte gpTurnRecordTexts\n\
 	_080B9F58: .4byte gUnk_08622C70\n\
 	_080B9F5C:\n\
 		ldr r0, [sp, #8]\n\
@@ -1077,7 +1077,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		ldr r0, _080BA07C @ =0x0000117F\n\
 		bl DecodeMsg\n\
 		adds r3, r0, #0\n\
-		ldr r0, _080BA080 @ =gUnk_08DB8B60\n\
+		ldr r0, _080BA080 @ =gpTurnRecordTexts\n\
 		ldr r1, [sp, #0xc]\n\
 		lsls r4, r1, #3\n\
 		ldr r0, [r0]\n\
@@ -1097,12 +1097,12 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 	_080BA074: .4byte gBg1Tm\n\
 	_080BA078: .4byte gPlaySt\n\
 	_080BA07C: .4byte 0x0000117F\n\
-	_080BA080: .4byte gUnk_08DB8B60\n\
+	_080BA080: .4byte gpTurnRecordTexts\n\
 	_080BA084:\n\
 		ldr r0, _080BA0C8 @ =0x0000117B\n\
 		bl DecodeMsg\n\
 		adds r2, r0, #0\n\
-		ldr r0, _080BA0CC @ =gUnk_08DB8B60\n\
+		ldr r0, _080BA0CC @ =gpTurnRecordTexts\n\
 		ldr r3, [sp, #0xc]\n\
 		lsls r4, r3, #3\n\
 		ldr r0, [r0]\n\
@@ -1134,7 +1134,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		b _080BA0D8\n\
 		.align 2, 0\n\
 	_080BA0C8: .4byte 0x0000117B\n\
-	_080BA0CC: .4byte gUnk_08DB8B60\n\
+	_080BA0CC: .4byte gpTurnRecordTexts\n\
 	_080BA0D0:\n\
 		ldr r3, [sp, #8]\n\
 		ldr r0, [r3]\n\
@@ -1157,7 +1157,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		ldrh r0, [r0]\n\
 		bl DecodeMsg\n\
 		adds r3, r0, #0\n\
-		ldr r5, _080BA154 @ =gUnk_08DB8B60\n\
+		ldr r5, _080BA154 @ =gpTurnRecordTexts\n\
 		adds r1, r4, #0\n\
 		adds r1, #0x48\n\
 		ldr r0, [r5]\n\
@@ -1201,7 +1201,7 @@ int sub_80B9EA0(struct ChapterStats *chapterStats, int displayId)
 		bx r1\n\
 		.align 2, 0\n\
 	_080BA150: .4byte gPlaySt\n\
-	_080BA154: .4byte gUnk_08DB8B60\n\
+	_080BA154: .4byte gpTurnRecordTexts\n\
 	_080BA158: .4byte gBg1Tm\n\
 	.syntax divided\n\
 	");

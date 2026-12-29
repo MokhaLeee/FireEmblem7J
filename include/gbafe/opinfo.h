@@ -109,7 +109,7 @@ struct OpInfoIconProc
 PROC_SIZE_CHECK(struct OpInfoIconProc);
 
 void SetLordSelectState(int stat);
-bool sub_080AEE74(void);
+bool sub_80AFDAC(void);
 
 struct OpInfoClassDisplayProc
 {
@@ -174,7 +174,6 @@ extern u8 gOpInfoTerrainBuf[];
 extern struct Text gClassReelTexts[6];
 
 ProcPtr StartTalkMsg(int x, int y, int id);
-void SetTalkPrintDelay(int delay);
 
 ProcPtr StartClassStatsDisplay(ProcPtr parent);
 void SetClassStatsDisplayX(struct OpInfoGaugeDrawProc *proc, int x);
@@ -184,10 +183,8 @@ extern ProcPtr gClassIntroLetterProcs[];
 extern const struct ProcCmd ProcScr_ClassIntro[];
 extern const struct ProcCmd ProcScr_ClassIntroLetter[];
 extern const struct ProcCmd ProcScr_ClassIntroIcon[];
-extern u8 CONST_DATA gClassIntroGlyphWidths[];
 extern u16 CONST_DATA Sprite_ClassIntroLetter[];
 
-extern u8 Img_ClassIntroFont[];
 extern u16 Pal_ClassIntroFont[];
 extern u16 Pal_ClassIntroIcons[];
 extern u8 Img_ClassIntroIcons[];

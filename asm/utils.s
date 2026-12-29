@@ -3137,8 +3137,8 @@ sub_8014AB0: @ 0x08014AB0
 	.align 2, 0
 _08014B10: .4byte 0x03000430
 
-	thumb_func_start sub_8014B14
-sub_8014B14: @ 0x08014B14
+	thumb_func_start PutString
+PutString: @ 0x08014B14
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -3855,8 +3855,8 @@ _08015014:
 _0801501E:
 	bx lr
 
-	thumb_func_start sub_8015020
-sub_8015020: @ 0x08015020
+	thumb_func_start StartPartialGameLock
+StartPartialGameLock: @ 0x08015020
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r0, _08015040 @ =gUnk_08C01DAC
@@ -4167,8 +4167,8 @@ _08015250: .4byte gMPlayTable
 _08015254: .4byte gSongTable
 _08015258: .4byte 0x0000FFFF
 
-	thumb_func_start sub_801525C
-sub_801525C: @ 0x0801525C
+	thumb_func_start PlaySeDelayed
+PlaySeDelayed: @ 0x0801525C
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0

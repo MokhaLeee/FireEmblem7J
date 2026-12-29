@@ -12,13 +12,22 @@ SECTIONS
 	. = __ewram_overlay_beg;
     ewram_overlay_0 (NOLOAD) : ALIGN(4)
 	{
+		. = 0x000000; gMinimapWinBuf = .;
+		. = 0x000000; gOpInfoData = .;
+		. = 0x000038; gOpInfoImgSheetBuf = .;
 		. = 0x000064; gPlayStChapterBits = .;
 		. = 0x000068; gPlayStChapterMode = .;
 		. = 0x00006C; src/savemenu_tactician.o(ewram_overlay_0);
 		. = 0x0000F4; gBonusClaimData = .;
+		. = 0x000500; gMinimapFrontWinBuf = .;
+		. = 0x000504; gMinimapBackWinBuf = .;
+		. = 0x000508; gMinimapDisplayedWinBuf = .;
+		. = 0x00050C; gMinimapObjectFlashPal = .;
+		. = 0x001000; gBmMapBuffer = .;
 
 		. = 0x001F70;
 		. = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
+		. = 0x002774; gItemSelectMenuFont = .;
 
 		. = 0x0027DC; sWeatherEffect = .;
 		. = 0x002ADC; sGradientEffect = .;
@@ -59,7 +68,14 @@ SECTIONS
 		. = 0x000014; src/opanim.o(ewram_overlay_gamestart);
 		. = 0x007014;
 		. = ALIGN(4); src/opanim_scanline.o(ewram_overlay_gamestart);
+		. = 0x0072B8; gOpAnimBlend = .;
+		. = 0x0072BC; gOpAnimPalettes = .;
+		. = 0x0072FC; gOpAnimAlphaBuffer = .;
+		. = 0x0074FC; gOpAnimAlphaBuffers = .;
+		. = 0x007504; gOpAnimWaveScale = .;
 		. = 0x007508; gOpAnimWind = .;
+		. = 0x007518; gOpAnimWaveX = .;
+		. = 0x00751C; gOpAnimWaveY = .;
 	}
 
     . = __ewram_overlay_beg;
@@ -211,8 +227,25 @@ SECTIONS
 	EWRAM (NOLOAD) :
 	ALIGN(4)
 	{
+		. = 0x000000; gWmSt = .;
+		. = 0x00000C; gWmCanvas = .;
+		. = 0x000814; gWmHBlankFlags = .;
+		. = 0x000815; gWmHBlankLine = .;
+		. = 0x000818; gEpilogueFontSt = .;
+		. = 0x000884; gEpilogueTotalLines = .;
+		. = 0x000888; gEpilogueEntCount = .;
+		. = 0x002038; gOpInfoRtlOamBuf = .;
 		. = 0x0040BC; gChapterStatusText = .;
 		. = 0x0040CC; gStatusScreenSt = .;
+		. = 0x007838; gOpInfoPalBuf = .;
+		. = 0x0078D8; gOpInfoFrameBuf = .;
+		. = 0x00A2D8; gClassReelMagicAnim = .;
+		. = 0x00A300; gOpInfoMagicBgImgBuf = .;
+		. = 0x00C300; gOpInfoMagicBgTsaBuf = .;
+		. = 0x00CB00; gOpInfoMagicObjImgBuf = .;
+		. = 0x00DB00; gOpInfoTerrainConf = .;
+		. = 0x00DB28; gOpInfoTerrainBuf = .;
+		. = 0x00FB28; gClassReelTexts = .;
 		. = 0x0144F4; gUnk_020144F4 = .;
 		. = 0x0144F8; gUnk_020144F8 = .;
 		. = 0x01EA50; gSoundRoomText = .;
@@ -256,6 +289,13 @@ SECTIONS
 		. = 0x02E3E8; gBmMapFog = .;
 		. = 0x02E3EC; gBmMapHidden = .;
 		. = 0x02E3F0; gBmMapOther = .;
+		. = 0x02E3F4; sBmMapUnitPool = .;
+		. = 0x02EBAC; sBmMapTerrainPool = .;
+		. = 0x02F364; sBmMapFogPool = .;
+		. = 0x02FB1C; sBmMapHiddenPool = .;
+		. = 0x0302D4; sBmMapOtherPool = .;
+		. = 0x030A8C; sTilesetConfig = .;
+		. = 0x032E8C; sBmBaseTilesPool = .;
 		. = 0x033DFC; gWorkingMoveScr = .;
 		. = 0x033E3C; gSubjectUnit = .;
 		. = 0x033E40; gUnitSpriteSlots = .;
@@ -340,7 +380,18 @@ SECTIONS
 		. = ALIGN(4); src/prepscreen.o(ewram_data);
 		. = 0x03E768; gUnk_0203E768 = .;
 		. = 0x03E772; gIsSramWorking = .;
+		. = 0x03E774; gPidStatsSaveLoc = .;
+		. = 0x03E778; gPidStatsData = .;
+		. = 0x03EBD8; gChapterStats = .;
+		. = 0x03EC98; gBonusContentClaimFlags = .;
+		. = 0x03EC9C; gSuspendSaveIdOffset = .;
+		. = 0x03ECA0; gMultiArenaSaveTeamBufA = .;
+		. = 0x03ED64; gMultiArenaSaveTeamBufB = .;
 		. = 0x03EE28; gExtraMapSaveHead = .;
+		. = 0x03EE44; gExtraMapStatus = .;
+		. = 0x03EE48; gShopItemTexts = .;
+		. = 0x03EE94; sShopHeadLocBak = .;
+		. = 0x03F000; gClassIntroLetterProcs = .;
 	}
 
 	. = 0x03000000;
@@ -363,8 +414,13 @@ SECTIONS
 		. = 0x00010C; gPopupNumber = .;
 		. = 0x000110;
 		. = ALIGN(4); src/sprite-anim.o(.bss);
+		. = 0x000438; sInitializingMap = .;
+		. = 0x000440; sBmMapMovementPool = .;
+		. = 0x000BF8; sBmMapRangePool = .;
 		. = 0x001458; sMenuOverrides = .;
 		. = 0x0014D8; gUnknown_030014D8 = .;
+		. = 0x001618; gText_GoldBox = .;
+		. = 0x001620; gOpAnimFlags = .;
 		. = 0x002778; gArenaLevelBackup = .;
 		. = 0x002780; gOamLoPutIt = .;
 		. = 0x002790; gDispIo = .;
@@ -382,8 +438,15 @@ SECTIONS
 		. = 0x0040E0; gFaces = .;
 		. = 0x0040F0; sEventLoadUnitBuf = .;
 		. = 0x004100; gWorkingBmMap = .;
+		. = 0x004110; gMovMapFillStPool1 = .;
+		. = 0x004310; gWorkingTerrainMoveCosts = .;
+		. = 0x004360; gStatGainSimUnit = .;
+		. = 0x0043B0; gMovMapFillStPool2 = .;
 		. = 0x0045B0; gActiveUnit = .;
+		. = 0x0045C0; gMovMapFillState = .;
 		. = 0x004750; Unk_03004750 = .;
+		. = 0x004830; gManimStarfxConfs = .;
+		. = 0x0048B0; gManimSpellAssocPalBackup = .;
 		. = 0x0049F0; gPermanentFlagBits = .;
 		. = 0x0049F8; gChapterFlagBits = .;
 		. = 0x0049FA; gBlueExpBaseline = .;
@@ -683,7 +746,6 @@ SECTIONS
 		. = ALIGN(4); data/EventCallfx_SpriteAnim_SpawnAssassinAp.o(.rodata)
 		. = ALIGN(4); data/const_data_081C83E8.o(.rodata)
 		. = ALIGN(4); src/item.o(.rodata)
-		. = ALIGN(4); data/const_data_081C83E8.o(.rodata.after_item)
 		. = ALIGN(4); src/unit.o(.rodata)
 		. = ALIGN(4); data/const_data_081C9238.o(.rodata)
 		. = ALIGN(4); src/bmfx-swingsword.o(.rodata)
@@ -785,17 +847,13 @@ SECTIONS
 		. = ALIGN(4); src/battle.o(.data)
 		. = ALIGN(4); data/data_08C03574.o(.data)
 		. = ALIGN(4); src/item-action.o(.data)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_item_action)
-		. = ALIGN(4); src/item-use.o(.data.repair_entries)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_entries)
-		. = ALIGN(4); src/item-use.o(.data.repair_menu)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_menu)
-		. = ALIGN(4); src/item-use.o(.data.staff_select)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_staff_select)
-		. = ALIGN(4); src/item-use.o(.data.trap_select)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_trap_select)
-		. = ALIGN(4); src/item-use.o(.data.repair_select)
-		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_select)
+		. = ALIGN(4); data/data_08C038BC.o(.data)
+		. = ALIGN(4); src/repair-menu.o(.data)
+		. = ALIGN(4); data/data_08C03DA8.o(.data)
+		. = ALIGN(4); src/repair-menu.o(.rodata)
+		. = ALIGN(4); data/data_08C04BDC.o(.data)
+		. = ALIGN(4); src/item-use.o(.rodata)
+		. = ALIGN(4); data/data_08C04F34.o(.data)
 		. = ALIGN(4); data/data_ai.o(.data)
 		. = ALIGN(4); src/banim-ekrbattle.o(.data)
 		. = ALIGN(4); src/banim-ekrgauge.o(.data)
@@ -863,16 +921,8 @@ SECTIONS
 		. = ALIGN(4); src/banim-ekrpopup.o(.data)
 		. = ALIGN(4); src/banim-ekrhensei.o(.data)
 		. = ALIGN(4); data/data_08C486EC.o(.data)
-		src/item.o(.data.flying_effectiveness)
-		data/data_08C486EC.o(.data.after_flying_effectiveness)
-		src/item-use.o(.data.promotion0)
-		data/data_08C486EC.o(.data.after_promotion0)
-		src/item-use.o(.data.promotion1)
-		data/data_08C486EC.o(.data.after_promotion1)
-		src/item-use.o(.data.promotion2)
-		data/data_08C486EC.o(.data.after_promotion2)
-		src/item-use.o(.data.promotion3)
-		data/data_08C486EC.o(.data.after_promotion3)
+		src/item-class-lists.o(.rodata)
+		. = ALIGN(4); data/data_08D5FBF4.o(.data)
 		. = ALIGN(4); src/chapterdata.o(.data)
 		. = ALIGN(4); data/data_08D64CE4.o(.data)
 		. = ALIGN(4); src/events/ch67_tutorial.o(.rodata.events.lists)
@@ -1141,272 +1191,3 @@ SECTIONS
 		src/mapanim_expbar_extra.o(.rodata)
 	}
 }
-
-	/* map data symbols */
-	gBmMapBuffer = 0x02001000;
-	sBmMapUnitPool = 0x0202E3F4;
-	sBmMapTerrainPool = 0x0202EBAC;
-	sBmMapFogPool = 0x0202F364;
-	sBmMapHiddenPool = 0x0202FB1C;
-	sBmMapOtherPool = 0x020302D4;
-	sTilesetConfig = 0x02030A8C;
-	sBmBaseTilesPool = 0x02032E8C;
-	sInitializingMap = 0x03000438;
-	sBmMapMovementPool = 0x03000440;
-	sBmMapRangePool = 0x03000BF8;
-	gMovMapFillStPool1 = 0x03004110;
-	gStatGainSimUnit = 0x03004360;
-	gMovMapFillStPool2 = 0x030043B0;
-	gMovMapFillState = 0x030045C0;
-	gWorkingTerrainMoveCosts = 0x03004310;
-
-	gItemSelectMenuFont = 0x02002774;
-
-	/* minimap data symbols */
-	gMinimapWinBuf = 0x02000000;
-	gMinimapFrontWinBuf = 0x02000500;
-	gMinimapBackWinBuf = 0x02000504;
-	gMinimapDisplayedWinBuf = 0x02000508;
-	gMinimapObjectFlashPal = 0x0200050C;
-gManimStarfxConfs = 0x03004830;
-gManimSpellAssocPalBackup = 0x030048B0;
-	gExtraMapStatus = 0x0203EE44;
-	gPidStatsSaveLoc = 0x0203E774;
-	gPidStatsData = 0x0203E778;
-	gChapterStats = 0x0203EBD8;
-	gBonusContentClaimFlags = 0x0203EC98;
-	gSuspendSaveIdOffset = 0x0203EC9C;
-	gMultiArenaSaveTeamBufA = 0x0203ECA0;
-	gMultiArenaSaveTeamBufB = 0x0203ED64;
-
-	/* FE aliases */
-	EventScr_SuspendPrompt = gUnk_08DB0D68;
-	Img_ArenaBuildingFront = gUnk_083F64B8;
-	Img_CharacterEndingMenu = gUnk_08615F80;
-	Img_ClassDisplayFont = gUnk_08440838;
-	Img_ClassIntroIcons = gUnk_0843F1A4;
-	Img_ClassReel_UiBox = gUnk_0843FBE0;
-	Img_FinScreen = gUnk_08618430;
-	Img_PlayerRankLetters = gUnk_08618D20;
-	Img_ShopGoldBox = gUnk_083FAE28;
-	Img_UiVArrow = gUnk_08427974;
-	Img_WmMapA = gUnk_0860A8EC;
-	Img_WmMapB = gUnk_0860FE98;
-	Img_Wm_08421C78 = gUnk_0844C0B8;
-	Pal_ArenaBuildingFront = gUnk_083F9548;
-	Pal_CharacterEndingMenu = gUnk_08615F40;
-	Pal_ClassDisplayFont = gUnk_0844182C;
-	Pal_ClassIntroFont = gUnk_0844186C;
-	Pal_ClassIntroIcons = gUnk_0843FB60;
-	Pal_ClassReel_InfoBg = gUnk_08440300;
-	Pal_ClassReel_UiBox = gUnk_0843FDC8;
-	Pal_CommGameBgScreen = gUnk_08615F00;
-	Pal_EndingCgScroll = gUnk_0861AB70;
-	Pal_FinScreen = gUnk_08618410;
-	Pal_PlayerRankBg = gUnk_08618CE0;
-	Pal_PlayerRankLetters = gUnk_0861A360;
-	Pal_PlayerRankUnk_085DFA90 = gUnk_0861A380;
-	Pal_PlayerRankUnk_085DFAB0 = gUnk_0861A3A0;
-	Pal_PlayerRankUnk_085DFAF0 = gUnk_0861A3E0;
-	Pal_TurnRecordBg = gUnk_0861A420;
-	Pal_WmMap = gUnk_085AE7BC;
-	Pal_WmMapA = gUnk_0860A86C;
-	Pal_WmMapB = gUnk_0860FE18;
-	Pal_WmUnitAnimA = gUnk_0844F64C;
-	Pal_WmUnitAnimB = gUnk_0844F5CC;
-	Pal_Wm_084221D4 = gUnk_0844C614;
-	Pal_Wm_084225A8 = gUnk_0844C9E8;
-	Pal_Wm_08424CD8 = gUnk_0844F1E8;
-	ProcScr_ClassInfoDisplay = gUnk_08DAF78C;
-	ProcScr_ClassIntro = gUnk_08DAF6BC;
-	ProcScr_ClassIntroIcon = gUnk_08DAF744;
-	ProcScr_ClassIntroLetter = gUnk_08DAF70C;
-	ProcScr_ClassStatsDisplay = gUnk_08DAF82C;
-	ProcScr_EndingCgScroll = gUnk_08DB8CBC;
-	ProcScr_EndingCgScroll2 = gUnk_08DB8E34;
-	ProcScr_EpilogueCg = gUnk_08DB7DD0;
-	ProcScr_EpilogueScroll = gUnk_08DB7E28;
-	ProcScr_EpilogueText = gUnk_08DB7E70;
-	ProcScr_Mu = gUnk_08D64F4C;
-	ProcScr_PlayerRankFlash = gUnk_08DB8B64;
-	ProcScr_PlayerRankScreen = gUnk_08DB8B94;
-	ProcScr_PlayerRankUnk_08CEEB84 = gUnk_08DB8B40;
-	ProcScr_ShopBuyInit = gUnk_08DB0A84;
-	ProcScr_ShopSellInit = gUnk_08DB0A94;
-	ProcScr_WmCmd = gUnk_08DB1004;
-	ProcScr_WmFade = gUnk_08DB0DC4;
-	ProcScr_WmMarker = gUnk_08DB0ECC;
-	ProcScr_WmMu = gUnk_08DB0EE4;
-	ProcScr_WmPalFadeIn = gUnk_08DB1034;
-	ProcScr_WmPalFadeOut = gUnk_08DB101C;
-	ProcScr_WmSlots = gUnk_08DB0F0C;
-	ProcScr_WmSpotlight = gUnk_08DB104C;
-	ProcScr_WmSpriteAnims = gUnk_08DB0E8C;
-	ProcScr_WmTextBox = gUnk_08DB0EAC;
-	ProcScr_WmUnitManager = gUnk_08DB0F24;
-	ProcScr_WorldFlush = gUnk_08DB10D4;
-	ProcScr_WorldMap = gUnk_08DB0F44;
-	SpriteLut_ClassIntroIcons = gUnk_08DAF8C4;
-	SpriteLut_GaugePips = gUnk_08DAF874;
-	Sprite_ClassIntroIconFrame = gUnk_08DAF8E4;
-	Sprite_ClassIntroLetter = gUnk_08DAF6B4;
-	Sprite_ClassIntroLine = gUnk_08DAF900;
-	Sprite_ClassIntroLineEndL = gUnk_08DAF8F8;
-	Sprite_ClassIntroLineEndR = gUnk_08DAF908;
-	Sprite_PlayerRank_08CEEA70 = gUnk_08DB8A2C;
-	Sprite_PlayerRank_08CEEA90 = gUnk_08DB8A4C;
-	Sprite_PlayerRank_08CEEA9E = gUnk_08DB8A5A;
-	Sprite_PlayerRank_08CEEAAC = gUnk_08DB8A68;
-	Sprite_PlayerRank_08CEEABA = gUnk_08DB8A76;
-	Sprite_PlayerRank_08CEEAC8 = gUnk_08DB8A84;
-	Sprite_PlayerRank_08CEEAD6 = gUnk_08DB8A92;
-	Sprite_PlayerRank_08CEEAE4 = gUnk_08DB8AA0;
-	Sprite_ShopGoldBox = gUnk_08DB0AA4;
-	Sprite_WmIcon = gUnk_0844C5A0;
-	Sprite_WmMarker = gUnk_08DB0DF4;
-	Sprite_WmTextBoxA = gUnk_08DB0DFC;
-	Sprite_WmTextBoxB = gUnk_08DB0E6A;
-	Tsa_ArenaBuildingFront = gUnk_083F9094;
-	Tsa_CharacterEnding_BottomBorder = gUnk_0861684C;
-	Tsa_CharacterEnding_TopBorder = gUnk_086167D0;
-	Tsa_ClassReel_InfoBg = gUnk_08440320;
-	Tsa_ClassReel_UiBox = gUnk_0843FDE8;
-	Tsa_CommGameBgScreen = gUnk_08615A4C;
-	Tsa_FinScreen = gUnk_0861882C;
-	Tsa_PlayerRankBg = gUnk_0861A914;
-	Tsa_ShopWindows = gUnk_083FAD4C;
-	Tsa_SoloEndingNameplate = gUnk_086168C8;
-	Tsa_SoloEndingWindow = gUnk_08616D7C;
-	Tsa_TurnRecordBg = gUnk_0861A460;
-	Tsa_WmMapA = gUnk_0860F964;
-	Tsa_WmMapB = gUnk_086151B8;
-	gCGDataTable = gUnk_08DB793C;
-	gChapterSurvivalRankThresholds = gUnk_08622C4C;
-	gCharEndingSlideOffsetLut = gUnk_08DB88D8;
-	gCharacterEndingsByRoute = gUnk_08DB85EC;
-	gClassReelSetLut = gUnk_08DB0454;
-	gClassReelStatLabels = gUnk_0844BCB8;
-	gCombatRankThresholds = gUnk_08622C48;
-	gDefaultShopInventory = gUnk_08DB077C;
-	gEndingCgScroll2Lut = gUnk_08DB8DE4;
-	gEndingCgScrollLut = gUnk_08DB8D1C;
-	gEpilogueEndMsgs = gUnk_08DB7D0C;
-	gEpilogueEndScroll = gUnk_08DB7C54;
-	gEpilogueUnitInfo = gUnk_08DB7D14;
-	gGameSurvivalRankThresholds = gUnk_08622C44;
-	gMPlayTable = gMPlayTable;
-	gMid_Lv = gUnk_08D8AC98;
-	gOpInfoData = gAnims;
-	gOverallRankLookup = gUnk_08DB6ED6;
-	gOverallRankWeightLookup = gUnk_08DB6EBC;
-	gProcScr_ArenaUiMain = gUnk_08DB0AF8;
-	gProcScr_ArenaUiResults = gUnk_08DB0C58;
-	gProcScr_CharacterEndings = gUnk_08DB8828;
-	gProcScr_EndingBattleDisplay_Paired = gUnk_08DB890C;
-	gProcScr_EndingBattleDisplay_Solo = gUnk_08DB88EC;
-	gProcScr_EndingBattleDisplay_Text = gUnk_08DB8944;
-	gProcScr_FinScreen = gUnk_08DB8964;
-	gProcScr_GoldBox = gUnk_08DB0ADC;
-	gProcScr_Shop = gUnk_08DB081C;
-	gProcScr_ShopFadeIn = gUnk_08DB07A4;
-	gProcScr_ShopFadeOut = gUnk_08DB07DC;
-	gShopDialogueOffsetLut = gUnk_08DB078C;
-	gShopPortraitLut = gUnk_08DB0798;
-	gShopState = gUnk_08DB0AF4;
-	gSoloEndingBattleDispConf = gUnk_08DB8814;
-	gOpAnimFlags = 0x03001620;
-	gOpAnimBlend = 0x020072B8;
-	gOpAnimPalettes = 0x020072BC;
-	gOpAnimAlphaBuffer = 0x020072FC;
-	gOpAnimAlphaBuffers = 0x020074FC;
-	gOpAnimWaveScale = 0x02007504;
-	gOpAnimWaveX = 0x02007518;
-	gOpAnimWaveY = 0x0200751C;
-	gText_GoldBox = 0x03001618;
-	gUnknown_08405B0C = gUnk_0841E45C;
-	gUnknown_08CED69E = gUnk_08DB6EE2;
-	gUnknown_08CED6AE = gUnk_08DB6EF2;
-	gUnknown_08CED6BA = gUnk_08DB6EFE;
-	gUnknown_08CED6C4 = gUnk_08DB6F08;
-	gWmFaceConfig = gUnk_08622C24;
-	gWmMapImgTable = gUnk_08DB1074;
-	gWmMapTsaTable = gUnk_08DB10A4;
-	gWmSpriteAnimTable = gUnk_08622B38;
-	gWmSt = gAnims;
-	gWmUnitPalAnimSeq = gUnk_08622BEC;
-	gpCharacterEndingTexts = gUnk_08DB8824;
-	gpDefeatedEndingLocString = gUnk_08DB8118;
-	gpEndingCgScrollBlendTable = gUnk_08DB8ED4;
-	gpEpilogueEnts = gUnk_08DB7DCC;
-	gpEpilogueStrBuf = gUnk_08DB7DC8;
-	gpTurnRecordTexts = gUnk_08DB8B60;
-	ShowMu = sub_806E2C8;
-	HideMu = sub_806E2A0;
-	SetMuPal = sub_806EA0C;
-	StartUiStandingMu = sub_806C474;
-	sub_0807744C = Scanline_SetupMonologue;
-	GetTotalTurnCountUpUntilNow = sub_80A06BC;
-	IsChapterPartOfCurrentMode = sub_80A0654;
-	PidStatsGetTotalExpGain = sub_80A0B88;
-	PidStatsGetTotalBattleAmt = sub_80A0AF0;
-	PidStatsGetTotalWinAmt = sub_80A0B14;
-	GetGameTotalTurnCount = sub_80A0628;
-	GetGameTotalTime_unused = sub_80A05FC;
-	sub_080A86A0 = sub_80A95B4;
-	sub_080A8778 = sub_80A968C;
-	gChapterDataTable = gChapterInfo;
-	SetTalkPrintDelay = sub_8007F68;
-	StartTalkFace = sub_8008DA8;
-	HasConvoyAccess = sub_802ECE4;
-	PlaySeDelayed = sub_801525C;
-	ArenaBegin = sub_802EF4C;
-	ArenaGetMatchupGoldValue = sub_802F5A0;
-	ArenaGetResult = sub_802F5AC;
-	StartPartialGameLock = sub_8015020;
-	PutString = sub_8014B14;
-	sub_080A8838 = sub_80A974C;
-	ModifySaveLinkArenaStruct2B = sub_80A02A8;
-	AppendChapterNumberString = sub_80AB970;
-	CopyTextChar = sub_80ABAAC;
-	IsPointInQuad = sub_80ABBB4;
-	MsgExpand = sub_8013374;
-	SetFacePosition = sub_8007B80;
-	sub_080010F4 = sub_80010CC;
-	sub_0807764C = UpdateMapAnimScanlineInterlaced;
-	sub_08077680 = PrepareScanlineBufBlendAlphaGradient;
-	sub_08077860 = WorldFlushHBlankBldAlpha;
-	sub_080AEE74 = sub_80AFDAC;
-	gOpInfoImgSheetBuf = gEkrBg0QuakeVec;
-	gOpInfoRtlOamBuf = 0x02002038;
-	gOpInfoPalBuf = 0x02007838;
-	gOpInfoFrameBuf = 0x020078D8;
-	gClassReelMagicAnim = 0x0200A2D8;
-	gOpInfoMagicBgImgBuf = 0x0200A300;
-	gOpInfoMagicBgTsaBuf = 0x0200C300;
-	gOpInfoMagicObjImgBuf = 0x0200CB00;
-	gOpInfoTerrainBuf = 0x0200DB28;
-	gClassReelTexts = 0x0200FB28;
-	gOpInfoTerrainConf = 0x0200DB00;
-	gEpilogueEntCount = 0x02000888;
-	gEpilogueTotalLines = 0x02000884;
-	gEpilogueFontSt = 0x02000818;
-	gWmCanvas = 0x0200000C;
-	gWmHBlankFlags = 0x02000814;
-	gWmHBlankLine = 0x02000815;
-	gShopItemTexts = 0x0203EE48;
-	sShopHeadLocBak = 0x0203EE94;
-	gStr_EndingPeriod = gUnk_08622C5C;
-	gCharacterEndingTitleLut = gUnk_08DB85F4;
-	gCharacterEndingDefeatLut = gUnk_08DB875C;
-	SpriteLut_PlayerRank_08CEEB54 = gUnk_08DB8B10;
-	SpriteLut_PlayerRank_08CEEB6C = gUnk_08DB8B28;
-	Pal_EpilogueText = Pal_08190268;
-	Pal_WmMapSprite = Pal_UnitSprites;
-	gWmEventScripts = gWorldMapEvents;
-	gClassIntroGlyphWidths = gUnk_0844186C;
-	Img_ClassIntroFont = gUnk_0843F1A4;
-	gClassIntroLetterProcs = 0x0203F000;
-	Proc_Mark = sub_800463C;
-	gStr_EndingQuote = gUnk_08622C5C;
-	Tsa_PairedEndingWindow = gUnk_08617B20;
-	Tsa_PairedEndingNameplates = gUnk_0861766C;

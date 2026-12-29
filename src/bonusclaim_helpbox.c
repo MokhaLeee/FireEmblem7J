@@ -1,6 +1,6 @@
 #include "gbafe.h"
 
-char *sub_80AB970(int chapter, char *str, u8 unk)
+char *AppendChapterNumberString(int chapter, char *str, u8 unk)
 {
 	int lut[10];
 	char buf[0x20];
@@ -36,7 +36,7 @@ char *sub_80AB970(int chapter, char *str, u8 unk)
 	str = AppendString(p, str);
 	return str;
 }
-int sub_80ABAAC(char const **src, char **dst)
+int CopyTextChar(char const **src, char **dst)
 {
 	int len;
 	int width;
@@ -83,7 +83,7 @@ void sub_80ABB94(int x, int y, int msgId, ProcPtr parent)
 	proc->y = y;
 	proc->msgId = msgId;
 }
-bool sub_80ABBB4(int a, int b, int c, int d, int e, int f, int g, int h)
+bool IsPointInQuad(int a, int b, int c, int d, int e, int f, int g, int h)
 {
 	if (((c - a) * (f - b) - (d - b) * (e - a)) < 0)
 		return FALSE;

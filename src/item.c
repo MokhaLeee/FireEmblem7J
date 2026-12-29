@@ -929,9 +929,12 @@ bool IsItemUnsealedForUnit(struct Unit *unit, int item)
 	return (GetUnsealedWeaponPid(GetItemType(item)) == unit->pCharacterData->number) ? TRUE : FALSE;
 }
 
-SECTION(".data.flying_effectiveness")
-const u8 ItemEffectiveness_Flying[] __attribute__((aligned(1))) = {
-	CLASS_PEGASUS_KNIGHT, CLASS_FALCOKNIGHT,
-	CLASS_WYVERN_RIDER, CLASS_WYVERN_RIDER_F,
-	CLASS_WYVERN_LORD, CLASS_WYVERN_LORD_F, 0,
-};
+const char Str_ItemDisease[8] = "病気";
+const char Str_ItemAvoid[8] = "回避";
+const char Str_ItemCritical[8] = "必殺";
+const char Str_ItemDefense[8] = "守備";
+const char Str_ItemAttack[8] = "攻撃";
+const char Str_ItemBerserk[12] = "バサーク";
+const char Str_ItemSilence[12] = "サイレス";
+const char Str_ItemSleep[12] = "スリープ";
+const char Str_ItemPoison[12] = "ポイズン";

@@ -808,7 +808,7 @@ void sub_80B2D50(void)
 void sub_80B2D90(int chr, int pal)
 {
 	Decompress(Img_UiVArrow, (void *)((VRAM + 0x10000) + ((chr & 0x3FF) << 5)));
-	ApplyPalette(gUnknown_08405B0C, 0x10 + pal);
+	ApplyPalette(gUnk_0841E45C, 0x10 + pal);
 }
 void sub_80B2DD4(int x, int y, u16 oam2, int flip_en)
 {

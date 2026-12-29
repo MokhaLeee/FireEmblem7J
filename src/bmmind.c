@@ -344,7 +344,7 @@ void sub_802FD88(struct CombatActionProc *proc)
 	proc->unk_54 = NULL;
 
 	if (sub_802FD68(&gBattleActor.unit)) {
-		muProc = Proc_Find(gUnk_08D64F4C);
+		muProc = Proc_Find(ProcScr_Mu);
 		StartMuDeathFade(muProc);
 		proc->unk_54 = muProc;
 

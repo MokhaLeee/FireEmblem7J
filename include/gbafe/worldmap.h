@@ -220,7 +220,6 @@ extern struct WmFaceConfig const gWmFaceConfig;
 
 void InitSpriteTalk(int chr, int lines, int palid);
 ProcPtr StartTalkMsg(int x, int y, int id);
-void SetTalkPrintDelay(int delay);
 void StartWmFade(int mode, int x, int y, ProcPtr parent);
 
 struct WmCmdProc
@@ -236,7 +235,7 @@ extern struct ProcCmd CONST_DATA ProcScr_BmFadeIN[];
 extern const struct ProcCmd ProcScr_WmCmd[];
 extern const struct ProcCmd ProcScr_WmPalFadeOut[];
 extern const struct ProcCmd ProcScr_WmPalFadeIn[];
-extern u16 Pal_WmMapSprite[];
+extern u16 Pal_UnitSprites[];
 
 struct WmSpotlightProc
 {
@@ -290,11 +289,8 @@ struct WmPalFadeProc
 	/* 34 */ u16 colors[15];
 };
 PROC_SIZE_CHECK(struct WmPalFadeProc);
-extern EventScr const *CONST_DATA gWmEventScripts[];
+extern EventScr const *CONST_DATA gWorldMapEvents[];
 
-void sub_08077680(int y);
-void sub_0807764C(int x, int y, int r);
-void sub_08077860(void);
 void StartWmSpriteAnim(u32 slot, int id);
 void EndWmSpriteAnim(u32 slot);
 void StartWmMuMove(int idx, int x, int y, u32 flags);

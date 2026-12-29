@@ -234,9 +234,9 @@ void sub_809A0E8(struct PrepRankProc *proc)
 	sub_8099FE8();
 
 	if (gPlaySt.chapterModeIndex == 3)
-		sub_8008DA8(0x29, 0xD8, 0x58, 0x82, 0);
+		StartTalkFace(0x29, 0xD8, 0x58, 0x82, 0);
 	else
-		sub_8008DA8(0x32, 0xD8, 0x58, 0x82, 0);
+		StartTalkFace(0x32, 0xD8, 0x58, 0x82, 0);
 }
 
 void sub_809A214(struct PrepRankProc *proc)
@@ -602,7 +602,7 @@ void sub_809AD54(struct PrepRankProc *proc)
 	proc->unk_5c++;
 
 	EndFaceById(0);
-	sub_8008DA8(gCharacterData[pid - 1].portraitId, 0xD8, 0x58, 0x82, 0);
+	StartTalkFace(gCharacterData[pid - 1].portraitId, 0xD8, 0x58, 0x82, 0);
 
 	InitTalk(0x28, 0, 1);
 	StartCgText(0x16, 0x13, 0x12, 4, msg, (void *)(VRAM + 0x11000), 10, 0);
@@ -672,7 +672,7 @@ void sub_809AF38(struct PrepRankProc *proc)
 	sub_809AEDC(-x, -y);
 
 	if (proc->unk_3f != 0)
-		sub_8007B80(0, 0xD8 - x, 0x58 - y);
+		SetFacePosition(0, 0xD8 - x, 0x58 - y);
 
 	if (proc->timer == 10)
 		Proc_Break(proc);
@@ -730,7 +730,7 @@ void sub_809B098(struct PrepRankProc *proc)
 	sub_809AEDC(-x, -y);
 
 	if (proc->unk_3f != 0)
-		sub_8007B80(0, 0xD8 - x, 0x58 - y);
+		SetFacePosition(0, 0xD8 - x, 0x58 - y);
 
 	if (proc->timer == 10) {
 		Proc_Break(proc);
@@ -875,7 +875,7 @@ void sub_809B380(struct PrepDivinationProc *proc)
 		Proc_Goto(proc, 4);
 	}
 
-	sub_8008DA8(fid, 0xD4, 0x52, 0x202, 0);
+	StartTalkFace(fid, 0xD4, 0x52, 0x202, 0);
 }
 
 void sub_809B510(struct PrepDivinationProc *proc)
@@ -916,7 +916,7 @@ void sub_809B5F8(struct PrepDivinationProc *proc)
 
 void sub_809B654(void)
 {
-	sub_8008DA8(0x41, 0xD4, 0x52, 0x202, 0);
+	StartTalkFace(0x41, 0xD4, 0x52, 0x202, 0);
 }
 
 void sub_809B674(struct PrepDivinationProc *proc)

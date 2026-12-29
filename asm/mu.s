@@ -313,8 +313,8 @@ _0806C46C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_806C474
-sub_806C474: @ 0x0806C474
+	thumb_func_start StartUiStandingMu
+StartUiStandingMu: @ 0x0806C474
 	push {r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -385,7 +385,7 @@ _0806C4F2:
 	movs r0, #0
 	b _0806C730
 _0806C4FC:
-	ldr r1, _0806C528 @ =gUnk_08D64F4C
+	ldr r1, _0806C528 @ =ProcScr_Mu
 	adds r0, r1, #0
 	bl Proc_Find
 	cmp r0, #0
@@ -395,7 +395,7 @@ _0806C4FC:
 	movs r1, #0xfe
 	strh r1, [r0]
 _0806C510:
-	ldr r1, _0806C528 @ =gUnk_08D64F4C
+	ldr r1, _0806C528 @ =ProcScr_Mu
 	adds r0, r1, #0
 	movs r1, #5
 	bl Proc_Start
@@ -406,7 +406,7 @@ _0806C510:
 	movs r0, #0
 	b _0806C730
 	.align 2, 0
-_0806C528: .4byte gUnk_08D64F4C
+_0806C528: .4byte ProcScr_Mu
 _0806C52C:
 	ldr r0, [r7, #0xc]
 	movs r1, #0
@@ -749,7 +749,7 @@ MU_SetDefaultFacing_Auto: @ 0x0806C7CC
 	push {r7, lr}
 	sub sp, #4
 	mov r7, sp
-	ldr r1, _0806C7E4 @ =gUnk_08D64F4C
+	ldr r1, _0806C7E4 @ =ProcScr_Mu
 	adds r0, r1, #0
 	bl Proc_Find
 	str r0, [r7]
@@ -758,7 +758,7 @@ MU_SetDefaultFacing_Auto: @ 0x0806C7CC
 	bne _0806C7E8
 	b _0806C7EE
 	.align 2, 0
-_0806C7E4: .4byte gUnk_08D64F4C
+_0806C7E4: .4byte ProcScr_Mu
 _0806C7E8:
 	ldr r0, [r7]
 	bl sub_806C790
@@ -775,7 +775,7 @@ SetAutoMuMoveScript: @ 0x0806C7F8
 	sub sp, #8
 	mov r7, sp
 	str r0, [r7]
-	ldr r1, _0806C814 @ =gUnk_08D64F4C
+	ldr r1, _0806C814 @ =ProcScr_Mu
 	adds r0, r1, #0
 	bl Proc_Find
 	str r0, [r7, #4]
@@ -784,7 +784,7 @@ SetAutoMuMoveScript: @ 0x0806C7F8
 	bne _0806C818
 	b _0806C822
 	.align 2, 0
-_0806C814: .4byte gUnk_08D64F4C
+_0806C814: .4byte ProcScr_Mu
 _0806C818:
 	ldr r1, [r7, #4]
 	adds r0, r1, #0
@@ -801,7 +801,7 @@ _0806C822:
 MuExists: @ 0x0806C82C
 	push {r7, lr}
 	mov r7, sp
-	ldr r1, _0806C844 @ =gUnk_08D64F4C
+	ldr r1, _0806C844 @ =ProcScr_Mu
 	adds r0, r1, #0
 	bl Proc_Find
 	adds r1, r0, #0
@@ -812,7 +812,7 @@ MuExists: @ 0x0806C82C
 _0806C842:
 	b _0806C848
 	.align 2, 0
-_0806C844: .4byte gUnk_08D64F4C
+_0806C844: .4byte ProcScr_Mu
 _0806C848:
 	pop {r7}
 	pop {r1}
@@ -2459,14 +2459,14 @@ sub_806D47C: @ 0x0806D47C
 EndAllMus: @ 0x0806D4A4
 	push {r7, lr}
 	mov r7, sp
-	ldr r1, _0806D4B8 @ =gUnk_08D64F4C
+	ldr r1, _0806D4B8 @ =ProcScr_Mu
 	adds r0, r1, #0
 	bl Proc_EndEach
 	pop {r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806D4B8: .4byte gUnk_08D64F4C
+_0806D4B8: .4byte ProcScr_Mu
 
 	thumb_func_start EndMu
 EndMu: @ 0x0806D4BC
@@ -4342,8 +4342,8 @@ _0806E290:
 _0806E298: .4byte gUnk_08D64FEC
 _0806E29C: .4byte gPlaySt
 
-	thumb_func_start sub_806E2A0
-sub_806E2A0: @ 0x0806E2A0
+	thumb_func_start HideMu
+HideMu: @ 0x0806E2A0
 	push {r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -4365,8 +4365,8 @@ sub_806E2A0: @ 0x0806E2A0
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_806E2C8
-sub_806E2C8: @ 0x0806E2C8
+	thumb_func_start ShowMu
+ShowMu: @ 0x0806E2C8
 	push {r7, lr}
 	sub sp, #4
 	mov r7, sp
@@ -5226,14 +5226,14 @@ sub_806E8DC: @ 0x0806E8DC
 sub_806E930: @ 0x0806E930
 	push {r7, lr}
 	mov r7, sp
-	ldr r0, _0806E944 @ =gUnk_08D64F4C
+	ldr r0, _0806E944 @ =ProcScr_Mu
 	ldr r1, _0806E948 @ =sub_806E94C
 	bl Proc_ForEach
 	pop {r7}
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E944: .4byte gUnk_08D64F4C
+_0806E944: .4byte ProcScr_Mu
 _0806E948: .4byte sub_806E94C
 
 	thumb_func_start sub_806E94C
@@ -5332,8 +5332,8 @@ sub_806E974: @ 0x0806E974
 	bx r0
 	.align 2, 0
 
-	thumb_func_start sub_806EA0C
-sub_806EA0C: @ 0x0806EA0C
+	thumb_func_start SetMuPal
+SetMuPal: @ 0x0806EA0C
 	push {r7, lr}
 	sub sp, #8
 	mov r7, sp

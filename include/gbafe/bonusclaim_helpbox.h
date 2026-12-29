@@ -15,12 +15,12 @@ struct BonusClaimHelpBoxProc
 extern int gUnk_0843943C[];
 extern struct ProcCmd gUnk_08DAE4E4[];
 
-char *sub_80AB970(int chapter, char *str, u8 unk);
-int sub_80ABAAC(char const **src, char **dst);
+char *AppendChapterNumberString(int chapter, char *str, u8 unk);
+int CopyTextChar(char const **src, char **dst);
 void sub_80ABAE0(void);
 void sub_80ABAEC(int speed);
 void sub_80ABB08(int songId);
 void sub_80ABB24(struct BonusClaimHelpBoxProc *proc);
 void sub_80ABB50(struct BonusClaimHelpBoxProc *proc);
 void sub_80ABB94(int x, int y, int msgId, ProcPtr parent);
-bool sub_80ABBB4(int a, int b, int c, int d, int e, int f, int g, int h);
+bool IsPointInQuad(int a, int b, int c, int d, int e, int f, int g, int h);

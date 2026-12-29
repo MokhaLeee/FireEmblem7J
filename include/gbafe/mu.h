@@ -104,6 +104,8 @@ struct MuConfig
 	/* 48 */ struct MuProc *mu;
 };
 
+extern struct ProcCmd ProcScr_Mu[];
+
 void MU_Init(void);
 // sub_806C274
 struct MuProc *StartMu(struct Unit *unit);
@@ -111,7 +113,7 @@ struct MuProc *StartMu(struct Unit *unit);
 // EnableMuCamera
 void DisableMuCamera(struct MuProc *mu);
 struct MuProc *StartUiMu(struct Unit *unit, int x, int y);
-// sub_806C474
+void StartUiStandingMu(struct MuProc *proc);
 // StartMuInternal
 // SetMuFacing
 // sub_806C790
@@ -169,8 +171,9 @@ void StartMuDeathFade(struct MuProc *mu);
 // sub_806E07C
 // sub_806E154
 // sub_806E204
-// sub_806E2A0
-// sub_806E2C8
+void HideMu(struct MuProc *proc);
+void ShowMu(struct MuProc *proc);
+void SetMuPal(struct MuProc *proc, unsigned pal);
 void SetMuScreenPosition(struct MuProc *mu, int x, int y);
 // sub_806E334
 // sub_806E380

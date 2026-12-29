@@ -22,8 +22,8 @@ gUnk_08D8AB2C:	@ 0x08D8AB2C
 gUnk_08D8ABD4:	@ 0x08D8ABD4
 	.incbin "FireEmblem7J.base.gba", 0xD8ABD4, 0xD8AC98 - 0xD8ABD4
 
-	.global gUnk_08D8AC98
-gUnk_08D8AC98:	@ 0x08D8AC98
+	.global gMid_Lv
+gMid_Lv:	@ 0x08D8AC98
 	.incbin "FireEmblem7J.base.gba", 0xD8AC98, 0xD8AE00 - 0xD8AC98
 
 	.global gChapTitleConfig

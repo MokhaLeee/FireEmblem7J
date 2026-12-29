@@ -1243,7 +1243,7 @@ u8 sub_8022FF0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	}
 
 	sub_8024520(gActiveUnit);
-	sub_804B664(&gUnk_08C04EF4);
+	sub_804B664(&gSelectInfo_Talk);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
@@ -1283,7 +1283,7 @@ u8 sub_8023088(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	}
 
 	sub_8024554(gActiveUnit);
-	sub_804B664(&gUnk_08C04ED4);
+	sub_804B664(&gSelectInfo_Support);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
@@ -1501,7 +1501,7 @@ u8 sub_8023454(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	sub_8024990(gActiveUnit);
 
-	sub_804B664(&gUnk_08C04EB4);
+	sub_804B664(&gSelectInfo_Steal);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
@@ -1845,7 +1845,7 @@ u8 sub_8023B4C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 		return MENU_ACT_SND6B;
 
 	sub_8024904(gActiveUnit);
-	sub_804B664(&gUnk_08C04E54);
+	sub_804B664(&gSelectInfo_Refresh);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_ENDFACE;
 }

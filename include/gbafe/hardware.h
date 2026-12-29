@@ -400,6 +400,7 @@ void DisableBgSync(int bits);
 void EnablePalSync(void);
 void DisablePalSync(void);
 void ApplyPaletteExt(void const * data, int startOffset, int size);
+void ApplyScaledPalette(const u16 *src, int offset, int size, int factor);
 void SyncDispIo(void);
 int GetBgChrOffset(int bg);
 int GetBgChrId(int bg, int offset);

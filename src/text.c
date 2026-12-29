@@ -231,7 +231,7 @@ void GetStringTextBox(char const * str, int * out_width, int * out_height)
     *out_width = 0;
     *out_height = 0;
 
-    str = sub_8013374();
+    str = MsgExpand();
 
     while (*str != 0 && *str != 1)
     {

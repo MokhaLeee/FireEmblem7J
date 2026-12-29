@@ -210,8 +210,8 @@ TsaConfig_PrepMuralBackground:	@ 0x08426FF2
 Pal_PrepMuralBackground:	@ 0x08427954
 	.incbin "FireEmblem7J.base.gba", 0x427954, 0x427974 - 0x427954
 
-	.global gUnk_08427974
-gUnk_08427974:	@ 0x08427974
+	.global Img_UiVArrow
+Img_UiVArrow:	@ 0x08427974
 	.incbin "FireEmblem7J.base.gba", 0x427974, 0x427A48 - 0x427974
 
 	.global gUnk_08427A48

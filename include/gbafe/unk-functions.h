@@ -45,7 +45,7 @@ struct Trap *RemoveTrapAndRestoreTerrain(struct Trap *trap);
 
 // DecodeMsg
 // DecodeMsgInBuffer
-// sub_8013374
+// MsgExpand
 // sub_8013488
 
 /* util.h */
@@ -85,7 +85,7 @@ int GetConvoyItemCount(void);
 int AddItemToConvoy(int item);
 // RemoveItemFromConvoy
 // GetConvoyItemSlot
-// sub_802ECE4
+// HasConvoyAccess
 // sub_802ED30
 // GetSupplyUnit
 void InitUnitStack(void *buf);
@@ -93,7 +93,7 @@ void PushUnit(struct Unit *unit);
 void LoadPlayerUnitsFromUnitStack(void);
 // LoadPlayerUnitsFromUnitStack2
 // sub_802EE6C
-// sub_802EF4C
+// ArenaBegin
 // sub_802EF68
 // sub_802EF8C
 // sub_802EFB8
@@ -107,8 +107,8 @@ void LoadPlayerUnitsFromUnitStack(void);
 // sub_802F2E0
 // sub_802F428
 // sub_802F578
-// sub_802F5A0
-// sub_802F5AC
+// ArenaGetMatchupGoldValue
+// ArenaGetResult
 // ArenaSetResult
 // ArenaContinueBattle
 s8 sub_802F624(struct Unit *unit);
@@ -403,7 +403,7 @@ s8 HandlePostActionTraps(ProcPtr proc);
 // sub_806E930
 // sub_806E94C
 // sub_806E974
-// sub_806EA0C
+// SetMuPal
 // sub_806EA64
 // GetUnitMu
 
@@ -699,15 +699,15 @@ void StartSupportUnitSubScreen(s8 fromPrepScreen, int unitIndex, ProcPtr parent)
 /* chapter-title.h */
 /* cursor_hand.h */
 
-// sub_80AB970
-// sub_80ABAAC
+// AppendChapterNumberString
+// CopyTextChar
 // sub_80ABAE0
 // sub_80ABAEC
 // sub_80ABB08
 // sub_80ABB24
 // sub_80ABB50
 // sub_80ABB94
-// sub_80ABBB4
+// IsPointInQuad
 // sub_80ABC04
 // sub_80ABC28
 // sub_80ABC4C

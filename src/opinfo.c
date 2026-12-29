@@ -729,7 +729,7 @@ void sub_80B07EC(struct OpInfoClassDisplayProc *proc)
 void sub_80B0BF4(struct OpInfoClassDisplayProc *proc)
 {
 	if (proc->timer2 == 400) {
-		if (sub_080AEE74()) {
+		if (sub_80AFDAC()) {
 			FadeBgmOut(60);
 			Proc_Goto(proc, 7);
 		} else {

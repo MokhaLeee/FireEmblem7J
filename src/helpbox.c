@@ -343,7 +343,7 @@ void sub_808368C(struct ProcHelpBoxIntro *proc)
 
 	DecodeMsg(proc->msg);
 
-	otherProc->string = sub_8013374();
+	otherProc->string = MsgExpand();
 	otherProc->chars_per_step = 1;
 	otherProc->step = 0;
 
@@ -1050,7 +1050,7 @@ void DrawBoxDialogueText(int x, int y, int msg)
 
 	DecodeMsg(proc->msg);
 
-	GetBoxDialogueSize(sub_8013374(), &wInner, &hInner);
+	GetBoxDialogueSize(MsgExpand(), &wInner, &hInner);
 
 	SetTextFontGlyphs(TEXT_GLYPHS_SYSTEM);
 
@@ -1574,7 +1574,7 @@ void sub_8084E8C(struct HelpBox8A01800Proc *proc)
 
 	DecodeMsg(proc->unk_5c);
 
-	otherProc->str = sub_8013374();
+	otherProc->str = MsgExpand();
 	otherProc->unk_54 = proc->unk_2c;
 	otherProc->unk_55 = proc->unk_30;
 

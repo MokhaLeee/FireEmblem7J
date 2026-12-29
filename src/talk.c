@@ -157,7 +157,7 @@ int sub_8007F58(int flag)
 	return sTalkSt->unk_80 & flag;
 }
 
-void sub_8007F68(s8 delay)
+void SetTalkPrintDelay(s8 delay)
 {
 	sTalkSt->print_delay = delay;
 	if (sTalkSt->print_delay < 0)
@@ -774,7 +774,7 @@ void sub_8008CC4(ProcPtr proc)
 	}
 }
 
-struct FaceProc *sub_8008DA8(int fid, int x, int y, int disp, int talk_face)
+struct FaceProc *StartTalkFace(int fid, int x, int y, int disp, int talk_face)
 {
 	return sTalkSt->faces[talk_face] = StartFaceAuto(fid, x, y, disp);
 }
@@ -1853,7 +1853,7 @@ void sub_800A3C8(struct Proc *proc)
 			SetTalkFlag(1);
 			SetTalkFlag(2);
 			SetTalkFlag(4);
-			sub_8007F68(-1);
+			SetTalkPrintDelay(-1);
 			TalkBgSync(1);
 		} else {
 			if (gpKeySt->pressed & 1) {

@@ -124,7 +124,7 @@ void SetTalkFlag(int talk_flags);
 void sub_8007F38(ProcFunc func);
 // ??? sub_8007F44
 // ??? sub_8007F58
-// ??? sub_8007F68
+void SetTalkPrintDelay(s8 delay);
 void SetTalkPrintColor(u8 color);
 // ??? sub_8007FC0
 // ??? sub_8008074
@@ -139,7 +139,7 @@ void ResumeTalk(void);
 int TalkInterpret(ProcPtr proc);
 void SetActiveTalkFace(int);
 void sub_8008CC4(ProcPtr proc);
-struct FaceProc *sub_8008DA8(int fid, int x, int y, int disp, int talk_face);
+struct FaceProc *StartTalkFace(int fid, int x, int y, int disp, int talk_face);
 // ??? sub_8008DC8
 void sub_8008DFC(int talk_face, int toBack);
 void sub_8008E58(int talkFaceFrom, int talkFaceTo);

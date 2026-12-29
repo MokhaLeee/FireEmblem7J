@@ -128,7 +128,7 @@ ProcPtr LoadUiSpinningArrowGfx(s32 kind, s32 chr, s32 palId)
             Decompress(gUnk_08427A48, (void *) (chr + (VRAM + 0x10000)));
 
         if (kind == 1)
-            Decompress(gUnk_08427974, (void *) (chr + (VRAM + 0x10000)));
+            Decompress(Img_UiVArrow, (void *) (chr + (VRAM + 0x10000)));
 
         proc->oam2 = (chr >> 5) + OAM2_PAL(palId);
         proc->kind = kind;

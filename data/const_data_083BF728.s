@@ -32,16 +32,16 @@ gUnk_083F44FC:	@ 0x083F44FC
 gUnk_083F641C:	@ 0x083F641C
 	.incbin "FireEmblem7J.base.gba", 0x3F641C, 0x3F64B8 - 0x3F641C
 
-	.global gUnk_083F64B8
-gUnk_083F64B8:	@ 0x083F64B8
+	.global Img_ArenaBuildingFront
+Img_ArenaBuildingFront:	@ 0x083F64B8
 	.incbin "FireEmblem7J.base.gba", 0x3F64B8, 0x3F9094 - 0x3F64B8
 
-	.global gUnk_083F9094
-gUnk_083F9094:	@ 0x083F9094
+	.global Tsa_ArenaBuildingFront
+Tsa_ArenaBuildingFront:	@ 0x083F9094
 	.incbin "FireEmblem7J.base.gba", 0x3F9094, 0x3F9548 - 0x3F9094
 
-	.global gUnk_083F9548
-gUnk_083F9548:	@ 0x083F9548
+	.global Pal_ArenaBuildingFront
+Pal_ArenaBuildingFront:	@ 0x083F9548
 	.incbin "FireEmblem7J.base.gba", 0x3F9548, 0x3F95C8 - 0x3F9548
 
 	.global gUnk_083F95C8
@@ -108,12 +108,12 @@ gUnk_083FAC88:	@ 0x083FAC88
 gUnk_083FACA8:	@ 0x083FACA8
 	.incbin "FireEmblem7J.base.gba", 0x3FACA8, 0x3FAD4C - 0x3FACA8
 
-	.global gUnk_083FAD4C
-gUnk_083FAD4C:	@ 0x083FAD4C
+	.global Tsa_ShopWindows
+Tsa_ShopWindows:	@ 0x083FAD4C
 	.incbin "FireEmblem7J.base.gba", 0x3FAD4C, 0x3FAE28 - 0x3FAD4C
 
-	.global gUnk_083FAE28
-gUnk_083FAE28:	@ 0x083FAE28
+	.global Img_ShopGoldBox
+Img_ShopGoldBox:	@ 0x083FAE28
 	.incbin "FireEmblem7J.base.gba", 0x3FAE28, 0x3FAEE0 - 0x3FAE28
 
 	.global gUnk_083FAEE0

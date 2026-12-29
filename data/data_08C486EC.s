@@ -174,38 +174,3 @@ gUnk_08C542F0:	@ 0x08C542F0
 	.global FaceInfoTable
 FaceInfoTable:	@ 0x08D5E23C
 	.incbin "FireEmblem7J.base.gba", 0xD5E23C, 0xD5FB8A - 0xD5E23C
-
-	.section .data.after_flying_effectiveness
-	.incbin "FireEmblem7J.base.gba", 0xD5FB91, 0xD5FB95 - 0xD5FB91
-
-	.section .data.after_promotion0
-	.incbin "FireEmblem7J.base.gba", 0xD5FBB1, 0xD5FBB5 - 0xD5FBB1
-
-	.section .data.after_promotion1
-	.incbin "FireEmblem7J.base.gba", 0xD5FBD1, 0xD5FBD9 - 0xD5FBD1
-
-	.section .data.after_promotion2
-	.incbin "FireEmblem7J.base.gba", 0xD5FBDE, 0xD5FBE1 - 0xD5FBDE
-
-	.section .data.after_promotion3
-	.incbin "FireEmblem7J.base.gba", 0xD5FBE3, 0xD6136C - 0xD5FBE3
-
-	.global gUnitSpecificBanimConfigs
-gUnitSpecificBanimConfigs:	@ 0x08D6136C
-	.incbin "FireEmblem7J.base.gba", 0xD6136C, 0xD613B8 - 0xD6136C
-
-	.global gUnk_08D613B8
-gUnk_08D613B8:	@ 0x08D613B8
-	.incbin "FireEmblem7J.base.gba", 0xD613B8, 0xD6164A - 0xD613B8
-
-	.global gUnk_08D6164A
-gUnk_08D6164A:	@ 0x08D6164A
-	.incbin "FireEmblem7J.base.gba", 0xD6164A, 0xD61678 - 0xD6164A
-
-	.global gSpellAssocData
-gSpellAssocData:	@ 0x08D61678
-	.incbin "FireEmblem7J.base.gba", 0xD61678, 0xD61E78 - 0xD61678
-
-	.global AffinityBonuses
-AffinityBonuses:	@ 0x08D61E78
-	.incbin "FireEmblem7J.base.gba", 0xD61E78, 0xD62110 - 0xD61E78

@@ -52,48 +52,48 @@ gUnk_0843F144:	@ 0x0843F144
 Pal_TutorialHighlight:	@ 0x0843F164
 	.incbin "FireEmblem7J.base.gba", 0x43F164, 0x43F1A4 - 0x43F164
 
-	.global gUnk_0843F1A4
-gUnk_0843F1A4:	@ 0x0843F1A4
+	.global Img_ClassIntroIcons
+Img_ClassIntroIcons:	@ 0x0843F1A4
 	.incbin "FireEmblem7J.base.gba", 0x43F1A4, 0x43FB60 - 0x43F1A4
 
-	.global gUnk_0843FB60
-gUnk_0843FB60:	@ 0x0843FB60
+	.global Pal_ClassIntroIcons
+Pal_ClassIntroIcons:	@ 0x0843FB60
 	.incbin "FireEmblem7J.base.gba", 0x43FB60, 0x43FBE0 - 0x43FB60
 
-	.global gUnk_0843FBE0
-gUnk_0843FBE0:	@ 0x0843FBE0
+	.global Img_ClassReel_UiBox
+Img_ClassReel_UiBox:	@ 0x0843FBE0
 	.incbin "FireEmblem7J.base.gba", 0x43FBE0, 0x43FDC8 - 0x43FBE0
 
-	.global gUnk_0843FDC8
-gUnk_0843FDC8:	@ 0x0843FDC8
+	.global Pal_ClassReel_UiBox
+Pal_ClassReel_UiBox:	@ 0x0843FDC8
 	.incbin "FireEmblem7J.base.gba", 0x43FDC8, 0x43FDE8 - 0x43FDC8
 
-	.global gUnk_0843FDE8
-gUnk_0843FDE8:	@ 0x0843FDE8
+	.global Tsa_ClassReel_UiBox
+Tsa_ClassReel_UiBox:	@ 0x0843FDE8
 	.incbin "FireEmblem7J.base.gba", 0x43FDE8, 0x440300 - 0x43FDE8
 
-	.global gUnk_08440300
-gUnk_08440300:	@ 0x08440300
+	.global Pal_ClassReel_InfoBg
+Pal_ClassReel_InfoBg:	@ 0x08440300
 	.incbin "FireEmblem7J.base.gba", 0x440300, 0x440320 - 0x440300
 
-	.global gUnk_08440320
-gUnk_08440320:	@ 0x08440320
+	.global Tsa_ClassReel_InfoBg
+Tsa_ClassReel_InfoBg:	@ 0x08440320
 	.incbin "FireEmblem7J.base.gba", 0x440320, 0x440838 - 0x440320
 
-	.global gUnk_08440838
-gUnk_08440838:	@ 0x08440838
+	.global Img_ClassDisplayFont
+Img_ClassDisplayFont:	@ 0x08440838
 	.incbin "FireEmblem7J.base.gba", 0x440838, 0x44182C - 0x440838
 
-	.global gUnk_0844182C
-gUnk_0844182C:	@ 0x0844182C
+	.global Pal_ClassDisplayFont
+Pal_ClassDisplayFont:	@ 0x0844182C
 	.incbin "FireEmblem7J.base.gba", 0x44182C, 0x44186C - 0x44182C
 
-	.global gUnk_0844186C
-gUnk_0844186C:	@ 0x0844186C
+	.global Pal_ClassIntroFont
+Pal_ClassIntroFont:	@ 0x0844186C
 	.incbin "FireEmblem7J.base.gba", 0x44186C, 0x44BCB8 - 0x44186C
 
-	.global gUnk_0844BCB8
-gUnk_0844BCB8:	@ 0x0844BCB8
+	.global gClassReelStatLabels
+gClassReelStatLabels:	@ 0x0844BCB8
 	.incbin "FireEmblem7J.base.gba", 0x44BCB8, 0x44BCD0 - 0x44BCB8
 
 	.global gUnk_0844BCD0
@@ -108,32 +108,32 @@ gUnk_0844BF6C:	@ 0x0844BF6C
 gUnk_0844BFA0:	@ 0x0844BFA0
 	.incbin "FireEmblem7J.base.gba", 0x44BFA0, 0x44C0B8 - 0x44BFA0
 
-	.global gUnk_0844C0B8
-gUnk_0844C0B8:	@ 0x0844C0B8
+	.global Img_Wm_08421C78
+Img_Wm_08421C78:	@ 0x0844C0B8
 	.incbin "FireEmblem7J.base.gba", 0x44C0B8, 0x44C5A0 - 0x44C0B8
 
-	.global gUnk_0844C5A0
-gUnk_0844C5A0:	@ 0x0844C5A0
+	.global Sprite_WmIcon
+Sprite_WmIcon:	@ 0x0844C5A0
 	.incbin "FireEmblem7J.base.gba", 0x44C5A0, 0x44C614 - 0x44C5A0
 
-	.global gUnk_0844C614
-gUnk_0844C614:	@ 0x0844C614
+	.global Pal_Wm_084221D4
+Pal_Wm_084221D4:	@ 0x0844C614
 	.incbin "FireEmblem7J.base.gba", 0x44C614, 0x44C9E8 - 0x44C614
 
-	.global gUnk_0844C9E8
-gUnk_0844C9E8:	@ 0x0844C9E8
+	.global Pal_Wm_084225A8
+Pal_Wm_084225A8:	@ 0x0844C9E8
 	.incbin "FireEmblem7J.base.gba", 0x44C9E8, 0x44F1E8 - 0x44C9E8
 
-	.global gUnk_0844F1E8
-gUnk_0844F1E8:	@ 0x0844F1E8
+	.global Pal_Wm_08424CD8
+Pal_Wm_08424CD8:	@ 0x0844F1E8
 	.incbin "FireEmblem7J.base.gba", 0x44F1E8, 0x44F5CC - 0x44F1E8
 
-	.global gUnk_0844F5CC
-gUnk_0844F5CC:	@ 0x0844F5CC
+	.global Pal_WmUnitAnimB
+Pal_WmUnitAnimB:	@ 0x0844F5CC
 	.incbin "FireEmblem7J.base.gba", 0x44F5CC, 0x44F64C - 0x44F5CC
 
-	.global gUnk_0844F64C
-gUnk_0844F64C:	@ 0x0844F64C
+	.global Pal_WmUnitAnimA
+Pal_WmUnitAnimA:	@ 0x0844F64C
 	.incbin "FireEmblem7J.base.gba", 0x44F64C, 0x452AD4 - 0x44F64C
 
 	.global gUnk_08452AD4
@@ -172,148 +172,148 @@ Pal_CandleFlameBlendSource:	@ 0x0857E570
 Pal_ZephielEpilogueBlendSource:	@ 0x08583EE4
 	.incbin "FireEmblem7J.base.gba", 0x583EE4, 0x5AE7BC - 0x583EE4
 
-	.global gUnk_085AE7BC
-gUnk_085AE7BC:	@ 0x085AE7BC
+	.global Pal_WmMap
+Pal_WmMap:	@ 0x085AE7BC
 	.incbin "FireEmblem7J.base.gba", 0x5AE7BC, 0x60A86C - 0x5AE7BC
 
-	.global gUnk_0860A86C
-gUnk_0860A86C:	@ 0x0860A86C
+	.global Pal_WmMapA
+Pal_WmMapA:	@ 0x0860A86C
 	.incbin "FireEmblem7J.base.gba", 0x60A86C, 0x60A8EC - 0x60A86C
 
-	.global gUnk_0860A8EC
-gUnk_0860A8EC:	@ 0x0860A8EC
+	.global Img_WmMapA
+Img_WmMapA:	@ 0x0860A8EC
 	.incbin "FireEmblem7J.base.gba", 0x60A8EC, 0x60F964 - 0x60A8EC
 
-	.global gUnk_0860F964
-gUnk_0860F964:	@ 0x0860F964
+	.global Tsa_WmMapA
+Tsa_WmMapA:	@ 0x0860F964
 	.incbin "FireEmblem7J.base.gba", 0x60F964, 0x60FE18 - 0x60F964
 
-	.global gUnk_0860FE18
-gUnk_0860FE18:	@ 0x0860FE18
+	.global Pal_WmMapB
+Pal_WmMapB:	@ 0x0860FE18
 	.incbin "FireEmblem7J.base.gba", 0x60FE18, 0x60FE98 - 0x60FE18
 
-	.global gUnk_0860FE98
-gUnk_0860FE98:	@ 0x0860FE98
+	.global Img_WmMapB
+Img_WmMapB:	@ 0x0860FE98
 	.incbin "FireEmblem7J.base.gba", 0x60FE98, 0x6151B8 - 0x60FE98
 
-	.global gUnk_086151B8
-gUnk_086151B8:	@ 0x086151B8
+	.global Tsa_WmMapB
+Tsa_WmMapB:	@ 0x086151B8
 	.incbin "FireEmblem7J.base.gba", 0x6151B8, 0x615A4C - 0x6151B8
 
-	.global gUnk_08615A4C
-gUnk_08615A4C:	@ 0x08615A4C
+	.global Tsa_CommGameBgScreen
+Tsa_CommGameBgScreen:	@ 0x08615A4C
 	.incbin "FireEmblem7J.base.gba", 0x615A4C, 0x615F00 - 0x615A4C
 
-	.global gUnk_08615F00
-gUnk_08615F00:	@ 0x08615F00
+	.global Pal_CommGameBgScreen
+Pal_CommGameBgScreen:	@ 0x08615F00
 	.incbin "FireEmblem7J.base.gba", 0x615F00, 0x615F40 - 0x615F00
 
-	.global gUnk_08615F40
-gUnk_08615F40:	@ 0x08615F40
+	.global Pal_CharacterEndingMenu
+Pal_CharacterEndingMenu:	@ 0x08615F40
 	.incbin "FireEmblem7J.base.gba", 0x615F40, 0x615F80 - 0x615F40
 
-	.global gUnk_08615F80
-gUnk_08615F80:	@ 0x08615F80
+	.global Img_CharacterEndingMenu
+Img_CharacterEndingMenu:	@ 0x08615F80
 	.incbin "FireEmblem7J.base.gba", 0x615F80, 0x6167D0 - 0x615F80
 
-	.global gUnk_086167D0
-gUnk_086167D0:	@ 0x086167D0
+	.global Tsa_CharacterEnding_TopBorder
+Tsa_CharacterEnding_TopBorder:	@ 0x086167D0
 	.incbin "FireEmblem7J.base.gba", 0x6167D0, 0x61684C - 0x6167D0
 
-	.global gUnk_0861684C
-gUnk_0861684C:	@ 0x0861684C
+	.global Tsa_CharacterEnding_BottomBorder
+Tsa_CharacterEnding_BottomBorder:	@ 0x0861684C
 	.incbin "FireEmblem7J.base.gba", 0x61684C, 0x6168C8 - 0x61684C
 
-	.global gUnk_086168C8
-gUnk_086168C8:	@ 0x086168C8
+	.global Tsa_SoloEndingNameplate
+Tsa_SoloEndingNameplate:	@ 0x086168C8
 	.incbin "FireEmblem7J.base.gba", 0x6168C8, 0x616D7C - 0x6168C8
 
-	.global gUnk_08616D7C
-gUnk_08616D7C:	@ 0x08616D7C
+	.global Tsa_SoloEndingWindow
+Tsa_SoloEndingWindow:	@ 0x08616D7C
 	.incbin "FireEmblem7J.base.gba", 0x616D7C, 0x61766C - 0x616D7C
 
-	.global gUnk_0861766C
-gUnk_0861766C:	@ 0x0861766C
+	.global Tsa_PairedEndingNameplates
+Tsa_PairedEndingNameplates:	@ 0x0861766C
 	.incbin "FireEmblem7J.base.gba", 0x61766C, 0x617B20 - 0x61766C
 
-	.global gUnk_08617B20
-gUnk_08617B20:	@ 0x08617B20
+	.global Tsa_PairedEndingWindow
+Tsa_PairedEndingWindow:	@ 0x08617B20
 	.incbin "FireEmblem7J.base.gba", 0x617B20, 0x618410 - 0x617B20
 
-	.global gUnk_08618410
-gUnk_08618410:	@ 0x08618410
+	.global Pal_FinScreen
+Pal_FinScreen:	@ 0x08618410
 	.incbin "FireEmblem7J.base.gba", 0x618410, 0x618430 - 0x618410
 
-	.global gUnk_08618430
-gUnk_08618430:	@ 0x08618430
+	.global Img_FinScreen
+Img_FinScreen:	@ 0x08618430
 	.incbin "FireEmblem7J.base.gba", 0x618430, 0x61882C - 0x618430
 
-	.global gUnk_0861882C
-gUnk_0861882C:	@ 0x0861882C
+	.global Tsa_FinScreen
+Tsa_FinScreen:	@ 0x0861882C
 	.incbin "FireEmblem7J.base.gba", 0x61882C, 0x618CE0 - 0x61882C
 
-	.global gUnk_08618CE0
-gUnk_08618CE0:	@ 0x08618CE0
+	.global Pal_PlayerRankBg
+Pal_PlayerRankBg:	@ 0x08618CE0
 	.incbin "FireEmblem7J.base.gba", 0x618CE0, 0x618D20 - 0x618CE0
 
-	.global gUnk_08618D20
-gUnk_08618D20:	@ 0x08618D20
+	.global Img_PlayerRankLetters
+Img_PlayerRankLetters:	@ 0x08618D20
 	.incbin "FireEmblem7J.base.gba", 0x618D20, 0x61A360 - 0x618D20
 
-	.global gUnk_0861A360
-gUnk_0861A360:	@ 0x0861A360
+	.global Pal_PlayerRankLetters
+Pal_PlayerRankLetters:	@ 0x0861A360
 	.incbin "FireEmblem7J.base.gba", 0x61A360, 0x61A380 - 0x61A360
 
-	.global gUnk_0861A380
-gUnk_0861A380:	@ 0x0861A380
+	.global Pal_PlayerRankUnk_085DFA90
+Pal_PlayerRankUnk_085DFA90:	@ 0x0861A380
 	.incbin "FireEmblem7J.base.gba", 0x61A380, 0x61A3A0 - 0x61A380
 
-	.global gUnk_0861A3A0
-gUnk_0861A3A0:	@ 0x0861A3A0
+	.global Pal_PlayerRankUnk_085DFAB0
+Pal_PlayerRankUnk_085DFAB0:	@ 0x0861A3A0
 	.incbin "FireEmblem7J.base.gba", 0x61A3A0, 0x61A3E0 - 0x61A3A0
 
-	.global gUnk_0861A3E0
-gUnk_0861A3E0:	@ 0x0861A3E0
+	.global Pal_PlayerRankUnk_085DFAF0
+Pal_PlayerRankUnk_085DFAF0:	@ 0x0861A3E0
 	.incbin "FireEmblem7J.base.gba", 0x61A3E0, 0x61A420 - 0x61A3E0
 
-	.global gUnk_0861A420
-gUnk_0861A420:	@ 0x0861A420
+	.global Pal_TurnRecordBg
+Pal_TurnRecordBg:	@ 0x0861A420
 	.incbin "FireEmblem7J.base.gba", 0x61A420, 0x61A460 - 0x61A420
 
-	.global gUnk_0861A460
-gUnk_0861A460:	@ 0x0861A460
+	.global Tsa_TurnRecordBg
+Tsa_TurnRecordBg:	@ 0x0861A460
 	.incbin "FireEmblem7J.base.gba", 0x61A460, 0x61A914 - 0x61A460
 
-	.global gUnk_0861A914
-gUnk_0861A914:	@ 0x0861A914
+	.global Tsa_PlayerRankBg
+Tsa_PlayerRankBg:	@ 0x0861A914
 	.incbin "FireEmblem7J.base.gba", 0x61A914, 0x61AB70 - 0x61A914
 
-	.global gUnk_0861AB70
-gUnk_0861AB70:	@ 0x0861AB70
+	.global Pal_EndingCgScroll
+Pal_EndingCgScroll:	@ 0x0861AB70
 	.incbin "FireEmblem7J.base.gba", 0x61AB70, 0x622B38 - 0x61AB70
 
-	.global gUnk_08622B38
-gUnk_08622B38:	@ 0x08622B38
+	.global gWmSpriteAnimTable
+gWmSpriteAnimTable:	@ 0x08622B38
 	.incbin "FireEmblem7J.base.gba", 0x622B38, 0x622BEC - 0x622B38
 
-	.global gUnk_08622BEC
-gUnk_08622BEC:	@ 0x08622BEC
+	.global gWmUnitPalAnimSeq
+gWmUnitPalAnimSeq:	@ 0x08622BEC
 	.incbin "FireEmblem7J.base.gba", 0x622BEC, 0x622C24 - 0x622BEC
 
-	.global gUnk_08622C24
-gUnk_08622C24:	@ 0x08622C24
+	.global gWmFaceConfig
+gWmFaceConfig:	@ 0x08622C24
 	.incbin "FireEmblem7J.base.gba", 0x622C24, 0x622C44 - 0x622C24
 
-	.global gUnk_08622C44
-gUnk_08622C44:	@ 0x08622C44
+	.global gGameSurvivalRankThresholds
+gGameSurvivalRankThresholds:	@ 0x08622C44
 	.incbin "FireEmblem7J.base.gba", 0x622C44, 0x622C48 - 0x622C44
 
-	.global gUnk_08622C48
-gUnk_08622C48:	@ 0x08622C48
+	.global gCombatRankThresholds
+gCombatRankThresholds:	@ 0x08622C48
 	.incbin "FireEmblem7J.base.gba", 0x622C48, 0x622C4C - 0x622C48
 
-	.global gUnk_08622C4C
-gUnk_08622C4C:	@ 0x08622C4C
+	.global gChapterSurvivalRankThresholds
+gChapterSurvivalRankThresholds:	@ 0x08622C4C
 	.incbin "FireEmblem7J.base.gba", 0x622C4C, 0x622C50 - 0x622C4C
 
 	.global gUnk_08622C50
@@ -328,8 +328,8 @@ gUnk_08622C54:	@ 0x08622C54
 gUnk_08622C58:	@ 0x08622C58
 	.incbin "FireEmblem7J.base.gba", 0x622C58, 0x622C5C - 0x622C58
 
-	.global gUnk_08622C5C
-gUnk_08622C5C:	@ 0x08622C5C
+	.global gStr_EndingQuote
+gStr_EndingQuote:	@ 0x08622C5C
 	.incbin "FireEmblem7J.base.gba", 0x622C5C, 0x622C70 - 0x622C5C
 
 	.global gUnk_08622C70

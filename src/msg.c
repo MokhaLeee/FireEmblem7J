@@ -20,7 +20,7 @@ char * DecodeMsgInBuffer(int id, char * buffer)
     return buffer;
 }
 
-char * sub_8013374(void)
+char * MsgExpand(void)
 {
     char * src = sMsgString.buffer2;
     char * dst = sMsgString.buffer3;

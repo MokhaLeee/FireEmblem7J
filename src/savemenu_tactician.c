@@ -135,7 +135,7 @@ void sub_80A7424(void)
 		SpriteText_DrawBackgroundExt(gTactInfoTexts + i, 0);
 	}
 
-	ApplyPalette(Pal_08190268, 0x1F);
+	ApplyPalette(Pal_EpilogueText, 0x1F);
 
 	Text_InsertDrawString(gTactInfoTexts, 0x00, TEXT_COLOR_SYSTEM_GREEN, GetTacticianName());
 	Text_InsertDrawString(gTactInfoTexts, 0x40, TEXT_COLOR_SYSTEM_GREEN, DecodeMsg(TactGetMsg_Blood(gPlaySt.tact_blood)));
@@ -177,7 +177,7 @@ void sub_80A7424(void)
 		subs r5, #1\n\
 		cmp r5, #0\n\
 		bge _080A7442\n\
-		ldr r0, _080A7500 @ =Pal_08190268\n\
+		ldr r0, _080A7500 @ =Pal_EpilogueText\n\
 		movs r1, #0xf8\n\
 		lsls r1, r1, #2\n\
 		movs r2, #0x20\n\
@@ -245,7 +245,7 @@ void sub_80A7424(void)
 		.align 2, 0\n\
 	_080A74F8: .4byte gTactInfoFont\n\
 	_080A74FC: .4byte 0x06011000\n\
-	_080A7500: .4byte Pal_08190268\n\
+	_080A7500: .4byte Pal_EpilogueText\n\
 	_080A7504: .4byte 0x02000084\n\
 	_080A7508: .4byte gPlaySt\n\
 	_080A750C: .4byte gBg0Tm + 0x15c\n\

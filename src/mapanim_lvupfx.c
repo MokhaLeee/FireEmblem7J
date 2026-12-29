@@ -11,7 +11,7 @@ void sub_80747F4(int actor, int x, int y)
 	sub_80150CC((u16 const *)gBuf, gBg1Tm, 0x20 * 0x1C, TILEREF(0x200, 5));
 	ApplyPalette(Pal_LevelUpBoxFrame, 5);
 
-	sub_8014B14(
+	PutString(
 		gBg0Tm + ((y << 5) + (x + 1)), 0,
 		DecodeMsg(gManimSt.actor[actor].unit->pClassData->nameTextId));
 

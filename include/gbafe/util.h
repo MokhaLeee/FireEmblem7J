@@ -146,7 +146,7 @@ void StartTemporaryLock(ProcPtr proc, int arg_1);
 // ??? sub_80149D0
 int sub_80149EC(int number, char *buf);
 // ??? sub_8014AB0
-// ??? sub_8014B14
+// ??? PutString
 // ??? sub_8014B58
 // ??? sub_8014B68
 // ??? sub_8014BA4
@@ -164,7 +164,7 @@ void CallDelayed(void (*)(), int);
 // ??? sub_8014FEC
 // ??? sub_8015000
 // ??? sub_8015010
-// ??? sub_8015020
+// ??? StartPartialGameLock
 // ??? sub_8015044
 // ??? sub_8015068
 // ??? sub_80150A0
@@ -173,7 +173,7 @@ void sub_80150CC(u16 const *src, u16 *dst, int size, u16 tileref);
 // ??? sub_801514C
 // ??? sub_80151D4
 // ??? PlaySeSpacial
-// ??? sub_801525C
+// ??? PlaySeDelayed
 // ??? sub_8015274
 // ??? sub_8015294
 // ??? sub_80152A4

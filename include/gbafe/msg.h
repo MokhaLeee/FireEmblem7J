@@ -16,5 +16,5 @@ extern char const * CONST_DATA gMsgTable[];
 
 char * DecodeMsg(int id);
 char * DecodeMsgInBuffer(int id, char * buffer);
-char * sub_8013374(void);
+char * MsgExpand(void);
 char * sub_8013488(void);

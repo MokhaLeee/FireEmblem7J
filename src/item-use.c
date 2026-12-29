@@ -989,37 +989,6 @@ struct ProcCmd CONST_DATA ProcScr_SquareSelectTorch[] = {
 	PROC_END,
 };
 
-#define REPAIR_ENTRY(id)                                       \
-	{                                                      \
-		.name = gRepairItemEmptyName,                  \
-		.overrideId = (id),                            \
-		.isAvailable = RepairItemMenu_Entry_Available, \
-		.onDraw = RepairItemMenu_Entry_Display,        \
-		.onSelected = RepairItemMenu_Entry_Select,     \
-		.onSwitchIn = RepairItemMenu_Entry_SwitchIn,   \
-		.onSwitchOut = RepairItemMenu_Entry_SwitchOut, \
-	}
-
-SECTION(".data.repair_entries")
-const struct MenuItemDef gItemUseMenuItems[] = {
-	REPAIR_ENTRY(0x19),
-	REPAIR_ENTRY(0x1A),
-	REPAIR_ENTRY(0x1B),
-	REPAIR_ENTRY(0x1C),
-	REPAIR_ENTRY(0x1D),
-	{ 0 },
-};
-
-SECTION(".data.repair_menu")
-const struct MenuDef gMenuInfo_RepairItems = {
-	.rect = { .y = 1, .w = 0x10 },
-	.menuItems = gItemUseMenuItems,
-	.onBPress = sub_8021BE4,
-	.onRPress = sub_804B1B0,
-	.onHelpBox = sub_802369C,
-};
-
-SECTION(".data.staff_select")
 const struct SelectInfo gSelectInfo_OffensiveStaff = {
 	.onInit = (void *) AttackStaffMapSelect_Init,
 	.onEnd = (void *) ClearUi,
@@ -1028,7 +997,6 @@ const struct SelectInfo gSelectInfo_OffensiveStaff = {
 	.onCancel = sub_8021BB0,
 };
 
-SECTION(".data.staff_select")
 const struct SelectInfo gSelectInfo_Barrier = {
 	.onInit = (void *) BarrierMapSelect_Init,
 	.onEnd = (void *) ClearUi,
@@ -1037,7 +1005,6 @@ const struct SelectInfo gSelectInfo_Barrier = {
 	.onCancel = sub_8021ACC,
 };
 
-SECTION(".data.staff_select")
 const struct SelectInfo gSelectInfo_Restore = {
 	.onInit = (void *) RestoreMapSelect_Init,
 	.onEnd = (void *) ClearUi,
@@ -1046,7 +1013,6 @@ const struct SelectInfo gSelectInfo_Restore = {
 	.onCancel = sub_8021ACC,
 };
 
-SECTION(".data.staff_select")
 const struct SelectInfo gSelectInfo_Heal = {
 	.onInit = sub_8023708,
 	.onEnd = (void *) ClearUi,
@@ -1055,10 +1021,16 @@ const struct SelectInfo gSelectInfo_Heal = {
 	.onCancel = sub_8021BB0,
 };
 
-SECTION(".data.trap_select")
+const struct SelectInfo gSelectInfo_Refresh = {
+	.onInit = sub_80238B0,
+	.onEnd = (void *) ClearUi,
+	.onSwitchIn = sub_80238D0,
+	.onSelect = sub_80225E0,
+	.onCancel = sub_8021ACC,
+};
+
 const struct SelectInfo gSelectInfo_PutTrap = { .onEnd = SubtitleMapSelect_End, .onCancel = sub_8021ACC };
 
-SECTION(".data.trap_select")
 const struct SelectInfo gSelectInfo_WarpUnit = {
 	.onInit = sub_80238F4,
 	.onEnd = SubtitleMapSelect_End,
@@ -1066,60 +1038,33 @@ const struct SelectInfo gSelectInfo_WarpUnit = {
 	.onCancel = sub_8021BB0,
 };
 
-SECTION(".data.repair_select")
+const struct SelectInfo gSelectInfo_Steal = {
+	.onInit = sub_802348C,
+	.onEnd = (void *) ClearUi,
+	.onSwitchIn = sub_80234AC,
+	.onSelect = sub_80234D0,
+	.onCancel = sub_8021ACC,
+};
+
+const struct SelectInfo gSelectInfo_Support = {
+	.onInit = sub_802386C,
+	.onEnd = (void *) ClearUi,
+	.onSwitchIn = sub_802388C,
+	.onSelect = sub_80230BC,
+	.onCancel = sub_8021ACC,
+};
+
+const struct SelectInfo gSelectInfo_Talk = {
+	.onInit = sub_802386C,
+	.onEnd = (void *) ClearUi,
+	.onSwitchIn = sub_802388C,
+	.onSelect = sub_8023024,
+	.onCancel = sub_8021ACC,
+};
+
 const struct SelectInfo gSelectInfo_Repair = {
 	.onInit = RepairMapSelect_Init,
 	.onSwitchIn = RepairMapSelect_SwitchIn,
 	.onSelect = RepairMapSelect_Select,
 	.onCancel = sub_8021ACC,
-};
-
-SECTION(".data.promotion0")
-const u8 gItemUseJidList_HeroCrest[] __attribute__((aligned(1))) = {
-	CLASS_MERCENARY, CLASS_MERCENARY_F, CLASS_MYRMIDON, CLASS_MYRMIDON_F, CLASS_FIGHTER, 0,
-};
-
-SECTION(".data.promotion0")
-const u8 gItemUseJidList_KnightCrest[] __attribute__((aligned(1))) = {
-	CLASS_CAVALIER, CLASS_CAVALIER_F, CLASS_KNIGHT, CLASS_KNIGHT_F, 0,
-};
-
-SECTION(".data.promotion0")
-const u8 gItemUseJidList_OrionsBolt[] __attribute__((aligned(1))) = {
-	CLASS_ARCHER, CLASS_ARCHER_F, CLASS_NOMAD, CLASS_NOMAD_F, 0,
-};
-
-SECTION(".data.promotion0")
-const u8 gItemUseJidList_ElysianWhip[] __attribute__((aligned(1))) = {
-	CLASS_PEGASUS_KNIGHT, CLASS_WYVERN_RIDER, CLASS_WYVERN_RIDER_F, 0,
-};
-
-SECTION(".data.promotion0")
-const u8 gItemUseJidList_GuidingRing[] __attribute__((aligned(1))) = {
-	CLASS_MONK, CLASS_CLERIC, CLASS_MAGE, CLASS_MAGE_F, CLASS_SHAMAN, CLASS_SHAMAN_F, CLASS_TROUBADOUR, 0,
-};
-
-SECTION(".data.promotion1")
-const u8 gItemUseJidList_EarthSeal[] __attribute__((aligned(1))) = {
-	CLASS_MERCENARY, CLASS_MERCENARY_F, CLASS_MYRMIDON, CLASS_MYRMIDON_F, CLASS_FIGHTER, CLASS_BRIGAND, CLASS_CAVALIER, CLASS_CAVALIER_F, CLASS_KNIGHT, CLASS_KNIGHT_F, CLASS_ARCHER, CLASS_ARCHER_F, CLASS_NOMAD, CLASS_NOMAD_F, CLASS_PEGASUS_KNIGHT, CLASS_WYVERN_RIDER, CLASS_WYVERN_RIDER_F, CLASS_MONK, CLASS_CLERIC, CLASS_MAGE, CLASS_MAGE_F, CLASS_SHAMAN, CLASS_SHAMAN_F, CLASS_TROUBADOUR, 0,
-};
-
-SECTION(".data.promotion1")
-const u8 gItemUseJidList_HeavenSeal[] __attribute__((aligned(1))) = {
-	CLASS_LORD_LYN, CLASS_LORD_HECTOR, 0,
-};
-
-SECTION(".data.promotion2")
-const u8 gItemUseJidList_HeavenSealHector[] __attribute__((aligned(1))) = {
-	CLASS_LORD_ELIWOOD, CLASS_LORD_LYN, 0,
-};
-
-SECTION(".data.promotion2")
-const u8 gItemUseJidList_OceanSeal[] __attribute__((aligned(1))) = {
-	CLASS_PIRATE, 0,
-};
-
-SECTION(".data.promotion3")
-const u8 gItemUseJidList_FellContract[] __attribute__((aligned(1))) = {
-	CLASS_THIEF, 0,
 };

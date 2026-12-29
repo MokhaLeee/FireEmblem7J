@@ -2948,7 +2948,7 @@ int EvtCmd_FightScript(struct EventProc *proc)
 	MU_SetDefaultFacing_Auto();
 	BeginBattleAnimations();
 
-	sub_800463C(proc, 7);
+	Proc_Mark(proc, 7);
 
 	gAiDecision.xMove = unit_a->xPos;
 	gAiDecision.yMove = unit_a->yPos;
@@ -2968,7 +2968,7 @@ void EventScriptedBattleWait(struct EventProc *proc)
 void EventScriptedBattleWaitB(struct EventProc *proc)
 {
 	proc->idle_func = NULL;
-	sub_800463C(proc, 6);
+	Proc_Mark(proc, 6);
 	sub_8035714();
 }
 

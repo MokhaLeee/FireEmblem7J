@@ -195,7 +195,7 @@ void SetFaceEyeStateById(int slot, int state);
 // Face_0800798C
 // sub_8007A00
 struct FaceProc *StartBmFace(int slot, int fid, int x, int y, int disp);
-void sub_8007B80(s32 slot, int x, int y);
+void SetFacePosition(s32 slot, int x, int y);
 
 struct UnkFaceProc
 {

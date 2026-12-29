@@ -46,8 +46,8 @@ u16 sub_802F290(u16 item);
 s8 sub_802F2E0(void);
 s8 sub_802F428(void);
 void sub_802F578(void);
-int sub_802F5A0(void);
-int sub_802F5AC(void);
+int ArenaGetMatchupGoldValue(void);
+int ArenaGetResult(void);
 void ArenaSetResult(int result);
 void ArenaContinueBattle(void);
 s8 sub_802F624(struct Unit *unit);
@@ -55,5 +55,5 @@ void sub_802F64C(struct Unit *unit, u16 *pItem);
 void sub_802F6A0(void);
 
 void sub_802EE6C(struct Unit *unit);
-void sub_802EF4C(struct Unit *unit);
+void ArenaBegin(struct Unit *unit);
 void sub_802EF68(struct Unit *unit);

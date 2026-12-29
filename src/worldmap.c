@@ -1095,7 +1095,7 @@ void sub_80B4CEC(struct WmMuMoveProc *proc)
 		b _080B5076\n\
 	_080B505E:\n\
 		ldr r0, [r4, #0x58]\n\
-		bl sub_806E2C8\n\
+		bl ShowMu\n\
 		b _080B5076\n\
 	_080B5066:\n\
 		adds r1, r4, #0\n\
@@ -1144,13 +1144,13 @@ void sub_80B4CEC(struct WmMuMoveProc *proc)
 		subs r2, #0xc\n\
 		bl SetMuScreenPosition\n\
 		ldr r0, [r4, #0x58]\n\
-		bl sub_806E2C8\n\
+		bl ShowMu\n\
 		b _080B50DA\n\
 		.align 2, 0\n\
 	_080B50CC: .4byte gAnims\n\
 	_080B50D0:\n\
 		ldr r0, [r4, #0x58]\n\
-		bl sub_806E2A0\n\
+		bl HideMu\n\
 		adds r4, #0x61\n\
 		str r4, [sp, #0x20]\n\
 	_080B50DA:\n\
@@ -1450,7 +1450,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		adds r7, r1, #0\n\
 		mov r8, r2\n\
 		mov sl, r3\n\
-		ldr r0, _080B577C @ =gUnk_08DB0F24\n\
+		ldr r0, _080B577C @ =ProcScr_WmUnitManager\n\
 		bl Proc_Find\n\
 		adds r4, r0, #0\n\
 		mov r1, sb\n\
@@ -1483,7 +1483,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		beq _080B57B2\n\
 		b _080B57EA\n\
 		.align 2, 0\n\
-	_080B577C: .4byte gUnk_08DB0F24\n\
+	_080B577C: .4byte ProcScr_WmUnitManager\n\
 	_080B5780:\n\
 		movs r0, #0xc0\n\
 		lsls r0, r0, #0xa\n\
@@ -1553,7 +1553,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		ldr r0, [r1, #4]\n\
 		cmp r0, #0\n\
 		bne _080B58A4\n\
-		ldr r0, _080B58A0 @ =gUnk_08DB0EE4\n\
+		ldr r0, _080B58A0 @ =ProcScr_WmMu\n\
 		adds r1, r4, #0\n\
 		bl Proc_Start\n\
 		adds r6, r0, #0\n\
@@ -1580,7 +1580,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		movs r1, #0\n\
 		bl StartMuInternal\n\
 		str r0, [r6, #0x58]\n\
-		bl sub_806E2A0\n\
+		bl HideMu\n\
 		adds r1, r6, #0\n\
 		adds r1, #0x29\n\
 		movs r0, #2\n\
@@ -1589,7 +1589,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		movs r1, #2\n\
 		bl SetMuFacing\n\
 		ldr r0, [r6, #0x58]\n\
-		bl sub_806C474\n\
+		bl StartUiStandingMu\n\
 		adds r0, r6, #0\n\
 		adds r0, #0x2b\n\
 		mov r1, sl\n\
@@ -1635,7 +1635,7 @@ void sub_80B5724(int idx, int x, int y, u32 config)
 		bl sub_80B5648\n\
 		b _080B58B4\n\
 		.align 2, 0\n\
-	_080B58A0: .4byte gUnk_08DB0EE4\n\
+	_080B58A0: .4byte ProcScr_WmMu\n\
 	_080B58A4:\n\
 		ldr r1, [r4, #0x34]\n\
 		mov r2, sb\n\
@@ -1977,8 +1977,8 @@ void sub_80B60F0(struct WorldMapProc *proc)
 {
 	if (proc->flags & 8) {
 		InitScanlineEffect();
-		SetOnHBlankB(sub_08077860);
-		sub_08077680(0);
+		SetOnHBlankB(WorldFlushHBlankBldAlpha);
+		PrepareScanlineBufBlendAlphaGradient(0);
 
 		SetBlendAlpha(0x10, 0x10);
 		SetBlendTargetA(0, 0, 0, 1, 0);
@@ -2004,7 +2004,7 @@ void sub_80B6170(struct WorldMapProc *proc)
 		t = proc->unk_48;
 
 	if (proc->flags & 8)
-		sub_08077680(0x70 - (max - t) * 0x70 * (max - t) / (max * max));
+		PrepareScanlineBufBlendAlphaGradient(0x70 - (max - t) * 0x70 * (max - t) / (max * max));
 
 	if (t == max) {
 		Proc_Break(proc);
@@ -2109,8 +2109,8 @@ void sub_80B63DC(u32 flags)
 }
 void StartWorldMapEvent(void)
 {
-	if (gWmEventScripts[GetChapterInfo(gPlaySt.chapterIndex)->gmapEventId] != NULL)
-		StartEvent(gWmEventScripts[GetChapterInfo(gPlaySt.chapterIndex)->gmapEventId]);
+	if (gWorldMapEvents[GetChapterInfo(gPlaySt.chapterIndex)->gmapEventId] != NULL)
+		StartEvent(gWorldMapEvents[GetChapterInfo(gPlaySt.chapterIndex)->gmapEventId]);
 }
 void sub_80B6444(void)
 {
@@ -2234,7 +2234,7 @@ void sub_80B6664(int color)
 	proc->pal = color & 0x1f;
 	proc->timer = 0;
 
-	ApplyPalettes(Pal_WmMapSprite, 0x1C, 4);
+	ApplyPalettes(Pal_UnitSprites, 0x1C, 4);
 
 	for (i = 1; i < 0x10; i++)
 		proc->colors[i - 1] = PAL_COLOR(color & 0x1f, i);
@@ -2270,7 +2270,7 @@ void sub_80B6754(int color)
 	proc->pal = color & 0x1f;
 	proc->timer = 0;
 
-	ApplyPalettes(Pal_WmMapSprite, 0x1C, 4);
+	ApplyPalettes(Pal_UnitSprites, 0x1C, 4);
 
 	for (i = 1; i < 0x10; i++)
 		proc->colors[i - 1] = PAL_COLOR(color & 0x1f, i);
@@ -2297,7 +2297,7 @@ void sub_80B67B0(struct WmSpotlightProc *proc)
 
 	SetBlendConfig(2, 0, 0, 0);
 
-	sub_0807744C();
+	Scanline_SetupMonologue();
 
 	gWmHBlankFlags |= 2;
 }
@@ -2311,7 +2311,7 @@ void sub_80B68A4(struct WmSpotlightProc *proc)
 	r = k * t * t / (max * max);
 	c = 0x10 - 0x10 * t * t / (max * max);
 
-	sub_0807764C(sub_80B7084(proc->x), sub_80B7094(proc->y - 1), r);
+	UpdateMapAnimScanlineInterlaced(sub_80B7084(proc->x), sub_80B7094(proc->y - 1), r);
 
 	SetBlendConfig(2, 0, 0, c);
 
@@ -2550,7 +2550,7 @@ void WorldFlushOut(struct WmSpotlightProc *proc)
 	r = k * proc->timer * proc->timer / (max * max);
 	c = 8 - 8 * (max - proc->timer) * (max - proc->timer) / (max * max);
 
-	sub_0807764C(proc->x, proc->y, r);
+	UpdateMapAnimScanlineInterlaced(proc->x, proc->y, r);
 
 	SetBlendConfig(2, 0, 0, c + 8);
 

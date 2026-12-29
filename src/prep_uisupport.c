@@ -947,7 +947,7 @@ void sub_809C9F8(void)
 {
 	struct Text *text = gPrepItemTexts;
 
-	ApplyPalette(Pal_08190268, 0);
+	ApplyPalette(Pal_EpilogueText, 0);
 
 	SetTextFont((struct Font *)((u8 *)text - 0x18));
 	SetTextFontGlyphs(1);
@@ -1041,7 +1041,7 @@ void sub_809CB24(struct SupportTactProc *proc)
 		int disp = 0x102;
 		register int zero asm("r4") = 0;
 
-		sub_8008DA8(0x32, 0xD8, 0x58, disp, zero);
+		StartTalkFace(0x32, 0xD8, 0x58, disp, zero);
 
 		InitTalk(0, 0, 1);
 
@@ -1618,7 +1618,7 @@ void sub_809DC44(struct SubScreenProc *proc)
 	proc->x = -b * 8;
 	sub_809DB74(b);
 
-	sub_8007B80(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
+	SetFacePosition(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
 
 	SetBlendConfig(1, c, 0x10 - c, 0);
 
@@ -1644,7 +1644,7 @@ void sub_809DCEC(struct SubScreenProc *proc)
 
 	sub_809DB74(b - 8);
 
-	sub_8007B80(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
+	SetFacePosition(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
 
 	SetBlendConfig(1, 0x10 - c, c, 0);
 
@@ -1667,7 +1667,7 @@ void sub_809DD98(struct SubScreenProc *proc)
 	proc->x = b * 8;
 	sub_809DB74(-b);
 
-	sub_8007B80(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
+	SetFacePosition(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
 
 	SetBlendConfig(1, c, 0x10 - c, 0);
 
@@ -1693,7 +1693,7 @@ void sub_809DE40(struct SubScreenProc *proc)
 
 	sub_809DB74(8 - b);
 
-	sub_8007B80(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
+	SetFacePosition(0, (proc->x + 0x38) & 0x1FF, proc->unk_3f);
 
 	SetBlendConfig(1, 0x10 - c, c, 0);
 

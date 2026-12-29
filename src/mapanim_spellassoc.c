@@ -330,7 +330,7 @@ void sub_8076DCC(ProcPtr proc)
 
 void sub_8076E00(ProcPtr proc)
 {
-	sub_806E2A0(gManimSt.actor[gManimSt.defender_actor].mu);
+	HideMu(gManimSt.actor[gManimSt.defender_actor].mu);
 }
 
 void sub_8076E34(ProcPtr proc)
@@ -351,7 +351,7 @@ void sub_8076EA8(ProcPtr proc)
 
 void sub_8076F34(ProcPtr proc)
 {
-	sub_806E2C8(gManimSt.actor[gManimSt.defender_actor].mu);
+	ShowMu(gManimSt.actor[gManimSt.defender_actor].mu);
 }
 
 void sub_8076F68(ProcPtr proc)

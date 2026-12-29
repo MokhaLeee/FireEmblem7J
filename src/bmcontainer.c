@@ -83,7 +83,7 @@ int GetConvoyItemSlot(int item)
 	return -1;
 }
 
-bool sub_802ECE4(void)
+bool HasConvoyAccess(void)
 {
 	int i;
 

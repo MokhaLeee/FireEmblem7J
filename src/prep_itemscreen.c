@@ -1358,7 +1358,7 @@ void UpdatePrepItemScreenFace(int slot, struct Unit *unit, u16 x, u16 y, u16 dis
 			StartBmFace(slot, GetUnitPortraitId(unit), (s16)x, (s16)y, disp);
 	} else {
 		if (unit != NULL) {
-			sub_8007B80(slot, (s16)x, (s16)y);
+			SetFacePosition(slot, (s16)x, (s16)y);
 			SetFaceDispById(slot, disp);
 		}
 	}

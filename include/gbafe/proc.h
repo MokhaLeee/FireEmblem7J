@@ -226,5 +226,5 @@ ProcPtr Proc_FindNext(struct ProcFindIterator *it);
 
 #define Proc_Exists(script) (Proc_Find((script)) ? TRUE : FALSE)
 ProcPtr Proc_FindNonBlocked(struct ProcCmd const *script);
-void sub_800463C(ProcPtr proc, u8 mark);
+void Proc_Mark(ProcPtr proc, u8 mark);
 ProcPtr sub_80045D0(int mark);

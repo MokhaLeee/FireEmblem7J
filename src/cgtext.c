@@ -330,7 +330,7 @@ void StartCgText(int x, int y, int width, int height, int stringId, void *vram, 
 	if (proc) {
 		proc->str = DecodeMsg(stringId);
 		if (sub_80889FC(proc->str))
-			proc->str = sub_8013374();
+			proc->str = MsgExpand();
 
 		if (proc->blendAmt == 0x10)
 			Proc_Goto(proc, 3);
@@ -377,7 +377,7 @@ void StartCgText(int x, int y, int width, int height, int stringId, void *vram, 
 
 	proc->str = DecodeMsg(stringId);
 	if (sub_80889FC(proc->str) != 0)
-		proc->str = sub_8013374();
+		proc->str = MsgExpand();
 }
 
 void EndCgText(void)

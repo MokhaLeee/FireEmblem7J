@@ -12,6 +12,6 @@ int GetConvoyItemCount(void);
 int AddItemToConvoy(int item);
 void RemoveItemFromConvoy(int index);
 int GetConvoyItemSlot(int item);
-bool sub_802ECE4(void);
+bool HasConvoyAccess(void);
 bool sub_802ED30(void);
 struct Unit *GetSupplyUnit(void);

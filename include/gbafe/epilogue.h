@@ -61,7 +61,6 @@ PROC_SIZE_CHECK(struct EpilogueProc);
 extern const struct ProcCmd ProcScr_EpilogueCg[];
 extern const struct ProcCmd ProcScr_EpilogueScroll[];
 extern const struct ProcCmd ProcScr_EpilogueText[];
-extern u16 Pal_EpilogueText[];
 extern void const *const gEpilogueEndScroll[];
 extern int const gEpilogueEndMsgs[];
 
@@ -114,7 +113,6 @@ GBA_SIZE_CHECK(struct CGDataEnt, 0x0C);
 
 struct CGDataEnt const *GetCG(int idx);
 int CountDigits(int number);
-void sub_080010F4(u16 const *src, int a, int b, int c);
 void EpiloguePutBgRow(int idx, void const *img, u8 const *tsa);
 void InitBoxDialogue(void *vram_dst, int pal);
 void StartBoxDialogueSimple(int x, int y, int msg, ProcPtr parent);

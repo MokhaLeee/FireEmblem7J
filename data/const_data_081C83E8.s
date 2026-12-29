@@ -27,6 +27,3 @@ Tsa_OneYearLater:	@ 0x081C8B18
 	.global TacticianAffins
 TacticianAffins:
 	.incbin "FireEmblem7J.base.gba", 0x1C8FCC, 0xC0
-
-	.section .rodata.after_item
-	.incbin "FireEmblem7J.base.gba", 0x1C91D0, 0x1C9228 - 0x1C91D0

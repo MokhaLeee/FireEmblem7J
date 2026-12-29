@@ -92,8 +92,8 @@ gUnk_08D64EFE:	@ 0x08D64EFE
 gUnk_08D64F2C:	@ 0x08D64F2C
 	.incbin "FireEmblem7J.base.gba", 0xD64F2C, 0xD64F4C - 0xD64F2C
 
-	.global gUnk_08D64F4C
-gUnk_08D64F4C:	@ 0x08D64F4C
+	.global ProcScr_Mu
+ProcScr_Mu:	@ 0x08D64F4C
 	.incbin "FireEmblem7J.base.gba", 0xD64F4C, 0xD64F6C - 0xD64F4C
 
 	.global gUnk_08D64F6C

@@ -9053,7 +9053,7 @@ sub_8040CC8: @ 0x08040CC8
 	movs r0, #4
 	bl SetTalkFlag
 	movs r0, #2
-	bl sub_8007F68
+	bl SetTalkPrintDelay
 	movs r0, #1
 	bl SetActiveTalkFace
 	pop {r3}
@@ -22130,7 +22130,7 @@ sub_80477D4: @ 0x080477D4
 	ldrsb r0, [r6, r0]
 	cmp r0, #0
 	bne _080477F0
-	ldr r0, _08047848 @ =gUnk_08D64F4C
+	ldr r0, _08047848 @ =ProcScr_Mu
 	bl Proc_Find
 	adds r4, r0, #0
 	bl sub_8047ED0
@@ -22173,7 +22173,7 @@ _0804783C:
 	bx r0
 	.align 2, 0
 _08047844: .4byte gBattleActor
-_08047848: .4byte gUnk_08D64F4C
+_08047848: .4byte ProcScr_Mu
 _0804784C: .4byte gBattleTarget
 _08047850: .4byte gWorkingMoveScr
 
@@ -23348,7 +23348,7 @@ sub_804815C: @ 0x0804815C
 sub_804816C: @ 0x0804816C
 	push {lr}
 	ldr r0, [r0, #0x30]
-	bl sub_806E2A0
+	bl HideMu
 	pop {r0}
 	bx r0
 
@@ -23385,7 +23385,7 @@ sub_804819C: @ 0x0804819C
 	bl SetMuFacing
 _080481B0:
 	ldr r0, [r4, #0x30]
-	bl sub_806E2C8
+	bl ShowMu
 	pop {r4}
 	pop {r0}
 	bx r0

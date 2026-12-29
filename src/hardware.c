@@ -90,11 +90,11 @@ void ApplyPaletteExt(void const * data, int startOffset, int size)
 #define GREEN_MASK (0x1F << 5)
 #define BLUE_MASK (0x1F << 10)
 
-void sub_80010CC(u16 *a, int b, int size, int d)
+void ApplyScaledPalette(const u16 *a, int b, int size, int d)
 {
     int i;
     u16 *dest = gPal + (b >> 1);
-    u16 *src = a;
+    const u16 *src = a;
 
     for (i = 0; i < size; i++) {
         *dest = ((((*src & RED_MASK) * d) >> 6) & RED_MASK)

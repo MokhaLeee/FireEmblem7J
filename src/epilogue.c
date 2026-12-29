@@ -196,7 +196,7 @@ void sub_80B7D64(int chapter, char *str)
 		mov sb, r0\n\
 		add r2, sp, #0x80\n\
 		str r1, [r2]\n\
-		ldr r0, _080B7DF8 @ =gUnk_08DB7DC8\n\
+		ldr r0, _080B7DF8 @ =gpEpilogueStrBuf\n\
 		ldr r0, [r0]\n\
 		add r1, sp, #0x84\n\
 		str r0, [r1]\n\
@@ -227,7 +227,7 @@ void sub_80B7D64(int chapter, char *str)
 		adds r0, r7, #0\n\
 		ldr r1, [r4]\n\
 		movs r2, #1\n\
-		bl sub_80AB970\n\
+		bl AppendChapterNumberString\n\
 		str r0, [r5]\n\
 		adds r0, r7, #0\n\
 		bl GetChapterInfo\n\
@@ -256,7 +256,7 @@ void sub_80B7D64(int chapter, char *str)
 		str r0, [r5]\n\
 		b _080B7D88\n\
 		.align 2, 0\n\
-	_080B7DF8: .4byte gUnk_08DB7DC8\n\
+	_080B7DF8: .4byte gpEpilogueStrBuf\n\
 	_080B7DFC: .4byte gPlaySt\n\
 	_080B7E00: .4byte 0x00001182\n\
 	_080B7E04:\n\
@@ -264,16 +264,16 @@ void sub_80B7D64(int chapter, char *str)
 		strb r1, [r0]\n\
 		mov r0, r8\n\
 		str r0, [r6]\n\
-		ldr r0, _080B7E14 @ =gUnk_08DB7DC8\n\
+		ldr r0, _080B7E14 @ =gpEpilogueStrBuf\n\
 		ldr r0, [r0]\n\
 		str r0, [r5]\n\
 		b _080B7E22\n\
 		.align 2, 0\n\
-	_080B7E14: .4byte gUnk_08DB7DC8\n\
+	_080B7E14: .4byte gpEpilogueStrBuf\n\
 	_080B7E18:\n\
 		adds r0, r6, #0\n\
 		adds r1, r4, #0\n\
-		bl sub_80ABAAC\n\
+		bl CopyTextChar\n\
 		b _080B7D88\n\
 	_080B7E22:\n\
 		ldr r1, [r4]\n\
@@ -293,7 +293,7 @@ void sub_80B7D64(int chapter, char *str)
 	_080B7E3E:\n\
 		adds r0, r4, #0\n\
 		adds r1, r6, #0\n\
-		bl sub_80ABAAC\n\
+		bl CopyTextChar\n\
 		b _080B7E22\n\
 	_080B7E48:\n\
 		ldr r0, [r6]\n\
@@ -396,7 +396,7 @@ void sub_80B7FC8(struct EpilogueCgProc *proc)
 	struct CGDataEnt const *cg = sub_80B7968(proc->cg);
 
 	SetBgOffset(3, 0, 0);
-	sub_080010F4(cg->pal, 0, 0x100, 0x20);
+	ApplyScaledPalette(cg->pal, 0, 0x100, 0x20);
 	TmApplyTsa_thm(gBg3Tm, cg->tsa, 0);
 	EnableBgSync(BG3_SYNC_BIT);
 
@@ -444,7 +444,7 @@ void sub_80B80E0(struct EpilogueProc *proc)
 	proc->timer = 0;
 	proc->lastRow = -1;
 
-	sub_080010F4(*proc->data, 0, 0x100, 0x20);
+	ApplyScaledPalette(*proc->data, 0, 0x100, 0x20);
 	proc->data++;
 
 	for (i = 0; i < 10; i++) {
@@ -786,7 +786,7 @@ void sub_80B89C0(struct EpilogueProc *proc)
 {
 	proc->timer++;
 	if ((proc->timer & 1) == 0)
-		sub_080010F4(gEpilogueEndScroll[0], 0, 0x100, (proc->timer >> 1) + 0x20);
+		ApplyScaledPalette(gEpilogueEndScroll[0], 0, 0x100, (proc->timer >> 1) + 0x20);
 
 	if ((proc->timer >> 1) == 0x20) {
 		proc->skippable = 0;

@@ -141,7 +141,7 @@ void sub_807116C(struct ManimDebugProc *proc)
 	DrawUiFrame2(0, 0, 29, 19, 1);
 
 	for (i = 0; gUnk_08D65850[i]; ++i)
-		sub_8014B14(gBg0Tm + (((i * 2) << 5) + 1), 0, gUnk_08D65850[i]);
+		PutString(gBg0Tm + (((i * 2) << 5) + 1), 0, gUnk_08D65850[i]);
 
 	for (i = 0; i < 10; ++i) {
 		for (j = 0; j < 2; ++j) {

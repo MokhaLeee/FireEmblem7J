@@ -2,7 +2,6 @@
 
 #include "gbafe/code_080AFE38.h"
 
-extern char const gUnk_08622C5C[];
 extern char const gUnk_08622C70[];
 
 extern const u16 gUnk_08CEEAF0[], gUnk_08CEEAF8[], gUnk_08CEEB00[], gUnk_08CEEB08[],
@@ -247,7 +246,6 @@ extern u16 Pal_EndingCgScroll[];
 void EndingCgScroll_InitBlendTable(void);
 void EndingCgScroll_HBlank(void);
 
-void SetFacePosition(int slot, int x, int y);
 void DrawFinImage(void);
 
 extern const struct ProcCmd gProcScr_FinScreen[];
@@ -280,7 +278,6 @@ extern u16 *CONST_DATA gSoloEndingBattleDispConf[];
 extern struct Text *CONST_DATA gpCharacterEndingTexts;
 extern const struct ProcCmd gProcScr_CharacterEndings[];
 extern char const gStr_EndingQuote[];
-extern char const gStr_EndingPeriod[];
 
 extern u8 Img_CharacterEndingMenu[];
 extern u8 Img_PrepMuralBackground[];

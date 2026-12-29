@@ -52,7 +52,6 @@ extern struct ProcCmd gUnk_08C055CC[];
 extern struct ProcCmd gUnk_08C055F4[];
 extern struct ProcCmd gUnk_08C0561C[];
 extern struct ProcCmd gUnk_08C05684[];
-extern struct ProcCmd gUnk_08D64F4C[];
 
 void sub_801D880(struct Unit *unit, int facing, int kind, ProcPtr parent);
 void sub_8026540(int layer, int x, int y, struct Unit *unit);
