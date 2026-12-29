@@ -3,149 +3,477 @@
 #include "global.h"
 #include "proc.h"
 
-void sub_80BBAEC(void);
-void InitOpScanlineBuf(void);
-void SwapOpScanlineBufs(void);
-void sub_80BBB5C(void);
-// sub_80BBD28
-// sub_80BBD98
-// sub_80BBDA8
-void HBlank_80BBDD0(void);
-void sub_80BBF64(struct Proc * proc);
-void sub_80BBFA0(struct Proc * proc);
-void sub_80BBFAC(struct Proc * proc);
-// sub_80BC1E8
-void sub_80BC240(struct Proc * proc);
-void sub_80BC398(struct Proc * proc);
-void sub_80BC448(struct Proc * proc);
-void OpAnim_DrawWater(struct Proc * proc);
-void sub_80BC53C(struct Proc * proc);
-void sub_80BC5B0(struct Proc * proc);
-void sub_80BC5C4(struct Proc * proc);
-// sub_80BC664
-// sub_80BC688
-// sub_80BC730
-// sub_80BC7D8
-// sub_80BC848
-// sub_80BC858
-// sub_80BC884
-void sub_80BC8B8(struct Proc * proc);
-void sub_80BCAAC(struct Proc * proc);
-void sub_80BCACC(struct Proc * proc);
-// sub_80BCB00
-void sub_80BCB0C(struct Proc * proc);
-void sub_80BCB6C(struct Proc * proc);
-void sub_80BCC0C(struct Proc * proc);
-void sub_80BCC9C(struct Proc * proc);
-// nullsub_92
-// sub_80BCD00
-void OpAnim_DrawCloud(struct Proc * proc);
-void sub_80BCE9C(struct Proc * proc);
-void sub_80BCEBC(struct Proc * proc);
-// sub_80BCF98
-// sub_80BCFC4
-// sub_80BCFD8
-// sub_80BCFEC
-// sub_80BD000
-// sub_80BD0B4
-// sub_80BD19C
-// sub_80BD1F0
-// sub_80BD2CC
-// sub_80BD304
-// sub_80BD358
-void sub_80BD36C(struct Proc * proc);
-// sub_80BD3A0
-// sub_80BD3B0
-// sub_80BD464
-// sub_80BD47C
-// sub_80BD48C
-// sub_80BD4E0
-// sub_80BD4F4
-// sub_80BD534
-// sub_80BD54C
-// sub_80BD614
-// sub_80BD6DC
-// sub_80BD70C
-// sub_80BD7C8
-// sub_80BD7EC
-// sub_80BD830
-// sub_80BD83C
-// sub_80BD850
-// sub_80BD884
-// sub_80BD904
-// sub_80BD928
-// sub_80BD96C
-// sub_80BD978
-// sub_80BD98C
-// sub_80BD9B8
-// sub_80BDB24
-// sub_80BDB40
-// Proc_08DB9398_Loop
-void sub_80BDC2C(void * a, const u16 * pal, int pal_bank, int size, ProcPtr parent);
-// sub_80BDCC0
-// sub_80BDCFC
-// sub_80BDD34
-// sub_80BDE68
-// sub_80BDEBC
-// sub_80BDF7C
-// sub_80BE01C
-// sub_80BE04C
-// sub_80BE0A0
-// sub_80BE0B4
-// sub_80BE0CC
-// sub_80BE1CC
-// sub_80BE1D0
-// sub_80BE1DC
-// sub_80BE2A8
+struct OpAnimProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ int timer;
+	/* 30 */ int scrollSpeed;
+	/* 34 */ int scrollAccel;
+	/* 38 */ int targetSpeed;
+	/* 3C */ struct OpAnimBgProc *scroll;
+	/* 40 */ STRUCT_PAD(0x40, 0x4C);
+	/* 4C */ s16 effectTimer;
+};
+
+struct OpAnimImgEntry {
+	/* 00 */ void const *img0;
+	/* 04 */ void const *img1;
+	/* 08 */ void const *tsa;
+};
+
+struct OpAnimSubProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ int unk_2C;
+	/* 30 */ int unk_30;
+	/* 34 */ int unk_34;
+	/* 38 */ int unk_38;
+	/* 3C */ struct OpAnimImgEntry const *unk_3C;
+};
+
+struct OpAnimTextEntry {
+	/* 00 */ void const *img[2];
+	/* 08 */ int duration;
+};
+
+struct OpAnimTextProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ struct OpAnimTextEntry const *entry;
+	/* 30 */ int lineCount;
+	/* 34 */ int unk_34;
+	/* 38 */ int offset;
+	/* 3C */ int timer;
+};
+
+struct OpAnimCloudProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2A);
+	/* 2A */ u16 unk_2A;
+	/* 2C */ u16 unk_2C;
+	/* 2E */ u16 unk_2E;
+	/* 30 */ u16 unk_30;
+	/* 32 */ u16 unk_32[4];
+	/* 3A */ u16 unk_3A[4];
+};
+
+struct OpAnimBirdProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ ProcPtr anim[2];
+	/* 34 */ int x[2];
+	/* 3C */ int y[2];
+	/* 44 */ int vx[2];
+	/* 4C */ int vy[2];
+};
+
+struct OpAnimPalette {
+	const u16 *pal;
+	int bank;
+	int count;
+};
+
+struct OpAnimBgHeader {
+	/* 00 */ u16 const *pal;
+	/* 04 */ int pal_bank;
+	/* 08 */ int pal_count;
+	/* 0C */ void const *img;
+	/* 10 */ int chr_offset;
+	/* 14 */ int rows;
+};
+
+struct OpAnimBgFrame {
+	/* 00 */ void const *img;
+	/* 04 */ u16 const *tsa;
+};
+
+struct OpAnimBgConf {
+	/* 00 */ struct OpAnimBgHeader const *header;
+	/* 04 */ struct OpAnimBgFrame const *frames;
+};
+
+struct OpAnimBgProc {
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x2C);
+	/* 2C */ struct OpAnimBgConf const *conf;
+	/* 30 */ int bg;
+	/* 34 */ int count;
+	/* 38 */ int pos;
+	/* 3C */ int speed;
+};
 
 struct OpScanlineSt {
-    /* 00 */ int unk_00;
-    /* 04 */ int unk_04;
-    /* 08 */ int unk_08;
-    /* 0C */ int unk_0C;
-    /* 10 */ int unk_10;
-    /* 14 */ int unk_14;
-    /* 18 */ int unk_18;
+	/* 00 */ int phase;
+	/* 04 */ int phaseStep;
+	/* 08 */ int speed;
+	/* 0C */ int amplitudeX;
+	/* 10 */ int amplitudeY;
+	/* 14 */ int center;
+	/* 18 */ int radius;
 };
 
 extern struct OpScanlineSt OpScanlineSt;
 
 extern u8 OpScanlineBuf[];
-extern u8 * gpOpScanlineBufs[2];
+extern u8 *gpOpScanlineBufs[2];
 
-struct Struct_02007508 {
-    /* 00 */ int unk_00;
-    /* 04 */ int unk_04;
-    /* 08 */ int unk_08;
-    /* 0C */ int unk_0C;
+struct OpAnimWind {
+	/* 00 */ int angle;
+	/* 04 */ int speed;
+	/* 08 */ int x;
+	/* 0C */ int y;
 };
 
-extern struct Struct_02007508 gUnkOpAnim_02007508;
+extern struct OpAnimWind gOpAnimWind;
 
-// ??? gUnk_08DB8FC0
-// ??? gUnk_08DB8FC4
-// ??? gUnk_08DB8FC8
-// ??? gUnk_08DB8FCC
-// ??? gUnk_08DB8FD0
-// ??? gUnk_08DB9010
-extern struct ProcCmd CONST_DATA ProcScr_08DB9030[];
-extern struct ProcCmd CONST_DATA ProcScr_OpeningSeqence[];
-extern struct ProcCmd CONST_DATA ProcScr_08DB91A8[];
-extern struct ProcCmd CONST_DATA ProcScr_08DB91C0[];
-extern struct ProcCmd CONST_DATA ProcScr_08DB9208[];
-// ??? gUnk_08DB9228
-// ??? gUnk_08DB9248
-// ??? gUnk_08DB92C8
-// ??? gUnk_08DB9320
-// ??? ProcScr_08DB9378
-// ??? ProcScr_08DB9398
-// ??? gUnk_08DB93B0
-// ??? ProcScr_08DB93D0
-// ??? gUnk_08DB93F0
-// ??? gUnk_08DB941C
-// ??? gUnk_08DB947C
-// ??? gUnk_08DB9548
-// ??? gUnk_08DB95D8
-// ??? gUnk_08DB9674
-// ??? gUnk_08DB9794
-// ??? gUnk_08DB9A7C
+extern u8 gOpAnimWork[0x7000];
+extern u32 gOpAnimFlags;
+extern int gOpAnimBlend;
+extern u16 gOpAnimPalettes[0x20];
+extern u16 gOpAnimAlphaBuffer[0x100];
+extern u16 *gOpAnimAlphaBuffers[2];
+extern int gOpAnimWaveScale;
+extern int gOpAnimWaveX;
+extern int gOpAnimWaveY;
+
+void OpAnim_InitWind(void);
+void InitOpScanlineBuf(void);
+void SwapOpScanlineBufs(void);
+void OpAnim_UpdateWaves(void);
+void OpAnim_InitScanlineEffects(void);
+void OpAnim_SwapAlphaBuffers(void);
+void OpAnim_UpdateAlpha(void);
+void OpAnim_HBlank(void);
+void OpAnim_InitEffects(struct OpAnimProc *proc);
+void OpAnim_EndEffects(struct OpAnimProc *proc);
+void OpAnim_UpdateEffects(struct OpAnimProc *proc);
+void OpAnim_DrawTextSprites(struct OpAnimProc *proc);
+void OpAnim_Init(struct OpAnimProc *proc);
+void OpAnim_InitScroll(struct OpAnimProc *proc);
+void OpAnim_FadeOutBg3(struct OpAnimProc *proc);
+void OpAnim_DrawWater(struct OpAnimProc *proc);
+void OpAnim_FadeInBg0(struct OpAnimProc *proc);
+void OpAnim_ApplyPalette(struct OpAnimProc *proc);
+void OpAnim_InitCaptions(struct OpAnimProc *proc);
+void OpAnim_StartSprite(void);
+void OpAnim_LoadBackdropA(void);
+void OpAnim_LoadBackdropB(void);
+void OpAnim_LoadBackdropC(void);
+void OpAnim_FadeOutWaves(void);
+void OpAnim_FlashPalette(struct OpAnimProc *proc);
+void OpAnim_FlashSprite(struct OpAnimProc *proc);
+void OpAnim_UpdateTimeline(struct OpAnimProc *proc);
+void OpAnim_InitWhiteFade(struct OpAnimProc *proc);
+void OpAnim_FadeToWhite(struct OpAnimProc *proc);
+void OpAnim_SyncBg1(void);
+void OpAnim_End(struct OpAnimProc *proc);
+void OpAnim_InitTitle(struct OpAnimProc *proc);
+void OpAnim_RevealTitle(struct OpAnimProc *proc);
+void OpAnim_EraseTitle(struct OpAnimProc *proc);
+void nullsub_92(void);
+s8 OpAnim_BgfxCallback(struct ProcBmBgfx *proc);
+void OpAnim_DrawCloud(struct OpAnimProc *proc);
+void OpAnim_InitCloudScene(struct OpAnimProc *proc);
+void OpAnim_UpdateCloudScene(struct OpAnimProc *proc);
+void OpAnim_CheckSkip(struct Proc *proc);
+void OpAnim_StartSkipListener(ProcPtr proc);
+void OpAnim_EndSkipListener(void);
+int OpAnim_CountFrames(struct OpAnimImgEntry const *list);
+void OpAnim_InitSceneA(struct OpAnimSubProc *proc);
+bool OpAnim_AdvanceFrame(struct OpAnimSubProc *proc);
+void OpAnim_UpdateSceneA(struct OpAnimSubProc *proc);
+void OpAnim_InitSceneB(struct OpAnimSubProc *proc);
+void OpAnim_UpdateSceneB(struct OpAnimSubProc *proc);
+void OpAnim_DampWaves(struct OpAnimSubProc *proc);
+void OpAnim_DisableWaves(void);
+void OpAnim_StartScenes(struct OpAnimProc *proc);
+void OpAnim_InitBackdropB(struct OpAnimSubProc *proc);
+void OpAnim_UpdateBackdropB(struct OpAnimSubProc *proc);
+void OpAnim_StartBackdropB(int a, ProcPtr parent);
+void OpAnim_InitBackdropA(struct OpAnimSubProc *proc);
+void OpAnim_UpdateBackdropA(struct OpAnimSubProc *proc);
+void OpAnim_StartBackdropA(ProcPtr proc);
+void OpAnim_ClearText(int layer);
+void OpAnim_LoadText(u8 const *src, int offset);
+void OpAnim_RevealPixels(int xStart, int yStart, int w, int h, int count, int offset, int start);
+void OpAnim_ErasePixels(int xStart, int yStart, int w, int h, int count, int offset, int start);
+void OpAnim_InitText(struct OpAnimTextProc *proc);
+void OpAnim_RevealText(struct OpAnimTextProc *proc);
+void OpAnim_WaitText(struct OpAnimTextProc *proc);
+void OpAnim_EraseText(struct OpAnimTextProc *proc);
+void OpAnim_EndText(struct OpAnimTextProc *proc);
+void OpAnim_StartText(ProcPtr proc);
+void OpAnim_InitParallelText(struct OpAnimTextProc *proc);
+void OpAnim_RevealParallelText(struct OpAnimTextProc *proc);
+void OpAnim_WaitParallelText(struct OpAnimTextProc *proc);
+void OpAnim_EraseParallelText(struct OpAnimTextProc *proc);
+void OpAnim_EndParallelText(struct OpAnimTextProc *proc);
+void OpAnim_StartParallelText(ProcPtr proc);
+void OpAnim_InitClouds(struct OpAnimCloudProc *proc);
+void OpAnim_UpdateClouds(struct OpAnimCloudProc *proc);
+void OpAnim_StartClouds(int a, int b, ProcPtr parent);
+void OpAnim_BlendPalette(u16 const *src1, u16 const *src2, int pal, int k);
+void OpAnim_UpdatePaletteFade(struct OpAnimSubProc *proc);
+void OpAnim_StartPaletteFade(void *a, const u16 *pal, int pal_bank, int size, ProcPtr parent);
+void OpAnim_FlashIn(struct OpAnimSubProc *proc);
+void OpAnim_FlashOut(struct OpAnimSubProc *proc);
+void OpAnim_StartFlash(intptr_t a, u16 const *pal, int pal_bank, int amount, int mask, int speed, ProcPtr parent);
+void OpAnim_InitBirds(struct OpAnimBirdProc *proc);
+void OpAnim_UpdateBirds(struct OpAnimBirdProc *proc);
+void OpAnim_StartBirds(int x, int y, int angle, int speed, ProcPtr parent);
+void OpAnim_InitFallingSprite(struct OpAnimSubProc *proc);
+void OpAnim_UpdateFallingSprite(struct OpAnimSubProc *proc);
+void OpAnim_StartFallingSprite(ProcPtr proc);
+int OpAnim_CountTextLines(struct OpAnimTextEntry const *entry);
+void OpAnim_LoadScrollRow(int bg, struct OpAnimBgConf const *conf, int row);
+void OpAnim_SetScrollSpeed(struct OpAnimBgProc *proc, int speed);
+void OpAnim_InitScrollPosition(struct OpAnimBgProc *proc);
+void OpAnim_UpdateScroll(struct OpAnimBgProc *proc);
+ProcPtr OpAnim_StartScroll(struct OpAnimBgConf const *conf, int bg, int pos, int speed, ProcPtr parent);
+
+extern struct ProcCmd ProcScr_OpeningSeqence[];
+extern struct ProcCmd ProcScr_OpAnimEffects[];
+extern struct OpAnimTextEntry gOpAnimParallelTextEntries[];
+extern struct ProcCmd ProcScr_OpAnimParallelText[];
+extern int gOpAnimBirdPositions[];
+extern int gOpAnimBirdAngles[];
+extern u16 const gUnk_086C0C4C[];
+extern u16 gOpAnimTextSprite[];
+extern u8 const gUnk_0864AD14[];
+extern u8 const gUnk_08630288[];
+extern u8 const gUnk_086618E8[];
+extern u8 const gUnk_086C261C[];
+extern u8 const gUnk_086C10D4[];
+extern void *gOpAnimBackdropBufferC;
+extern void *gOpAnimBackdropBufferB;
+extern void *gOpAnimBackdropBufferA;
+extern u16 const gUnk_0862E778[];
+extern u8 const gUnk_0862E798[];
+extern u8 const gUnk_0862EA60[];
+extern struct OpAnimBgConf gOpAnimScrollConfig;
+extern u16 const gUnk_086C08D0[];
+extern u8 const gUnk_086C08F0[];
+extern u16 const Pal_OpAnimWater[];
+extern u8 const Img_OpAnimWater[];
+extern u8 const Tsa_OpAnimWater[];
+extern u16 const gUnk_0864ACF4[];
+extern u16 const gUnk_086284F8[];
+extern u16 const gUnk_086C10B4[];
+extern u8 const gUnk_086C2238[];
+extern u16 const gUnk_086C25FC[];
+extern u8 const gUnk_086C38F4[];
+extern u16 const gUnk_08661544[];
+extern u8 const gUnk_08661564[];
+extern u16 const gUnk_0864AD34[];
+extern u16 const gUnk_0864AD54[];
+extern u16 const gUnk_0864ACD4[];
+extern u16 const gUnk_0864ACB4[];
+extern u8 const gUnk_0862B5B4[];
+extern u8 const gUnk_0862E4D0[];
+extern u16 const Pal_OpAnimCloud[];
+extern u8 const Img_OpAnimCloud[];
+extern u8 const Tsa_OpAnimCloud[];
+extern u16 const gUnk_0862F448[];
+extern u8 const gUnk_0862F468[];
+extern struct ProcCmd ProcScr_OpAnimSkipListener[];
+extern struct ProcCmd ProcScr_OpAnimScenes[];
+extern u16 const gUnk_08630338[];
+extern struct OpAnimImgEntry gOpAnimSceneAFrames[];
+extern struct OpAnimImgEntry gOpAnimSceneBFrames[];
+extern struct ProcCmd ProcScr_OpAnimBackdropB[];
+extern struct ProcCmd ProcScr_OpAnimBackdropA[];
+extern struct ProcCmd ProcScr_OpAnimText[];
+extern struct ProcCmd ProcScr_OpAnimClouds[];
+extern u8 *gOpAnimTextBuffer;
+extern u16 gOpAnimPixelOrder[];
+extern struct OpAnimTextEntry gOpAnimTextEntries[];
+extern struct ProcCmd ProcScr_OpAnimPaletteFade[];
+extern struct ProcCmd ProcScr_OpAnimFlash[];
+extern struct ProcCmd ProcScr_OpAnimBirds[];
+extern struct ProcCmd ProcScr_OpAnimFallingSprite[];
+extern struct ProcCmd ProcScr_OpAnimScroll[];
+extern u16 const gUnk_08622C7C[];
+extern u8 const gUnk_08622C9C[];
+
+extern const u8 Img_OpAnimText_00[];
+extern const u8 Img_OpAnimText_01[];
+extern const u8 Img_OpAnimText_02[];
+extern const u8 Img_OpAnimText_03[];
+extern const u8 Img_OpAnimText_04[];
+extern const u8 Img_OpAnimText_05[];
+extern const u8 Img_OpAnimText_06[];
+extern const u8 Img_OpAnimText_07[];
+extern const u8 Img_OpAnimText_08[];
+extern const u8 Img_OpAnimText_09[];
+extern const u8 Img_OpAnimText_10[];
+extern const u8 Img_OpAnimText_11[];
+
+extern const u8 Img_OpAnimParallelText_00[];
+extern const u8 Img_OpAnimParallelText_01[];
+extern const u8 Img_OpAnimParallelText_02[];
+extern const u8 Img_OpAnimParallelText_03[];
+extern const u8 Img_OpAnimParallelText_04[];
+extern const u8 Img_OpAnimParallelText_05[];
+extern const u8 Img_OpAnimParallelText_06[];
+extern const u8 Img_OpAnimParallelText_07[];
+extern const u8 Img_OpAnimParallelText_08[];
+extern const u8 Img_OpAnimParallelText_09[];
+extern const u8 Img_OpAnimParallelText_10[];
+extern const u8 Img_OpAnimParallelText_11[];
+extern const u8 Img_OpAnimParallelText_12[];
+
+extern const u8 Img_OpAnimScene_00[];
+extern const u8 Img_OpAnimScene_01[];
+extern const u8 Img_OpAnimScene_02[];
+extern const u8 Img_OpAnimScene_03[];
+extern const u8 Img_OpAnimScene_04[];
+extern const u8 Img_OpAnimScene_05[];
+extern const u8 Img_OpAnimScene_06[];
+extern const u8 Img_OpAnimScene_07[];
+extern const u8 Img_OpAnimScene_08[];
+extern const u8 Img_OpAnimScene_09[];
+extern const u8 Img_OpAnimScene_10[];
+extern const u8 Img_OpAnimScene_11[];
+extern const u8 Img_OpAnimScene_12[];
+extern const u8 Img_OpAnimScene_13[];
+extern const u8 Img_OpAnimScene_14[];
+extern const u8 Img_OpAnimScene_15[];
+extern const u8 Img_OpAnimScene_16[];
+extern const u8 Img_OpAnimScene_17[];
+extern const u8 Img_OpAnimScene_18[];
+extern const u8 Img_OpAnimScene_19[];
+extern const u8 Img_OpAnimScene_20[];
+extern const u8 Img_OpAnimScene_21[];
+extern const u8 Img_OpAnimScene_22[];
+extern const u8 Img_OpAnimScene_23[];
+extern const u8 Img_OpAnimScene_24[];
+extern const u8 Img_OpAnimScene_25[];
+extern const u8 Img_OpAnimScene_26[];
+extern const u8 Img_OpAnimScene_27[];
+extern const u8 Img_OpAnimScene_30[];
+extern const u8 Img_OpAnimScene_31[];
+extern const u16 Tsa_OpAnimScene_00[];
+extern const u16 Tsa_OpAnimScene_01[];
+extern const u16 Tsa_OpAnimScene_02[];
+extern const u16 Tsa_OpAnimScene_03[];
+extern const u16 Tsa_OpAnimScene_04[];
+extern const u16 Tsa_OpAnimScene_05[];
+extern const u16 Tsa_OpAnimScene_06[];
+extern const u16 Tsa_OpAnimScene_07[];
+extern const u16 Tsa_OpAnimScene_08[];
+extern const u16 Tsa_OpAnimScene_09[];
+extern const u16 Tsa_OpAnimScene_10[];
+extern const u16 Tsa_OpAnimScene_11[];
+extern const u16 Tsa_OpAnimScene_12[];
+extern const u16 Tsa_OpAnimScene_13[];
+extern const u16 Tsa_OpAnimScene_14[];
+extern const u16 Tsa_OpAnimScene_15[];
+extern const u16 Tsa_OpAnimScene_16[];
+extern const u16 Tsa_OpAnimScene_17[];
+extern const u16 Tsa_OpAnimScene_18[];
+extern const u16 Tsa_OpAnimScene_19[];
+extern const u16 Tsa_OpAnimScene_20[];
+extern const u16 Tsa_OpAnimScene_21[];
+extern const u16 Tsa_OpAnimScene_22[];
+extern const u16 Tsa_OpAnimScene_23[];
+extern const u16 Tsa_OpAnimScene_24[];
+extern const u16 Tsa_OpAnimScene_25[];
+extern const u16 Tsa_OpAnimScene_26[];
+extern const u16 Tsa_OpAnimScene_27[];
+extern const u16 Tsa_OpAnimScene_28[];
+extern const u16 Tsa_OpAnimScene_29[];
+extern const u16 Tsa_OpAnimScene_30[];
+extern const u16 Tsa_OpAnimScene_31[];
+extern const u16 Tsa_OpAnimScene_32[];
+extern const u16 Tsa_OpAnimScene_33[];
+extern const u16 Tsa_OpAnimScene_37[];
+
+extern const u8 Img_OpAnimScroll_00[];
+extern const u8 Img_OpAnimScroll_01[];
+extern const u8 Img_OpAnimScroll_02[];
+extern const u8 Img_OpAnimScroll_03[];
+extern const u8 Img_OpAnimScroll_04[];
+extern const u8 Img_OpAnimScroll_05[];
+extern const u8 Img_OpAnimScroll_06[];
+extern const u8 Img_OpAnimScroll_07[];
+extern const u8 Img_OpAnimScroll_08[];
+extern const u8 Img_OpAnimScroll_09[];
+extern const u8 Img_OpAnimScroll_10[];
+extern const u8 Img_OpAnimScroll_11[];
+extern const u8 Img_OpAnimScroll_12[];
+extern const u8 Img_OpAnimScroll_13[];
+extern const u8 Img_OpAnimScroll_14[];
+extern const u8 Img_OpAnimScroll_15[];
+extern const u8 Img_OpAnimScroll_16[];
+extern const u8 Img_OpAnimScroll_17[];
+extern const u8 Img_OpAnimScroll_18[];
+extern const u8 Img_OpAnimScroll_19[];
+extern const u8 Img_OpAnimScroll_20[];
+extern const u8 Img_OpAnimScroll_21[];
+extern const u8 Img_OpAnimScroll_22[];
+extern const u8 Img_OpAnimScroll_23[];
+extern const u8 Img_OpAnimScroll_24[];
+extern const u8 Img_OpAnimScroll_25[];
+extern const u8 Img_OpAnimScroll_26[];
+extern const u8 Img_OpAnimScroll_27[];
+extern const u8 Img_OpAnimScroll_28[];
+extern const u8 Img_OpAnimScroll_29[];
+extern const u8 Img_OpAnimScroll_30[];
+extern const u8 Img_OpAnimScroll_31[];
+extern const u8 Img_OpAnimScroll_32[];
+extern const u8 Img_OpAnimScroll_33[];
+extern const u8 Img_OpAnimScroll_34[];
+extern const u8 Img_OpAnimScroll_35[];
+extern const u8 Img_OpAnimScroll_36[];
+extern const u8 Img_OpAnimScroll_37[];
+extern const u8 Img_OpAnimScroll_38[];
+extern const u8 Img_OpAnimScroll_39[];
+extern const u8 Img_OpAnimScroll_40[];
+extern const u8 Img_OpAnimScroll_41[];
+extern const u8 Img_OpAnimScroll_42[];
+extern const u8 Img_OpAnimScroll_43[];
+extern const u8 Img_OpAnimScroll_44[];
+extern const u8 Img_OpAnimScroll_45[];
+extern const u8 Img_OpAnimScroll_46[];
+extern const u8 Img_OpAnimScroll_47[];
+extern const u8 Img_OpAnimScroll_48[];
+extern const u8 Img_OpAnimScroll_49[];
+extern const u8 Img_OpAnimScroll_50[];
+extern const u8 Img_OpAnimScroll_51[];
+extern const u8 Img_OpAnimScroll_52[];
+extern const u8 Img_OpAnimScroll_53[];
+extern const u8 Img_OpAnimScroll_54[];
+extern const u8 Img_OpAnimScroll_55[];
+extern const u8 Img_OpAnimScroll_56[];
+extern const u8 Img_OpAnimScroll_57[];
+extern const u8 Img_OpAnimScroll_58[];
+extern const u8 Img_OpAnimScroll_59[];
+extern const u8 Img_OpAnimScroll_60[];
+extern const u8 Img_OpAnimScroll_61[];
+extern const u8 Img_OpAnimScroll_62[];
+extern const u8 Img_OpAnimScroll_63[];
+extern const u8 Img_OpAnimScroll_64[];
+extern const u8 Img_OpAnimScroll_65[];
+extern const u8 Img_OpAnimScroll_66[];
+extern const u8 Img_OpAnimScroll_67[];
+extern const u8 Img_OpAnimScroll_68[];
+extern const u8 Img_OpAnimScroll_69[];
+extern const u8 Img_OpAnimScroll_70[];
+extern const u8 Img_OpAnimScroll_71[];
+extern const u8 Img_OpAnimScroll_72[];
+extern const u8 Img_OpAnimScroll_73[];
+extern const u8 Img_OpAnimScroll_74[];
+extern const u8 Img_OpAnimScroll_75[];
+extern const u8 Img_OpAnimScroll_76[];
+extern const u8 Img_OpAnimScroll_77[];
+extern const u8 Img_OpAnimScroll_78[];
+extern const u8 Img_OpAnimScroll_79[];
+extern const u8 Img_OpAnimScroll_80[];
+extern const u8 Img_OpAnimScroll_81[];
+extern const u8 Img_OpAnimScroll_82[];
+extern const u8 Img_OpAnimScroll_83[];
+extern const u8 Img_OpAnimScroll_84[];
+extern const u16 Tsa_OpAnimScroll_00[];
+extern const u16 Tsa_OpAnimScroll_01[];
+extern const u16 Tsa_OpAnimScroll_02[];
+extern const u16 Tsa_OpAnimScroll_03[];

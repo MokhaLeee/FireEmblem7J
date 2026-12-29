@@ -56,9 +56,10 @@ SECTIONS
 		. = 0x000000;
 		. = ALIGN(4); src/titlescreen.o(ewram_overlay_gamestart);
 
+		. = 0x000014; src/opanim.o(ewram_overlay_gamestart);
 		. = 0x007014;
 		. = ALIGN(4); src/opanim_scanline.o(ewram_overlay_gamestart);
-		. = 0x007508; gUnkOpAnim_02007508 = .;
+		. = 0x007508; gOpAnimWind = .;
 	}
 
     . = __ewram_overlay_beg;
@@ -497,9 +498,7 @@ SECTIONS
 		src/ending_details.o(.text);
 		src/titlescreen.o(.text);
 		src/opanim_scanline.o(.text);
-		asm/opanim_scanline.o(.text);
 		src/opanim.o(.text);
-		asm/opanim.o(.text);
 
 		asm/m4a_1.o(.text);
 		asm/m4a.o(.text);
@@ -596,6 +595,7 @@ SECTIONS
 		. = ALIGN(4); src/sysutil.o(.rodata)
 		. = ALIGN(4); data/data_0843943C.o(.data)
 		. = ALIGN(4); src/titlescreen.o(.rodata)
+		. = ALIGN(4); src/opanim.o(.rodata)
 		. = ALIGN(4); data/const_data_086C44EC.o(.rodata)
 		/* . = ALIGN(4); src/msg_data.o(.rodata) */
 		. = ALIGN(4); data/const_data_msg.o(.rodata)
@@ -922,9 +922,7 @@ SECTIONS
 		. = ALIGN(4); src/lord-select.o(.data)
 		. = ALIGN(4); data/data_08DAF6B4.o(.data)
 		. = ALIGN(4); src/titlescreen.o(.data)
-		. = ALIGN(4); data/data_op.o(.data)
 		. = ALIGN(4); src/opanim.o(.data)
-		. = ALIGN(4); data/data_op2.o(.data)
 		. = ALIGN(4); src/bmbgfx_data.o(.data)
 		. = ALIGN(4); data/data_08DBAD14.o(.data)
 	}
@@ -1110,6 +1108,14 @@ gManimSpellAssocPalBackup = 0x030048B0;
 	gShopPortraitLut = gUnk_08DB0798;
 	gShopState = gUnk_08DB0AF4;
 	gSoloEndingBattleDispConf = gUnk_08DB8814;
+	gOpAnimFlags = 0x03001620;
+	gOpAnimBlend = 0x020072B8;
+	gOpAnimPalettes = 0x020072BC;
+	gOpAnimAlphaBuffer = 0x020072FC;
+	gOpAnimAlphaBuffers = 0x020074FC;
+	gOpAnimWaveScale = 0x02007504;
+	gOpAnimWaveX = 0x02007518;
+	gOpAnimWaveY = 0x0200751C;
 	gText_GoldBox = 0x03001618;
 	gUnknown_08405B0C = gUnk_0841E45C;
 	gUnknown_08CED69E = gUnk_08DB6EE2;

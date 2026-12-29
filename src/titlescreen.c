@@ -193,7 +193,7 @@ void Title_BmBgfxAnimIN(struct ProcTitle * proc)
             SetBlendTargetB(1, 1, 1, 1, 1);
             SetDispEnable(1, 0, 1, 0, 1);
 
-            sub_80BDC2C(NULL, Pal_TitleAxe, 0xE, 0x20, proc);
+            OpAnim_StartPaletteFade(NULL, Pal_TitleAxe, 0xE, 0x20, proc);
         }
 
         SetBlendAlpha(pa, 0x10 - pa);

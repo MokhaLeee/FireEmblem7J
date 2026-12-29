@@ -350,11 +350,131 @@ Pal_TitleFlameIdle:	@ 0x086282F8
 
 	.global gUnk_086284F8
 gUnk_086284F8:	@ 0x086284F8
-	.incbin "FireEmblem7J.base.gba", 0x6284F8, 0x62B5B4 - 0x6284F8
+	.incbin "FireEmblem7J.base.gba", 0x6284F8, 0x628518 - 0x6284F8
+
+	.global Img_OpAnimText_00
+Img_OpAnimText_00:	@ 0x08628518
+	.incbin "FireEmblem7J.base.gba", 0x628518, 0x628930 - 0x628518
+
+	.global Img_OpAnimText_01
+Img_OpAnimText_01:	@ 0x08628930
+	.incbin "FireEmblem7J.base.gba", 0x628930, 0x628D7C - 0x628930
+
+	.global Img_OpAnimText_02
+Img_OpAnimText_02:	@ 0x08628D7C
+	.incbin "FireEmblem7J.base.gba", 0x628D7C, 0x629098 - 0x628D7C
+
+	.global Img_OpAnimText_03
+Img_OpAnimText_03:	@ 0x08629098
+	.incbin "FireEmblem7J.base.gba", 0x629098, 0x6293DC - 0x629098
+
+	.global Img_OpAnimText_04
+Img_OpAnimText_04:	@ 0x086293DC
+	.incbin "FireEmblem7J.base.gba", 0x6293DC, 0x629660 - 0x6293DC
+
+	.global Img_OpAnimText_05
+Img_OpAnimText_05:	@ 0x08629660
+	.incbin "FireEmblem7J.base.gba", 0x629660, 0x629A30 - 0x629660
+
+	.global Img_OpAnimText_06
+Img_OpAnimText_06:	@ 0x08629A30
+	.incbin "FireEmblem7J.base.gba", 0x629A30, 0x629CF8 - 0x629A30
+
+	.global Img_OpAnimText_07
+Img_OpAnimText_07:	@ 0x08629CF8
+	.incbin "FireEmblem7J.base.gba", 0x629CF8, 0x62A048 - 0x629CF8
+
+	.global Img_OpAnimText_08
+Img_OpAnimText_08:	@ 0x0862A048
+	.incbin "FireEmblem7J.base.gba", 0x62A048, 0x62A470 - 0x62A048
+
+	.global Img_OpAnimText_09
+Img_OpAnimText_09:	@ 0x0862A470
+	.incbin "FireEmblem7J.base.gba", 0x62A470, 0x62A880 - 0x62A470
+
+	.global Img_OpAnimText_10
+Img_OpAnimText_10:	@ 0x0862A880
+	.incbin "FireEmblem7J.base.gba", 0x62A880, 0x62AC00 - 0x62A880
+
+	.global Img_OpAnimText_11
+Img_OpAnimText_11:	@ 0x0862AC00
+	.incbin "FireEmblem7J.base.gba", 0x62AC00, 0x62AFA0 - 0x62AC00
+
+	.global Img_OpAnimText_12
+Img_OpAnimText_12:	@ 0x0862AFA0
+	.incbin "FireEmblem7J.base.gba", 0x62AFA0, 0x62B2C0 - 0x62AFA0
+
+	.global Img_OpAnimText_13
+Img_OpAnimText_13:	@ 0x0862B2C0
+	.incbin "FireEmblem7J.base.gba", 0x62B2C0, 0x62B3BC - 0x62B2C0
+
+	.global Img_OpAnimText_14
+Img_OpAnimText_14:	@ 0x0862B3BC
+	.incbin "FireEmblem7J.base.gba", 0x62B3BC, 0x62B4B8 - 0x62B3BC
+
+	.global Img_OpAnimText_15
+Img_OpAnimText_15:	@ 0x0862B4B8
+	.incbin "FireEmblem7J.base.gba", 0x62B4B8, 0x62B5B4 - 0x62B4B8
 
 	.global gUnk_0862B5B4
 gUnk_0862B5B4:	@ 0x0862B5B4
-	.incbin "FireEmblem7J.base.gba", 0x62B5B4, 0x62E4D0 - 0x62B5B4
+	.incbin "FireEmblem7J.base.gba", 0x62B5B4, 0x62B860 - 0x62B5B4
+
+	.global Img_OpAnimParallelText_00
+Img_OpAnimParallelText_00:	@ 0x0862B860
+	.incbin "FireEmblem7J.base.gba", 0x62B860, 0x62BC48 - 0x62B860
+
+	.global Img_OpAnimParallelText_01
+Img_OpAnimParallelText_01:	@ 0x0862BC48
+	.incbin "FireEmblem7J.base.gba", 0x62BC48, 0x62C00C - 0x62BC48
+
+	.global Img_OpAnimParallelText_02
+Img_OpAnimParallelText_02:	@ 0x0862C00C
+	.incbin "FireEmblem7J.base.gba", 0x62C00C, 0x62C3EC - 0x62C00C
+
+	.global Img_OpAnimParallelText_03
+Img_OpAnimParallelText_03:	@ 0x0862C3EC
+	.incbin "FireEmblem7J.base.gba", 0x62C3EC, 0x62C7E4 - 0x62C3EC
+
+	.global Img_OpAnimParallelText_04
+Img_OpAnimParallelText_04:	@ 0x0862C7E4
+	.incbin "FireEmblem7J.base.gba", 0x62C7E4, 0x62CAB4 - 0x62C7E4
+
+	.global Img_OpAnimParallelText_05
+Img_OpAnimParallelText_05:	@ 0x0862CAB4
+	.incbin "FireEmblem7J.base.gba", 0x62CAB4, 0x62CE44 - 0x62CAB4
+
+	.global Img_OpAnimParallelText_06
+Img_OpAnimParallelText_06:	@ 0x0862CE44
+	.incbin "FireEmblem7J.base.gba", 0x62CE44, 0x62D034 - 0x62CE44
+
+	.global Img_OpAnimParallelText_07
+Img_OpAnimParallelText_07:	@ 0x0862D034
+	.incbin "FireEmblem7J.base.gba", 0x62D034, 0x62D300 - 0x62D034
+
+	.global Img_OpAnimParallelText_08
+Img_OpAnimParallelText_08:	@ 0x0862D300
+	.incbin "FireEmblem7J.base.gba", 0x62D300, 0x62D618 - 0x62D300
+
+	.global Img_OpAnimParallelText_09
+Img_OpAnimParallelText_09:	@ 0x0862D618
+	.incbin "FireEmblem7J.base.gba", 0x62D618, 0x62D98C - 0x62D618
+
+	.global Img_OpAnimParallelText_10
+Img_OpAnimParallelText_10:	@ 0x0862D98C
+	.incbin "FireEmblem7J.base.gba", 0x62D98C, 0x62DBA8 - 0x62D98C
+
+	.global Img_OpAnimParallelText_11
+Img_OpAnimParallelText_11:	@ 0x0862DBA8
+	.incbin "FireEmblem7J.base.gba", 0x62DBA8, 0x62DF50 - 0x62DBA8
+
+	.global Img_OpAnimParallelText_12
+Img_OpAnimParallelText_12:	@ 0x0862DF50
+	.incbin "FireEmblem7J.base.gba", 0x62DF50, 0x62E1C0 - 0x62DF50
+
+	.global Img_OpAnimParallelText_13
+Img_OpAnimParallelText_13:	@ 0x0862E1C0
+	.incbin "FireEmblem7J.base.gba", 0x62E1C0, 0x62E4D0 - 0x62E1C0
 
 	.global gUnk_0862E4D0
 gUnk_0862E4D0:	@ 0x0862E4D0
@@ -386,7 +506,287 @@ gUnk_08630288:	@ 0x08630288
 
 	.global gUnk_08630338
 gUnk_08630338:	@ 0x08630338
-	.incbin "FireEmblem7J.base.gba", 0x630338, 0x6496C8 - 0x630338
+	.incbin "FireEmblem7J.base.gba", 0x630338, 0x630358 - 0x630338
+
+	.global Img_OpAnimScene_00
+Img_OpAnimScene_00:	@ 0x08630358
+	.incbin "FireEmblem7J.base.gba", 0x630358, 0x630D00 - 0x630358
+
+	.global Img_OpAnimScene_01
+Img_OpAnimScene_01:	@ 0x08630D00
+	.incbin "FireEmblem7J.base.gba", 0x630D00, 0x631548 - 0x630D00
+
+	.global Img_OpAnimScene_02
+Img_OpAnimScene_02:	@ 0x08631548
+	.incbin "FireEmblem7J.base.gba", 0x631548, 0x631F0C - 0x631548
+
+	.global Img_OpAnimScene_03
+Img_OpAnimScene_03:	@ 0x08631F0C
+	.incbin "FireEmblem7J.base.gba", 0x631F0C, 0x6322BC - 0x631F0C
+
+	.global Img_OpAnimScene_04
+Img_OpAnimScene_04:	@ 0x086322BC
+	.incbin "FireEmblem7J.base.gba", 0x6322BC, 0x632BF4 - 0x6322BC
+
+	.global Img_OpAnimScene_05
+Img_OpAnimScene_05:	@ 0x08632BF4
+	.incbin "FireEmblem7J.base.gba", 0x632BF4, 0x633450 - 0x632BF4
+
+	.global Img_OpAnimScene_06
+Img_OpAnimScene_06:	@ 0x08633450
+	.incbin "FireEmblem7J.base.gba", 0x633450, 0x633EB0 - 0x633450
+
+	.global Img_OpAnimScene_07
+Img_OpAnimScene_07:	@ 0x08633EB0
+	.incbin "FireEmblem7J.base.gba", 0x633EB0, 0x633F48 - 0x633EB0
+
+	.global Img_OpAnimScene_08
+Img_OpAnimScene_08:	@ 0x08633F48
+	.incbin "FireEmblem7J.base.gba", 0x633F48, 0x6349B8 - 0x633F48
+
+	.global Img_OpAnimScene_09
+Img_OpAnimScene_09:	@ 0x086349B8
+	.incbin "FireEmblem7J.base.gba", 0x6349B8, 0x634B2C - 0x6349B8
+
+	.global Img_OpAnimScene_10
+Img_OpAnimScene_10:	@ 0x08634B2C
+	.incbin "FireEmblem7J.base.gba", 0x634B2C, 0x6354A0 - 0x634B2C
+
+	.global Img_OpAnimScene_11
+Img_OpAnimScene_11:	@ 0x086354A0
+	.incbin "FireEmblem7J.base.gba", 0x6354A0, 0x6356C0 - 0x6354A0
+
+	.global Img_OpAnimScene_12
+Img_OpAnimScene_12:	@ 0x086356C0
+	.incbin "FireEmblem7J.base.gba", 0x6356C0, 0x635F98 - 0x6356C0
+
+	.global Img_OpAnimScene_13
+Img_OpAnimScene_13:	@ 0x08635F98
+	.incbin "FireEmblem7J.base.gba", 0x635F98, 0x636190 - 0x635F98
+
+	.global Img_OpAnimScene_14
+Img_OpAnimScene_14:	@ 0x08636190
+	.incbin "FireEmblem7J.base.gba", 0x636190, 0x636B14 - 0x636190
+
+	.global Img_OpAnimScene_15
+Img_OpAnimScene_15:	@ 0x08636B14
+	.incbin "FireEmblem7J.base.gba", 0x636B14, 0x637278 - 0x636B14
+
+	.global Img_OpAnimScene_16
+Img_OpAnimScene_16:	@ 0x08637278
+	.incbin "FireEmblem7J.base.gba", 0x637278, 0x637BC4 - 0x637278
+
+	.global Img_OpAnimScene_17
+Img_OpAnimScene_17:	@ 0x08637BC4
+	.incbin "FireEmblem7J.base.gba", 0x637BC4, 0x638630 - 0x637BC4
+
+	.global Img_OpAnimScene_18
+Img_OpAnimScene_18:	@ 0x08638630
+	.incbin "FireEmblem7J.base.gba", 0x638630, 0x638E48 - 0x638630
+
+	.global Img_OpAnimScene_19
+Img_OpAnimScene_19:	@ 0x08638E48
+	.incbin "FireEmblem7J.base.gba", 0x638E48, 0x6392F4 - 0x638E48
+
+	.global Img_OpAnimScene_20
+Img_OpAnimScene_20:	@ 0x086392F4
+	.incbin "FireEmblem7J.base.gba", 0x6392F4, 0x639CB0 - 0x6392F4
+
+	.global Img_OpAnimScene_21
+Img_OpAnimScene_21:	@ 0x08639CB0
+	.incbin "FireEmblem7J.base.gba", 0x639CB0, 0x63A2D8 - 0x639CB0
+
+	.global Img_OpAnimScene_22
+Img_OpAnimScene_22:	@ 0x0863A2D8
+	.incbin "FireEmblem7J.base.gba", 0x63A2D8, 0x63ABC8 - 0x63A2D8
+
+	.global Img_OpAnimScene_23
+Img_OpAnimScene_23:	@ 0x0863ABC8
+	.incbin "FireEmblem7J.base.gba", 0x63ABC8, 0x63AF90 - 0x63ABC8
+
+	.global Img_OpAnimScene_24
+Img_OpAnimScene_24:	@ 0x0863AF90
+	.incbin "FireEmblem7J.base.gba", 0x63AF90, 0x63B774 - 0x63AF90
+
+	.global Img_OpAnimScene_25
+Img_OpAnimScene_25:	@ 0x0863B774
+	.incbin "FireEmblem7J.base.gba", 0x63B774, 0x63BC24 - 0x63B774
+
+	.global Img_OpAnimScene_26
+Img_OpAnimScene_26:	@ 0x0863BC24
+	.incbin "FireEmblem7J.base.gba", 0x63BC24, 0x63C558 - 0x63BC24
+
+	.global Img_OpAnimScene_27
+Img_OpAnimScene_27:	@ 0x0863C558
+	.incbin "FireEmblem7J.base.gba", 0x63C558, 0x63CD78 - 0x63C558
+
+	.global Img_OpAnimScene_28
+Img_OpAnimScene_28:	@ 0x0863CD78
+	.incbin "FireEmblem7J.base.gba", 0x63CD78, 0x63D6BC - 0x63CD78
+
+	.global Img_OpAnimScene_29
+Img_OpAnimScene_29:	@ 0x0863D6BC
+	.incbin "FireEmblem7J.base.gba", 0x63D6BC, 0x63DDC8 - 0x63D6BC
+
+	.global Img_OpAnimScene_30
+Img_OpAnimScene_30:	@ 0x0863DDC8
+	.incbin "FireEmblem7J.base.gba", 0x63DDC8, 0x63E390 - 0x63DDC8
+
+	.global Img_OpAnimScene_31
+Img_OpAnimScene_31:	@ 0x0863E390
+	.incbin "FireEmblem7J.base.gba", 0x63E390, 0x63E410 - 0x63E390
+
+	.global Tsa_OpAnimScene_00
+Tsa_OpAnimScene_00:	@ 0x0863E410
+	.incbin "FireEmblem7J.base.gba", 0x63E410, 0x63E8C4 - 0x63E410
+
+	.global Tsa_OpAnimScene_01
+Tsa_OpAnimScene_01:	@ 0x0863E8C4
+	.incbin "FireEmblem7J.base.gba", 0x63E8C4, 0x63ED78 - 0x63E8C4
+
+	.global Tsa_OpAnimScene_02
+Tsa_OpAnimScene_02:	@ 0x0863ED78
+	.incbin "FireEmblem7J.base.gba", 0x63ED78, 0x63F22C - 0x63ED78
+
+	.global Tsa_OpAnimScene_03
+Tsa_OpAnimScene_03:	@ 0x0863F22C
+	.incbin "FireEmblem7J.base.gba", 0x63F22C, 0x63F6E0 - 0x63F22C
+
+	.global Tsa_OpAnimScene_04
+Tsa_OpAnimScene_04:	@ 0x0863F6E0
+	.incbin "FireEmblem7J.base.gba", 0x63F6E0, 0x63FB94 - 0x63F6E0
+
+	.global Tsa_OpAnimScene_05
+Tsa_OpAnimScene_05:	@ 0x0863FB94
+	.incbin "FireEmblem7J.base.gba", 0x63FB94, 0x640048 - 0x63FB94
+
+	.global Tsa_OpAnimScene_06
+Tsa_OpAnimScene_06:	@ 0x08640048
+	.incbin "FireEmblem7J.base.gba", 0x640048, 0x6404FC - 0x640048
+
+	.global Tsa_OpAnimScene_07
+Tsa_OpAnimScene_07:	@ 0x086404FC
+	.incbin "FireEmblem7J.base.gba", 0x6404FC, 0x6409B0 - 0x6404FC
+
+	.global Tsa_OpAnimScene_08
+Tsa_OpAnimScene_08:	@ 0x086409B0
+	.incbin "FireEmblem7J.base.gba", 0x6409B0, 0x640E64 - 0x6409B0
+
+	.global Tsa_OpAnimScene_09
+Tsa_OpAnimScene_09:	@ 0x08640E64
+	.incbin "FireEmblem7J.base.gba", 0x640E64, 0x641318 - 0x640E64
+
+	.global Tsa_OpAnimScene_10
+Tsa_OpAnimScene_10:	@ 0x08641318
+	.incbin "FireEmblem7J.base.gba", 0x641318, 0x6417CC - 0x641318
+
+	.global Tsa_OpAnimScene_11
+Tsa_OpAnimScene_11:	@ 0x086417CC
+	.incbin "FireEmblem7J.base.gba", 0x6417CC, 0x641C80 - 0x6417CC
+
+	.global Tsa_OpAnimScene_12
+Tsa_OpAnimScene_12:	@ 0x08641C80
+	.incbin "FireEmblem7J.base.gba", 0x641C80, 0x642134 - 0x641C80
+
+	.global Tsa_OpAnimScene_13
+Tsa_OpAnimScene_13:	@ 0x08642134
+	.incbin "FireEmblem7J.base.gba", 0x642134, 0x6425E8 - 0x642134
+
+	.global Tsa_OpAnimScene_14
+Tsa_OpAnimScene_14:	@ 0x086425E8
+	.incbin "FireEmblem7J.base.gba", 0x6425E8, 0x642A9C - 0x6425E8
+
+	.global Tsa_OpAnimScene_15
+Tsa_OpAnimScene_15:	@ 0x08642A9C
+	.incbin "FireEmblem7J.base.gba", 0x642A9C, 0x642F50 - 0x642A9C
+
+	.global Tsa_OpAnimScene_16
+Tsa_OpAnimScene_16:	@ 0x08642F50
+	.incbin "FireEmblem7J.base.gba", 0x642F50, 0x643404 - 0x642F50
+
+	.global Tsa_OpAnimScene_17
+Tsa_OpAnimScene_17:	@ 0x08643404
+	.incbin "FireEmblem7J.base.gba", 0x643404, 0x6438B8 - 0x643404
+
+	.global Tsa_OpAnimScene_18
+Tsa_OpAnimScene_18:	@ 0x086438B8
+	.incbin "FireEmblem7J.base.gba", 0x6438B8, 0x643D6C - 0x6438B8
+
+	.global Tsa_OpAnimScene_19
+Tsa_OpAnimScene_19:	@ 0x08643D6C
+	.incbin "FireEmblem7J.base.gba", 0x643D6C, 0x644220 - 0x643D6C
+
+	.global Tsa_OpAnimScene_20
+Tsa_OpAnimScene_20:	@ 0x08644220
+	.incbin "FireEmblem7J.base.gba", 0x644220, 0x6446D4 - 0x644220
+
+	.global Tsa_OpAnimScene_21
+Tsa_OpAnimScene_21:	@ 0x086446D4
+	.incbin "FireEmblem7J.base.gba", 0x6446D4, 0x644B88 - 0x6446D4
+
+	.global Tsa_OpAnimScene_22
+Tsa_OpAnimScene_22:	@ 0x08644B88
+	.incbin "FireEmblem7J.base.gba", 0x644B88, 0x64503C - 0x644B88
+
+	.global Tsa_OpAnimScene_23
+Tsa_OpAnimScene_23:	@ 0x0864503C
+	.incbin "FireEmblem7J.base.gba", 0x64503C, 0x6454F0 - 0x64503C
+
+	.global Tsa_OpAnimScene_24
+Tsa_OpAnimScene_24:	@ 0x086454F0
+	.incbin "FireEmblem7J.base.gba", 0x6454F0, 0x6459A4 - 0x6454F0
+
+	.global Tsa_OpAnimScene_25
+Tsa_OpAnimScene_25:	@ 0x086459A4
+	.incbin "FireEmblem7J.base.gba", 0x6459A4, 0x645E58 - 0x6459A4
+
+	.global Tsa_OpAnimScene_26
+Tsa_OpAnimScene_26:	@ 0x08645E58
+	.incbin "FireEmblem7J.base.gba", 0x645E58, 0x64630C - 0x645E58
+
+	.global Tsa_OpAnimScene_27
+Tsa_OpAnimScene_27:	@ 0x0864630C
+	.incbin "FireEmblem7J.base.gba", 0x64630C, 0x6467C0 - 0x64630C
+
+	.global Tsa_OpAnimScene_28
+Tsa_OpAnimScene_28:	@ 0x086467C0
+	.incbin "FireEmblem7J.base.gba", 0x6467C0, 0x646C74 - 0x6467C0
+
+	.global Tsa_OpAnimScene_29
+Tsa_OpAnimScene_29:	@ 0x08646C74
+	.incbin "FireEmblem7J.base.gba", 0x646C74, 0x647128 - 0x646C74
+
+	.global Tsa_OpAnimScene_30
+Tsa_OpAnimScene_30:	@ 0x08647128
+	.incbin "FireEmblem7J.base.gba", 0x647128, 0x6475DC - 0x647128
+
+	.global Tsa_OpAnimScene_31
+Tsa_OpAnimScene_31:	@ 0x086475DC
+	.incbin "FireEmblem7J.base.gba", 0x6475DC, 0x647A90 - 0x6475DC
+
+	.global Tsa_OpAnimScene_32
+Tsa_OpAnimScene_32:	@ 0x08647A90
+	.incbin "FireEmblem7J.base.gba", 0x647A90, 0x647F44 - 0x647A90
+
+	.global Tsa_OpAnimScene_33
+Tsa_OpAnimScene_33:	@ 0x08647F44
+	.incbin "FireEmblem7J.base.gba", 0x647F44, 0x6483F8 - 0x647F44
+
+	.global Tsa_OpAnimScene_34
+Tsa_OpAnimScene_34:	@ 0x086483F8
+	.incbin "FireEmblem7J.base.gba", 0x6483F8, 0x6488AC - 0x6483F8
+
+	.global Tsa_OpAnimScene_35
+Tsa_OpAnimScene_35:	@ 0x086488AC
+	.incbin "FireEmblem7J.base.gba", 0x6488AC, 0x648D60 - 0x6488AC
+
+	.global Tsa_OpAnimScene_36
+Tsa_OpAnimScene_36:	@ 0x08648D60
+	.incbin "FireEmblem7J.base.gba", 0x648D60, 0x649214 - 0x648D60
+
+	.global Tsa_OpAnimScene_37
+Tsa_OpAnimScene_37:	@ 0x08649214
+	.incbin "FireEmblem7J.base.gba", 0x649214, 0x6496C8 - 0x649214
 
 	.global Img_OpAnimWater
 Img_OpAnimWater:	@ 0x086496C8
@@ -422,7 +822,367 @@ gUnk_0864AD34:	@ 0x0864AD34
 
 	.global gUnk_0864AD54
 gUnk_0864AD54:	@ 0x0864AD54
-	.incbin "FireEmblem7J.base.gba", 0x64AD54, 0x661544 - 0x64AD54
+	.incbin "FireEmblem7J.base.gba", 0x64AD54, 0x64AD94 - 0x64AD54
+
+	.global Img_OpAnimScroll_00
+Img_OpAnimScroll_00:	@ 0x0864AD94
+	.incbin "FireEmblem7J.base.gba", 0x64AD94, 0x64B0A0 - 0x64AD94
+
+	.global Img_OpAnimScroll_01
+Img_OpAnimScroll_01:	@ 0x0864B0A0
+	.incbin "FireEmblem7J.base.gba", 0x64B0A0, 0x64B3B4 - 0x64B0A0
+
+	.global Img_OpAnimScroll_02
+Img_OpAnimScroll_02:	@ 0x0864B3B4
+	.incbin "FireEmblem7J.base.gba", 0x64B3B4, 0x64B6FC - 0x64B3B4
+
+	.global Img_OpAnimScroll_03
+Img_OpAnimScroll_03:	@ 0x0864B6FC
+	.incbin "FireEmblem7J.base.gba", 0x64B6FC, 0x64BA80 - 0x64B6FC
+
+	.global Img_OpAnimScroll_04
+Img_OpAnimScroll_04:	@ 0x0864BA80
+	.incbin "FireEmblem7J.base.gba", 0x64BA80, 0x64BE58 - 0x64BA80
+
+	.global Img_OpAnimScroll_05
+Img_OpAnimScroll_05:	@ 0x0864BE58
+	.incbin "FireEmblem7J.base.gba", 0x64BE58, 0x64C260 - 0x64BE58
+
+	.global Img_OpAnimScroll_06
+Img_OpAnimScroll_06:	@ 0x0864C260
+	.incbin "FireEmblem7J.base.gba", 0x64C260, 0x64C66C - 0x64C260
+
+	.global Img_OpAnimScroll_07
+Img_OpAnimScroll_07:	@ 0x0864C66C
+	.incbin "FireEmblem7J.base.gba", 0x64C66C, 0x64CA74 - 0x64C66C
+
+	.global Img_OpAnimScroll_08
+Img_OpAnimScroll_08:	@ 0x0864CA74
+	.incbin "FireEmblem7J.base.gba", 0x64CA74, 0x64CEA8 - 0x64CA74
+
+	.global Img_OpAnimScroll_09
+Img_OpAnimScroll_09:	@ 0x0864CEA8
+	.incbin "FireEmblem7J.base.gba", 0x64CEA8, 0x64D2DC - 0x64CEA8
+
+	.global Img_OpAnimScroll_10
+Img_OpAnimScroll_10:	@ 0x0864D2DC
+	.incbin "FireEmblem7J.base.gba", 0x64D2DC, 0x64D718 - 0x64D2DC
+
+	.global Img_OpAnimScroll_11
+Img_OpAnimScroll_11:	@ 0x0864D718
+	.incbin "FireEmblem7J.base.gba", 0x64D718, 0x64DB54 - 0x64D718
+
+	.global Img_OpAnimScroll_12
+Img_OpAnimScroll_12:	@ 0x0864DB54
+	.incbin "FireEmblem7J.base.gba", 0x64DB54, 0x64DF7C - 0x64DB54
+
+	.global Img_OpAnimScroll_13
+Img_OpAnimScroll_13:	@ 0x0864DF7C
+	.incbin "FireEmblem7J.base.gba", 0x64DF7C, 0x64E3A0 - 0x64DF7C
+
+	.global Img_OpAnimScroll_14
+Img_OpAnimScroll_14:	@ 0x0864E3A0
+	.incbin "FireEmblem7J.base.gba", 0x64E3A0, 0x64E7D8 - 0x64E3A0
+
+	.global Img_OpAnimScroll_15
+Img_OpAnimScroll_15:	@ 0x0864E7D8
+	.incbin "FireEmblem7J.base.gba", 0x64E7D8, 0x64EC18 - 0x64E7D8
+
+	.global Img_OpAnimScroll_16
+Img_OpAnimScroll_16:	@ 0x0864EC18
+	.incbin "FireEmblem7J.base.gba", 0x64EC18, 0x64F050 - 0x64EC18
+
+	.global Img_OpAnimScroll_17
+Img_OpAnimScroll_17:	@ 0x0864F050
+	.incbin "FireEmblem7J.base.gba", 0x64F050, 0x64F47C - 0x64F050
+
+	.global Img_OpAnimScroll_18
+Img_OpAnimScroll_18:	@ 0x0864F47C
+	.incbin "FireEmblem7J.base.gba", 0x64F47C, 0x64F8A4 - 0x64F47C
+
+	.global Img_OpAnimScroll_19
+Img_OpAnimScroll_19:	@ 0x0864F8A4
+	.incbin "FireEmblem7J.base.gba", 0x64F8A4, 0x64FCBC - 0x64F8A4
+
+	.global Img_OpAnimScroll_20
+Img_OpAnimScroll_20:	@ 0x0864FCBC
+	.incbin "FireEmblem7J.base.gba", 0x64FCBC, 0x6500EC - 0x64FCBC
+
+	.global Img_OpAnimScroll_21
+Img_OpAnimScroll_21:	@ 0x086500EC
+	.incbin "FireEmblem7J.base.gba", 0x6500EC, 0x65051C - 0x6500EC
+
+	.global Img_OpAnimScroll_22
+Img_OpAnimScroll_22:	@ 0x0865051C
+	.incbin "FireEmblem7J.base.gba", 0x65051C, 0x65094C - 0x65051C
+
+	.global Img_OpAnimScroll_23
+Img_OpAnimScroll_23:	@ 0x0865094C
+	.incbin "FireEmblem7J.base.gba", 0x65094C, 0x650D78 - 0x65094C
+
+	.global Img_OpAnimScroll_24
+Img_OpAnimScroll_24:	@ 0x08650D78
+	.incbin "FireEmblem7J.base.gba", 0x650D78, 0x6511A8 - 0x650D78
+
+	.global Img_OpAnimScroll_25
+Img_OpAnimScroll_25:	@ 0x086511A8
+	.incbin "FireEmblem7J.base.gba", 0x6511A8, 0x6515E0 - 0x6511A8
+
+	.global Img_OpAnimScroll_26
+Img_OpAnimScroll_26:	@ 0x086515E0
+	.incbin "FireEmblem7J.base.gba", 0x6515E0, 0x651A24 - 0x6515E0
+
+	.global Img_OpAnimScroll_27
+Img_OpAnimScroll_27:	@ 0x08651A24
+	.incbin "FireEmblem7J.base.gba", 0x651A24, 0x651E68 - 0x651A24
+
+	.global Img_OpAnimScroll_28
+Img_OpAnimScroll_28:	@ 0x08651E68
+	.incbin "FireEmblem7J.base.gba", 0x651E68, 0x6522AC - 0x651E68
+
+	.global Img_OpAnimScroll_29
+Img_OpAnimScroll_29:	@ 0x086522AC
+	.incbin "FireEmblem7J.base.gba", 0x6522AC, 0x6526DC - 0x6522AC
+
+	.global Img_OpAnimScroll_30
+Img_OpAnimScroll_30:	@ 0x086526DC
+	.incbin "FireEmblem7J.base.gba", 0x6526DC, 0x652AEC - 0x6526DC
+
+	.global Img_OpAnimScroll_31
+Img_OpAnimScroll_31:	@ 0x08652AEC
+	.incbin "FireEmblem7J.base.gba", 0x652AEC, 0x652EF4 - 0x652AEC
+
+	.global Img_OpAnimScroll_32
+Img_OpAnimScroll_32:	@ 0x08652EF4
+	.incbin "FireEmblem7J.base.gba", 0x652EF4, 0x6532C4 - 0x652EF4
+
+	.global Img_OpAnimScroll_33
+Img_OpAnimScroll_33:	@ 0x086532C4
+	.incbin "FireEmblem7J.base.gba", 0x6532C4, 0x6535F0 - 0x6532C4
+
+	.global Img_OpAnimScroll_34
+Img_OpAnimScroll_34:	@ 0x086535F0
+	.incbin "FireEmblem7J.base.gba", 0x6535F0, 0x653904 - 0x6535F0
+
+	.global Img_OpAnimScroll_35
+Img_OpAnimScroll_35:	@ 0x08653904
+	.incbin "FireEmblem7J.base.gba", 0x653904, 0x653C84 - 0x653904
+
+	.global Img_OpAnimScroll_36
+Img_OpAnimScroll_36:	@ 0x08653C84
+	.incbin "FireEmblem7J.base.gba", 0x653C84, 0x653FA8 - 0x653C84
+
+	.global Img_OpAnimScroll_37
+Img_OpAnimScroll_37:	@ 0x08653FA8
+	.incbin "FireEmblem7J.base.gba", 0x653FA8, 0x65435C - 0x653FA8
+
+	.global Img_OpAnimScroll_38
+Img_OpAnimScroll_38:	@ 0x0865435C
+	.incbin "FireEmblem7J.base.gba", 0x65435C, 0x654744 - 0x65435C
+
+	.global Img_OpAnimScroll_39
+Img_OpAnimScroll_39:	@ 0x08654744
+	.incbin "FireEmblem7J.base.gba", 0x654744, 0x654B54 - 0x654744
+
+	.global Img_OpAnimScroll_40
+Img_OpAnimScroll_40:	@ 0x08654B54
+	.incbin "FireEmblem7J.base.gba", 0x654B54, 0x654F84 - 0x654B54
+
+	.global Img_OpAnimScroll_41
+Img_OpAnimScroll_41:	@ 0x08654F84
+	.incbin "FireEmblem7J.base.gba", 0x654F84, 0x6553B0 - 0x654F84
+
+	.global Img_OpAnimScroll_42
+Img_OpAnimScroll_42:	@ 0x086553B0
+	.incbin "FireEmblem7J.base.gba", 0x6553B0, 0x6557E8 - 0x6553B0
+
+	.global Img_OpAnimScroll_43
+Img_OpAnimScroll_43:	@ 0x086557E8
+	.incbin "FireEmblem7J.base.gba", 0x6557E8, 0x655C14 - 0x6557E8
+
+	.global Img_OpAnimScroll_44
+Img_OpAnimScroll_44:	@ 0x08655C14
+	.incbin "FireEmblem7J.base.gba", 0x655C14, 0x65604C - 0x655C14
+
+	.global Img_OpAnimScroll_45
+Img_OpAnimScroll_45:	@ 0x0865604C
+	.incbin "FireEmblem7J.base.gba", 0x65604C, 0x656480 - 0x65604C
+
+	.global Img_OpAnimScroll_46
+Img_OpAnimScroll_46:	@ 0x08656480
+	.incbin "FireEmblem7J.base.gba", 0x656480, 0x6568B8 - 0x656480
+
+	.global Img_OpAnimScroll_47
+Img_OpAnimScroll_47:	@ 0x086568B8
+	.incbin "FireEmblem7J.base.gba", 0x6568B8, 0x656CEC - 0x6568B8
+
+	.global Img_OpAnimScroll_48
+Img_OpAnimScroll_48:	@ 0x08656CEC
+	.incbin "FireEmblem7J.base.gba", 0x656CEC, 0x657120 - 0x656CEC
+
+	.global Img_OpAnimScroll_49
+Img_OpAnimScroll_49:	@ 0x08657120
+	.incbin "FireEmblem7J.base.gba", 0x657120, 0x657530 - 0x657120
+
+	.global Img_OpAnimScroll_50
+Img_OpAnimScroll_50:	@ 0x08657530
+	.incbin "FireEmblem7J.base.gba", 0x657530, 0x65794C - 0x657530
+
+	.global Img_OpAnimScroll_51
+Img_OpAnimScroll_51:	@ 0x0865794C
+	.incbin "FireEmblem7J.base.gba", 0x65794C, 0x657D88 - 0x65794C
+
+	.global Img_OpAnimScroll_52
+Img_OpAnimScroll_52:	@ 0x08657D88
+	.incbin "FireEmblem7J.base.gba", 0x657D88, 0x6581C0 - 0x657D88
+
+	.global Img_OpAnimScroll_53
+Img_OpAnimScroll_53:	@ 0x086581C0
+	.incbin "FireEmblem7J.base.gba", 0x6581C0, 0x658600 - 0x6581C0
+
+	.global Img_OpAnimScroll_54
+Img_OpAnimScroll_54:	@ 0x08658600
+	.incbin "FireEmblem7J.base.gba", 0x658600, 0x658A48 - 0x658600
+
+	.global Img_OpAnimScroll_55
+Img_OpAnimScroll_55:	@ 0x08658A48
+	.incbin "FireEmblem7J.base.gba", 0x658A48, 0x658E8C - 0x658A48
+
+	.global Img_OpAnimScroll_56
+Img_OpAnimScroll_56:	@ 0x08658E8C
+	.incbin "FireEmblem7J.base.gba", 0x658E8C, 0x6592D0 - 0x658E8C
+
+	.global Img_OpAnimScroll_57
+Img_OpAnimScroll_57:	@ 0x086592D0
+	.incbin "FireEmblem7J.base.gba", 0x6592D0, 0x659714 - 0x6592D0
+
+	.global Img_OpAnimScroll_58
+Img_OpAnimScroll_58:	@ 0x08659714
+	.incbin "FireEmblem7J.base.gba", 0x659714, 0x659B54 - 0x659714
+
+	.global Img_OpAnimScroll_59
+Img_OpAnimScroll_59:	@ 0x08659B54
+	.incbin "FireEmblem7J.base.gba", 0x659B54, 0x659F84 - 0x659B54
+
+	.global Img_OpAnimScroll_60
+Img_OpAnimScroll_60:	@ 0x08659F84
+	.incbin "FireEmblem7J.base.gba", 0x659F84, 0x65A374 - 0x659F84
+
+	.global Img_OpAnimScroll_61
+Img_OpAnimScroll_61:	@ 0x0865A374
+	.incbin "FireEmblem7J.base.gba", 0x65A374, 0x65A748 - 0x65A374
+
+	.global Img_OpAnimScroll_62
+Img_OpAnimScroll_62:	@ 0x0865A748
+	.incbin "FireEmblem7J.base.gba", 0x65A748, 0x65AB08 - 0x65A748
+
+	.global Img_OpAnimScroll_63
+Img_OpAnimScroll_63:	@ 0x0865AB08
+	.incbin "FireEmblem7J.base.gba", 0x65AB08, 0x65AF00 - 0x65AB08
+
+	.global Img_OpAnimScroll_64
+Img_OpAnimScroll_64:	@ 0x0865AF00
+	.incbin "FireEmblem7J.base.gba", 0x65AF00, 0x65B308 - 0x65AF00
+
+	.global Img_OpAnimScroll_65
+Img_OpAnimScroll_65:	@ 0x0865B308
+	.incbin "FireEmblem7J.base.gba", 0x65B308, 0x65B6F8 - 0x65B308
+
+	.global Img_OpAnimScroll_66
+Img_OpAnimScroll_66:	@ 0x0865B6F8
+	.incbin "FireEmblem7J.base.gba", 0x65B6F8, 0x65BAC0 - 0x65B6F8
+
+	.global Img_OpAnimScroll_67
+Img_OpAnimScroll_67:	@ 0x0865BAC0
+	.incbin "FireEmblem7J.base.gba", 0x65BAC0, 0x65BE44 - 0x65BAC0
+
+	.global Img_OpAnimScroll_68
+Img_OpAnimScroll_68:	@ 0x0865BE44
+	.incbin "FireEmblem7J.base.gba", 0x65BE44, 0x65C1D0 - 0x65BE44
+
+	.global Img_OpAnimScroll_69
+Img_OpAnimScroll_69:	@ 0x0865C1D0
+	.incbin "FireEmblem7J.base.gba", 0x65C1D0, 0x65C540 - 0x65C1D0
+
+	.global Img_OpAnimScroll_70
+Img_OpAnimScroll_70:	@ 0x0865C540
+	.incbin "FireEmblem7J.base.gba", 0x65C540, 0x65C8A4 - 0x65C540
+
+	.global Img_OpAnimScroll_71
+Img_OpAnimScroll_71:	@ 0x0865C8A4
+	.incbin "FireEmblem7J.base.gba", 0x65C8A4, 0x65CC24 - 0x65C8A4
+
+	.global Img_OpAnimScroll_72
+Img_OpAnimScroll_72:	@ 0x0865CC24
+	.incbin "FireEmblem7J.base.gba", 0x65CC24, 0x65CFEC - 0x65CC24
+
+	.global Img_OpAnimScroll_73
+Img_OpAnimScroll_73:	@ 0x0865CFEC
+	.incbin "FireEmblem7J.base.gba", 0x65CFEC, 0x65D408 - 0x65CFEC
+
+	.global Img_OpAnimScroll_74
+Img_OpAnimScroll_74:	@ 0x0865D408
+	.incbin "FireEmblem7J.base.gba", 0x65D408, 0x65D84C - 0x65D408
+
+	.global Img_OpAnimScroll_75
+Img_OpAnimScroll_75:	@ 0x0865D84C
+	.incbin "FireEmblem7J.base.gba", 0x65D84C, 0x65DC90 - 0x65D84C
+
+	.global Img_OpAnimScroll_76
+Img_OpAnimScroll_76:	@ 0x0865DC90
+	.incbin "FireEmblem7J.base.gba", 0x65DC90, 0x65E0D4 - 0x65DC90
+
+	.global Img_OpAnimScroll_77
+Img_OpAnimScroll_77:	@ 0x0865E0D4
+	.incbin "FireEmblem7J.base.gba", 0x65E0D4, 0x65E508 - 0x65E0D4
+
+	.global Img_OpAnimScroll_78
+Img_OpAnimScroll_78:	@ 0x0865E508
+	.incbin "FireEmblem7J.base.gba", 0x65E508, 0x65E930 - 0x65E508
+
+	.global Img_OpAnimScroll_79
+Img_OpAnimScroll_79:	@ 0x0865E930
+	.incbin "FireEmblem7J.base.gba", 0x65E930, 0x65ED5C - 0x65E930
+
+	.global Img_OpAnimScroll_80
+Img_OpAnimScroll_80:	@ 0x0865ED5C
+	.incbin "FireEmblem7J.base.gba", 0x65ED5C, 0x65F184 - 0x65ED5C
+
+	.global Img_OpAnimScroll_81
+Img_OpAnimScroll_81:	@ 0x0865F184
+	.incbin "FireEmblem7J.base.gba", 0x65F184, 0x65F5AC - 0x65F184
+
+	.global Img_OpAnimScroll_82
+Img_OpAnimScroll_82:	@ 0x0865F5AC
+	.incbin "FireEmblem7J.base.gba", 0x65F5AC, 0x65F994 - 0x65F5AC
+
+	.global Img_OpAnimScroll_83
+Img_OpAnimScroll_83:	@ 0x0865F994
+	.incbin "FireEmblem7J.base.gba", 0x65F994, 0x65FCE4 - 0x65F994
+
+	.global Img_OpAnimScroll_84
+Img_OpAnimScroll_84:	@ 0x0865FCE4
+	.incbin "FireEmblem7J.base.gba", 0x65FCE4, 0x65FF34 - 0x65FCE4
+
+	.global Img_OpAnimScroll_85
+Img_OpAnimScroll_85:	@ 0x0865FF34
+	.incbin "FireEmblem7J.base.gba", 0x65FF34, 0x65FFB4 - 0x65FF34
+
+	.global Tsa_OpAnimScroll_00
+Tsa_OpAnimScroll_00:	@ 0x0865FFB4
+	.incbin "FireEmblem7J.base.gba", 0x65FFB4, 0x660538 - 0x65FFB4
+
+	.global Tsa_OpAnimScroll_01
+Tsa_OpAnimScroll_01:	@ 0x08660538
+	.incbin "FireEmblem7J.base.gba", 0x660538, 0x660ABC - 0x660538
+
+	.global Tsa_OpAnimScroll_02
+Tsa_OpAnimScroll_02:	@ 0x08660ABC
+	.incbin "FireEmblem7J.base.gba", 0x660ABC, 0x661040 - 0x660ABC
+
+	.global Tsa_OpAnimScroll_03
+Tsa_OpAnimScroll_03:	@ 0x08661040
+	.incbin "FireEmblem7J.base.gba", 0x661040, 0x661544 - 0x661040
 
 	.global gUnk_08661544
 gUnk_08661544:	@ 0x08661544

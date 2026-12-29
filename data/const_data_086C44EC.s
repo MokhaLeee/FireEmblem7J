@@ -1,20 +1,6 @@
 	.section .rodata
 
-	.global gUnk_086C44EC
-gUnk_086C44EC:	@ 0x086C44EC
-	.incbin "FireEmblem7J.base.gba", 0x6C44EC, 0x6C450C - 0x6C44EC
-
-	.global gUnk_086C450C
-gUnk_086C450C:	@ 0x086C450C
-	.incbin "FireEmblem7J.base.gba", 0x6C450C, 0x6C4524 - 0x6C450C
-
-	.global gUnk_086C4524
-gUnk_086C4524:	@ 0x086C4524
-	.incbin "FireEmblem7J.base.gba", 0x6C4524, 0x6C4544 - 0x6C4524
-
-	.global gUnk_086C4544
-gUnk_086C4544:	@ 0x086C4544
-	.incbin "FireEmblem7J.base.gba", 0x6C4544, 0x6C4560 - 0x6C4544
+	.incbin "FireEmblem7J.base.gba", 0x6C4554, 0xC
 
 	.global gUnk_086C4560
 gUnk_086C4560:	@ 0x086C4560
