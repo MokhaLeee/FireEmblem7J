@@ -2,20 +2,6 @@
 
 #include <string.h>
 
-struct AiCombatScoreCoefficients
-{
-	/* 00 */ u8 coeffDamageDealt;
-	/* 01 */ u8 coeffLowHpOpponent;
-	/* 02 */ u8 coeffFriendZone;
-	/* 03 */ u8 coeffClassRankBonus;
-	/* 04 */ u8 coeffTurnNumber;
-	/* 05 */ u8 coeffDamageTaken;
-	/* 06 */ u8 coeffDanger;
-	/* 07 */ u8 coeffLowHpSelf;
-	/* 08 */ u8 classRankBonuses[12];
-};
-GBA_SIZE_CHECK(struct AiCombatScoreCoefficients, 0x14);
-
 struct RangeScore
 {
 	/* 00 */ s8 x;
@@ -24,9 +10,7 @@ struct RangeScore
 };
 GBA_SIZE_CHECK(struct RangeScore, 0x4);
 
-extern const struct AiCombatScoreCoefficients gAiCombatScoreCoefficientTable[];
 extern const struct AiCombatScoreCoefficients *sCombatScoreCoefficients;
-extern const u8 gAiBallistaItemIdsInit[];
 
 #define gMapRangeSigned ((s8 **)gBmMapRange)
 #define gMapMovementSigned ((s8 **)gBmMapMovement)

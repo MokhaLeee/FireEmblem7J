@@ -3,30 +3,7 @@
 #define gMapRangeSigned ((s8 **)gBmMapRange)
 #define gMapMovementSigned ((s8 **)gBmMapMovement)
 
-struct AiEscapePt
-{
-	/* 00 */ u8 x, y;
-	/* 02 */ u8 facing;
-};
-
-struct AiHealThreshold
-{
-	/* 00 */ u8 exitThreshold;
-	/* 01 */ u8 enterThreshold;
-};
-
-struct AiCountEnemiesInRangeArg
-{
-	/* 00 */ u8 move_coeff_q4;
-	/* 01 */ u8 attack_range; // move range if 0, attack range otherwise
-	/* 02 */ u8 result_slot;
-};
-
 extern u8 gAiUnk_0203A984;
-extern const struct AiEscapePt *const gRedAiEscapePoints[];
-extern const struct AiEscapePt *const gGreenAiEscapePoints[];
-extern struct AiHealThreshold CONST_DATA gAI3HealingThresholdTable[];
-extern const struct Vec2 *const *const gAiSpecificPositionLists;
 CONST_DATA u8 sTerrainList_Fort[] = { TERRAIN_FORT, 0 };
 
 void AiRefreshDangerMap(void)
@@ -856,12 +833,6 @@ s8 AiCountEnemyInRangeOrTryMoveToSpecificPosition(const void *input)
 
 	return 0;
 }
-
-struct AiRectArg
-{
-	u8 x1, y1;
-	u8 x2, y2;
-};
 
 s8 sub_803A9FC(const void *input)
 {

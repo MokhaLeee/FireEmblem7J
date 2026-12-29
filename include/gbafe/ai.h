@@ -5,7 +5,6 @@
 #include "types.h"
 
 struct AiPerformProc;
-struct AiEscapePt;
 struct Unit;
 struct UnitDefinition;
 struct Trap;
@@ -114,6 +113,49 @@ struct AiCombatSimulationSt
 	/* 04 */ u16 itemSlot;
 	/* 08 */ u32 score;
 };
+
+struct AiCombatScoreCoefficients
+{
+	/* 00 */ u8 coeffDamageDealt;
+	/* 01 */ u8 coeffLowHpOpponent;
+	/* 02 */ u8 coeffFriendZone;
+	/* 03 */ u8 coeffClassRankBonus;
+	/* 04 */ u8 coeffTurnNumber;
+	/* 05 */ u8 coeffDamageTaken;
+	/* 06 */ u8 coeffDanger;
+	/* 07 */ u8 coeffLowHpSelf;
+	/* 08 */ u8 classRankBonuses[12];
+};
+GBA_SIZE_CHECK(struct AiCombatScoreCoefficients, 0x14);
+
+struct AiEscapePt
+{
+	/* 00 */ u8 x, y;
+	/* 02 */ u8 facing;
+};
+GBA_SIZE_CHECK(struct AiEscapePt, 0x4);
+
+struct AiHealThreshold
+{
+	/* 00 */ u8 exitThreshold;
+	/* 01 */ u8 enterThreshold;
+};
+GBA_SIZE_CHECK(struct AiHealThreshold, 0x4);
+
+struct AiCountEnemiesInRangeArg
+{
+	/* 00 */ u8 move_coeff_q4;
+	/* 01 */ u8 attack_range; // move range if 0, attack range otherwise
+	/* 02 */ u8 result_slot;
+};
+GBA_SIZE_CHECK(struct AiCountEnemiesInRangeArg, 0x4);
+
+struct AiRectArg
+{
+	u8 x1, y1;
+	u8 x2, y2;
+};
+GBA_SIZE_CHECK(struct AiRectArg, 0x4);
 
 struct AiScr
 {
@@ -412,5 +454,44 @@ void sub_803C540(struct Unit *unit);
 void AiUpdateNoMoveFlag(struct Unit *unit);
 void AiMapFloodRangeFrom(int x, int y, struct Unit *unit);
 
+// AI tables
+extern const struct AiCombatScoreCoefficients gAiCombatScoreCoefficientTable[];
+extern const u8 gAiBallistaItemIdsInit[];
+extern const struct AiEscapePt *const gRedAiEscapePoints[];
+extern const struct AiEscapePt *const gGreenAiEscapePoints[];
+extern const struct AiHealThreshold gAI3HealingThresholdTable[];
+extern const struct Vec2 *const *const gAiSpecificPositionLists;
+extern const struct Vec2 sRange3OffsetLut[];
+extern const u8 gTerrainList_LootableVillages[];
+extern const u8 gTerrainList_LootableVillagesAndChests[];
+extern const u8 *const gAiClassRankLists[];
+extern const u16 gAiStealPriorityItemList[];
+extern const u8 gAiEmptyClassLists[9];
+extern const struct AiEscapePt AiEscapePts_Red_08[];
+extern const struct AiEscapePt AiEscapePts_Red_0D[];
+extern const struct AiEscapePt AiEscapePts_Green_14[];
+extern const struct AiEscapePt AiEscapePts_Red_12[];
+extern const struct AiEscapePt AiEscapePts_Red_13[];
+extern const struct AiEscapePt AiEscapePts_Red_14[];
+extern const struct AiEscapePt AiEscapePts_Red_17[];
+extern const struct AiEscapePt AiEscapePts_Red_1A[];
+extern const struct AiEscapePt AiEscapePts_Red_1C[];
+extern const struct AiEscapePt AiEscapePts_Red_23[];
+extern const struct AiEscapePt AiEscapePts_Red_25[];
+extern const struct AiEscapePt AiEscapePts_Red_19[];
+extern const struct AiEscapePt AiEscapePts_Red_26[];
+extern const struct AiEscapePt AiEscapePts_Red_29[];
+extern const struct AiEscapePt AiEscapePts_Red_2A[];
+extern const struct AiEscapePt AiEscapePts_None[];
+extern const struct Vec2 AiPositions_1[];
+extern const struct Vec2 AiPositions_2[];
+extern const u8 AiArg_1D93D8[4];
+extern const struct AiCountEnemiesInRangeArg AiCountArg_DoubleMove;
+extern const struct AiCountEnemiesInRangeArg AiCountArg_HalfMove;
+extern const struct AiCountEnemiesInRangeArg AiCountArg_HalfMoveAlt;
+extern const u8 AiTalkPair[4];
+extern const u8 AiActionChance_100_50[4];
+extern const u8 AiActionChance_100_100[4];
+extern const u8 AiActionChance_100_100_Alt[4];
 extern const u32 AiItemConfigTable[];
 extern struct ProcCmd ProcScr_AiOrder[];

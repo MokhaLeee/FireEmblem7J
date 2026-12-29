@@ -3,12 +3,6 @@
 #define gMapRangeSigned ((s8 **)gBmMapRange)
 #define gMapMovementSigned ((s8 **)gBmMapMovement)
 
-extern struct Vec2 CONST_DATA sRange3OffsetLut[];
-extern u8 CONST_DATA gTerrainList_LootableVillages[];
-extern u8 CONST_DATA gTerrainList_LootableVillagesAndChests[];
-extern const u8 *const gAiClassRankLists[];
-extern u16 CONST_DATA gAiStealPriorityItemList[];
-
 s8 AiCompare(const u8 *left, u8 op, u32 right)
 {
 	switch (op) {
@@ -570,7 +564,7 @@ int AiCountNearbyUnits(s16 x, s16 y)
 {
 	int count = 0;
 
-	struct Vec2 *it = sRange3OffsetLut;
+	const struct Vec2 *it = sRange3OffsetLut;
 
 	it--;
 
@@ -596,7 +590,7 @@ int AiCountNearbyEnemyUnits(s16 x, s16 y)
 {
 	int count = 0;
 
-	struct Vec2 *it = sRange3OffsetLut;
+	const struct Vec2 *it = sRange3OffsetLut;
 
 	it--;
 
@@ -625,7 +619,7 @@ int AiCountNearbyAlliedUnits(s16 x, s16 y)
 {
 	int count = 0;
 
-	struct Vec2 *it = sRange3OffsetLut;
+	const struct Vec2 *it = sRange3OffsetLut;
 
 	it--;
 
@@ -745,7 +739,7 @@ int AiGetItemStealRank(u16 item)
 {
 	int result = 0;
 
-	u16 *it = gAiStealPriorityItemList;
+	const u16 *it = gAiStealPriorityItemList;
 
 	while (*it != 0xFFFF) {
 		if (*it == item)
@@ -825,7 +819,7 @@ s8 AiFindSafestReachableLocation(struct Unit *unit, struct Vec2 *out)
 
 s8 AiFindPillageLocation(struct Vec2 *out, u8 *outItemSlot)
 {
-	u8 *terrainList;
+	const u8 *terrainList;
 
 	sub_801A0C0(GetUnitMovementCost(gActiveUnit));
 	SetWorkingBmMap(gBmMapRange);
