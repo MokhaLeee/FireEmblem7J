@@ -95,7 +95,51 @@ enum weapon_lv_exp
 	WPN_EXP_S = 251,
 };
 
-// sub_8016470
+struct ItemStatBonuses
+{
+	/* 00 */ s8 hpBonus;
+	/* 01 */ s8 powBonus;
+	/* 02 */ s8 sklBonus;
+	/* 03 */ s8 spdBonus;
+	/* 04 */ s8 defBonus;
+	/* 05 */ s8 resBonus;
+	/* 06 */ s8 lckBonus;
+	/* 07 */ s8 movBonus;
+	/* 08 */ s8 conBonus;
+};
+
+struct ItemData
+{
+	/* 00 */ u16 nameTextId;
+	/* 02 */ u16 descTextId;
+	/* 04 */ u16 useDescTextId;
+	/* 06 */ u8  number;
+	/* 07 */ u8  weaponType;
+	/* 08 */ u32 attributes;
+	/* 0C */ const struct ItemStatBonuses *pStatBonuses;
+	/* 10 */ const u8 *pEffectiveness;
+	/* 14 */ u8  maxUses;
+	/* 15 */ u8  might;
+	/* 16 */ u8  hit;
+	/* 17 */ u8  weight;
+	/* 18 */ u8  crit;
+	/* 19 */ u8  encodedRange;
+	/* 1A */ u16 costPerUse;
+	/* 1C */ u8  weaponRank;
+	/* 1D */ u8  iconId;
+	/* 1E */ u8  useEffectId;
+	/* 1F */ u8  weaponEffectId;
+	/* 20 */ u8  weaponExp;
+	/* 21 */ u8  unk21;
+	/* 22 */ u8  _pad22[2];
+};
+
+#define ITEM_INDEX(item) ((item) & 0xFF)
+#define ITEM_USES(item) ((item) >> 8)
+
+extern const struct ItemData gItemData[];
+extern const u8 ItemEffectiveness_Flying[];
+
 int GetItemHpBonus(int item);
 int GetItemPowBonus(int item);
 int GetItemSklBonus(int item);
@@ -107,10 +151,10 @@ int MakeNewItem(int item);
 bool CanUnitUseWeapon(struct Unit *unit, int item);
 bool CanUnitUseWeaponNow(struct Unit *unit, int item);
 bool CanUnitUseStaff(struct Unit *unit, int item);
-// sub_80168A4
-// sub_80168EC
-// sub_8016984
-// sub_8016A4C
+bool CanUnitUseStaffNow(struct Unit *unit, int item);
+void DrawItemMenuLine(struct Text *text, int item, bool isUsable, u16 *mapOut);
+void DrawItemMenuLineLong(struct Text *text, int item, bool isUsable, u16 *mapOut);
+void DrawItemMenuLineNoColor(struct Text *text, int item, u16 *mapOut);
 void DrawItemStatScreenLine(struct Text *text, int item, int nameColor, u16 *mapOut);
 u16 GetItemAfterUse(int item);
 u16 GetUnitEquippedWeapon(struct Unit *unit);
@@ -120,25 +164,25 @@ void EquipUnitItemSlot(struct Unit *unit, int itemSlot);
 bool IsItemEffectiveAgainst(u16 item, struct Unit *unit);
 char *GetItemDisplayRangeString(int item);
 int GetWeaponLevelFromExp(int wexp);
-// sub_8016DD8
+char *GetWeaponLevelStringFromExp(int item);
 int GetWeaponLevelSpecialCharFromExp(int wexp);
-// sub_8016E60
+char *GetItemKindString(int wpnType);
 void GetWeaponExpProgressState(int wexp, int *outValue, int *outMax);
 bool IsItemDisplayUsable(struct Unit *unit, int item);
-// sub_8016F80
-// sub_8016FBC
+bool CanUnitUseWeaponOrItem(struct Unit *unit, int item);
+int GetUnitItemHealAmount(struct Unit *unit, int item);
 int GetUnitItemSlot(struct Unit *unit, int itemIndex);
-// sub_801718C
-// sub_80171B4
-// sub_8017208
-// sub_8017310
-// sub_8017364
-// sub_8017420
-// sub_80174A0
-// sub_80174F4
+bool IsItemStealable(int item);
+bool IsItemRepairable(int item);
+int GetItemReach(int item);
+int GetUnitWeaponReach(struct Unit *unit, int itemSlot);
+int GetUnitItemUseReach(struct Unit *unit, int itemSlot);
+int GetUnitStaffReach(struct Unit *unit);
+int GetTotalConvoyItemsValue(void);
+int GetTotalUnitItemsValue(void);
 s32 GetPartyTotalGoldValue(void);
-void sub_801759C(int pid, u8 item);
-// sub_80175CC
+void BreakItemSealForPid(int item, u8 pid);
+bool IsItemUnsealedForUnit(struct Unit *unit, int item);
 int GetItemIndex(int item);
 char *GetItemName(int item);
 int GetItemDescMsg(int item);
@@ -151,23 +195,21 @@ int GetItemMight(int item);
 int GetItemHit(int item);
 int GetItemWeight(int item);
 int GetItemCrit(int item);
-// sub_8017748
-// sub_8017774
-// sub_801778C
-// sub_80177A8
+int GetItemValue(int item);
+int GetItemMinRange(int item);
+int GetItemMaxRange(int item);
+int GetItemEncodedRange(int item);
 int GetItemRequiredExp(int item);
-// sub_80177D8
-// sub_80177F0
+const u8 *GetItemEffectiveness(int item);
+const struct ItemStatBonuses *GetItemBonuses(int item);
 int GetItemIconId(int item);
 int GetItemWeaponEffect(int item);
-// sub_8017844
+int GetItemEffect(int item);
 int GetItemCostPerUse(int item);
-// sub_8017874
+int GetItemMaxValue(int item);
 int GetItemAwardedExp(int item);
-// GetItemData
+const struct ItemData *GetItemData(int itemIndex);
+
 u32 GetGold(void);
 void AddGold(s32 amount);
 void SetGold(s32 amount);
-
-int sub_8017844(int item);
-int sub_8017364(struct Unit *unit, int slot);

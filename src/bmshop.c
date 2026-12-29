@@ -745,7 +745,7 @@ void sub_80B2AF8(struct Text *text, int item, struct Unit *unit, u16 *tm)
 }
 u16 sub_80B2B64(struct Unit *unit, int item)
 {
-	int cost = GetItemCost(item);
+	int cost = GetItemValue(item);
 
 	if (UnitHasItem(unit, 0x72))
 		return cost / 2;
@@ -754,7 +754,7 @@ u16 sub_80B2B64(struct Unit *unit, int item)
 }
 u16 sub_80B2BB4(int item)
 {
-	return GetItemCost(item) / 2;
+	return GetItemValue(item) / 2;
 }
 s8 sub_80B2BDC(int item)
 {

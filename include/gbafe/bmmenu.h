@@ -206,7 +206,6 @@ void sub_80244A4(struct Unit *unit);
 void sub_801D8D4(struct Unit *unit, int facing);
 void sub_801E2A0(ProcPtr parent, struct Unit *unit, int x, int y);
 void sub_80240E4(struct Unit *unit, int item);
-void sub_80168EC(struct Text *text, int item, s8 isUsable, u16 *tm);
 void sub_801E364(int slot);
 void sub_801EF94(int x, int y);
 void BattleGenerateBallistaSimulation(struct Unit *actor, struct Unit *target, int x, int y);

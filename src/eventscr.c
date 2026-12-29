@@ -3036,7 +3036,7 @@ int EvtCmd_SetVisionInstant(struct EventProc *proc)
 
 int EvtCmd_BreakItemSeal(struct EventProc *proc)
 {
-	sub_801759C(proc->script[1], proc->script[2]);
+	BreakItemSealForPid(proc->script[1], proc->script[2]);
 	SetFlag(proc->script[3]);
 	return EVENT_CMDRET_CONTINUE;
 }

@@ -269,8 +269,9 @@ void UnkMapCursor_OnLoop(struct UnkMapCursorProc *proc);
 void sub_80162E0(int x, int y, int duration);
 int GetActiveMapSong(void);
 void StartMapSongBgm(void);
-void sub_8016410(struct CamMoveProc *proc);
-void nullsub_37(void);
+void CamMoveLinear_Loop(struct CamMoveProc *proc);
+void CamMoveLinear_OnEnd(void);
+void StartCamMoveLinear(ProcPtr parent, int x, int y, int duration);
 
 extern s8 sDirKeysToOffsetLut[][2];
 extern u16 Sprite_MapCursorStretched[];

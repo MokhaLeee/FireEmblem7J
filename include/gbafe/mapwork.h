@@ -50,9 +50,5 @@ void GenerateMagicSealMap(int value);
 void SetWorkingBmMap(u8 **map);
 void MapAddInBoundedRange(short x, short y, short minRange, short maxRange);
 s8 *GetWorkingMoveCosts(void);
-int sub_8017310(struct Unit *unit, int item);
-int sub_8017420(struct Unit *unit);
-int sub_8017774(int item);
-int sub_801778C(int item);
 
 extern u8 gWorkingMoveScr[MOVE_SCRIPT_MAX_LENGTH];

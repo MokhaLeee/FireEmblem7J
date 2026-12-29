@@ -375,7 +375,7 @@ int sub_8021FAC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	if (gActiveUnit->state & US_IN_BALLISTA) {
 		MapAddInBoundedRange(gActiveUnit->xPos, gActiveUnit->yPos, 1, 10);
 	} else {
-		int reach = sub_8017310(gActiveUnit, -1);
+		int reach = GetUnitWeaponReach(gActiveUnit, -1);
 		sub_801B040(gActiveUnit, reach);
 	}
 
@@ -430,7 +430,7 @@ int sub_80220B0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	s8 isUsable = CanUnitUseWeapon(gActiveUnit, item);
 
-	sub_80168EC(
+	DrawItemMenuLine(
 		&menuItem->text,
 		item,
 		isUsable,
@@ -448,7 +448,7 @@ int sub_8022100(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	BmMapFill(gBmMapMovement, -1);
 	BmMapFill(gBmMapRange, 0);
 
-	reach = sub_8017310(gActiveUnit, menuItem->itemNumber);
+	reach = GetUnitWeaponReach(gActiveUnit, menuItem->itemNumber);
 	sub_801B040(gActiveUnit, reach);
 
 	DisplayMoveRangeGraphics(2);
@@ -776,7 +776,7 @@ int sub_802267C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	else
 		isUsable = CanUnitUseItem(gActiveUnit, item);
 
-	sub_80168EC(
+	DrawItemMenuLine(
 		&menuItem->text,
 		item,
 		isUsable,
@@ -918,7 +918,7 @@ u8 sub_80229A8(const struct MenuItemDef *def, int number)
 {
 	int item = gActiveUnit->items[gActionSt.item_slot];
 
-	if (sub_8017844(item) == 0)
+	if (GetItemEffect(item) == 0)
 		return MENU_NOTSHOWN;
 
 	if (GetItemType(item) == ITYPE_STAFF)
@@ -1052,7 +1052,7 @@ int sub_8022C80(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	s8 isAvailable = menuItem->availability == 1;
 	int item = GetBallistaItemAt(gActiveUnit->xPos, gActiveUnit->yPos);
 
-	sub_80168EC(
+	DrawItemMenuLine(
 		&menuItem->text,
 		item,
 		isAvailable,
@@ -1085,7 +1085,7 @@ int sub_8022CFC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	sub_801E364(item);
 
-	MapAddInBoundedRange(gActiveUnit->xPos, gActiveUnit->yPos, sub_8017774(item), sub_801778C(item));
+	MapAddInBoundedRange(gActiveUnit->xPos, gActiveUnit->yPos, GetItemMinRange(item), GetItemMaxRange(item));
 
 	DisplayMoveRangeGraphics(2);
 
@@ -1146,7 +1146,7 @@ u8 sub_8022DFC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 int sub_8022E68(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	int reach = sub_8017364(gActiveUnit, -1);
+	int reach = GetUnitItemUseReach(gActiveUnit, -1);
 
 	BmMapFill(gBmMapMovement, -1);
 	BmMapFill(gBmMapRange, 0);
@@ -1198,7 +1198,7 @@ int sub_8022F34(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 int sub_8022F40(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	int reach = sub_8017364(gActiveUnit, menuItem->itemNumber);
+	int reach = GetUnitItemUseReach(gActiveUnit, menuItem->itemNumber);
 
 	sub_801E364(menuItem->itemNumber);
 
@@ -1548,7 +1548,7 @@ u8 sub_8023574(const struct MenuItemDef *def, int number)
 	if (GetUnit(gActionSt.target)->items[number] == 0)
 		return MENU_NOTSHOWN;
 
-	if (!sub_801718C(GetUnit(gActionSt.target)->items[number]))
+	if (!IsItemStealable(GetUnit(gActionSt.target)->items[number]))
 		return MENU_DISABLED;
 
 	return MENU_ENABLED;
@@ -1557,9 +1557,9 @@ u8 sub_8023574(const struct MenuItemDef *def, int number)
 int sub_80235B8(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	int item = GetUnit(gActionSt.target)->items[menuItem->itemNumber];
-	s8 isStealable = sub_801718C(item);
+	s8 isStealable = IsItemStealable(item);
 
-	sub_80168EC(&menuItem->text, item, isStealable, gBg0Tm + TM_OFFSET(menuItem->xTile, menuItem->yTile));
+	DrawItemMenuLine(&menuItem->text, item, isStealable, gBg0Tm + TM_OFFSET(menuItem->xTile, menuItem->yTile));
 }
 
 u8 sub_802360C(struct MenuProc *menu, struct MenuItemProc *menuItem)
@@ -1867,7 +1867,7 @@ int sub_8023BB0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	int item = gActiveUnit->items[menuItem->itemNumber - 1];
 
-	sub_80168EC(&menuItem->text, item, 1, gBg0Tm + TM_OFFSET(menuItem->xTile, menuItem->yTile));
+	DrawItemMenuLine(&menuItem->text, item, 1, gBg0Tm + TM_OFFSET(menuItem->xTile, menuItem->yTile));
 
 	return 0;
 }

@@ -123,22 +123,6 @@ void ExecDanceRing(ProcPtr proc);
 void DoItemAction(ProcPtr proc);
 void ApplyStatusChange(void);
 
-struct ItemStatBonuses
-{
-	/* 00 */ s8 hpBonus;
-	/* 01 */ s8 powBonus;
-	/* 02 */ s8 sklBonus;
-	/* 03 */ s8 spdBonus;
-	/* 04 */ s8 defBonus;
-	/* 05 */ s8 resBonus;
-	/* 06 */ s8 lckBonus;
-	/* 07 */ s8 movBonus;
-	/* 08 */ s8 conBonus;
-};
-
-const struct ItemStatBonuses *sub_80177F0(int item);
-void sub_8016984(struct Text *text, int item, bool isUsable, u16 *mapOut);
-int sub_8016FBC(struct Unit *unit, int item);
 int GetOffensiveStaffAccuracy(struct Unit *actor, struct Unit *target);
 void sub_801DF68(struct Unit *unit, struct Unit *target);
 struct Trap *sub_802C6A8(int x, int y);

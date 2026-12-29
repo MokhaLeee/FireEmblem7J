@@ -225,7 +225,7 @@ void sub_80320D8(struct Unit *unit)
 	for (i = 0; i < itemCount; i++) {
 		int yPos = 0 + i * 2 + 3;
 		int item = unit->items[i];
-		s8 stealable = sub_801718C(item);
+		s8 stealable = IsItemStealable(item);
 
 		ClearText(proc->lines + i);
 
@@ -257,7 +257,7 @@ void sub_80321EC(struct Unit *unit)
 		int yPos = 0 + i * 2 + 3;
 		int item = unit->items[i];
 
-		color = sub_80171B4(item) ? 0 : 1;
+		color = IsItemRepairable(item) ? 0 : 1;
 
 		ClearText(proc->lines + i);
 
@@ -267,7 +267,7 @@ void sub_80321EC(struct Unit *unit)
 		PutText(proc->lines + i, gBg0Tm + TM_OFFSET(xPos + 3, yPos));
 		PutSpecialChar(gBg0Tm + TM_OFFSET(xPos + 12, yPos), color, TEXT_SPECIAL_SLASH);
 
-		color = sub_80171B4(item) ? 2 : 1;
+		color = IsItemRepairable(item) ? 2 : 1;
 
 		PutNumberOrBlank(gBg0Tm + TM_OFFSET(xPos + 11, yPos), color, GetItemUses(item));
 		PutNumberOrBlank(gBg0Tm + TM_OFFSET(xPos + 14, yPos), color, GetItemMaxUses(item));

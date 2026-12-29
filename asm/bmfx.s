@@ -745,7 +745,7 @@ sub_801DD60: @ 0x0801DD60
 	adds r2, r2, r0
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_8016A4C
+	bl DrawItemMenuLineNoColor
 	movs r0, #1
 	bl EnableBgSync
 	pop {r4, r5, r6}

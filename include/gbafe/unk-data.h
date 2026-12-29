@@ -630,10 +630,6 @@ extern u8 Tsa_TitleTextFlame[];
 // ??? gSongTable
 // ??? gMsgTable
 
-// ??? gUnk_081C9108
-// ??? gUnk_081C9150
-// ??? gUnk_081C9170
-// ??? gUnk_081C91A4
 
 // ??? gUnk_081C9238
 // ??? gUnk_081C9254
@@ -1715,7 +1711,6 @@ extern char gUnk_0842CFBC[];
 
 /* bm.h */
 
-// ??? gUnk_08C0212C
 
 // ??? gUnk_08C0256C
 // ??? gUnk_08C02570
@@ -1928,7 +1923,6 @@ extern struct ProcCmd ProcScr_08C0617C[];
 
 // ??? gUnk_08C542F0
 // ??? FaceInfoTable
-// ??? gUnk_08D5FB8A
 // ??? gUnk_08D6136C
 // ??? gUnk_08D613B8
 // ??? gUnk_08D6164A

@@ -283,7 +283,7 @@ _08034FD6:
 	cmp r1, #0
 	beq _0803500E
 	adds r0, r4, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	ble _08035004
 	adds r0, r7, #1
@@ -2650,7 +2650,7 @@ _08036242:
 _08036252:
 	adds r5, r3, r0
 	adds r0, r6, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	movs r1, #0x1d
 	ldrsb r1, [r4, r1]
 	ldr r2, [r4, #4]
@@ -2701,7 +2701,7 @@ _080362A8:
 	adds r6, r1, r0
 _080362AC:
 	adds r0, r7, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	movs r1, #0x1d
 	ldrsb r1, [r4, r1]
 	ldr r2, [r4, #4]
@@ -3886,12 +3886,12 @@ _08036B66:
 	lsls r5, r6, #0x10
 	asrs r5, r5, #0x10
 	mov r0, sb
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r0, sb
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -4032,12 +4032,12 @@ _08036C86:
 	lsls r5, r6, #0x10
 	asrs r5, r5, #0x10
 	mov r0, sb
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r0, sb
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -5430,13 +5430,13 @@ sub_8037714: @ 0x08037714
 	cmp r1, #0
 	beq _08037738
 	adds r0, r4, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	ble _08037738
 	movs r5, #0x40
 _08037738:
 	adds r0, r4, #0
-	bl sub_8017844
+	bl GetItemEffect
 	cmp r0, #1
 	blt _08037752
 	cmp r0, #5
@@ -7336,12 +7336,12 @@ _0803859A:
 	movs r1, #0
 	bl BmMapFill
 	mov r0, r8
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r0, r8
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -8419,12 +8419,12 @@ AiFillReversedAttackRangeMap: @ 0x08038E18
 	asrs r4, r4, #0x18
 	mov r8, r4
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r5, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -8501,12 +8501,12 @@ _08038ED0:
 	lsls r5, r6, #0x10
 	asrs r5, r5, #0x10
 	mov r0, sl
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r0, sl
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -9647,11 +9647,11 @@ _08039788:
 	cmp r4, #0
 	beq _080397AE
 	adds r0, r4, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r5, r0
 	bgt _080397AA
 	adds r0, r4, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r5, r0
 	bge _080397AE
 _080397AA:
@@ -10642,7 +10642,7 @@ _08039F16:
 	cmp r1, #0
 	beq _08039F70
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	ble _08039F36
 	movs r0, #2
@@ -10651,7 +10651,7 @@ _08039F16:
 	strh r0, [r6]
 _08039F36:
 	adds r0, r5, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	bne _08039F48
 	movs r0, #1
@@ -10790,7 +10790,7 @@ _08039FE6:
 	adds r6, r0, #0
 	mov r0, sp
 	ldrh r0, [r0]
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	ble _0803A064
 	ldr r2, [sp, #0xc]
@@ -10801,7 +10801,7 @@ _08039FE6:
 _0803A064:
 	mov r0, sp
 	ldrh r0, [r0]
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	bne _0803A07A
 	ldr r7, [sp, #0x10]
@@ -11357,12 +11357,12 @@ _0803A46C:
 	mov r8, r1
 	asrs r5, r1, #0x10
 	adds r0, r7, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r7, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10

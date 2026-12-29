@@ -1030,20 +1030,43 @@ void StartMapSongBgm(void)
     StartBgm(GetActiveMapSong(), NULL);
 }
 
-void sub_8016410(struct CamMoveProc * proc)
+void CamMoveLinear_Loop(struct CamMoveProc *proc)
 {
-    int x = Interpolate(INTERPOLATE_LINEAR, proc->from.x, proc->to.x, proc->frame, proc->distance);
-    int y = Interpolate(INTERPOLATE_LINEAR, proc->from.y, proc->to.y, proc->frame, proc->distance);
+	int x = Interpolate(INTERPOLATE_LINEAR, proc->from.x, proc->to.x, proc->frame, proc->distance);
+	int y = Interpolate(INTERPOLATE_LINEAR, proc->from.y, proc->to.y, proc->frame, proc->distance);
 
-    gBmSt.camera.x = x;
-    gBmSt.camera.y = y;
+	gBmSt.camera.x = x;
+	gBmSt.camera.y = y;
 
-    proc->frame++;
+	proc->frame++;
 
-    if (proc->frame >= proc->distance)
-        Proc_End(proc);
+	if (proc->frame >= proc->distance)
+		Proc_End(proc);
 }
 
-void nullsub_37(void)
+void CamMoveLinear_OnEnd(void)
 {
+}
+
+struct ProcCmd CONST_DATA ProcScr_CamMoveLinear[] = {
+	PROC_SET_END_CB(CamMoveLinear_OnEnd),
+	PROC_REPEAT(CamMoveLinear_Loop),
+	PROC_END,
+};
+
+void StartCamMoveLinear(ProcPtr parent, int x, int y, int duration)
+{
+	struct CamMoveProc *proc;
+
+	if (parent)
+		proc = Proc_StartBlocking(ProcScr_CamMoveLinear, parent);
+	else
+		proc = Proc_Start(ProcScr_CamMoveLinear, PROC_TREE_3);
+
+	proc->from.x = gBmSt.camera.x;
+	proc->from.y = gBmSt.camera.y;
+	proc->to.x = x * 16;
+	proc->to.y = y * 16;
+	proc->distance = duration;
+	proc->frame = 0;
 }

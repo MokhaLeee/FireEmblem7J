@@ -106,7 +106,7 @@ void BuildTutorialAttackTargets(struct Unit *unit)
 	int i;
 	int ix;
 	int iy;
-	int reach = sub_8017310(unit, -1);
+	int reach = GetUnitWeaponReach(unit, -1);
 
 	BmMapFill(gBmMapOther, 0);
 

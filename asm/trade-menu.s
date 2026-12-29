@@ -328,7 +328,7 @@ _0802B2A0:
 	adds r3, r3, r0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_80168EC
+	bl DrawItemMenuLine
 _0802B2F6:
 	adds r7, #1
 	cmp r7, #4

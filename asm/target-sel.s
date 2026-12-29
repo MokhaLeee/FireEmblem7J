@@ -426,12 +426,12 @@ sub_80240E4: @ 0x080240E4
 	movs r1, #0
 	bl BmMapFill
 	mov r0, r8
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r0, r8
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -1100,12 +1100,12 @@ sub_8024638: @ 0x08024638
 	movs r1, #0
 	bl BmMapFill
 	adds r0, r7, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r7, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
@@ -1474,7 +1474,7 @@ sub_8024938: @ 0x08024938
 	adds r4, #0x1e
 _0802495C:
 	ldrh r0, [r4]
-	bl sub_801718C
+	bl IsItemStealable
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08024980
@@ -2089,7 +2089,7 @@ _08024E22:
 	adds r0, #0x1e
 	adds r0, r0, r1
 	ldrh r0, [r0]
-	bl sub_80171B4
+	bl IsItemRepairable
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08024E20

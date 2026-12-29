@@ -19371,11 +19371,11 @@ sub_80461DC: @ 0x080461DC
 	adds r4, #0x64
 	strh r0, [r4]
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	bne _0804621C
 	adds r0, r5, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	bne _0804621C
 	strb r0, [r6, #6]
@@ -19385,11 +19385,11 @@ _08046214: .4byte gActiveUnit
 _08046218: .4byte 0x0203DC74
 _0804621C:
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #2
 	bne _0804623C
 	adds r0, r5, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	adds r1, r0, #0
 	cmp r1, #2
 	bne _0804623C
@@ -19400,12 +19400,12 @@ _0804621C:
 _08046238: .4byte 0x0203DC74
 _0804623C:
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	adds r4, r0, #0
 	cmp r4, #2
 	bne _0804625C
 	adds r0, r5, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #3
 	bne _0804625C
 	ldr r0, _08046258 @ =0x0203DC74
@@ -19433,7 +19433,7 @@ _0804627C: .4byte 0x03001400
 _08046280: .4byte 0x0203DC74
 _08046284:
 	adds r0, r5, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	ble _08046294
 	movs r0, #2
@@ -21001,11 +21001,11 @@ sub_8046F18: @ 0x08046F18
 	adds r4, r0, #0
 	cmp r0, #0
 	beq _08046F3C
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	beq _08046F3C
 	adds r0, r4, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	bgt _08046F40
 _08046F3C:
@@ -21115,7 +21115,7 @@ _08046FF6:
 	movs r2, #0
 	mov r8, r2
 	adds r0, r4, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #2
 	ble _08047008
 	b _08047132
@@ -21129,14 +21129,14 @@ _08047008:
 	b _08047132
 _08047018:
 	adds r0, r4, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #1
 	bne _08047026
 	movs r0, #2
 	mov r8, r0
 _08047026:
 	adds r0, r6, #0
-	bl sub_801778C
+	bl GetItemMaxRange
 	cmp r0, #1
 	ble _08047038
 	movs r0, #1
@@ -26557,7 +26557,7 @@ sub_8049A68: @ 0x08049A68
 	cmp r1, #0
 	beq _08049AAA
 	adds r0, r4, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #2
 	ble _08049A98
 	movs r0, #2
@@ -26632,7 +26632,7 @@ sub_8049AE8: @ 0x08049AE8
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r6, #0
-	bl sub_8017774
+	bl GetItemMinRange
 	cmp r0, #2
 	ble _08049B16
 	movs r5, #0
@@ -26651,7 +26651,7 @@ _08049B16:
 	ldr r1, _08049B48 @ =gBg0Tm
 	adds r3, r3, r1
 	adds r1, r6, #0
-	bl sub_80168EC
+	bl DrawItemMenuLine
 	movs r0, #1
 	bl EnableBgSync
 	pop {r4, r5, r6}

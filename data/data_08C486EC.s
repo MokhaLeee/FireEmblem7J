@@ -255,13 +255,9 @@ gClassData: @ 08C4F4BC
 	@ ?
 	.incbin "FireEmblem7J.base.gba", 0xC50D7C, 0xC51538 - 0xC50D7C
 
-	.global gUnk_08C51538
-gUnk_08C51538:	@ 0x08C51538
-	.incbin "FireEmblem7J.base.gba", 0xC51538, 0xC5155C - 0xC51538
-
 	.global gItemData
-gItemData: @ 08C5155C
-	.incbin "FireEmblem7J.base.gba", 0xC5155C, 0x24 * 0x9E
+gItemData: @ 0x08C51538
+	.incbin "FireEmblem7J.base.gba", 0xC51538, 0x24 * 0x9F
 
 	.global gUnk_08C52B94
 gUnk_08C52B94:	@ 0x08C52B94
@@ -423,9 +419,8 @@ gUnk_08C542F0:	@ 0x08C542F0
 FaceInfoTable:	@ 0x08D5E23C
 	.incbin "FireEmblem7J.base.gba", 0xD5E23C, 0xD5FB8A - 0xD5E23C
 
-	.global gUnk_08D5FB8A
-gUnk_08D5FB8A:	@ 0x08D5FB8A
-	.incbin "FireEmblem7J.base.gba", 0xD5FB8A, 0xD5FB95 - 0xD5FB8A
+	.section .data.after_flying_effectiveness
+	.incbin "FireEmblem7J.base.gba", 0xD5FB91, 0xD5FB95 - 0xD5FB91
 
 	.section .data.after_promotion0
 	.incbin "FireEmblem7J.base.gba", 0xD5FBB1, 0xD5FBB5 - 0xD5FBB1

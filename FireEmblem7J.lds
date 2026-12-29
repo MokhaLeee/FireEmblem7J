@@ -347,7 +347,7 @@ SECTIONS
 		src/msg.o(.text);
 		asm/utils.o(.text);
 		src/bm.o(.text);
-		asm/item.o(.text);
+		src/item.o(.text);
 		src/unit.o(.text);
 		src/map.o(.text);
 		src/mapwork.o(.text);
@@ -536,6 +536,8 @@ SECTIONS
 		. = ALIGN(4); data/EventCallfx_SpriteAnim_SpawnAssassin.o(.rodata)
 		. = ALIGN(4); data/EventCallfx_SpriteAnim_SpawnAssassinAp.o(.rodata)
 		. = ALIGN(4); data/const_data_081C83E8.o(.rodata)
+		. = ALIGN(4); src/item.o(.rodata)
+		. = ALIGN(4); data/const_data_081C83E8.o(.rodata.after_item)
 		. = ALIGN(4); src/unit.o(.rodata)
 		. = ALIGN(4); data/const_data_081C9238.o(.rodata)
 		. = ALIGN(4); src/bmfx-swingsword.o(.rodata)
@@ -655,6 +657,8 @@ SECTIONS
 		. = ALIGN(4); src/banim-ekrdragonfx.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx-data.o(.data)
 		. = ALIGN(4); data/data_08C486EC.o(.data)
+		src/item.o(.data.flying_effectiveness)
+		data/data_08C486EC.o(.data.after_flying_effectiveness)
 		src/item-use.o(.data.promotion0)
 		data/data_08C486EC.o(.data.after_promotion0)
 		src/item-use.o(.data.promotion1)
@@ -1170,8 +1174,6 @@ gManimSpellAssocPalBackup = 0x030048B0;
 	sub_08077680 = PrepareScanlineBufBlendAlphaGradient;
 	sub_08077860 = WorldFlushHBlankBldAlpha;
 	sub_080AEE74 = sub_80AFDAC;
-	GetItemCost = sub_8017748;
-	DrawItemMenuLine = sub_80168EC;
 	gOpInfoImgSheetBuf = gEkrBg0QuakeVec;
 	gOpInfoRtlOamBuf = 0x02002038;
 	gOpInfoPalBuf = 0x02007838;

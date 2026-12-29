@@ -452,7 +452,7 @@ void GenerateUnitCompleteAttackRange(struct Unit *unit)
 		}                                                      \
 	}
 
-	switch (sub_8017310(unit, -1)) {
+	switch (GetUnitWeaponReach(unit, -1)) {
 	case REACH_RANGE1:
 		FOR_EACH_IN_MOVEMENT_RANGE({
 			MapAddInBoundedRange(ix, iy, 1, 1);
@@ -531,7 +531,7 @@ void GenerateUnitCompleteAttackRange(struct Unit *unit)
 			int item = GetBallistaItemAt(ix, iy);
 
 			if (item)
-				MapAddInBoundedRange(ix, iy, sub_8017774(item), sub_801778C(item));
+				MapAddInBoundedRange(ix, iy, GetItemMinRange(item), GetItemMaxRange(item));
 		})
 	}
 
@@ -598,7 +598,7 @@ void GenerateUnitCompleteStaffRange(struct Unit *unit)
 {
 	int ix, iy;
 
-	int reach = sub_8017420(unit);
+	int reach = GetUnitStaffReach(unit);
 	int magBy2Range = GetUnitMagRange(unit);
 
 #define FOR_EACH_IN_MOVEMENT_RANGE(block)                              \

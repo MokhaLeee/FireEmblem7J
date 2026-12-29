@@ -118,8 +118,6 @@ extern struct ProcCmd ProcScr_MergeBoxDialogue[];
 extern struct ProcCmd gUnk_08D8B06C[];
 extern struct ProcCmd gUnk_08D8B10C[];
 extern struct ProcCmd ProcScr_TalkBoxIdle[];
-extern char *sub_8016DD8(int item);
-extern char *sub_8016E60(int type);
 extern void ClearAllTalkFlags(void);
 extern void StartYesNoChoice(int *choiceTextIds, struct Text *text, int x, int y, int color, int defaultChoice, ProcPtr parent);
 

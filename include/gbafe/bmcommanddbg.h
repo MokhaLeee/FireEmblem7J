@@ -5,7 +5,6 @@
 
 extern struct Unit *gSubjectUnit;
 extern void sub_801B040(struct Unit *unit, int reach);
-extern int sub_8017310(struct Unit *unit, int item);
 extern void sub_8023E3C(void (*func)(struct Unit *unit));
 extern void sub_80240AC(struct Unit *unit);
 extern int sub_80241F0(struct Unit *unit);

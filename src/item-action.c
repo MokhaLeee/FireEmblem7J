@@ -8,7 +8,7 @@ void DoItemHealStaffAction(ProcPtr proc)
 
 	BattleInitItemEffectTarget(GetUnit(gActionSt.target));
 
-	amount = sub_8016FBC(
+	amount = GetUnitItemHealAmount(
 		GetUnit(gActionSt.instigator),
 		GetUnit(gActionSt.instigator)->items[gActionSt.item_slot]);
 
@@ -227,7 +227,7 @@ void DoItemFortifyStaffAction(ProcPtr proc)
 
 	ListRangedHealTargets(GetUnit(gActionSt.instigator));
 
-	amount = sub_8016FBC(
+	amount = GetUnitItemHealAmount(
 		GetUnit(gActionSt.instigator),
 		GetUnit(gActionSt.instigator)->items[gActionSt.item_slot]);
 
@@ -451,7 +451,7 @@ int ApplyStatBoostItem(struct Unit *unit, int itemIdx)
 		return 0x6E7;
 	}
 
-	statBonuses = sub_80177F0(item);
+	statBonuses = GetItemBonuses(item);
 
 	unit->maxHP += statBonuses->hpBonus;
 	unit->curHP += statBonuses->hpBonus;

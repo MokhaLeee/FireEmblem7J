@@ -1,9 +1,5 @@
 	.section .data
 
-	.global gUnk_08C0212C
-gUnk_08C0212C:	@ 0x08C0212C
-	.incbin "FireEmblem7J.base.gba", 0xC0212C, 0xC02144 - 0xC0212C
-
 	.global StatusNameStringLut
 StatusNameStringLut: @ 08C02144
 	.incbin "FireEmblem7J.base.gba", 0xC02144, 0x28

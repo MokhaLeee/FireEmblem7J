@@ -28,20 +28,5 @@ Tsa_OneYearLater:	@ 0x081C8B18
 TacticianAffins:
 	.incbin "FireEmblem7J.base.gba", 0x1C8FCC, 0xC0
 
-	.incbin "FireEmblem7J.base.gba", 0x1C908C, 0x1C9108 - 0x1C908C
-
-	.global gUnk_081C9108
-gUnk_081C9108:	@ 0x081C9108
-	.incbin "FireEmblem7J.base.gba", 0x1C9108, 0x1C9150 - 0x1C9108
-
-	.global gUnk_081C9150
-gUnk_081C9150:	@ 0x081C9150
-	.incbin "FireEmblem7J.base.gba", 0x1C9150, 0x1C9170 - 0x1C9150
-
-	.global gUnk_081C9170
-gUnk_081C9170:	@ 0x081C9170
-	.incbin "FireEmblem7J.base.gba", 0x1C9170, 0x1C91A4 - 0x1C9170
-
-	.global gUnk_081C91A4
-gUnk_081C91A4:	@ 0x081C91A4
-	.incbin "FireEmblem7J.base.gba", 0x1C91A4, 0x1C9228 - 0x1C91A4
+	.section .rodata.after_item
+	.incbin "FireEmblem7J.base.gba", 0x1C91D0, 0x1C9228 - 0x1C91D0

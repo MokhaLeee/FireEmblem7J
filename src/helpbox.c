@@ -121,7 +121,7 @@ void PutSpriteTalkBox(int x, int y, int w, int h, int unk)
 
 int sub_8083268(int item)
 {
-	Text_InsertDrawString(&gHelpBoxSt.text[0], 0, 8, sub_8016E60(GetItemType(item)));
+	Text_InsertDrawString(&gHelpBoxSt.text[0], 0, 8, GetItemKindString(GetItemType(item)));
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 36, 8, gUnk_0841D06C);
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 96, 8, gUnk_0841D074);
 
@@ -134,7 +134,7 @@ int sub_8083268(int item)
 
 void sub_80832E0(int item)
 {
-	Text_InsertDrawString(&gHelpBoxSt.text[0], 12, 7, sub_8016DD8(item));
+	Text_InsertDrawString(&gHelpBoxSt.text[0], 12, 7, GetWeaponLevelStringFromExp(item));
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 56, 7, GetItemDisplayRangeString(item));
 	Text_InsertDrawNumberOrBlank(&gHelpBoxSt.text[0], 128, 7, GetItemWeight(item));
 
@@ -146,7 +146,7 @@ void sub_80832E0(int item)
 int sub_808335C(int item)
 {
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 0, 8, gUnk_0841D094);
-	Text_InsertDrawString(&gHelpBoxSt.text[0], 12, 7, sub_8016DD8(item));
+	Text_InsertDrawString(&gHelpBoxSt.text[0], 12, 7, GetWeaponLevelStringFromExp(item));
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 36, 8, gUnk_0841D06C);
 	Text_InsertDrawString(&gHelpBoxSt.text[0], 56, 7, GetItemDisplayRangeString(item));
 	return 1;

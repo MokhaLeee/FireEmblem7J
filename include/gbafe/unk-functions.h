@@ -7,7 +7,6 @@ void SetForceDisabledMenuItems(u8 const *list);
 #include "global.h"
 
 int GetPlayerLeaderUnitId(void);
-int GetItemIndex(int item);
 void UnitHideIfUnderRoof(struct Unit *unit);
 void CharStoreAI(struct Unit *unit, const struct UnitDefinition *uDef);
 int GetAutoleveledStatIncrease(int growth, int levelCount);

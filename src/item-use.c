@@ -402,7 +402,7 @@ s8 CanUnitUseStatGainItem(struct Unit *unit, int item)
 {
 	s8 result;
 
-	const struct ItemStatBonuses *bonuses = sub_80177F0(item);
+	const struct ItemStatBonuses *bonuses = GetItemBonuses(item);
 
 	ClearUnit(&gStatGainSimUnit);
 
@@ -703,7 +703,7 @@ u8 RepairItemMenu_Entry_Available(const struct MenuItemDef *def, int number)
 	if (!item)
 		return 3;
 
-	if (!sub_80171B4(item))
+	if (!IsItemRepairable(item))
 		return 2;
 
 	return 1;
@@ -712,9 +712,9 @@ u8 RepairItemMenu_Entry_Available(const struct MenuItemDef *def, int number)
 int RepairItemMenu_Entry_Display(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	int item = GetUnit(gActionSt.target)->items[menuItem->itemNumber];
-	int isRepairable = sub_80171B4(item);
+	int isRepairable = IsItemRepairable(item);
 
-	sub_8016984(
+	DrawItemMenuLineLong(
 		&menuItem->text, item, isRepairable,
 		gBg0Tm + (menuItem->yTile * 0x20 + menuItem->xTile));
 
