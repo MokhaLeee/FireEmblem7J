@@ -3,7 +3,7 @@
 #define BANIM_SCR_AT(base, off) ((void *)((base) + (off)))
 #define ANINS_IS_TYPE(instruction, type) ((type) == ANINS_GET_TYPE(instruction))
 
-void sub_80457A8(void);
+void LoadLinkArenaFogPlaceholder(void);
 int sub_80151D4(int x);
 struct Vec2 *sub_8013970(int arg);
 int sub_8004BA0(void);

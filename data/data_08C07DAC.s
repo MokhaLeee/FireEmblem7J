@@ -1,17 +1,5 @@
 	.section .data
 
-	.global gSioSt
-gSioSt:	@ 0x08C07DAC
-	.incbin "FireEmblem7J.base.gba", 0xC07DAC, 0xC07DB0 - 0xC07DAC
-
-	.global gUnk_08C07DB0
-gUnk_08C07DB0:	@ 0x08C07DB0
-	.incbin "FireEmblem7J.base.gba", 0xC07DB0, 0xC07DD0 - 0xC07DB0
-
-	.global gUnk_08C07DD0
-gUnk_08C07DD0:	@ 0x08C07DD0
-	.incbin "FireEmblem7J.base.gba", 0xC07DD0, 0xC07DF8 - 0xC07DD0
-
 	.global gUnk_08C07DF8
 gUnk_08C07DF8:	@ 0x08C07DF8
 	.incbin "FireEmblem7J.base.gba", 0xC07DF8, 0xC07E20 - 0xC07DF8
@@ -181,16 +169,16 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word sub_8043CC8
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8043D14
+	.word FE6Link_Loop_B
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8043E08
+	.word FE6Link_Loop_C
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8043E7C
+	.word FE6Link_Loop_D
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_80478A4
+	.word Set_0203DCC0
 	@ PROC_CALL
 	.short 0x2, 0x0
 	.word sub_8014690
@@ -217,7 +205,7 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word 0x0
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8043EDC
+	.word FE6Link_Loop_E
 	@ PROC_REPEAT
 	.short 0x3, 0x0
 	.word sub_8044704
@@ -226,7 +214,7 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word sub_804471C
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8044750
+	.word FE6Link_Loop_G
 	@ PROC_REPEAT
 	.short 0x3, 0x0
 	.word sub_8044704
@@ -238,13 +226,13 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word 0x0
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_8043F74
+	.word FE6Link_Loop_I
 	@ PROC_LABEL
 	.short 0xb, 0xa
 	.word 0x0
 	@ PROC_REPEAT
 	.short 0x3, 0x0
-	.word sub_804488C
+	.word FE6Link_Loop_J
 	@ PROC_CALL
 	.short 0x2, 0x0
 	.word FE6Link_OnEnd

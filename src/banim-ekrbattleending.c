@@ -126,7 +126,7 @@ void ekrBattleEnding_8056310(struct ProcEkrBattleEnding *proc)
 		UnpackChapterMapPalette();
 
 	if (GetBanimLinkArenaFlag() == 1)
-		sub_80457A8();
+		LoadLinkArenaFogPlaceholder();
 
 	Proc_Break(proc);
 }

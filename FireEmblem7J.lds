@@ -23,8 +23,20 @@ SECTIONS
 		. = 0x000504; gMinimapBackWinBuf = .;
 		. = 0x000508; gMinimapDisplayedWinBuf = .;
 		. = 0x00050C; gMinimapObjectFlashPal = .;
+		. = 0x000C00; gUnk_Sio_02000C00 = .;
+		. = 0x000C04; gUnk_Sio_02000C04 = .;
+		. = 0x000C1C; gUnk_Sio_02000C1C = .;
+		. = 0x000C40; gUnk_Sio_02000C40 = .;
+		. = 0x000C58; gUnk_Sio_02000C58 = .;
+		. = 0x000C60; Font_Sio_02000C60 = .;
+		. = 0x000C78; gUnk_Sio_02000C78 = .;
+		. = 0x000F00; gUnk_Sio_02000F00 = .;
 		. = 0x001000; gBmMapBuffer = .;
 
+		. = 0x001180; gUnk_Sio_02001180 = .;
+		. = 0x001184; gUnk_Sio_02001184 = .;
+		. = 0x001188; gUnk_Sio_02001188 = .;
+		. = 0x00118C; gUnknown_0200118C = .;
 		. = 0x001F70;
 		. = ALIGN(4); src/convoy-menu.o(ewram_overlay_0);
 		src/bmfx-chapterintrofx.o(ewram_overlay_0);
@@ -315,6 +327,31 @@ SECTIONS
 		. = 0x03A8E8; gAiState = .;
 		. = 0x03A978; gAiDecision = .;
 		. = 0x03A984; gAiUnk_0203A984 = .;
+        . = 0x03A988; gSioState = .;
+		. = 0x03C508; gSioOutgoing = .;
+		. = 0x03C908; gSioIncoming = .;
+		. = 0x03D908; gLinkArenaSt = .;
+		. = 0x03D95C; gUnk_Sio_0203D95C = .;
+		. = 0x03D96C; gUnk_Sio_0203D96C = .;
+		. = 0x03D994; Texts_0203D994 = .;
+		. = 0x03D9A4; gUnk_Sio_0203D9A4 = .;
+		. = 0x03D9A9; gUnk_Sio_0203D9A9 = .;
+		. = 0x03D9F4; gSioSaveConfig = .;
+		. = 0x03D9F8; Texts_0203D9F8 = .;
+		. = 0x03DA00; gUnk_Sio_0203DA00 = .;
+		. = 0x03DA48; Font_0203DA48 = .;
+		. = 0x03DA60; gLinkArenaTeamList = .;
+		. = 0x03DB28; gSioResultRankings = .;
+		. = 0x03DBF0; gSioTexts = .;
+		. = 0x03DC00; Text_0203DC00 = .;
+		. = 0x03DC08; gUnk_Sio_0203DC08 = .;
+		. = 0x03DC0C; gUnk_Sio_0203DC0C = .;
+		. = 0x03DC10; gKeyInputSequenceBuffer = .;
+		. = 0x03DC30; gKeyInputSequenceTimer = .;
+		. = 0x03DC34; gUnk_Sio_0203DC34 = .;
+		. = 0x03DC70; gUnk_Sio_0203DC70 = .;
+		. = 0x03DC74; gUnk_Sio_0203DC74 = .;
+		. = 0x03DCC0; gUnk_Sio_0203DCC0 = .;
 		. = 0x03DCC4; sPrevHandPosition = .;
 		. = 0x03DCC8; sPrevHandClock = .;
 		. = 0x03DCCC; sSelectTargetRoot = .;
@@ -421,6 +458,26 @@ SECTIONS
 		. = 0x0013B8; gpAiScriptCurrent = .;
 		. = 0x0013BC; gpCurrentAiFunctionCall = .;
 		. = 0x0013C0; sCombatScoreCoefficients = .;
+		. = 0x0013C8; sSioCnt = .;
+		. = 0x0013CC; sSioId = .;
+		. = 0x0013D0; sUnknown_030013D0 = .;
+		. = 0x0013D4; sUnknown_030013D4 = .;
+		. = 0x0013D8; sSendCursor = .;
+		. = 0x0013DA; sWriteCursor = .;
+		. = 0x0013E0; sReadCursor = .;
+		. = 0x0013E8; sRecvCursor = .;
+		. = 0x0013F0; gCurrentKeyInSeqIndex = .;
+		. = 0x0013F4; gTargetKeyInSeqIndex = .;
+		. = 0x0013F8; gUnknown_030013F8 = .;
+		. = 0x001400; gUnknown_03001400 = .;
+		. = 0x001414; gUnknown_03001414 = .;
+		. = 0x001418; gUnknown_03001418 = .;
+		. = 0x00141C; gUnknown_0300141C = .;
+		. = 0x001420; gUnknown_03001420 = .;
+		. = 0x001428; gUnknown_03001428 = .;
+		. = 0x001438; gUnknown_03001438 = .;
+		. = 0x001448; gUnknown_03001448 = .;
+		. = 0x00144C; gUnknown_0300144C = .;
 		. = 0x001458; sMenuOverrides = .;
 		. = 0x0014D8; gUnknown_030014D8 = .;
 		. = 0x001618; gText_GoldBox = .;
@@ -448,7 +505,17 @@ SECTIONS
 		. = 0x0043B0; gMovMapFillStPool2 = .;
 		. = 0x0045B0; gActiveUnit = .;
 		. = 0x0045C0; gMovMapFillState = .;
+		. = 0x0045D0; gMultiBootSrcp = .;
+		. = 0x0045D4; gUnknown_030045D4 = .;
+		. = 0x0045D8; gUnknown_030045D8 = .;
+		. = 0x0045E0; gUnknown_030045E0 = .;
+		. = 0x0045E6; gUnknown_030045E6 = .;
+		. = 0x004668; gSioStateId = .;
+		. = 0x00466C; gMultiBootLength = .;
+		. = 0x004670; gMultiBootParam = .;
+		. = 0x0046BC; gSioMsgBuf = .;
 		. = 0x0046C0; AiDecideMainFunc = .;
+		. = 0x0046D0; gUnknown_030046D0 = .;
 		. = 0x004750; Unk_03004750 = .;
 		. = 0x004830; gManimStarfxConfs = .;
 		. = 0x0048B0; gManimSpellAssocPalBackup = .;
@@ -575,7 +642,26 @@ SECTIONS
 		src/ai_action.o(.text);
 		src/ai_staff.o(.text);
 		src/ai_extra.o(.text);
-		asm/code-sio.o(.text);
+		src/sio_core.o(.text);
+		src/sio_main.o(.text);
+		src/sio_main2.o(.text);
+		src/sio_teamlist.o(.text);
+		src/sio_tactician.o(.text);
+		src/sio_postbattle.o(.text);
+		src/sio_bat.o(.text);
+		src/sio_term.o(.text);
+		src/sio_result.o(.text);
+		src/sio_rulesettings.o(.text);
+		src/sio_menu.o(.text);
+		src/sio_event.o(.text);
+		src/fe6link.o(.text);
+		src/sio_points.o(.text);
+		src/sio_battlemap.o(.text);
+		src/sio_link.o(.text);
+		src/sio_mu.o(.text);
+		src/sio_uiutils.o(.text);
+		src/sio_menudef.o(.text);
+		src/sio_multiboot.o(.text);
 		src/ui.o(.text);
 		src/uimenu.o(.text);
 		src/uiselecttarget.o(.text);
@@ -918,6 +1004,7 @@ SECTIONS
 		. = ALIGN(4); src/ai_action.o(.data)
 		. = ALIGN(4); src/ai_staff.o(.data)
 		. = ALIGN(4); src/ai_extra.o(.data)
+        . = ALIGN(4); src/sio_core.o(.data)
 		. = ALIGN(4); data/data_08C07DAC.o(.data)
 		. = ALIGN(4); src/banim-ekrbattle.o(.data)
 		. = ALIGN(4); src/banim-ekrgauge.o(.data)
