@@ -742,7 +742,7 @@ SECTIONS
 
 		asm/m4a_1.o(.text);
 		asm/m4a.o(.text);
-		asm/gba-syscall.o(.text);
+		src/gba-syscall.o(.text);
 		asm/agb-sram.o(.text);
 		*libgcc.a:_ashldi3.o(.text);
 		*libgcc.a:_call_via_rX.o(.text);
