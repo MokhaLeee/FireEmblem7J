@@ -1,6 +1,5 @@
 #include "gbafe.h"
 
-EWRAM_OVERLAY(0) u16 gChapterIntroMotifTmBuf_pad = 0;
 EWRAM_OVERLAY(0) u16 gChapterIntroMotifTmBuf[0x400] = {};
 
 struct ProcCmd CONST_DATA ProcScr_ChapterIntro_Bg3Scroll[] = {
@@ -361,7 +360,7 @@ void ChapterIntro_Begin_0801FF18(struct ProcChapterIntrofx * proc)
     proc->timer = 13;
 
     ColorFadeInit();
-    sub_80020CC(gPal + 0x10*BGPAL_CHAPTERINTRO_FOG, BGPAL_CHAPTERINTRO_FOG, 2, -1);
+    StartPaletteColorFade(gPal + 0x10*BGPAL_CHAPTERINTRO_FOG, BGPAL_CHAPTERINTRO_FOG, 2, -1);
 }
 
 void ChapterIntro_Loop_0801FF3C(struct ProcChapterIntrofx * proc)
@@ -436,10 +435,10 @@ void ChapterIntro_BeginFadeToMap(struct ProcChapterIntrofx * proc)
 {
     ColorFadeInit();
 
-    sub_80020CC(gPal + 0x10*BGPAL_TILESET, 6, 10, +1);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_10), 0x10+OBPAL_CHAPTERINTRO_10, 6, +1);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_SYSTEM_OBJECTS), 0x10+OBPAL_SYSTEM_OBJECTS, 2, +1);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_7), 0x10+OBPAL_CHAPTERINTRO_7, 1, +1);
+    StartPaletteColorFade(gPal + 0x10*BGPAL_TILESET, 6, 10, +1);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_10), 0x10+OBPAL_CHAPTERINTRO_10, 6, +1);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_SYSTEM_OBJECTS), 0x10+OBPAL_SYSTEM_OBJECTS, 2, +1);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_7), 0x10+OBPAL_CHAPTERINTRO_7, 1, +1);
 
     ColorFadeTick();
     EnablePalSync();
@@ -521,11 +520,10 @@ void ChapterIntro_LoopFastCloseText(struct ProcChapterIntrofx * proc)
         Proc_Break(proc);
 }
 
-
 void ChapterIntro_BeginFadeOut(struct ProcChapterIntrofx * proc)
 {
     ColorFadeInit();
-    sub_80020CC(gPal, 0, 6, -2);
+    StartPaletteColorFade(gPal, 0, 6, -2);
 
     proc->timer = 15;
 
@@ -553,10 +551,10 @@ void ChapterIntro_BeginFastFadeToMap(struct ProcChapterIntrofx * proc)
 
     ColorFadeInit();
 
-    sub_80020CC(gPal + 0x10*BGPAL_TILESET, 6, 10, +2);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_10), 0x10+OBPAL_CHAPTERINTRO_10, 6, +2);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_SYSTEM_OBJECTS), 0x10+OBPAL_SYSTEM_OBJECTS, 2, +2);
-    sub_80020CC(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_7), 0x10+OBPAL_CHAPTERINTRO_7, 1, +2);
+    StartPaletteColorFade(gPal + 0x10*BGPAL_TILESET, 6, 10, +2);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_10), 0x10+OBPAL_CHAPTERINTRO_10, 6, +2);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_SYSTEM_OBJECTS), 0x10+OBPAL_SYSTEM_OBJECTS, 2, +2);
+    StartPaletteColorFade(gPal + 0x10*(0x10+OBPAL_CHAPTERINTRO_7), 0x10+OBPAL_CHAPTERINTRO_7, 1, +2);
 
     ColorFadeTick();
     EnablePalSync();
@@ -614,3 +612,24 @@ void ChapterIntro_SetFasten(struct ProcChapterIntrofx * proc)
 {
     proc->fasten = 2;
 }
+
+void ChapterIntro_FinishFadeToMap(struct ProcChapterIntrofx *proc)
+{
+	if ((GetGameTime() & 1) == 0) {
+		ColorFadeTick();
+
+		if (GetChapterInfo(gPlaySt.chapterIndex)->weather == 5)
+			ApplyFlamesWeatherGradient();
+
+		EnableTilesetPalAnim();
+		Proc_Break(proc);
+	}
+}
+
+struct ProcCmd CONST_DATA ProcScr_ChapterIntroFadeToMap[] = {
+	PROC_CALL(ChapterIntro_801FFA8),
+	PROC_CALL(ChapterIntro_InitMapDisplay),
+	PROC_CALL(ChapterIntro_BeginFadeToMap),
+	PROC_REPEAT(ChapterIntro_FinishFadeToMap),
+	PROC_END,
+};

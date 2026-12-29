@@ -200,7 +200,7 @@ void DrawPrepScreenItemUseDesc(struct Unit *unit, int slot)
 
 void PrepItemUseParallel_UpdateSMS(struct ProcPrepItemUse *proc)
 {
-	sub_8026628(0, 0x80, 2, 0xC800, proc->unit->pClassData->number);
+	PutUnitSpriteForClassId(0, 0x80, 2, 0xC800, proc->unit->pClassData->number);
 	SyncUnitSpriteSheet();
 }
 

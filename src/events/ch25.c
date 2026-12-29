@@ -314,7 +314,7 @@ static const EventScr EventScr_Ch25_Beginning[] = {
 	EvtAsmc(EventDarkenScreen)
 	EvtSetVisionInstant(0x0)
 	EvtSetMap(0x36, 0x0, 0xE)
-	EvtAsmc(ApplyUnitSpritePalette14)
+	EvtAsmc(ApplyUnitSpriteSepiaPalette)
 	EvtFadeFromBlack(0x2)
 	EvtEnterMap
 	EvtSleep(64)

@@ -34,7 +34,6 @@ struct DeathDropAnimProc
 	/* 48 */ short clockEnd;
 };
 
-extern int GetSomeFacingDirection(int x1, int y1, int x2, int y2);
 extern s8 ExecTrapAfterDropAction(ProcPtr proc, struct Unit *unit);
 extern s8 ExecTrapAfterDeathDrop(ProcPtr proc, struct Unit *unit);
 extern void InitObstacleBattleUnit(void);
@@ -53,8 +52,6 @@ extern struct ProcCmd gUnk_08C055F4[];
 extern struct ProcCmd gUnk_08C0561C[];
 extern struct ProcCmd gUnk_08C05684[];
 
-void sub_801D880(struct Unit *unit, int facing, int kind, ProcPtr parent);
-void sub_8026540(int layer, int x, int y, struct Unit *unit);
 void sub_8034C80(struct Unit *unit);
 void sub_806F8C8(void);
 void StartAvailableTalkEvent(u8 pidA, u8 pidB);

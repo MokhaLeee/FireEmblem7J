@@ -32,16 +32,16 @@ Img_UiCursorHandBottom:	@ 0x0818FEEC
 Pal_UnitSprites:
 	.incbin "FireEmblem7J.base.gba", 0x1900E8, 0x190168 - 0x1900E8
 
-.global Pal_UnitSpritesPurple
-Pal_UnitSpritesPurple:
+.global Pal_UnitSpritesArena
+Pal_UnitSpritesArena:
 	.incbin "FireEmblem7J.base.gba", 0x190168, 0x190188 - 0x190168
 
-	.global gUnk_08190188
-gUnk_08190188:	@ 0x08190188
+	.global Pal_UnitSpritesPurple
+Pal_UnitSpritesPurple:	@ 0x08190188
 	.incbin "FireEmblem7J.base.gba", 0x190188, 0x1901A8 - 0x190188
 
-	.global gUnk_081901A8
-gUnk_081901A8:	@ 0x081901A8
+	.global Pal_UnitSpritesSepia
+Pal_UnitSpritesSepia:	@ 0x081901A8
 	.incbin "FireEmblem7J.base.gba", 0x1901A8, 0x1901C8 - 0x1901A8
 
 	.global Pal_Text
@@ -80,32 +80,32 @@ gUnk_081902A8:	@ 0x081902A8
 gUnk_081902C8:	@ 0x081902C8
 	.incbin "FireEmblem7J.base.gba", 0x1902C8, 0x1902E8 - 0x1902C8
 
-	.global gUnk_081902E8
-gUnk_081902E8:	@ 0x081902E8
+	.global Img_PhaseChangePlayer
+Img_PhaseChangePlayer:	@ 0x081902E8
 	.incbin "FireEmblem7J.base.gba", 0x1902E8, 0x190764 - 0x1902E8
 
-	.global gUnk_08190764
-gUnk_08190764:	@ 0x08190764
+	.global Pal_PhaseChangePlayer
+Pal_PhaseChangePlayer:	@ 0x08190764
 	.incbin "FireEmblem7J.base.gba", 0x190764, 0x190784 - 0x190764
 
-	.global gUnk_08190784
-gUnk_08190784:	@ 0x08190784
+	.global Img_PhaseChangeEnemy
+Img_PhaseChangeEnemy:	@ 0x08190784
 	.incbin "FireEmblem7J.base.gba", 0x190784, 0x190BDC - 0x190784
 
-	.global gUnk_08190BDC
-gUnk_08190BDC:	@ 0x08190BDC
+	.global Pal_PhaseChangeEnemy
+Pal_PhaseChangeEnemy:	@ 0x08190BDC
 	.incbin "FireEmblem7J.base.gba", 0x190BDC, 0x190BFC - 0x190BDC
 
-	.global gUnk_08190BFC
-gUnk_08190BFC:	@ 0x08190BFC
+	.global Img_PhaseChangeOther
+Img_PhaseChangeOther:	@ 0x08190BFC
 	.incbin "FireEmblem7J.base.gba", 0x190BFC, 0x191054 - 0x190BFC
 
-	.global gUnk_08191054
-gUnk_08191054:	@ 0x08191054
+	.global Pal_PhaseChangeOther
+Pal_PhaseChangeOther:	@ 0x08191054
 	.incbin "FireEmblem7J.base.gba", 0x191054, 0x191074 - 0x191054
 
-	.global gUnk_08191074
-gUnk_08191074:	@ 0x08191074
+	.global Img_PhaseChangeSquares
+Img_PhaseChangeSquares:	@ 0x08191074
 	.incbin "FireEmblem7J.base.gba", 0x191074, 0x1911D4 - 0x191074
 
 	.global Tsa_Unk_081911D4
@@ -164,36 +164,36 @@ gUnk_08191C28:	@ 0x08191C28
 gUnk_08191D7C:	@ 0x08191D7C
 	.incbin "FireEmblem7J.base.gba", 0x191D7C, 0x191ED4 - 0x191D7C
 
-	.global gUnk_08191ED4
-gUnk_08191ED4:	@ 0x08191ED4
+	.global SpriteAnim_GasTrapVertical
+SpriteAnim_GasTrapVertical:	@ 0x08191ED4
 	.incbin "FireEmblem7J.base.gba", 0x191ED4, 0x192178 - 0x191ED4
 
-	.global gUnk_08192178
-gUnk_08192178:	@ 0x08192178
+	.global SpriteAnim_GasTrapHorizontal
+SpriteAnim_GasTrapHorizontal:	@ 0x08192178
 	.incbin "FireEmblem7J.base.gba", 0x192178, 0x1923EC - 0x192178
 
-	.global gUnk_081923EC
-gUnk_081923EC:	@ 0x081923EC
+	.global Img_GasTrapVertical
+Img_GasTrapVertical:	@ 0x081923EC
 	.incbin "FireEmblem7J.base.gba", 0x1923EC, 0x1929D4 - 0x1923EC
 
-	.global gUnk_081929D4
-gUnk_081929D4:	@ 0x081929D4
+	.global Img_GasTrapHorizontal
+Img_GasTrapHorizontal:	@ 0x081929D4
 	.incbin "FireEmblem7J.base.gba", 0x1929D4, 0x192F48 - 0x1929D4
 
-	.global gUnk_08192F48
-gUnk_08192F48:	@ 0x08192F48
+	.global Pal_GasTrap
+Pal_GasTrap:	@ 0x08192F48
 	.incbin "FireEmblem7J.base.gba", 0x192F48, 0x192F68 - 0x192F48
 
-	.global gUnk_08192F68
-gUnk_08192F68:	@ 0x08192F68
+	.global Pal_ArrowTrap
+Pal_ArrowTrap:	@ 0x08192F68
 	.incbin "FireEmblem7J.base.gba", 0x192F68, 0x192F88 - 0x192F68
 
-	.global gUnk_08192F88
-gUnk_08192F88:	@ 0x08192F88
+	.global Img_ArrowTrap
+Img_ArrowTrap:	@ 0x08192F88
 	.incbin "FireEmblem7J.base.gba", 0x192F88, 0x193260 - 0x192F88
 
-	.global gUnk_08193260
-gUnk_08193260:	@ 0x08193260
+	.global SpriteAnim_ArrowTrap
+SpriteAnim_ArrowTrap:	@ 0x08193260
 	.incbin "FireEmblem7J.base.gba", 0x193260, 0x19381C - 0x193260
 
 	.global Img_DragonFlameSmallFire
@@ -204,28 +204,28 @@ Img_DragonFlameSmallFire:	@ 0x0819381C
 Pal_DragonFlameSmallFire:	@ 0x08193CB8
 	.incbin "FireEmblem7J.base.gba", 0x193CB8, 0x193CD8 - 0x193CB8
 
-	.global gUnk_08193CD8
-gUnk_08193CD8:	@ 0x08193CD8
+	.global SpriteAnim_FireTrap
+SpriteAnim_FireTrap:	@ 0x08193CD8
 	.incbin "FireEmblem7J.base.gba", 0x193CD8, 0x19436C - 0x193CD8
 
-	.global gUnk_0819436C
-gUnk_0819436C:	@ 0x0819436C
+	.global Pal_FireTrap2
+Pal_FireTrap2:	@ 0x0819436C
 	.incbin "FireEmblem7J.base.gba", 0x19436C, 0x19438C - 0x19436C
 
 	.global SpriteConf_DragonFlameSmallFire
 SpriteConf_DragonFlameSmallFire:	@ 0x0819438C
 	.incbin "FireEmblem7J.base.gba", 0x19438C, 0x194AF8 - 0x19438C
 
-	.global gUnk_08194AF8
-gUnk_08194AF8:	@ 0x08194AF8
+	.global Img_PikeTrap
+Img_PikeTrap:	@ 0x08194AF8
 	.incbin "FireEmblem7J.base.gba", 0x194AF8, 0x194D78 - 0x194AF8
 
-	.global gUnk_08194D78
-gUnk_08194D78:	@ 0x08194D78
+	.global SpriteAnim_PikeTrap
+SpriteAnim_PikeTrap:	@ 0x08194D78
 	.incbin "FireEmblem7J.base.gba", 0x194D78, 0x194F8C - 0x194D78
 
-	.global gUnk_08194F8C
-gUnk_08194F8C:	@ 0x08194F8C
+	.global Pal_PikeTrap
+Pal_PikeTrap:	@ 0x08194F8C
 	.incbin "FireEmblem7J.base.gba", 0x194F8C, 0x194FAC - 0x194F8C
 
 	.global gUnk_08194FAC
@@ -252,28 +252,28 @@ gUnk_0819514C:	@ 0x0819514C
 gUnk_08195668:	@ 0x08195668
 	.incbin "FireEmblem7J.base.gba", 0x195668, 0x195688 - 0x195668
 
-	.global gUnk_08195688
-gUnk_08195688:	@ 0x08195688
+	.global Img_LightRune
+Img_LightRune:	@ 0x08195688
 	.incbin "FireEmblem7J.base.gba", 0x195688, 0x196DAC - 0x195688
 
-	.global gUnk_08196DAC
-gUnk_08196DAC:	@ 0x08196DAC
+	.global Pal_LightRune
+Pal_LightRune:	@ 0x08196DAC
 	.incbin "FireEmblem7J.base.gba", 0x196DAC, 0x196DCC - 0x196DAC
 
-	.global gUnk_08196DCC
-gUnk_08196DCC:	@ 0x08196DCC
+	.global Tsa_LightRune
+Tsa_LightRune:	@ 0x08196DCC
 	.incbin "FireEmblem7J.base.gba", 0x196DCC, 0x1970AC - 0x196DCC
 
-	.global gUnk_081970AC
-gUnk_081970AC:	@ 0x081970AC
+	.global Img_MapTileAnim
+Img_MapTileAnim:	@ 0x081970AC
 	.incbin "FireEmblem7J.base.gba", 0x1970AC, 0x1980C0 - 0x1970AC
 
-	.global gUnk_081980C0
-gUnk_081980C0:	@ 0x081980C0
+	.global Pal_MapTileAnim
+Pal_MapTileAnim:	@ 0x081980C0
 	.incbin "FireEmblem7J.base.gba", 0x1980C0, 0x1980E0 - 0x1980C0
 
-	.global gUnk_081980E0
-gUnk_081980E0:	@ 0x081980E0
+	.global Tsa_MapTileAnim
+Tsa_MapTileAnim:	@ 0x081980E0
 	.incbin "FireEmblem7J.base.gba", 0x1980E0, 0x19839C - 0x1980E0
 
 	.global Img_EventWarp

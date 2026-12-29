@@ -32,8 +32,6 @@ enum
 
 extern struct ProcCmd gUnk_08C060B4[];
 extern struct ProcCmd gUnk_08C06104[];
-extern void StartFireTrapAnim1(ProcPtr proc, int x, int y);
-extern void StartFireTrapAnim2(ProcPtr proc, int x, int y);
 extern void MU_SetDefaultFacing_Auto(void);
 extern struct MuProc *GetUnitMu(struct Unit *unit);
 extern void EndMu(struct MuProc *proc);
@@ -49,7 +47,6 @@ extern void sub_802C058(int x, int y);
 extern void sub_802C068(int x, int y, int meta);
 extern struct Trap *sub_802BF8C(int x, int y, int type, int meta);
 extern struct Trap *sub_8034C18(int x, int y, int item);
-extern void sub_801F484(ProcPtr proc, int icon, char *str);
 extern int GetBattleAnimType(void);
 
 void RegisterTrapDeathBWL(struct ProcBmTrap *proc);

@@ -59,7 +59,7 @@ extern struct ProcCmd gUnk_08D8B440[];
 extern struct ProcCmd gUnk_08D8B4F8[];
 extern u16 gUnk_08D8B578[];
 extern struct ProcCmd gUnk_08D8B5A0[];
-extern struct ProcCmd ProcScr_ADJUSTSFROMXI[];
+extern struct ProcCmd ProcScr_AdjustMapCamera[];
 
 void StartChapterStatusHelpBox(ProcPtr proc);
 struct Unit *sub_8087208(void);

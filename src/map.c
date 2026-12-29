@@ -114,7 +114,7 @@ void sub_80192D4(void)
 	}
 }
 
-void sub_8019428(void)
+void RefreshAutoWaterShadows(void)
 {
 	UnpackChapterMap(gBmMapBuffer, gPlaySt.chapterIndex);
 

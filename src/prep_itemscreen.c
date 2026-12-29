@@ -1497,7 +1497,7 @@ void PrepItem_DrawSMS(struct PrepItemScreenProc *proc)
 		if (proc->unitSelected && sub_8093540(x, y))
 			continue;
 
-		sub_8026540(0, (x + 24), (y + 4) & 0xff, GetUnitFromPrepList(i));
+		PutUnitSprite(0, (x + 24), (y + 4) & 0xff, GetUnitFromPrepList(i));
 	}
 
 	SyncUnitSpriteSheet();

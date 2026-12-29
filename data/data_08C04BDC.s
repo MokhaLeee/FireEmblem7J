@@ -4,12 +4,12 @@
 gUnk_08C04BDC:	@ 0x08C04BDC
 	.incbin "FireEmblem7J.base.gba", 0xC04BDC, 0xC04C00 - 0xC04BDC
 
-	.global gUnk_08C04C00
-gUnk_08C04C00:	@ 0x08C04C00
+	.global gConvoyMenuDef
+gConvoyMenuDef:	@ 0x08C04C00
 	.incbin "FireEmblem7J.base.gba", 0xC04C00, 0xC04C24 - 0xC04C00
 
-	.global gUnk_08C04C24
-gUnk_08C04C24:	@ 0x08C04C24
+	.global gSendToConvoyMenuDef
+gSendToConvoyMenuDef:	@ 0x08C04C24
 	.incbin "FireEmblem7J.base.gba", 0xC04C24, 0xC04C6C - 0xC04C24
 
 	.global gUnk_08C04C6C

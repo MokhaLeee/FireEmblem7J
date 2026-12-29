@@ -30,8 +30,6 @@ extern char gUnk_081C987C[];
 extern struct ProcCmd gUnk_08C05C54[];
 extern struct UnitInfoWindowProc *sRescueUnitInfoWindows[2];
 
-extern void sub_802682C(int layer, int x, int y, int oam2, struct Unit *unit);
-
 void sub_8031B6C(struct UnitInfoWindowProc *proc);
 struct UnitInfoWindowProc *sub_8031BF8(ProcPtr parent);
 void sub_8031C24(struct UnitInfoWindowProc *proc);

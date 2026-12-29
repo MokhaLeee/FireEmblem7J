@@ -292,9 +292,9 @@ void sub_8021DE0(struct Unit *from, struct Unit *to)
 {
 	struct Unit *rescue = GetUnit(from->rescue);
 
-	sub_8032CCC();
+	EndSubtitleHelp();
 
-	sub_801D8D4(rescue, GetSomeFacingDirection(to->xPos, to->yPos, from->xPos, from->yPos));
+	StartRescueMoveLocked(rescue, GetRescueMoveFacing(to->xPos, to->yPos, from->xPos, from->yPos));
 }
 
 u8 sub_8021E14(ProcPtr proc, struct SelectTarget *target)
@@ -348,7 +348,7 @@ u8 sub_8021F10(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	StartFace(0, GetUnitPortraitId(gActiveUnit), 0xB0, 0xC, 2);
 	SetFaceBlinkControlById(0, 5);
 
-	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+	StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -360,7 +360,7 @@ u8 sub_8021F5C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	StartFace(0, GetUnitPortraitId(gActiveUnit), 0xB0, 0xC, 2);
 	SetFaceBlinkControlById(0, 5);
 
-	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+	StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 	TutorialEvent_FalseStub2();
 
@@ -443,7 +443,7 @@ int sub_8022100(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	int reach;
 
-	sub_801E364(menuItem->itemNumber);
+	UpdateMenuItemPanel(menuItem->itemNumber);
 
 	BmMapFill(gBmMapMovement, -1);
 	BmMapFill(gBmMapRange, 0);
@@ -501,7 +501,7 @@ u8 sub_80221E0(ProcPtr proc, struct SelectTarget *target)
 {
 	struct Unit *unit = GetUnit(target->uid);
 
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	if (target->uid == 0) {
 		gActionSt.x_target = target->x;
@@ -709,7 +709,7 @@ u8 sub_802250C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 		StartFace(0, GetUnitPortraitId(gActiveUnit), 0xB0, 0xC, 2);
 		SetFaceBlinkControlById(0, 5);
-		sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+		StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 		ClearIcons();
 		ApplyIconPalettes(4);
@@ -755,12 +755,12 @@ u8 sub_8022614(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	SetFaceBlinkControlById(0, 5);
 
-	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+	StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
 
-int sub_802267C(struct MenuProc *menu, struct MenuItemProc *menuItem)
+int ItemSelectMenu_TextDraw(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	s8 isUsable;
 
@@ -820,7 +820,7 @@ u8 sub_8022754(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 int sub_80227C4(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_801E364(menuItem->itemNumber);
+	UpdateMenuItemPanel(menuItem->itemNumber);
 }
 
 int nullsub_18(struct MenuProc *menu, struct MenuItemProc *menuItem)
@@ -874,7 +874,7 @@ u8 sub_802287C(struct MenuProc *menu)
 	StartFace(0, GetUnitPortraitId(gActiveUnit), 0xB0, 0xC, 2);
 
 	SetFaceBlinkControlById(0, 5);
-	sub_801E2A0(proc, gActiveUnit, 15, 11);
+	StartEquipInfoWindow(proc, gActiveUnit, 15, 11);
 
 	return MENU_ENABLED;
 }
@@ -909,7 +909,7 @@ u8 sub_80228D4(struct MenuProc *menu)
 
 	SetFaceBlinkControlById(0, 5);
 
-	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+	StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 	return MENU_ACT_SKIPCURSOR;
 }
@@ -1083,7 +1083,7 @@ int sub_8022CFC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	item = GetBallistaItemAt(gActiveUnit->xPos, gActiveUnit->yPos);
 
-	sub_801E364(item);
+	UpdateMenuItemPanel(item);
 
 	MapAddInBoundedRange(gActiveUnit->xPos, gActiveUnit->yPos, GetItemMinRange(item), GetItemMaxRange(item));
 
@@ -1139,7 +1139,7 @@ u8 sub_8022DFC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	SetFaceBlinkControlById(0, 5);
 
-	sub_801E2A0(proc, gActiveUnit, 0xF, 0xB);
+	StartEquipInfoWindow(proc, gActiveUnit, 0xF, 0xB);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -1193,14 +1193,14 @@ u8 sub_8022EF4(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 int sub_8022F34(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	return sub_802267C(menu, menuItem);
+	return ItemSelectMenu_TextDraw(menu, menuItem);
 }
 
 int sub_8022F40(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	int reach = GetUnitItemUseReach(gActiveUnit, menuItem->itemNumber);
 
-	sub_801E364(menuItem->itemNumber);
+	UpdateMenuItemPanel(menuItem->itemNumber);
 
 	BmMapFill(gBmMapMovement, -1);
 	BmMapFill(gBmMapRange, 0);
@@ -1514,7 +1514,7 @@ void sub_802348C(ProcPtr menu)
 
 u8 sub_80234AC(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	sub_80320D8(GetUnit(target->uid));
 }
@@ -1609,7 +1609,7 @@ void sub_8023708(ProcPtr proc)
 
 u8 sub_8023714(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	sub_8032340(GetUnit(target->uid));
 }
@@ -1622,7 +1622,7 @@ void sub_8023738(ProcPtr proc)
 
 u8 sub_8023758(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	sub_8032594(GetUnit(target->uid));
 }
@@ -1645,7 +1645,7 @@ void sub_802379C(ProcPtr menu)
 
 u8 sub_80237BC(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	sub_8032748(GetUnit(target->uid));
 }
@@ -1659,7 +1659,7 @@ void sub_80237E0(ProcPtr menu)
 
 u8 sub_8023800(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_803264C(GetUnit(target->uid));
 }
 
@@ -1671,7 +1671,7 @@ void sub_8023824(ProcPtr menu)
 
 u8 sub_8023844(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	ClearIcons();
 	sub_8031FD0(GetUnit(target->uid));
 }
@@ -1684,7 +1684,7 @@ void sub_802386C(ProcPtr menu)
 
 u8 sub_802388C(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_8032340(GetUnit(target->uid));
 }
 
@@ -1696,7 +1696,7 @@ void sub_80238B0(ProcPtr menu)
 
 u8 sub_80238D0(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_8032340(GetUnit(target->uid));
 }
 
@@ -1707,7 +1707,7 @@ void sub_80238F4(ProcPtr menu)
 
 u8 sub_8023900(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_8032340(GetUnit(target->uid));
 }
 
@@ -1886,9 +1886,9 @@ u8 sub_8023BF8(struct MenuProc *menu, struct MenuItemProc *menuItem)
 int sub_8023C2C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	if (menuItem->itemNumber == 0)
-		sub_801E364(ITEMSLOT_OVERFLOW);
+		UpdateMenuItemPanel(ITEMSLOT_OVERFLOW);
 	else
-		sub_801E364(menuItem->itemNumber - 1);
+		UpdateMenuItemPanel(menuItem->itemNumber - 1);
 }
 
 int nullsub_19(struct MenuProc *menu, struct MenuItemProc *menuItem)

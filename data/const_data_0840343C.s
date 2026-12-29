@@ -168,20 +168,20 @@ Tsa_ChapterTitle_08408BD4:	@ 0x08408BD4
 Pal_08408CC8:	@ 0x08408CC8
 	.incbin "FireEmblem7J.base.gba", 0x408CC8, 0x408CE8 - 0x408CC8
 
-	.global gUnk_08408CE8
-gUnk_08408CE8:	@ 0x08408CE8
+	.global Img_GameOverText
+Img_GameOverText:	@ 0x08408CE8
 	.incbin "FireEmblem7J.base.gba", 0x408CE8, 0x409020 - 0x408CE8
 
-	.global gUnk_08409020
-gUnk_08409020:	@ 0x08409020
+	.global Pal_GameOverText2
+Pal_GameOverText2:	@ 0x08409020
 	.incbin "FireEmblem7J.base.gba", 0x409020, 0x409040 - 0x409020
 
-	.global gUnk_08409040
-gUnk_08409040:	@ 0x08409040
+	.global Pal_GameOverText1
+Pal_GameOverText1:	@ 0x08409040
 	.incbin "FireEmblem7J.base.gba", 0x409040, 0x409060 - 0x409040
 
-	.global gUnk_08409060
-gUnk_08409060:	@ 0x08409060
+	.global Tsa_GameOverFx
+Tsa_GameOverFx:	@ 0x08409060
 	.incbin "FireEmblem7J.base.gba", 0x409060, 0x4090A4 - 0x409060
 
 	.global Img_TitleName_084090A4

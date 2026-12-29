@@ -595,7 +595,7 @@ void ColorFadeInit(void)
         gFadeComponentStep[i] = 0;
 }
 
-void sub_80020CC(u16 const * in_pal, int bank, int count, int component_step)
+void StartPaletteColorFade(u16 const *in_pal, int bank, int count, int component_step)
 {
     int pal_idx, color_idx;
 

@@ -430,9 +430,9 @@ void sub_80AE33C(struct BonusClaimProc *proc)
 		struct Unit *unit = gUnk_08DAEF74[i].unit;
 
 		if (gUnk_08DAEF74[i].hasInventorySpace != 0)
-			sub_8026628(0, 112, 48 + i * 16, 0xc400, unit->pClassData->number);
+			PutUnitSpriteForClassId(0, 112, 48 + i * 16, 0xc400, unit->pClassData->number);
 		else
-			sub_8026628(0, 112, 48 + i * 16, 0xf400, unit->pClassData->number);
+			PutUnitSpriteForClassId(0, 112, 48 + i * 16, 0xf400, unit->pClassData->number);
 	}
 
 	SyncUnitSpriteSheet();

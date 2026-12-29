@@ -27,7 +27,7 @@ PROC_LABEL(PL_PLAYERPHASE_IDLE),
 PROC_LABEL(PL_PLAYERPHASE_MOVE),
     PROC_CALL(EndPlayerPhaseSideWindows),
 
-    PROC_WHILE(DoesBMXFADEExist),
+    PROC_WHILE(MapFadeExists),
 
     PROC_CALL(SetAllUnitNotBackSprite),
     PROC_CALL(RefreshUnitSprites),
@@ -58,7 +58,7 @@ PROC_LABEL(PL_PLAYERPHASE_ACTION),
     PROC_GOTO(PL_PLAYERPHASE_BEGIN),
 
 PROC_LABEL(PL_PLAYERPHASE_FADE_TO_MOVE),
-    PROC_WHILE(DoesBMXFADEExist),
+    PROC_WHILE(MapFadeExists),
 
     PROC_GOTO(PL_PLAYERPHASE_MOVE),
 
@@ -66,7 +66,7 @@ PROC_LABEL(PL_PLAYERPHASE_AFTER_STATSCREEN),
     PROC_CALL(PlayerPhase_ReReadGameSaveGfx),
 
 PROC_LABEL(PL_PLAYERPHASE_ADJUST_CAMERA),
-    PROC_START_CHILD_BLOCKING(ProcScr_ADJUSTSFROMXI),
+    PROC_START_CHILD_BLOCKING(ProcScr_AdjustMapCamera),
 
     PROC_GOTO(PL_PLAYERPHASE_IDLE),
 
@@ -85,7 +85,7 @@ PROC_LABEL(PL_PLAYERPHASE_AFTER_END_EVENT),
 PROC_LABEL(PL_PLAYERPHASE_SEE_RANGE),
     PROC_CALL(EndPlayerPhaseSideWindows),
 
-    PROC_WHILE(DoesBMXFADEExist),
+    PROC_WHILE(MapFadeExists),
 
     PROC_CALL(DisplayActiveUnitEffectRange),
     PROC_REPEAT(PlayerPhase_RangeDisplayIdle),
@@ -99,7 +99,7 @@ PROC_LABEL(PL_PLAYERPHASE_DANGER_ZONE),
     PROC_GOTO(PL_PLAYERPHASE_IDLE),
 
 PROC_LABEL(PL_PLAYERPHASE_END),
-    PROC_WHILE(DoesBMXFADEExist),
+    PROC_WHILE(MapFadeExists),
 
     PROC_END,
 };
@@ -188,7 +188,7 @@ void PlayerPhase_MainIdle(ProcPtr proc)
         TrySwitchViewedUnit(gBmSt.cursor.x, gBmSt.cursor.y);
         PlaySoundEffect(SONG_38B);
     }
-    else if (!DoesBMXFADEExist())
+    else if (!MapFadeExists())
     {
         if (gpKeySt->pressed & R_BUTTON)
         {

@@ -667,7 +667,7 @@ int AreLordLevelsAtLeastFifty(void)
 
 void EventStartTrapAnim(ProcPtr proc)
 {
-	StartUnkTrapAnim(proc, 0x10, 1, 2, 3);
+	StartWallBreakLineAnim(proc, 0x10, 1, 2, 3);
 }
 
 int IsNinianInNortheast(void)

@@ -115,13 +115,13 @@ int ExecTrap(ProcPtr proc, struct Unit *unit, int exec_type)
 	case TRAP_FIRE_THIEF:
 		sub_802BFD0(GetTrapAt(unit->xPos, unit->yPos));
 		PlaySoundEffect(0xB1);
-		sub_801F484(proc, -1, DecodeMsg(0x6E8));
+		StartItemIconPopup(proc, -1, DecodeMsg(0x6E8));
 		break;
 
 	case TRAP_MINE_ASSASSIN:
 		sub_802BFD0(GetTrapAt(unit->xPos, unit->yPos));
 		PlaySoundEffect(0xB1);
-		sub_801F484(proc, -1, DecodeMsg(0x6E9));
+		StartItemIconPopup(proc, -1, DecodeMsg(0x6E9));
 		UnitAddItem(unit, MakeNewItem(ITEM_MINE));
 		break;
 	}

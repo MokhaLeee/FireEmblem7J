@@ -428,7 +428,7 @@ void sub_8001ED4(u16 *dst, u16 *src);
 void sub_8001F14(void *tm, void const *in_data, u8 base, u8 linebits);
 void sub_8001FF0(u16 * tm, short const * in_data, int unused);
 void ColorFadeInit(void);
-void sub_80020CC(u16 const * in_pal, int bank, int count, int unk);
+void StartPaletteColorFade(u16 const *in_pal, int bank, int count, int component_step);
 void sub_80021F0(int a, int b, int c, int d);
 void sub_8002310(int a, int b, int c);
 void ColorFadeSetupFromColorToBlack(s8 component_step);

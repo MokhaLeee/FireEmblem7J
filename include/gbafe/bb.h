@@ -42,6 +42,6 @@ void sub_8032AD0(struct SubtitleHelpProc *proc);
 void sub_8032B4C(int y);
 void sub_8032C40(struct SubtitleHelpProc *proc);
 void sub_8032CA0(ProcPtr parent);
-void sub_8032CCC(void);
+void EndSubtitleHelp(void);
 bool sub_8032CDC(void);
 void sub_8032CF4(ProcPtr parent, const char *string);

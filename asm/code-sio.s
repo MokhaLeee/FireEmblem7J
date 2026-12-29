@@ -21484,7 +21484,7 @@ _080472AC:
 	mov r0, sl
 	subs r4, r4, r0
 	adds r0, r2, #0
-	bl sub_8025B54
+	bl GetUnitDisplayedSpritePalette
 	movs r3, #0xf
 	ands r3, r0
 	lsls r3, r3, #0xc
@@ -24947,7 +24947,7 @@ _08048DD0:
 	adds r2, r5, #0
 	movs r3, #0x80
 	lsls r3, r3, #3
-	bl sub_802682C
+	bl PutUnitSpriteExt
 _08048DF6:
 	adds r7, #0xe
 	adds r6, #1

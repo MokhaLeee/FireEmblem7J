@@ -1101,7 +1101,7 @@ _08089DBA:
 	ldr r3, [r0]
 	movs r0, #4
 	movs r1, #8
-	bl sub_8026540
+	bl PutUnitSprite
 	adds r4, #1
 	adds r5, #1
 	cmp r5, #5
@@ -1131,7 +1131,7 @@ _08089DE2:
 	ldr r3, [r0]
 	movs r0, #4
 	movs r1, #8
-	bl sub_8026540
+	bl PutUnitSprite
 _08089E0E:
 	ldr r0, [r6, #0x2c]
 	adds r1, r0, #0

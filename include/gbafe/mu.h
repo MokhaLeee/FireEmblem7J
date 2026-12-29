@@ -107,7 +107,7 @@ struct MuConfig
 extern struct ProcCmd ProcScr_Mu[];
 
 void MU_Init(void);
-// sub_806C274
+struct MuProc *StartMuExt(struct Unit *unit, int chr, int pal);
 struct MuProc *StartMu(struct Unit *unit);
 // sub_806C398
 // EnableMuCamera

@@ -443,7 +443,7 @@ void sub_8087B00(struct ChapterStatusProc *proc)
 void sub_8087B2C(struct ChapterStatusProc *proc)
 {
 	if (proc->focusUnitOnExit)
-		Proc_StartBlocking(ProcScr_ADJUSTSFROMXI, proc);
+		Proc_StartBlocking(ProcScr_AdjustMapCamera, proc);
 }
 
 void NewChapterStatusScreen(ProcPtr parent)
@@ -527,7 +527,7 @@ void sub_8087C6C(struct ChapterStatusProc *proc)
 	EnableBgSync(BG0_SYNC_BIT);
 
 	if (parent->units[parent->unitIndex] != NULL)
-		sub_8026540(4, 136, 82, parent->units[parent->unitIndex]);
+		PutUnitSprite(4, 136, 82, parent->units[parent->unitIndex]);
 
 	SyncUnitSpriteSheet();
 

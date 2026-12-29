@@ -59,35 +59,3 @@ gUnk_081C9334:	@ 0x081C9334
 	.global gUnk_081C9344
 gUnk_081C9344:	@ 0x081C9344
 	.incbin "FireEmblem7J.base.gba", 0x1C9344, 0x1C9350 - 0x1C9344
-
-	.global gUnk_081C9350
-gUnk_081C9350:	@ 0x081C9350
-	.incbin "FireEmblem7J.base.gba", 0x1C9350, 0x1C9358 - 0x1C9350
-
-	.global gUnk_081C9358
-gUnk_081C9358:	@ 0x081C9358
-	.incbin "FireEmblem7J.base.gba", 0x1C9358, 0x1C9360 - 0x1C9358
-
-	.global gUnk_081C9360
-gUnk_081C9360:	@ 0x081C9360
-	.incbin "FireEmblem7J.base.gba", 0x1C9360, 0x1C9368 - 0x1C9360
-
-	.global gUnk_081C9368
-gUnk_081C9368:	@ 0x081C9368
-	.incbin "FireEmblem7J.base.gba", 0x1C9368, 0x1C9370 - 0x1C9368
-
-	.global gUnk_081C9370
-gUnk_081C9370:	@ 0x081C9370
-	.incbin "FireEmblem7J.base.gba", 0x1C9370, 0x1C9378 - 0x1C9370
-
-	.global gUnk_081C9378
-gUnk_081C9378:	@ 0x081C9378
-	.incbin "FireEmblem7J.base.gba", 0x1C9378, 0x1C93AC - 0x1C9378
-
-	.global Vectors_DanceringFx
-Vectors_DanceringFx:	@ 0x081C93AC
-	.incbin "FireEmblem7J.base.gba", 0x1C93AC, 0x1C93E4 - 0x1C93AC
-
-	.global gUnk_081C93E4
-gUnk_081C93E4:	@ 0x081C93E4
-	.incbin "FireEmblem7J.base.gba", 0x1C93E4, 0x1C941C - 0x1C93E4

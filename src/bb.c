@@ -207,7 +207,7 @@ void sub_8032CA0(ProcPtr parent)
 	gBmSt.camera_max.y += 16;
 }
 
-void sub_8032CCC(void)
+void EndSubtitleHelp(void)
 {
 	Proc_EndEach(gUnk_08C05CD0);
 }

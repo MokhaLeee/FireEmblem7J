@@ -26,7 +26,8 @@ SECTIONS
 		. = 0x001000; gBmMapBuffer = .;
 
 		. = 0x001F70;
-		. = ALIGN(4); src/bmfx-chapterintrofx.o(ewram_overlay_0);
+		. = ALIGN(4); src/convoy-menu.o(ewram_overlay_0);
+		src/bmfx-chapterintrofx.o(ewram_overlay_0);
 		. = 0x002774; gItemSelectMenuFont = .;
 
 		. = 0x0027DC; sWeatherEffect = .;
@@ -298,11 +299,7 @@ SECTIONS
 		. = 0x032E8C; sBmBaseTilesPool = .;
 		. = 0x033DFC; gWorkingMoveScr = .;
 		. = 0x033E3C; gSubjectUnit = .;
-		. = 0x033E40; gUnitSpriteSlots = .;
-		. = 0x039F10; gUnitSpriteSmallAllocCount = .;
-		. = 0x039F14; gUnitSpriteLargeAllocCount = .;
-		. = 0x039F18; gUnitSprites = .;
-		. = 0x03A3CC; gUnitSpriteSyncRequest = .;
+		. = 0x033E40; src/unit-sprite.o(ewram_data);
 
 		. = 0x03A3D4;
 		. = ALIGN(4); src/battle.o(ewram_data);
@@ -511,9 +508,25 @@ SECTIONS
 		src/mapwork.o(.text);
 		asm/debug-menu.o(.text);
 		src/player-phase.o(.text);
-		asm/bmfx.o(.text);
+		src/rescue-move.o(.text);
+		src/bm-fade.o(.text);
+		src/bm-camera.o(.text);
+		src/convoy-menu.o(.text);
+		src/fog-map.o(.text);
+		src/menu-item-panel.o(.text);
+		src/prep-unitswap.o(.text);
+		src/phasechangefx.o(.text);
+		src/unit-facing.o(.text);
+		src/trapfx.o(.text);
+		src/item-popup.o(.text);
 		src/bmfx-chapterintrofx.o(.text);
-		asm/bmfx_08020508.o(.text);
+		src/gameoverbgfx.o(.text);
+		src/lightrunefx.o(.text);
+		src/danceringfx.o(.text);
+		src/eventwarpfx.o(.text);
+		src/bmfx-tile-animation.o(.text);
+		src/map-spotlight.o(.text);
+		src/emitstarfx.o(.text);
 		src/bmfx-swingsword.o(.text);
 		src/bmfx-minefx.o(.text);
 		src/bmfx-niniantransform.o(.text);
@@ -521,7 +534,7 @@ SECTIONS
 		src/faction.o(.text);
 		src/gold.o(.text);
 		asm/target-sel.o(.text);
-		asm/unit-sprite.o(.text);
+		src/unit-sprite.o(.text);
 		src/support.o(.text);
 		src/item-use.o(.text);
 		src/battle.o(.text);
@@ -748,8 +761,12 @@ SECTIONS
 		. = ALIGN(4); src/item.o(.rodata)
 		. = ALIGN(4); src/unit.o(.rodata)
 		. = ALIGN(4); data/const_data_081C9238.o(.rodata)
+		. = ALIGN(4); src/menu-item-panel.o(.rodata)
+		. = ALIGN(4); src/lightrunefx.o(.rodata)
+		. = ALIGN(4); src/danceringfx.o(.rodata)
+		. = ALIGN(4); src/bmfx-tile-animation.o(.rodata)
 		. = ALIGN(4); src/bmfx-swingsword.o(.rodata)
-		. = ALIGN(4); data/const_data_081C9474.o(.rodata)
+		. = ALIGN(4); src/unit-sprite.o(.rodata)
 		. = ALIGN(4); src/support.o(.rodata)
 		. = ALIGN(4); src/battle.o(.rodata)
 		. = ALIGN(4); data/const_data_081C94C8.o(.rodata)
@@ -835,13 +852,28 @@ SECTIONS
 		. = ALIGN(4); src/bm.o(.data)
 		. = ALIGN(4); data/data_08C01FE4.o(.data)
 		. = ALIGN(4); src/player-phase.o(.data)
-		. = ALIGN(4); data/data_08C028A8.o(.data)
+		. = ALIGN(4); src/rescue-move.o(.data)
+		. = ALIGN(4); src/bm-fade.o(.data)
+		. = ALIGN(4); src/bm-camera.o(.data)
+		. = ALIGN(4); src/convoy-menu.o(.data)
+		. = ALIGN(4); src/menu-item-panel.o(.data)
+		. = ALIGN(4); src/prep-unitswap.o(.data)
+		. = ALIGN(4); src/phasechangefx.o(.data)
+		. = ALIGN(4); src/trapfx.o(.data)
+		. = ALIGN(4); src/item-popup.o(.data)
 		. = ALIGN(4); src/bmfx-chapterintrofx.o(.data)
-		. = ALIGN(4); data/data_08C02D98.o(.data)
+		. = ALIGN(4); src/gameoverbgfx.o(.data)
+		. = ALIGN(4); src/lightrunefx.o(.data)
+		. = ALIGN(4); src/danceringfx.o(.data)
+		. = ALIGN(4); src/eventwarpfx.o(.data)
+		. = ALIGN(4); src/bmfx-tile-animation.o(.data)
+		. = ALIGN(4); src/map-spotlight.o(.data)
+		. = ALIGN(4); src/emitstarfx.o(.data)
 		. = ALIGN(4); src/bmfx-swingsword.o(.data)
 		. = ALIGN(4); src/bmfx-minefx.o(.data)
 		. = ALIGN(4); src/bmfx-niniantransform.o(.data)
 		. = ALIGN(4); data/data_08C03060.o(.data)
+		. = ALIGN(4); src/unit-sprite.o(.data)
 		. = ALIGN(4); src/support.o(.data)
 		. = ALIGN(4); src/item-use.o(.data)
 		. = ALIGN(4); src/battle.o(.data)

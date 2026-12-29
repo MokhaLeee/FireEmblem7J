@@ -110,12 +110,12 @@ struct ChapterInfo {
     /* 88 */ u16 statusObjectiveTextId;
     /* 8A */ u16 goalWindowTextId;
     /* 8C */ u8 goalWindowDataType;
-    /* 8D */ u8 protectCharacterIndex;
+    /* 8D */ u8 turnLimit;
 
-    /* 8E */ u8 destPosX;
-    /* 8F */ u8 destPosY;
+    /* 8E */ u8 protectCharacterIndex;
+    /* 8F */ u8 destPosX;
 
-    /* 90 */ u8 unk90; // ?
+    /* 90 */ u8 destPosY;
     /* 91 */ u8 default_background;
     /* 92 */ u8 unk92; // ?
     /* 93 */ u8 unk93; // ?

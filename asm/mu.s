@@ -36,8 +36,8 @@ _0806C26C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_806C274
-sub_806C274: @ 0x0806C274
+	thumb_func_start StartMuExt
+StartMuExt: @ 0x0806C274
 	push {r4, r7, lr}
 	sub sp, #0x14
 	add r7, sp, #4
@@ -140,7 +140,7 @@ _0806C32A:
 	b _0806C330
 _0806C330:
 	ldr r0, [r7]
-	bl sub_8025B80
+	bl GetUnitSpritePalette
 	ldr r1, [r7]
 	movs r2, #0x10
 	ldrsb r2, [r1, r2]
@@ -329,7 +329,7 @@ StartUiStandingMu: @ 0x0806C474
 	adds r1, r2, #0
 	adds r2, #0x3c
 	ldrb r1, [r2]
-	bl sub_080251EC
+	bl StartUiSMS
 	add sp, #4
 	pop {r7}
 	pop {r0}
@@ -694,7 +694,7 @@ SetMuFacing: @ 0x0806C738
 	ldr r1, [r7]
 	ldr r2, [r1, #0x38]
 	adds r1, r2, #0
-	bl sub_8025AE0
+	bl SetStandingMuFacing
 	b _0806C786
 _0806C774:
 	ldr r1, [r7]
@@ -3166,7 +3166,7 @@ _0806D9B8:
 	ldr r1, [r7]
 	ldr r2, [r1, #0x38]
 	adds r1, r2, #0
-	bl sub_8025A6C
+	bl SyncUiSMS
 	ldr r0, [r7]
 	ldr r1, [r0, #0x30]
 	ldrh r0, [r1, #0x1e]
@@ -3216,7 +3216,7 @@ _0806D9B8:
 	adds r5, #0x3c
 	ldrb r4, [r5]
 	str r4, [sp, #4]
-	bl sub_8026794
+	bl PutUiClassMapSprite
 _0806DA30:
 	add sp, #0x10
 	pop {r4, r5, r6, r7}

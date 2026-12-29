@@ -17,7 +17,7 @@ void sub_8031B6C(struct UnitInfoWindowProc *proc)
 				(factionPalLut[proc->unit->rescue >> 6] & 0xF) * 0x1000 + 3);
 		}
 	} else {
-		sub_802682C(2, x, y, 0, proc->unit);
+		PutUnitSpriteExt(2, x, y, 0, proc->unit);
 	}
 }
 

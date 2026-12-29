@@ -21,8 +21,6 @@ void EnlistTarget(int x, int y, int uid, int extra);
 void RenderMap(void);
 void RenderMapForFade(void);
 void RefreshEntityMaps(void);
-void StartMapFade(bool locksGame);
-void RefreshUnitSprites(void);
 char *DecodeMsg(int id);
 void EnableAllLightRunes(void);
 void DisableAllLightRunes(void);
@@ -270,7 +268,7 @@ struct ChapterEventGroup const *GetChapterEventInfo(u32);
 // sub_8032B4C
 // sub_8032C40
 void sub_8032CA0(ProcPtr proc);
-void sub_8032CCC(void);
+void EndSubtitleHelp(void);
 bool sub_8032CDC(void);
 void sub_8032CF4(ProcPtr proc, const char *str);
 // ApplyHazardHealing

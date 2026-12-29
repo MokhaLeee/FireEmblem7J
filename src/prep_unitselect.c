@@ -126,7 +126,7 @@ void PrepUnit_DrawSMSAndObjs(struct ProcPrepUnit *proc)
 		u32 yOff = ((i >> 1) << 4) - proc->yDiff_cur;
 
 		if ((yOff + 0xF) < 0x60)
-			sub_8026540(0, (i & 1) * 56 + 0x70, yOff + 0x18, GetUnitFromPrepList(i));
+			PutUnitSprite(0, (i & 1) * 56 + 0x70, yOff + 0x18, GetUnitFromPrepList(i));
 	}
 
 	if (proc->yDiff_cur & 0xF) {

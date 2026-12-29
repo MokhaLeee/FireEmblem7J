@@ -24,8 +24,8 @@ gUnk_083F3778:	@ 0x083F3778
 gUnk_083F4464:	@ 0x083F4464
 	.incbin "FireEmblem7J.base.gba", 0x3F4464, 0x3F44FC - 0x3F4464
 
-	.global gUnk_083F44FC
-gUnk_083F44FC:	@ 0x083F44FC
+	.global Obj_WallBreakAnim
+Obj_WallBreakAnim:	@ 0x083F44FC
 	.incbin "FireEmblem7J.base.gba", 0x3F44FC, 0x3F641C - 0x3F44FC
 
 	.global gUnk_083F641C
@@ -116,12 +116,12 @@ Tsa_ShopWindows:	@ 0x083FAD4C
 Img_ShopGoldBox:	@ 0x083FAE28
 	.incbin "FireEmblem7J.base.gba", 0x3FAE28, 0x3FAEE0 - 0x3FAE28
 
-	.global gUnk_083FAEE0
-gUnk_083FAEE0:	@ 0x083FAEE0
+	.global Img_WallBreakAnim
+Img_WallBreakAnim:	@ 0x083FAEE0
 	.incbin "FireEmblem7J.base.gba", 0x3FAEE0, 0x3FB16C - 0x3FAEE0
 
-	.global gUnk_083FB16C
-gUnk_083FB16C:	@ 0x083FB16C
+	.global Pal_WallBreakAnim
+Pal_WallBreakAnim:	@ 0x083FB16C
 	.incbin "FireEmblem7J.base.gba", 0x3FB16C, 0x3FB1AC - 0x3FB16C
 
 	.global gUnk_083FB1AC

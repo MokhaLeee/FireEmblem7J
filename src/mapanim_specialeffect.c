@@ -36,11 +36,11 @@ void sub_8071D08(struct Unit *unit, int arg)
 
 void sub_8071D9C(struct ManimEffectProc *proc)
 {
-	Decompress(gUnk_083FAEE0, OBJ_VRAM0 + 0x3000);
-	ApplyPalette(gUnk_083FB16C, 0x10 + 3);
+	Decompress(Img_WallBreakAnim, OBJ_VRAM0 + 0x3000);
+	ApplyPalette(Pal_WallBreakAnim, 0x10 + 3);
 
 	StartSpriteAnimProc(
-		gUnk_083F44FC,
+		Obj_WallBreakAnim,
 		proc->x, proc->y + 16,
 		TILEREF(0x180, 3), proc->unk_48, 2);
 }

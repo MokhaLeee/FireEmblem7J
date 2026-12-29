@@ -385,8 +385,8 @@ _0802C18C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_802C190
-sub_802C190: @ 0x0802C190
+	thumb_func_start GetMapChange
+GetMapChange: @ 0x0802C190
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0802C1A8 @ =gPlaySt
@@ -480,7 +480,7 @@ ApplyMapChange: @ 0x0802C228
 	mov r6, r8
 	push {r6, r7}
 	movs r6, #0
-	bl sub_802C190
+	bl GetMapChange
 	adds r3, r0, #0
 	ldr r4, [r3, #8]
 	ldrb r0, [r3, #4]

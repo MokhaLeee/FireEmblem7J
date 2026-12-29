@@ -124,13 +124,11 @@ void DoItemAction(ProcPtr proc);
 void ApplyStatusChange(void);
 
 int GetOffensiveStaffAccuracy(struct Unit *actor, struct Unit *target);
-void sub_801DF68(struct Unit *unit, struct Unit *target);
 struct Trap *sub_802C6A8(int x, int y);
 void BattleApplyItemEffect(ProcPtr proc);
 void InitBattleUnitWithoutBonuses(struct BattleUnit *bu, struct Unit *unit);
 void UnitPromote(struct Unit *unit);
 void GenerateBattleUnitStatGainsComparatively(struct BattleUnit *bu, struct Unit *unit);
-void StartLightRuneAnim3(ProcPtr proc, int x, int y);
 void ListSaintsStaffTargets(struct Unit *unit);
 void MakeTargetListForDanceRing(struct Unit *unit);
 void MakeTargetListForMine(struct Unit *unit);

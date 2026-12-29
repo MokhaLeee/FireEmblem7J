@@ -185,7 +185,7 @@ void sub_8033030(struct BmusAilmentProc *proc)
 
 void sub_80330DC(struct BmusAilmentProc *proc)
 {
-	sub_8026908(
+	PutBlendWindowUnitSprite(
 		4, gActiveUnit->xPos * 16 - gBmSt.camera.x, gActiveUnit->yPos * 16 - gBmSt.camera.y, 0x2800,
 		gActiveUnit);
 
@@ -498,27 +498,27 @@ void sub_8033710(struct BmusAilmentProc *proc)
 			break;
 
 		case 0x64:
-			sub_801F088(proc, target->x, target->y, 3);
+			StartGasTrapAnim(proc, target->x, target->y, 3);
 			break;
 
 		case 0x65:
-			sub_801F088(proc, target->x, target->y, 2);
+			StartGasTrapAnim(proc, target->x, target->y, 2);
 			break;
 
 		case 0x66:
-			sub_801F088(proc, target->x, target->y, 0);
+			StartGasTrapAnim(proc, target->x, target->y, 0);
 			break;
 
 		case 0x67:
-			sub_801F088(proc, target->x, target->y, 1);
+			StartGasTrapAnim(proc, target->x, target->y, 1);
 			break;
 
 		case TRAP_LIGHTARROW:
-			sub_801F2CC(proc, target->x);
+			StartArrowTrapAnim(proc, target->x);
 			break;
 
 		case TRAP_MAPCHANGE2:
-			sub_801F350(proc, target->x, target->y);
+			StartShowMapChangeAnim(proc, target->x, target->y);
 			break;
 		}
 

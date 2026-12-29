@@ -47,7 +47,7 @@ extern s8 gUnk_08C53B11[];
 void InitChapterMap(int chapterId);
 void InitChapterPreviewMap(int chapterId);
 void sub_80192D4(void);
-void sub_8019428(void);
+void RefreshAutoWaterShadows(void);
 void BmMapInit(void *buffer, u8 ***outHandle, int x, int y);
 void BmMapFill(u8 **map, int value);
 void sub_80194F0(u8 **map, u8 value);

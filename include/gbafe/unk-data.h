@@ -39,8 +39,6 @@ extern u16 Pal_MiscUiGraphics[];
 extern u8 Img_UiCursorHandTop[];
 extern u8 Img_UiCursorHandBottom[];
 
-// ??? gUnk_08190188
-// ??? gUnk_081901A8
 extern u16 Pal_Text[];
 // ??? gUnk_081901E8
 // ??? gUnk_08190208
@@ -50,13 +48,6 @@ extern u16 Pal_EpilogueText[];
 // ??? Pal_GreenTextColors
 extern u16 gUnk_081902A8[];
 extern u16 gUnk_081902C8[];
-// ??? gUnk_081902E8
-// ??? gUnk_08190764
-// ??? gUnk_08190784
-// ??? gUnk_08190BDC
-// ??? gUnk_08190BFC
-// ??? gUnk_08191054
-// ??? gUnk_08191074
 extern const u8 Tsa_Unk_081911D4[];
 extern const u8 Tsa_Unk_0819128C[];
 // ??? gUnk_08191410
@@ -71,34 +62,15 @@ extern const u8 Tsa_Unk_0819128C[];
 // ??? gUnk_08191BD8
 // ??? gUnk_08191C28
 // ??? gUnk_08191D7C
-// ??? gUnk_08191ED4
-// ??? gUnk_08192178
-// ??? gUnk_081923EC
-// ??? gUnk_081929D4
-// ??? gUnk_08192F48
-// ??? gUnk_08192F68
-// ??? gUnk_08192F88
-// ??? gUnk_08193260
 extern u8 Img_DragonFlameSmallFire[];
 extern u16 Pal_DragonFlameSmallFire[];
-extern u16 gUnk_08193CD8[];
-// ??? gUnk_0819436C
 extern u16 SpriteConf_DragonFlameSmallFire[];
-// ??? gUnk_08194AF8
-// ??? gUnk_08194D78
-// ??? gUnk_08194F8C
 // ??? gUnk_08194FAC
 // ??? gUnk_08195034
 // ??? gUnk_081950CC
 // ??? gUnk_0819510C
 // ??? gUnk_0819514C
 // ??? gUnk_08195668
-// ??? gUnk_08195688
-// ??? gUnk_08196DAC
-// ??? gUnk_08196DCC
-// ??? gUnk_081970AC
-// ??? gUnk_081980C0
-// ??? gUnk_081980E0
 // ??? Img_EventWarp
 // ??? Pal_EventWarp
 // ??? Tsa_EventWarp
@@ -651,11 +623,8 @@ extern u8 Tsa_TitleTextFlame[];
 // ??? gUnk_081C9360
 // ??? gUnk_081C9368
 // ??? gUnk_081C9370
-// ??? gUnk_081C9378
 // ??? Vectors_DanceringFx
-// ??? gUnk_081C93E4
 extern const u16 Pal_SwingSwordfxBg[];
-// ??? gUnk_081C9474
 // ??? gUnk_081C947C
 // ??? gUnk_081C94A0
 
@@ -1234,7 +1203,6 @@ extern const u8 Tsa_EkrDragonFireBG2[];
 // ??? gUnk_083F371C
 // ??? gUnk_083F3778
 // ??? gUnk_083F4464
-// ??? gUnk_083F44FC
 // ??? gUnk_083F641C
 // ??? Img_ArenaBuildingFront
 // ??? Tsa_ArenaBuildingFront
@@ -1257,8 +1225,6 @@ extern const u8 Tsa_EkrDragonFireBG2[];
 // ??? gUnk_083FACA8
 // ??? Tsa_ShopWindows
 // ??? Img_ShopGoldBox
-// ??? gUnk_083FAEE0
-// ??? gUnk_083FB16C
 // ??? gUnk_083FB1AC
 // ??? gUnk_083FB310
 // ??? gUnk_083FB664
@@ -1362,10 +1328,6 @@ extern u8 Img_ChapterTitleBG[];
 extern u8 Img_ChapterTitle_084086C4[];
 extern u8 Tsa_ChapterTitle_08408BD4[];
 extern u16 Pal_08408CC8[];
-// ??? gUnk_08408CE8
-// ??? gUnk_08409020
-// ??? gUnk_08409040
-// ??? gUnk_08409060
 extern const u8 Img_TitleName_084090A4[];
 extern const u8 Img_TitleName_08409464[];
 extern const u8 Img_TitleName_084097C4[];
@@ -1675,57 +1637,20 @@ extern char gUnk_0842CFBC[];
 // ??? gUnk_08C025F8
 // ??? gUnk_08C02600
 // ??? gUnk_08C02618
-// ??? gUnk_08C028A8
-// ??? gUnk_08C028C0
-extern struct ProcCmd ProcScr_BMXFADE[];
-extern struct ProcCmd ProcScr_08C02920[];
-extern struct ProcCmd ProcScr_ADJUSTSFROMXI[];
-// ??? gUnk_08C02958
-// ??? gUnk_08C029A8
-// ??? gUnk_08C029C0
-// ??? gUnk_08C029E8
-// ??? gUnk_08C02A28
-// ??? gUnk_08C02A48
-extern struct ProcCmd ProcScr_BmMain_08C02A68[];
-// ??? gUnk_08C02AB0
-// ??? gUnk_08C02AD0
-// ??? gUnk_08C02AF0
-// ??? gUnk_08C02B30
-// ??? gUnk_08C02B58
-// ??? gUnk_08C02B88
-// ??? gUnk_08C02BA8
 extern struct ProcCmd ProcScr_ChapterIntro_Bg3Scroll[];
 extern struct ProcCmd ProcScr_ChapterIntroDeamon[];
 extern struct ProcCmd ProcScr_ChapterIntrofx[];
-extern struct ProcCmd ProcScr_BmMain_08C02D98[];
-// ??? gUnk_08C02DD8
-// ??? gUnk_08C02E30
 extern struct ProcCmd ProcScr_DanceringAnim[];
 // ??? Vectors_EventWarp2
 // ??? Vectors_EventWarp1
 extern struct ProcCmd ProcScr_EventWrapAnim[];
-// ??? gUnk_08C02F38
-// ??? gUnk_08C02F60
-// ??? gUnk_08C02F78
-// ??? gUnk_08C02F90
-// ??? gUnk_08C02FA8
 // ??? ProcScr_SwingSwordfx
 extern struct ProcCmd ProcScr_MineFx[];
 extern struct ProcCmd ProcScr_NinianTransformToHunman[];
 // ??? EventScr_CompleteTraining
 // ??? gUnk_08C03098
 // ??? gUnk_08C030C8
-// ??? gUnk_08C03100
-// ??? gUnk_08C03104
-// ??? gUnk_08C03114
-// ??? gUnk_08C031D4
 
-// ??? gUnk_08C0340E
-// ??? gUnk_08C03416
-// ??? gUnk_08C0341E
-// ??? gUnk_08C03426
-// ??? gUnk_08C0342E
-// ??? gUnk_08C03436
 
 // ??? gUnk_08C03574
 // ??? gUnk_08C035B4
@@ -1744,8 +1669,6 @@ extern struct ProcCmd ProcScr_UpdateTraps[];
 // ??? gUnk_08C04B70
 // ??? gUnk_08C04B94
 // ??? gUnk_08C04BDC
-// ??? gUnk_08C04C00
-// ??? gUnk_08C04C24
 // ??? gUnk_08C04C6C
 // ??? gUnk_08C04C90
 // ??? gUnk_08C04CB4
@@ -1882,7 +1805,6 @@ extern struct ProcCmd ProcScr_08C0617C[];
 // ??? gUnk_08C542F0
 // ??? FaceInfoTable
 // ??? gUnitSpecificBanimConfigs
-// ??? gUnk_08D613B8
 // ??? gUnk_08D6164A
 // ??? gSpellAssocData
 // ??? AffinityBonuses

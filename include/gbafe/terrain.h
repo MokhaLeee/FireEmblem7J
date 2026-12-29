@@ -42,6 +42,8 @@ struct MapChange {
 
 GBA_SIZE_CHECK(struct MapChange, 0xC);
 
+const struct MapChange *GetMapChange(int id);
+
 struct Trap *GetTrap(int id);
 void ClearTraps(void);
 struct Trap *GetTrapAt(int x, int y);

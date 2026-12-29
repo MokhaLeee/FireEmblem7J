@@ -67,8 +67,8 @@ s8 sub_802F7F4(ProcPtr proc)
 
 	sub_8034C80(target);
 
-	sub_801D880(
-		target, GetSomeFacingDirection(subject->xPos, subject->yPos, target->xPos, target->yPos), 0, proc);
+	StartRescueMove(
+		target, GetRescueMoveFacing(subject->xPos, subject->yPos, target->xPos, target->yPos), 0, proc);
 
 	UnitRescue(subject, target);
 	HideUnitSprite(target);
@@ -103,8 +103,8 @@ s8 sub_802F870(ProcPtr proc)
 
 	UnitSyncMovement(GetUnit(gActionSt.instigator));
 
-	sub_801D880(
-		target, GetSomeFacingDirection(gActionSt.x_target, gActionSt.y_target, target->xPos, target->yPos), 2, proc);
+	StartRescueMove(
+		target, GetRescueMoveFacing(gActionSt.x_target, gActionSt.y_target, target->xPos, target->yPos), 2, proc);
 
 	UnitDrop(GetUnit(gActionSt.instigator), gActionSt.x_target, gActionSt.y_target);
 
@@ -239,7 +239,7 @@ void sub_802FB5C(struct DeathDropAnimProc *proc)
 	proc->yOffset += proc->ySpeed;
 	proc->ySpeed += proc->yAccel;
 
-	sub_8026540(7, x - gBmSt.camera.x, y - gBmSt.camera.y, proc->unit);
+	PutUnitSprite(7, x - gBmSt.camera.x, y - gBmSt.camera.y, proc->unit);
 
 	++proc->clock;
 

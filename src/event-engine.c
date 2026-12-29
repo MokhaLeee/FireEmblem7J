@@ -379,7 +379,7 @@ void Event_MainLoop(struct EventProc *proc)
 	if (sub_8032CDC())
 		return;
 
-	if (DoesBMXFADEExist())
+	if (MapFadeExists())
 		return;
 
 	if (Event_IsSkipAllowed(proc) && (gpKeySt->pressed & START_BUTTON)) {

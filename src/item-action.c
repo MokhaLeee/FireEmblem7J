@@ -522,7 +522,7 @@ void DoItemStatBoostAction(ProcPtr proc)
 
 	PlaySoundEffect(0x37A);
 
-	sub_801F484(proc, GetItemIconId(item), DecodeMsg(messageId));
+	StartItemIconPopup(proc, GetItemIconId(item), DecodeMsg(messageId));
 }
 
 void ExecMine(ProcPtr proc)

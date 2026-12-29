@@ -992,7 +992,7 @@ void sub_80867D8(struct PlayerInterfaceProc *proc)
 	case 2:
 		turnNumber = gPlaySt.chapterTurnNumber;
 
-		if (turnNumber >= GetChapterInfo(gPlaySt.chapterIndex)->protectCharacterIndex - 1) {
+		if (turnNumber >= GetChapterInfo(gPlaySt.chapterIndex)->turnLimit - 1) {
 			str = gUnk_0841D0DC;
 			Text_InsertDrawString(&proc->texts[1], GetStringTextCenteredPos(64, str), TEXT_COLOR_SYSTEM_GREEN, str);
 			break;
@@ -1000,7 +1000,7 @@ void sub_80867D8(struct PlayerInterfaceProc *proc)
 
 		Text_InsertDrawNumberOrBlank(&proc->texts[1], 10, TEXT_COLOR_SYSTEM_BLUE, gPlaySt.chapterTurnNumber);
 		Text_InsertDrawString(&proc->texts[1], 18, TEXT_COLOR_SYSTEM_WHITE, gUnk_0841D0E8);
-		Text_InsertDrawNumberOrBlank(&proc->texts[1], 34, TEXT_COLOR_SYSTEM_BLUE, GetChapterInfo(gPlaySt.chapterIndex)->protectCharacterIndex - 1);
+		Text_InsertDrawNumberOrBlank(&proc->texts[1], 34, TEXT_COLOR_SYSTEM_BLUE, GetChapterInfo(gPlaySt.chapterIndex)->turnLimit - 1);
 		Text_InsertDrawString(&proc->texts[1], 42, TEXT_COLOR_SYSTEM_WHITE, gUnk_0841D0EC);
 
 		break;

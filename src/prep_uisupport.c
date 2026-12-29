@@ -583,7 +583,7 @@ void DrawSupportScreenUnitSprites(struct SupportScreenProc *proc)
 		int x = i % 3 * 64 + 24;
 
 		if (y - 76 < 49)
-			sub_8026628(0, x, y, 0xc800, GetSupportScreenClassIdAt(i));
+			PutUnitSpriteForClassId(0, x, y, 0xc800, GetSupportScreenClassIdAt(i));
 	}
 
 	SyncUnitSpriteSheet();
@@ -1136,7 +1136,7 @@ void sub_809CEC8(struct SubScreenProc *proc)
 			oam2 = 0xf000;
 
 		oam2 |= 0xc00;
-		sub_8026628(0, x, y + i * 16, oam2, proc->partnerClassId[i]);
+		PutUnitSpriteForClassId(0, x, y + i * 16, oam2, proc->partnerClassId[i]);
 	}
 
 	PutSpriteExt(4, (proc->x + 8) & 0x1FF, 144, gUnk_08D8D51C, 0x2bc0);

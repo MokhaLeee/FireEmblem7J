@@ -349,7 +349,7 @@ void sub_8030DFC(void)
 
 void sub_8030E48(struct ProcPrepSallyCursor *proc)
 {
-	if (!DoesBMXFADEExist()) {
+	if (!MapFadeExists()) {
 		if (proc->lastCmd == 2)
 			sub_8030814();
 
@@ -363,7 +363,7 @@ void sub_8030E80(struct ProcPrepSallyCursor *proc)
 {
 	HandlePlayerCursorMovement();
 
-	if (!DoesBMXFADEExist()) {
+	if (!MapFadeExists()) {
 		if (gpKeySt->pressed & L_BUTTON) {
 			TrySwitchViewedUnit(gBmSt.cursor.x, gBmSt.cursor.y);
 			PlaySoundEffect(0x38B);
@@ -497,7 +497,7 @@ void sub_8031198(struct ProcPrepSallyCursor *proc)
 		if (r7) {
 			EndSpriteAnim(proc->ap);
 			Proc_Break(proc);
-			sub_8032CCC();
+			EndSubtitleHelp();
 			return;
 		}
 
@@ -506,7 +506,7 @@ void sub_8031198(struct ProcPrepSallyCursor *proc)
 	} else if (gpKeySt->pressed & B_BUTTON) {
 		EndSpriteAnim(proc->ap);
 		Proc_Goto(proc, 4);
-		sub_8032CCC();
+		EndSubtitleHelp();
 		PlaySoundEffect(0x38B);
 		return;
 	}
@@ -531,10 +531,10 @@ void sub_8031318(ProcPtr proc)
 	struct Unit *targetUnit = GetUnit(gBmMapUnit[gBmSt.cursor.y][gBmSt.cursor.x]);
 
 	if (targetUnit == NULL)
-		sub_801E804(proc, activeUnit, gBmSt.cursor.x, gBmSt.cursor.y);
+		StartPrepUnitSwap(proc, activeUnit, gBmSt.cursor.x, gBmSt.cursor.y);
 	else {
-		sub_801E804(proc, activeUnit, targetUnit->xPos, targetUnit->yPos);
-		sub_801E804(proc, targetUnit, activeUnit->xPos, activeUnit->yPos);
+		StartPrepUnitSwap(proc, activeUnit, targetUnit->xPos, targetUnit->yPos);
+		StartPrepUnitSwap(proc, targetUnit, activeUnit->xPos, activeUnit->yPos);
 	}
 
 	PlaySoundEffect(0x381);

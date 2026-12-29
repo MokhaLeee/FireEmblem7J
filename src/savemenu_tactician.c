@@ -89,7 +89,7 @@ void TactInfo_CloseHelpbox(struct ProcTactInfo *proc)
 void sub_80A7388(void)
 {
 	if (sub_8032CDC() != false)
-		sub_8032CCC();
+		EndSubtitleHelp();
 }
 
 void sub_80A739C(ProcPtr proc)

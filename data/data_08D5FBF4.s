@@ -6,8 +6,8 @@
 gUnitSpecificBanimConfigs:	@ 0x08D6136C
 	.incbin "FireEmblem7J.base.gba", 0xD6136C, 0xD613B8 - 0xD6136C
 
-	.global gUnk_08D613B8
-gUnk_08D613B8:	@ 0x08D613B8
+	.global gUnitSpriteTable
+gUnitSpriteTable:	@ 0x08D613B8
 	.incbin "FireEmblem7J.base.gba", 0xD613B8, 0xD6164A - 0xD613B8
 
 	.global gUnk_08D6164A

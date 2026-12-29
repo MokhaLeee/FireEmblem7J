@@ -507,7 +507,7 @@ void WarpSelect_OnInit(struct WarpSelectProc *proc)
 
 	HideMoveRangeGraphics();
 
-	sub_801DF68(gActiveUnit, GetUnit(gActionSt.target));
+	FillWarpRangeMap(gActiveUnit, GetUnit(gActionSt.target));
 
 	gBmSt.flags &= ~BM_FLAG_1;
 
@@ -575,7 +575,7 @@ void WarpSelect_OnConfirm(struct WarpSelectProc *proc)
 {
 	ResetTextFont();
 	HideMoveRangeGraphics();
-	sub_8032CCC();
+	EndSubtitleHelp();
 
 	SetMapCursorPosition(gActiveUnit->xPos, gActiveUnit->yPos);
 
@@ -586,7 +586,7 @@ void WarpSelect_OnCancel(struct WarpSelectProc *proc)
 {
 	ResetTextFont();
 	HideMoveRangeGraphics();
-	sub_8032CCC();
+	EndSubtitleHelp();
 
 	SetMapCursorPosition(gActiveUnit->xPos, gActiveUnit->yPos);
 
@@ -652,7 +652,7 @@ u8 RepairMapSelect_Select(ProcPtr proc, struct SelectTarget *target)
 
 	gActionSt.target = target->uid;
 
-	sub_801E2A0(
+	StartEquipInfoWindow(
 		StartMenu(&gMenuInfo_RepairItems),
 		GetUnit(gActionSt.target),
 		16, 11);
@@ -678,7 +678,7 @@ void DoUseRepairStaff(struct Unit *unit)
 
 u8 RepairMapSelect_SwitchIn(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_80321EC(GetUnit(target->uid));
 }
 
@@ -689,7 +689,7 @@ void RepairMapSelect_Init(ProcPtr proc)
 
 int RepairItemMenu_Entry_SwitchIn(struct MenuProc *menu, struct MenuItemProc *item)
 {
-	sub_801E364(item->itemNumber);
+	UpdateMenuItemPanel(item->itemNumber);
 }
 
 int RepairItemMenu_Entry_SwitchOut(struct MenuProc *menu, struct MenuItemProc *item)
@@ -779,7 +779,7 @@ int RestoreMapSelect_Init(ProcPtr proc)
 
 u8 RestoreMapSelect_SwitchIn(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_80323AC(GetUnit(target->uid));
 }
 
@@ -801,7 +801,7 @@ int BarrierMapSelect_Init(ProcPtr proc)
 
 u8 BarrierMapSelect_SwitchIn(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 	sub_8032434(GetUnit(target->uid));
 }
 
@@ -823,7 +823,7 @@ int AttackStaffMapSelect_Init(ProcPtr proc)
 
 u8 AttackStaffMapSelect_SwitchIn(ProcPtr proc, struct SelectTarget *target)
 {
-	sub_801EF94(target->x, target->y);
+	ChangeActiveUnitFacing(target->x, target->y);
 
 	sub_80324AC(
 		GetUnit(target->uid),
@@ -832,7 +832,7 @@ u8 AttackStaffMapSelect_SwitchIn(ProcPtr proc, struct SelectTarget *target)
 
 void SubtitleMapSelect_End(ProcPtr proc)
 {
-	sub_8032CCC();
+	EndSubtitleHelp();
 	ClearUi();
 }
 

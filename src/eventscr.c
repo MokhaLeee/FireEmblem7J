@@ -1996,7 +1996,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
 		UpdateRoofedUnits();
-		sub_8019428();
+		RefreshAutoWaterShadows();
 		RenderMap();
 
 		StartMapFade(TRUE);
@@ -2009,7 +2009,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
 		UpdateRoofedUnits();
-		sub_8019428();
+		RefreshAutoWaterShadows();
 	}
 
 	return EVENT_CMDRET_YIELD;
@@ -2061,7 +2061,7 @@ int EvtCmd_ReRenderMap(struct EventProc *proc)
 	UpdateRoofedUnits();
 
 	if (SCR_HI16(proc->script[0]) != 0)
-		sub_8019428();
+		RefreshAutoWaterShadows();
 
 	RenderMap();
 
@@ -3023,14 +3023,14 @@ int EvtCmd_SetVision(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) == 0)
 		SetVisionWithFade(vision);
 	else
-		sub_801DF38(vision);
+		SetVision(vision);
 
 	return EVENT_CMDRET_CONTINUE;
 }
 
 int EvtCmd_SetVisionInstant(struct EventProc *proc)
 {
-	sub_801DF38(SCR_HI16(proc->script[0]));
+	SetVision(SCR_HI16(proc->script[0]));
 	return EVENT_CMDRET_CONTINUE;
 }
 
@@ -3248,7 +3248,7 @@ void GiveItem_DoGiveItem(struct GiveItemProc *proc)
 {
 	struct Unit *unit = proc->unit;
 
-	sub_801DCB4(unit, MakeNewItem(proc->item), proc);
+	HandleGiveUnitItem(unit, MakeNewItem(proc->item), proc);
 }
 
 void sub_800EED8(u16 iid)
@@ -4207,7 +4207,7 @@ int EvtCmd_WarpOutPos(struct EventProc *proc)
 	if (proc->flags & EVENT_FLAG_SKIPPED)
 		return EVENT_CMDRET_CONTINUE;
 
-	sub_8020ECC(proc, sub_80B7084(x) - 0x10, sub_80B7094(y) - 0x28, kind);
+	StartWarpEffect(proc, sub_80B7084(x) - 0x10, sub_80B7094(y) - 0x28, kind);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -4485,7 +4485,7 @@ void sub_80101C8(struct ProcEventDragonFlameC *proc)
 	Decompress(Img_DragonFlameSmallFire, (void *)0x06014000);
 	ApplyPaletteExt(Pal_DragonFlameSmallFire, 0xC0 << 2, 0x20);
 	proc->oam2 = 0x8200;
-	proc->sprite = StartSpriteAnimProc(gUnk_08193CD8, proc->x, proc->y, proc->oam2, 1, 0xD);
+	proc->sprite = StartSpriteAnimProc(SpriteAnim_FireTrap, proc->x, proc->y, proc->oam2, 1, 0xD);
 	proc->timer = 0;
 	proc->unk3c = 0;
 }
@@ -4521,7 +4521,7 @@ void sub_8010230(struct ProcEventDragonFlameC *proc)
 	mov r8, r0\n\
 	cmp r0, #0\n\
 	bne _080102B0\n\
-	ldr r4, _080102D0 @ =gUnk_08193CD8\n\
+	ldr r4, _080102D0 @ =SpriteAnim_FireTrap\n\
 	mov sb, r4\n\
 	movs r0, #0x2a\n\
 	ldrsh r4, [r5, r0]\n\
@@ -4572,7 +4572,7 @@ _080102BC:\n\
 	bx r0\n\
 	.align 2, 0\n\
 _080102CC: .4byte gUnk_0818F960\n\
-_080102D0: .4byte gUnk_08193CD8\n\
+_080102D0: .4byte SpriteAnim_FireTrap\n\
 _080102D4: .4byte 0x000001FF\n\
 	.syntax divided\n\
 	");
@@ -5236,7 +5236,7 @@ void EvtBgFadeToMap_RestoreMap(struct EvtBgTransitionProc *proc)
 	ApplyUnitSpritePalettes();
 
 	if (proc->flags & BGTRANS_FLAG_UNK_200)
-		ApplyUnitSpritePalette14();
+		ApplyUnitSpriteSepiaPalette();
 
 	ForceSyncUnitSpriteSheet();
 	UnlockBmDisplay();
