@@ -348,8 +348,8 @@ void EkrGauge_0804CC78(s16 x, s16 y);
 void EkrGauge_0804CC8C(s16 x, s16 y);
 void EkrGauge_SetInitFlag(void);
 void EkrGauge_ClrInitFlag(void);
-// ??? EnableEkrGauge
-// ??? DisableEkrGauge
+void EnableEkrGauge(void);
+void DisableEkrGauge(void);
 // ??? sub_804CCE0
 // ??? ekrGaugeMain
 // ??? sub_804D13C
@@ -368,9 +368,9 @@ void UnAsyncEkrDispUP(void);
 // ??? ekrDispUPMain
 // ??? sub_804D738
 // ??? sub_804D894
-// ??? EfxPrepareScreenFx
+void EfxPrepareScreenFx(void);
 // ??? sub_804DC18
-// ??? EkrEfxStatusClear
+void EkrEfxStatusClear(void);
 int CheckEkrHitDone(void);
 // ??? EkrEfxIsUnitHittedNow
 // ??? NewEfxHPBar
@@ -404,7 +404,7 @@ int CheckEkrHitDone(void);
 // ??? sub_804EAE8
 // ??? sub_804EB48
 // ??? sub_804EBC0
-// ??? sub_804EC74
+void NewEfxFarAttackWithDistance(struct Anim *anim, s16 arg);
 // ??? sub_804ED50
 // ??? sub_804ED88
 // ??? sub_804EDB8
@@ -432,8 +432,8 @@ void NewEfxFlashBgDirectly(struct Anim * anim, int duartion);
 // ??? EfxWhiteInMain1
 // ??? sub_804FA30
 // ??? sub_804FAC4
-// ??? sub_804FB58
-// ??? EndEfxHPBarColorChange
+void NewEfxHpBarColorChange(struct Anim *anim);
+void EndEfxHPBarColorChange(void);
 // ??? sub_804FC5C
 // ??? EfxHpBarColorChange_804FC6C
 // ??? sub_804FC7C
@@ -535,7 +535,7 @@ void NewEfxspdquake(struct Anim * anim);
 // ??? sub_80510F4
 bool SetupBanim(void);
 void BeginAnimsOnBattleAnimations(void);
-// ??? EkrBattleEndRountine
+void EkrBattleEndRountine(void);
 // ??? sub_8051214
 // ??? sub_8051288
 // ??? sub_805129C
@@ -564,7 +564,7 @@ void NewEkrWindowAppear(int identifier, int);
 bool CheckEkrWindowAppearUnexist(void);
 // ??? sub_80522DC
 void NewEkrNamewinAppear(int identifier, int duration, int delay);
-// ??? sub_80523AC
+s8 CheckEkrNamewinAppearUnexist(void);
 // ??? sub_80523C0
 // ??? sub_80523E0
 // ??? sub_805245C
@@ -712,10 +712,10 @@ void sub_8055718(struct BanimUnkStructComm * conf); // FE8U: void sub_805AA68(st
 // ??? sub_8055B08
 // ??? sub_8055C50
 // ??? sub_8055CCC
-// ??? GetBattleAnimArenaFlag
+int GetBattleAnimArenaFlag(void);
 // ??? sub_8055CE4
 // ??? sub_8055D2C
-// ??? sub_8055D44
+void StopArenaBattleMusic(void);
 // ??? sub_8055D58
 // ??? sub_8055D7C
 // ??? sub_8055D94
@@ -1566,13 +1566,13 @@ struct ProcEfxSoundSE {
 
 void EfxPlaySE(int songid, int volume);
 void Loop6C_efxSoundSE(struct ProcEfxSoundSE * proc);
-// ??? DoM4aSongNumStop
+void DoM4aSongNumStop(int songid);
 // ??? EfxOverrideBgm
 // ??? StopBGM1
-// ??? UnregisterEfxSoundSeExist
+void UnregisterEfxSoundSeExist(void);
 // ??? RegisterEfxSoundSeExist
 // ??? CheckEfxSoundSeExist
-// ??? M4aPlayWithPostionCtrl
+void M4aPlayWithPostionCtrl(int songid, int x, int flag);
 void EfxPlaySEwithCmdCtrl(struct Anim * anim, int);
 // ??? GetEfxSoundType1FromTerrain
 // ??? IsAnimSoundInPositionMaybe
@@ -1582,17 +1582,17 @@ s16 sub_80684B0(struct Anim * anim);
 // ??? EfxPlayCriticalHittedSFX
 // ??? EfxCheckRetaliation
 // ??? GetEfxHpChangeType
-// ??? EkrPlayMainBGM
-// ??? EkrRestoreBGM
+void EkrPlayMainBGM(void);
+void EkrRestoreBGM(void);
 // ??? GetBanimBossBGM
 // ??? GetProperAnimSoundLocation
 void PlaySFX(int, int, int, int);
 // ??? PlaySfxAutomatically
 
 /* ekrclasschg */
-// ??? sub_8068A0C
-// ??? sub_8068A24
-// ??? sub_8068A38
+s8 EkrClasschgFinished(void);
+void EndEkrClasschg(void);
+void NewEkrClassChg(struct Anim *anim);
 // ??? sub_8068A68
 // ??? sub_8068D24
 // ??? sub_8068D2C
@@ -1613,13 +1613,13 @@ void PlaySFX(int, int, int, int);
 // ??? sub_80691B8
 // ??? sub_806925C
 // ??? sub_80692A0
-// ??? CheckEkrLvupDone
-// ??? EndEkrLevelUp
+s8 CheckEkrLvupDone(void);
+void EndEkrLevelUp(void);
 // ??? sub_8069314
 // ??? sub_80696A0
 // ??? sub_80696F8
 // ??? sub_8069730
-// ??? NewEkrLevelup
+void NewEkrLevelup(struct Anim *anim);
 // ??? sub_80697C4
 // ??? sub_8069830
 // ??? sub_8069A84
@@ -1670,9 +1670,9 @@ void PlaySFX(int, int, int, int);
 // ??? sub_806ABB4
 // ??? sub_806AC24
 // ??? sub_806AC5C
-// ??? sub_806AC84
-// ??? nullsub_10
-// ??? sub_806AC9C
+s8 CheckEkrTriangleInvalid(void);
+void nullsub_10(void);
+void NewEkrTriangle(struct Anim *anim);
 // ??? sub_806ACC0
 // ??? sub_806AEC4
 // ??? sub_806AEFC
@@ -1693,13 +1693,13 @@ void PlaySFX(int, int, int, int);
 // ??? sub_806B798
 // ??? sub_806B7DC
 // ??? sub_806B800
-// ??? CheckEkrPopupDone
-// ??? EndEkrPopup
+s8 CheckEkrPopupDone(void);
+void EndEkrPopup(void);
 // ??? EfxPlaySound5AVol100
 // ??? sub_806B88C
 // ??? MakeBattlePopupTileMapFromTSA
 // ??? DrawBattlePopup
-// ??? NewEkrPopup
+void NewEkrPopup(void);
 // ??? EkrPopup_Delay
 // ??? EkrPopup_DrawWRankUp
 // ??? ekrPopup_WaitWRankUp
@@ -1718,8 +1718,6 @@ void PlaySFX(int, int, int, int);
 // ??? sub_806BFB8
 
 // ??? gUnk_08C09CE4
-// ??? gUnk_08C09CE8
-// ??? gUnk_08C09D08
 // ??? gUnk_08C09D30
 // ??? gUnk_08C09D48
 // ??? gUnk_08C09D60

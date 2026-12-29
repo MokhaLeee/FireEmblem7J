@@ -45,7 +45,7 @@ void sub_802EE6C(struct Unit *unit)
 
 	gArenaSt.unk_0B = 1;
 
-	sub_802F5B8(0);
+	ArenaSetResult(0);
 
 	sub_802F6A0();
 }
@@ -431,12 +431,12 @@ int sub_802F5AC(void)
 	return gArenaSt.result;
 }
 
-void sub_802F5B8(int result)
+void ArenaSetResult(int result)
 {
 	gArenaSt.result = result;
 }
 
-void sub_802F5C4(void)
+void ArenaContinueBattle(void)
 {
 	int resumedFlag = gBmSt.just_resumed;
 

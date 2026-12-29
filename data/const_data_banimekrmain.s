@@ -113,24 +113,24 @@ gUnk_081DF3A4:	@ 0x081DF3A4
 Pal_EkrDragon:
 	.incbin "FireEmblem7J.base.gba", 0x1DF444, 0x20
 
-	.global gUnk_081DF464
-gUnk_081DF464:	@ 0x081DF464
+	.global Img_EkrExpBar
+Img_EkrExpBar:	@ 0x081DF464
 	.incbin "FireEmblem7J.base.gba", 0x1DF464, 0x1DF764 - 0x1DF464
 
-	.global gUnk_081DF764
-gUnk_081DF764:	@ 0x081DF764
+	.global Img_EkrExpBarChange
+Img_EkrExpBarChange:	@ 0x081DF764
 	.incbin "FireEmblem7J.base.gba", 0x1DF764, 0x1DFA64 - 0x1DF764
 
-	.global gUnk_081DFA64
-gUnk_081DFA64:	@ 0x081DFA64
+	.global Img_BarNumfx
+Img_BarNumfx:	@ 0x081DFA64
 	.incbin "FireEmblem7J.base.gba", 0x1DFA64, 0x1DFBC4 - 0x1DFA64
 
-	.global gUnk_081DFBC4
-gUnk_081DFBC4:	@ 0x081DFBC4
+	.global Tsa_EkrExpBar
+Tsa_EkrExpBar:	@ 0x081DFBC4
 	.incbin "FireEmblem7J.base.gba", 0x1DFBC4, 0x1DFC30 - 0x1DFBC4
 
-	.global gUnk_081DFC30
-gUnk_081DFC30:	@ 0x081DFC30
+	.global Pal_ExpBar
+Pal_ExpBar:	@ 0x081DFC30
 	.incbin "FireEmblem7J.base.gba", 0x1DFC30, 0x1DFC50 - 0x1DFC30
 
 	.global gUnk_081DFC50

@@ -109,8 +109,8 @@ void LoadPlayerUnitsFromUnitStack(void);
 // sub_802F578
 // sub_802F5A0
 // sub_802F5AC
-// sub_802F5B8
-// sub_802F5C4
+// ArenaSetResult
+// ArenaContinueBattle
 s8 sub_802F624(struct Unit *unit);
 // sub_802F64C
 // sub_802F6A0

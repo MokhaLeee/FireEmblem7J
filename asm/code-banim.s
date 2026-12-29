@@ -2645,8 +2645,8 @@ _08055D40:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_8055D44
-sub_8055D44: @ 0x08055D44
+	thumb_func_start StopArenaBattleMusic
+StopArenaBattleMusic: @ 0x08055D44
 	push {lr}
 	bl GetBattleAnimArenaFlag
 	cmp r0, #0
@@ -4592,7 +4592,7 @@ sub_8056C78: @ 0x08056C78
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	ldr r0, [r5, #0x5c]
 	bl sub_8056D14
 	ldrh r0, [r5, #0x2c]
@@ -5006,7 +5006,7 @@ sub_8056FD0: @ 0x08056FD0
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	ldr r0, [r5, #0x5c]
 	bl sub_8057088
 	movs r1, #0x80
@@ -5575,7 +5575,7 @@ sub_8057514: @ 0x08057514
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	movs r1, #0x80
 	lsls r1, r1, #1
 	ldr r0, [r5, #0x5c]
@@ -6260,7 +6260,7 @@ sub_8057ABC: @ 0x08057ABC
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _08057B74
 _08057AE2:
 	movs r1, #0x2c
@@ -6471,7 +6471,7 @@ _08057C84:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	adds r0, r5, #0
 	movs r1, #9
 	bl sub_8057CFC
@@ -6876,7 +6876,7 @@ sub_8057FC0: @ 0x08057FC0
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08057FEE:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -7065,7 +7065,7 @@ sub_8058158: @ 0x08058158
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08058180:
 	movs r1, #0x2c
 	ldrsh r0, [r4, r1]
@@ -7923,7 +7923,7 @@ sub_8058868: @ 0x08058868
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08058892:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -8357,7 +8357,7 @@ _08058C18:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _08058CAC
 _08058C2C:
 	cmp r0, r7
@@ -9017,7 +9017,7 @@ sub_8059174: @ 0x08059174
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _080591AA:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -9783,7 +9783,7 @@ sub_80597D8: @ 0x080597D8
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08059802:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -10343,7 +10343,7 @@ _08059C78:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _08059D1A
 _08059C88:
 	movs r0, #0x2c
@@ -10887,7 +10887,7 @@ sub_805A0CC: @ 0x0805A0CC
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805A102:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -11276,7 +11276,7 @@ _0805A404:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805A440:
 	adds r0, r4, #0
 	bl Proc_Break
@@ -11552,7 +11552,7 @@ sub_805A648: @ 0x0805A648
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805A672:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -11847,7 +11847,7 @@ sub_805A8B8: @ 0x0805A8B8
 	ldr r0, [r6, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805A8E6:
 	movs r0, #0x2c
 	ldrsh r1, [r6, r0]
@@ -12256,7 +12256,7 @@ sub_805AC14: @ 0x0805AC14
 	ldr r0, [r6, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805AC46:
 	movs r0, #0x2c
 	ldrsh r1, [r6, r0]
@@ -13580,7 +13580,7 @@ _0805B70C:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0805B79E
 _0805B71C:
 	movs r0, #0x2c
@@ -14034,7 +14034,7 @@ sub_805BAB4: @ 0x0805BAB4
 	bne _0805BAE8
 	ldr r0, [r4, #0x5c]
 	subs r1, #1
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805BAE8:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -15186,7 +15186,7 @@ sub_805C414: @ 0x0805C414
 	ldr r0, [r6, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805C44A:
 	movs r2, #0x2c
 	ldrsh r1, [r6, r2]
@@ -15963,7 +15963,7 @@ sub_805CA74: @ 0x0805CA74
 	ldr r0, [r6, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805CAAA:
 	movs r2, #0x2c
 	ldrsh r1, [r6, r2]
@@ -17112,7 +17112,7 @@ _0805D3FE:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0805D4C4
 _0805D40E:
 	movs r3, #0x2c
@@ -17312,7 +17312,7 @@ _0805D5A2:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0805D668
 _0805D5B2:
 	movs r3, #0x2c
@@ -17518,7 +17518,7 @@ _0805D74E:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0805D81C
 _0805D766:
 	movs r3, #0x2c
@@ -19105,7 +19105,7 @@ sub_805E3EC: @ 0x0805E3EC
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805E422:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -19436,7 +19436,7 @@ _0805E6D0:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0805E786
 _0805E6E2:
 	movs r3, #0x2c
@@ -19743,7 +19743,7 @@ _0805E968:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805E978:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -20108,7 +20108,7 @@ sub_805EC44: @ 0x0805EC44
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805EC7A:
 	movs r2, #0x2c
 	ldrsh r1, [r4, r2]
@@ -20403,7 +20403,7 @@ sub_805EEC0: @ 0x0805EEC0
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805EEEE:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -21119,7 +21119,7 @@ sub_805F4C8: @ 0x0805F4C8
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805F4F4:
 	movs r0, #0x2c
 	ldrsh r1, [r5, r0]
@@ -21409,7 +21409,7 @@ sub_805F734: @ 0x0805F734
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805F75E:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]
@@ -22017,7 +22017,7 @@ sub_805FC24: @ 0x0805FC24
 	bne _0805FC58
 	ldr r0, [r6, #0x5c]
 	subs r1, #1
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0805FC58:
 	movs r3, #0x2c
 	ldrsh r1, [r6, r3]
@@ -23220,7 +23220,7 @@ sub_80605E0: @ 0x080605E0
 	ldr r0, [r5, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0806060A:
 	movs r0, #0x2c
 	ldrsh r1, [r5, r0]
@@ -24314,7 +24314,7 @@ sub_8060EAC: @ 0x08060EAC
 	bne _08060EE0
 	ldr r0, [r6, #0x5c]
 	subs r1, #1
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08060EE0:
 	movs r3, #0x2c
 	ldrsh r1, [r6, r3]
@@ -25223,7 +25223,7 @@ _08061660:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	adds r0, r5, #0
 	movs r1, #0xa
 	bl NewEfxFlashBgWhite
@@ -25918,7 +25918,7 @@ sub_8061C1C: @ 0x08061C1C
 	bne _08061C50
 	ldr r0, [r6, #0x5c]
 	subs r1, #1
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _08061C50:
 	movs r0, #0x2c
 	ldrsh r1, [r6, r0]
@@ -26812,7 +26812,7 @@ sub_806238C: @ 0x0806238C
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _080623BA:
 	movs r0, #0x2c
 	ldrsh r1, [r4, r0]

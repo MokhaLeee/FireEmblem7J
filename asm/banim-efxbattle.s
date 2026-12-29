@@ -313,7 +313,7 @@ _0804DFD0:
 	bl GetAnimAnotherSide
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	b _0804DFF6
 _0804DFE4:
 	movs r0, #0x14
@@ -322,7 +322,7 @@ _0804DFE4:
 	bl GetAnimAnotherSide
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 _0804DFF6:
 	adds r0, r5, #0
 	bl Proc_Break
@@ -1334,7 +1334,7 @@ sub_804E7F4: @ 0x0804E7F4
 	bl Proc_Start
 	str r4, [r0, #0x5c]
 	str r5, [r0, #0x60]
-	ldr r1, _0804E818 @ =0x02017738
+	ldr r1, _0804E818 @ =gEkrDeadEventExist
 	movs r0, #1
 	str r0, [r1]
 	pop {r4, r5}
@@ -1342,7 +1342,7 @@ sub_804E7F4: @ 0x0804E7F4
 	bx r0
 	.align 2, 0
 _0804E814: .4byte gUnk_08C0A030
-_0804E818: .4byte 0x02017738
+_0804E818: .4byte gEkrDeadEventExist
 
 	thumb_func_start sub_804E81C
 sub_804E81C: @ 0x0804E81C
@@ -1388,7 +1388,7 @@ _0804E84E:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r7, #0
-	bl sub_804EC74
+	bl NewEfxFarAttackWithDistance
 	movs r0, #0
 	strh r0, [r5, #0x2c]
 _0804E87C:
@@ -1529,7 +1529,7 @@ sub_804E9A8: @ 0x0804E9A8
 	asrs r0, r0, #0x18
 	cmp r0, #1
 	bne _0804E9C4
-	ldr r1, _0804E9CC @ =0x02017738
+	ldr r1, _0804E9CC @ =gEkrDeadEventExist
 	movs r0, #0
 	str r0, [r1]
 	adds r0, r4, #0
@@ -1539,7 +1539,7 @@ _0804E9C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E9CC: .4byte 0x02017738
+_0804E9CC: .4byte gEkrDeadEventExist
 
 	thumb_func_start sub_804E9D0
 sub_804E9D0: @ 0x0804E9D0
@@ -1881,8 +1881,8 @@ _0804EC66:
 	.align 2, 0
 _0804EC70: .4byte gDispIo
 
-	thumb_func_start sub_804EC74
-sub_804EC74: @ 0x0804EC74
+	thumb_func_start NewEfxFarAttackWithDistance
+NewEfxFarAttackWithDistance: @ 0x0804EC74
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r1, r1, #0x10
@@ -3718,8 +3718,8 @@ _0804FB3E:
 _0804FB50: .4byte gUnk_081DF3A4
 _0804FB54: .4byte gPal + 0x380
 
-	thumb_func_start sub_804FB58
-sub_804FB58: @ 0x0804FB58
+	thumb_func_start NewEfxHpBarColorChange
+NewEfxHpBarColorChange: @ 0x0804FB58
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb

@@ -3288,8 +3288,8 @@ PlaySfxAutomatically: @ 0x080689EC
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_8068A0C
-sub_8068A0C: @ 0x08068A0C
+	thumb_func_start EkrClasschgFinished
+EkrClasschgFinished: @ 0x08068A0C
 	ldr r0, _08068A1C @ =0x020200A8
 	ldr r0, [r0]
 	adds r0, #0x29
@@ -3305,8 +3305,8 @@ _08068A20:
 _08068A22:
 	bx lr
 
-	thumb_func_start sub_8068A24
-sub_8068A24: @ 0x08068A24
+	thumb_func_start EndEkrClasschg
+EndEkrClasschg: @ 0x08068A24
 	push {lr}
 	ldr r0, _08068A34 @ =0x020200A8
 	ldr r0, [r0]
@@ -3316,8 +3316,8 @@ sub_8068A24: @ 0x08068A24
 	.align 2, 0
 _08068A34: .4byte 0x020200A8
 
-	thumb_func_start sub_8068A38
-sub_8068A38: @ 0x08068A38
+	thumb_func_start NewEkrClassChg
+NewEkrClassChg: @ 0x08068A38
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_8050348
@@ -7519,8 +7519,8 @@ _0806AC7A:
 	.align 2, 0
 _0806AC80: .4byte 0x02020130
 
-	thumb_func_start sub_806AC84
-sub_806AC84: @ 0x0806AC84
+	thumb_func_start CheckEkrTriangleInvalid
+CheckEkrTriangleInvalid: @ 0x0806AC84
 	ldr r0, _0806AC90 @ =0x02020134
 	ldr r0, [r0]
 	cmp r0, #1
@@ -7539,8 +7539,8 @@ nullsub_10: @ 0x0806AC98
 	bx lr
 	.align 2, 0
 
-	thumb_func_start sub_806AC9C
-sub_806AC9C: @ 0x0806AC9C
+	thumb_func_start NewEkrTriangle
+NewEkrTriangle: @ 0x0806AC9C
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0806ACB8 @ =gUnk_08C4AB80

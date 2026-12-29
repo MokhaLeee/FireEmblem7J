@@ -80,6 +80,9 @@ SECTIONS
     ewram_overlay_banim (NOLOAD) : ALIGN(4)
     {
 		. = 0x000000; gAnims = .;
+		. = 0x000018; gEkrDebugTimer = .;
+		. = 0x00001C; gEkrDebugUnk1 = .;
+		. = 0x000020; gEkrDebugUnk2 = .;
 		. = 0x000024; gAnimC01Blocking = .;
 		. = 0x000028; gEkrXPosReal = .;
 		. = 0x00002C; gEkrYPosReal = .;
@@ -89,6 +92,7 @@ SECTIONS
 		. = 0x000054; gpEfxUnitPaletteBackup = .;
 		. = 0x00005C; gpBanimModesLeft = .;
 		. = 0x000060; gpBanimModesRight = .;
+		. = 0x000064; gpProcEkrBattle = .;
 		. = 0x00006C; gpProcEkrDispUP = .;
 		. = 0x004088; gBanimPaletteLeft = .;
 		. = 0x004128; gBanimPaletteRight = .;
@@ -100,6 +104,7 @@ SECTIONS
 		. = 0x017724; gEkrBattleEndFlag = .;
 		. = 0x017728; gEkrHpBarCount = .;
 		. = 0x01772C; gEfxSpellAnimExists = .;
+		. = 0x017738; gEkrDeadEventExist = .;
 		. = 0x017744; gEkrInitPosReal = .;
 		. = 0x01774C; gEfxBgSemaphore = .;
 		. = 0x017758; Unk_02017758 = .;
@@ -109,6 +114,7 @@ SECTIONS
 		. = 0x017778; gpProcEfxSpellCast = .;
 		. = 0x01777C; gpProcEfxHpBarColorChange = .;
 		. = 0x017780; gEkrHitEfxBool = .;
+		. = 0x019484; gEkrBarfxBuf = .;
 		. = 0x019784; gEkrTsaBuffer = .;
 		. = 0x01D41C; gEfxFrameTmap = .;
 		. = 0x01FAD0; EkrMainMiniConf_0201FAD0 = .;
@@ -209,6 +215,9 @@ SECTIONS
 		. = 0x03DCCC; sSelectTargetRoot = .;
 		. = 0x03DCD0; sSelectTargetList = .;
 		. = 0x03DFD0; sSelectTargetCount = .;
+		. = 0x03DFD4; gBanimLinkArenaFlag = .;
+		. = 0x03DFD8; gBattleDeamonActive = .;
+		. = 0x03DFDC; gpProcEkrBattleDeamon = .;
 		. = 0x03DFE0; gEkrDebugModeMaybe = .;
 		. = 0x03DFE4; gEkrInitialHitSide = .;
 		. = 0x03DFE8; gBanimValid = .;
@@ -230,6 +239,7 @@ SECTIONS
 		. = 0x03E090; gEkrPairHpInitial = .;
 		. = 0x03E0A8; gEkrPairExpPrevious = .;
 		. = 0x03E0AC; gEkrPairExpGain = .;
+		. = 0x03E0BC; gBanimEffectiveness = .;
 		. = 0x03E0C0; gBanimUniquePaletteDisabled = .;
 		. = 0x03E0CC; gpActiveClassReelSpellProc = .;
 		. = 0x03E0D0; gpActiveCRSpellBgColorProc = .;
@@ -394,7 +404,7 @@ SECTIONS
 		src/ui.o(.text);
 		src/uimenu.o(.text);
 		src/uiselecttarget.o(.text);
-		asm/banim-ekrbattle.o(.text);
+		src/banim-ekrbattle.o(.text);
 		asm/banim-ekrgauge.o(.text);
 		asm/banim-efxbattle.o(.text);
 		asm/code-banim1.o(.text);
@@ -652,6 +662,8 @@ SECTIONS
 		. = ALIGN(4); src/item-use.o(.data.repair_select)
 		. = ALIGN(4); data/data_08C03574.o(.data.after_repair_select)
 		. = ALIGN(4); data/data_ai.o(.data)
+		. = ALIGN(4); src/banim-ekrbattle.o(.data)
+		. = ALIGN(4); data/data_banim_battle.o(.data)
 		. = ALIGN(4); src/banim-mainutils.o(.data)
 		. = ALIGN(4); data/data_banim.o(.data)
 		. = ALIGN(4); src/banim-efxdrsmmoya.o(.data)

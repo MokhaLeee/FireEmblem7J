@@ -2497,7 +2497,7 @@ EkrEfxStatusClear: @ 0x0804DCA8
 	str r0, [r1]
 	ldr r1, _0804DD0C @ =0x02017730
 	str r0, [r1]
-	ldr r1, _0804DD10 @ =0x02017738
+	ldr r1, _0804DD10 @ =gEkrDeadEventExist
 	str r0, [r1]
 	ldr r1, _0804DD14 @ =0x0201773C
 	str r0, [r1]
@@ -2539,7 +2539,7 @@ EkrEfxStatusClear: @ 0x0804DCA8
 _0804DD04: .4byte gEkrHpBarCount
 _0804DD08: .4byte gEfxSpellAnimExists
 _0804DD0C: .4byte 0x02017730
-_0804DD10: .4byte 0x02017738
+_0804DD10: .4byte gEkrDeadEventExist
 _0804DD14: .4byte 0x0201773C
 _0804DD18: .4byte 0x02017740
 _0804DD1C: .4byte 0x02017748

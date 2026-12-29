@@ -2255,8 +2255,8 @@ _08052398:
 	.align 2, 0
 _080523A8: .4byte 0x0201FAC4
 
-	thumb_func_start sub_80523AC
-sub_80523AC: @ 0x080523AC
+	thumb_func_start CheckEkrNamewinAppearUnexist
+CheckEkrNamewinAppearUnexist: @ 0x080523AC
 	ldr r0, _080523B8 @ =0x0201FAC4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3496,7 +3496,7 @@ _08052D2C:
 	asrs r0, r0, #0x18
 	strh r0, [r1, #2]
 _08052D3C:
-	ldr r4, _08052DDC @ =0x0203E0BC
+	ldr r4, _08052DDC @ =gBanimEffectiveness
 	strh r5, [r4, #2]
 	strh r5, [r4]
 	cmp r7, #0
@@ -3561,7 +3561,7 @@ _08052DCC: .4byte 0x0203E0A4
 _08052DD0: .4byte gEkrPairExpPrevious
 _08052DD4: .4byte gEkrPairExpGain
 _08052DD8: .4byte 0x0203E0B8
-_08052DDC: .4byte 0x0203E0BC
+_08052DDC: .4byte gBanimEffectiveness
 _08052DE0: .4byte Unk_0203E088
 _08052DE4:
 	ldr r0, _08052DE8 @ =gUnk_081DFED8

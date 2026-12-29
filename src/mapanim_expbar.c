@@ -13,11 +13,11 @@ void sub_8070774(struct ManimExpBarProc *proc)
 	SetBgOffset(0, 0, 0);
 	SetBgOffset(1, 0, 0);
 
-	RegisterDataMove(gUnk_081DF464, (void *)(VRAM) + GetBgChrOffset(0) + 0x200 * 0x20, 7 * 0x20);
-	RegisterDataMove(gUnk_081DF764, (void *)(VRAM) + GetBgChrOffset(0) + 0x207 * 0x20, 24 * 0x20);
-	RegisterDataMove(gUnk_081DFA64, (void *)(VRAM) + GetBgChrOffset(0) + 0x21F * 0x20, 11 * 0x20);
+	RegisterDataMove(Img_EkrExpBar, (void *)(VRAM) + GetBgChrOffset(0) + 0x200 * 0x20, 7 * 0x20);
+	RegisterDataMove(Img_EkrExpBarChange, (void *)(VRAM) + GetBgChrOffset(0) + 0x207 * 0x20, 24 * 0x20);
+	RegisterDataMove(Img_BarNumfx, (void *)(VRAM) + GetBgChrOffset(0) + 0x21F * 0x20, 11 * 0x20);
 
-	ApplyPalette(gUnk_081DFC30, 5);
+	ApplyPalette(Pal_ExpBar, 5);
 
 	TmApplyTsa_thm(gBg0Tm + TM_OFFSET(6, 8), gUnk_083FA9B8, TILEREF(0x200, 5));
 
