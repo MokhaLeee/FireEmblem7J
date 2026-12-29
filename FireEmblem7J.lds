@@ -231,6 +231,8 @@ SECTIONS
 		. = 0x03E0A8; gEkrPairExpPrevious = .;
 		. = 0x03E0AC; gEkrPairExpGain = .;
 		. = 0x03E0C0; gBanimUniquePaletteDisabled = .;
+		. = 0x03E0CC; gpActiveClassReelSpellProc = .;
+		. = 0x03E0D0; gpActiveCRSpellBgColorProc = .;
 		. = 0x03E0D4; gManimSt = .;
 		. = 0x03E138; src/scanline.o(ewram_data);
 		. = 0x03E644; gSelectTargetCount = .;
@@ -400,7 +402,7 @@ SECTIONS
 		src/banim-mainutils.o(.text);
 		asm/code-banim.o(.text);
 		src/banim-efxdrsmmoya.o(.text);
-		asm/code-banim-08064458.o(.text);
+		src/banim-efxop.o(.text);
 		src/banim-ekrdragon.o(.text);
 		src/banim-ekrdragonfx.o(.text);
 		asm/code-banim2.o(.text);
@@ -547,6 +549,7 @@ SECTIONS
 		. = ALIGN(4); src/banim-mainutils.o(.rodata)
 		. = ALIGN(4); data/const_data_banimekrmain.o(.rodata)
 		. = ALIGN(4); src/banim-efxdrsmmoya.o(.rodata)
+		. = ALIGN(4); src/banim-efxop.o(.rodata)
 		. = ALIGN(4); data/const_data_081EF4AC.o(.rodata)
 		. = ALIGN(4); data/const_data_ekrdragon.o(.rodata)
 		. = ALIGN(4); data/const_data_082EB740.o(.rodata)
@@ -652,6 +655,7 @@ SECTIONS
 		. = ALIGN(4); src/banim-mainutils.o(.data)
 		. = ALIGN(4); data/data_banim.o(.data)
 		. = ALIGN(4); src/banim-efxdrsmmoya.o(.data)
+		. = ALIGN(4); src/banim-efxop.o(.data)
 		. = ALIGN(4); data/data_08C13A64.o(.data)
 		. = ALIGN(4); src/banim-ekrdragon.o(.data)
 		. = ALIGN(4); src/banim-ekrdragonfx.o(.data)
@@ -1142,8 +1146,6 @@ gManimSpellAssocPalBackup = 0x030048B0;
 	sub_08054F30 = sub_8055718;
 	sub_080552DC = sub_8055AC4;
 	sub_08054EF0 = sub_80556D8;
-	EndActiveClassReelBgColorProc = sub_80647F8;
-	EndActiveClassReelSpell = sub_80647DC;
 	ShowMu = sub_806E2C8;
 	HideMu = sub_806E2A0;
 	SetMuPal = sub_806EA0C;

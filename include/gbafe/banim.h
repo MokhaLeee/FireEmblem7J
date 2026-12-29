@@ -1363,52 +1363,162 @@ void NewEfxDrsmmoyaScrollCOL(struct Anim * anim, struct ProcEfxDrsmmoyaScroll * 
 void EfxDrsmmoyaScrollCOL_Loop1(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void EfxDrsmmoyaScrollCOL_Delay(struct ProcEfxDrsmmoyaScrollCOL * proc);
 void EfxDrsmmoyaScrollCOL_Loop3(struct ProcEfxDrsmmoyaScrollCOL * proc);
-void sub_80647C8(void);
-// ??? sub_80647DC
-void sub_80647F8(void);
-// ??? sub_8064814
-// ??? sub_8064820
-// ??? sub_806482C
-// ??? sub_8064834
-// ??? sub_806488C
-// ??? sub_80648BC
-// ??? sub_8064910
-// ??? sub_806497C
-// ??? sub_80649AC
-// ??? sub_80649D4
-// ??? sub_8064A04
-// ??? sub_8064A2C
-// ??? nullsub_52
-// ??? sub_8064A54
-// ??? sub_8064A74
-// ??? sub_8064A94
-// ??? sub_8064AD0
-// ??? sub_8064AF4
-// ??? sub_8064B40
-// ??? sub_8064BC0
-// ??? sub_8064BE4
-// ??? sub_8064C04
-// ??? sub_8064C2C
-// ??? sub_8064C88
-// ??? sub_8064D0C
-// ??? sub_8064D40
-// ??? sub_8064D80
-// ??? sub_8064DFC
-// ??? sub_8064E20
-// ??? sub_8064E3C
-// ??? sub_8064EB0
-// ??? sub_8064F04
-// ??? sub_8064F50
-// ??? sub_8064F84
-// ??? sub_8064FC4
-// ??? sub_8064FF4
-// ??? sub_8065010
-// ??? sub_8065094
-// ??? sub_80650F8
-// ??? sub_8065120
-// ??? sub_8065140
-// ??? sub_8065158
-// ??? sub_80651B0
+
+/* Class reel spells */
+typedef void (*SpellAnimFunc)(struct Anim *anim);
+
+extern ProcPtr gpActiveClassReelSpellProc;
+extern ProcPtr gpActiveCRSpellBgColorProc;
+
+extern const u16 FrameConf_efxopFireBG[];
+extern const u16 FrameConf_efxopThunderBG[];
+extern const u16 FrameConf_efxopThunderBGCOL[];
+extern const u16 FrameConf_efxopLiveBG[];
+extern const u16 FrameConf_efxopLiveBGCOL[];
+extern const u16 FrameConf_efxopLightningBG[];
+extern SpellAnimFunc gClassReelSpellAnimFuncLut[];
+extern struct ProcCmd ProcScr_efxopFire[];
+extern struct ProcCmd ProcScr_efxopFireBG[];
+extern u16 *TsaArray_Fire_ClassReel[];
+extern struct ProcCmd ProcScr_efxopFireOBJ[];
+extern struct ProcCmd ProcScr_efxopThunder[];
+extern struct ProcCmd ProcScr_efxopThunderBG[];
+extern u16 *TsaArray_Thunder_ClassReel[];
+extern struct ProcCmd ProcScr_efxopThunderBGCOL[];
+extern struct ProcCmd ProcScr_efxopThunderOBJ[];
+extern struct ProcCmd ProcScr_efxopLive[];
+extern struct ProcCmd ProcScr_efxopLiveBG[];
+extern u16 *TsaArray_Live_ClassReel[];
+extern struct ProcCmd ProcScr_efxopLiveBGCOL[];
+extern struct ProcCmd ProcScr_efxopLiveALPHA[];
+extern struct ProcCmd ProcScr_efxopLiveOBJ[];
+extern struct ProcCmd ProcScr_efxopLightning[];
+extern struct ProcCmd ProcScr_efxopLightningBG[];
+extern u16 *ImgArray_Light_ClassReel[];
+extern u16 *PalArray_Light_ClassReel[];
+extern u16 *TsaArray_Light_ClassReel[];
+
+extern u16 Img_ThunderSpellBg[];
+extern u16 Pal_ThunderSpellBg[];
+extern u16 Tsa_EfxThunderBg1[];
+extern u16 Tsa_EfxThunderBg2[];
+extern u16 Img_BoltingSprites[];
+extern u16 Pal_BoltingSprites[];
+extern u16 Img_FireSpellBg[];
+extern u16 Pal_FireSpellBg[];
+extern u16 Tsa_EfxFireBG_L_00[];
+extern u16 Tsa_EfxFireBG_L_01[];
+extern u16 Tsa_EfxFireBG_L_02[];
+extern u16 Tsa_EfxFireBG_L_03[];
+extern u16 Tsa_EfxFireBG_L_04[];
+extern u16 Tsa_EfxFireBG_L_05[];
+extern u16 Tsa_EfxFireBG_L_06[];
+extern u16 Tsa_EfxFireBG_L_07[];
+extern u16 Tsa_EfxFireBG_L_08[];
+extern u16 Tsa_EfxFireBG_L_09[];
+extern u16 Tsa_EfxFireBG_L_0A[];
+extern u16 Tsa_EfxFireBG_L_0B[];
+extern u16 Img_FireSpellSprites[];
+extern u16 Pal_FireSpellSprites[];
+extern u16 Img_LightningBg_00[];
+extern u16 Img_LightningBg_03[];
+extern u16 Img_LightningBg_06[];
+extern u16 Img_LightningBg_0A[];
+extern u16 Img_LightningBg_0D[];
+extern u16 Img_LightningBg_10[];
+extern u16 Img_LightningBg_19[];
+extern u16 Img_LightningBg_1C[];
+extern u16 Pal_LightningBg_00[];
+extern u16 Pal_LightningBg_01[];
+extern u16 Tsa_LightningBg_00[];
+extern u16 Tsa_LightningBg_01[];
+extern u16 Tsa_LightningBg_02[];
+extern u16 Tsa_LightningBg_03[];
+extern u16 Tsa_LightningBg_04[];
+extern u16 Tsa_LightningBg_05[];
+extern u16 Tsa_LightningBg_06[];
+extern u16 Tsa_LightningBg_07[];
+extern u16 Tsa_LightningBg_08[];
+extern u16 Tsa_LightningBg_09[];
+extern u16 Tsa_LightningBg_0A[];
+extern u16 Tsa_LightningBg_0B[];
+extern u16 Tsa_LightningBg_0C[];
+extern u16 Tsa_LightningBg_0D[];
+extern u16 Tsa_LightningBg_0E[];
+extern u16 Tsa_LightningBg_0F[];
+extern u16 Tsa_LightningBg_10[];
+extern u16 Tsa_LightningBg_11[];
+extern u16 Tsa_LightningBg_12[];
+extern u16 Tsa_LightningBg_13[];
+extern u16 Tsa_LightningBg_14[];
+extern u16 Tsa_LightningBg_15[];
+extern u16 Tsa_LightningBg_16[];
+extern u16 Tsa_LightningBg_17[];
+extern u16 Tsa_LightningBg_18[];
+extern u16 Tsa_LightningBg_19[];
+extern u16 Tsa_LightningBg_1A[];
+extern u16 Tsa_LightningBg_1B[];
+extern u16 Tsa_LightningBg_1C[];
+extern u16 Tsa_LightningBg_1D[];
+extern u16 Tsa_LightningBg_1E[];
+extern u16 Tsa_LightningBg_1F[];
+extern u16 Tsa_LightningBg_20[];
+extern u16 Img_HealSpellBg[];
+extern u16 Tsa_HealSpellBg[];
+extern u16 Pal_HealSpellBg[];
+extern u16 Img_HealSprites_Sparkles[];
+extern u16 Pal_HealSprites_Sparkles[];
+extern const AnimScr AnimScr_EfxThunderOBJ_R[];
+extern const AnimScr AnimScr_EfxThunderOBJ_L[];
+extern const AnimScr AnimScr_EfxFireOBJ_L_Front[];
+extern const AnimScr AnimScr_EfxFireOBJ_R_Front[];
+extern const AnimScr AnimScr_EfxLiveOBJ1[];
+
+void ResetClassReelSpell(void);
+void EndActiveClassReelSpell(void);
+void EndActiveClassReelBgColorProc(void);
+void SetActiveClassReelSpell(ProcPtr proc);
+void SetActiveCRSpellBgColorProc(ProcPtr proc);
+struct AnimMagicFxBuffer *GetMagicEffectBufferFor(struct Anim *anim);
+void SetCRSpellBgPosition(struct Anim *anim, struct AnimMagicFxBuffer *magicFx);
+void ClearCRSpellBgTmBuf(struct Anim *anim);
+struct Anim *CRSpellCreateFrontAnim(struct Anim *anim, u16 scrIdx, const AnimScr *scrA, const AnimScr *scrB);
+void CRSpell_WriteBgMap(struct Anim *anim, u16 notFlipped, void *src, u16 isCompressed);
+void CRSpell_RegisterBgGfx(struct Anim *anim, void *src);
+void CRSpell_RegisterBgPal(struct Anim *anim, u16 *src);
+void CRSpell_RegisterObjGfx(struct Anim *anim, void *src);
+void CRSpell_RegisterObjPal(struct Anim *anim, u16 *src);
+void StartClassReelSpellAnim(struct Anim *anim);
+void StartClassReelSpellAnimDummy(struct Anim *anim);
+void StartClassReelSpellAnimFire(struct Anim *anim);
+void EfxopFire_Loop(struct ProcEfx *proc);
+void NewEfxopFireBG(struct Anim *anim, struct ProcEfx *parent);
+void EfxopFireBG_Loop(struct ProcEfxBG *proc);
+void NewEfxopFireOBJ(struct Anim *anim, struct ProcEfx *parent);
+void EfxopFireOBJ_Loop(struct ProcEfxOBJ *proc);
+void StartClassReelSpellAnimThunder(struct Anim *anim);
+void EfxopThunder_Loop(struct ProcEfx *proc);
+void NewEfxopThunderBG(struct Anim *anim, struct ProcEfx *unused);
+void EfxopThunderBG_Loop(struct ProcEfxBG *proc);
+void NewEfxopThunderBGCOL(struct Anim *anim, struct ProcEfx *unused);
+void EfxopThunderBGCOL_Loop(struct ProcEfxBGCOL *proc);
+void NewEfxopThunderOBJ(struct Anim *anim, struct ProcEfx *unused);
+void EfxopThunderOBJ_Loop(struct ProcEfxOBJ *proc);
+void StartClassReelSpellAnimHeal(struct Anim *anim);
+void EfxopLive_Loop(struct ProcEfx *proc);
+void NewEfxopLiveBG(struct Anim *anim, struct ProcEfx *unused);
+void EfxopLiveBG_Loop(struct ProcEfxBG *proc);
+void NewEfxopLiveBGCOL(struct Anim *anim, struct ProcEfx *unused);
+void EfxopLiveBGCOL_Loop(struct ProcEfxBGCOL *proc);
+void NewEfxopLiveALPHA(struct Anim *anim, int timer, int duration, int fade_out, struct ProcEfx *unused);
+void EfxopLiveALPHA_Loop1(struct ProcEfxALPHA *proc);
+void EfxopLiveALPHA_Loop2(struct ProcEfxALPHA *proc);
+void NewEfxopLiveOBJ(struct Anim *anim, struct ProcEfx *unused);
+void EfxopLiveOBJ_Loop(struct ProcEfxOBJ *proc);
+void StartClassReelSpellAnimLight(struct Anim *anim);
+void efxopLightning_Loop_Main(struct ProcEfx *proc);
+void StartCRSubSpell_efxopLightningBG(struct Anim *anim, struct ProcEfx *parent);
+void efxopLightningBG_Loop(struct ProcEfxBG *proc);
 
 /* banim_ekrdragon.h */
 
@@ -2014,27 +2124,6 @@ extern u16 * TsaSet_EfxDrsmmoyaBgLeft[];
 extern u16 * TsaSet_EfxDrsmmoyaBgRight[];
 extern struct ProcCmd ProcScr_EfxDrsmmoyaScroll[];
 extern struct ProcCmd ProcScr_EfxDrsmmoyaScrollCOL[];
-// ??? gUnk_08C13B24
-// ??? gUnk_08C13B44
-// ??? gUnk_08C13B6C
-// ??? gUnk_08C13B84
-// ??? gUnk_08C13BB4
-// ??? gUnk_08C13BCC
-// ??? gUnk_08C13BF4
-// ??? gUnk_08C13C0C
-// ??? gUnk_08C13C14
-// ??? gUnk_08C13C34
-// ??? gUnk_08C13C4C
-// ??? gUnk_08C13C74
-// ??? gUnk_08C13C8C
-// ??? gUnk_08C13C90
-// ??? gUnk_08C13CB0
-// ??? gUnk_08C13CD0
-// ??? gUnk_08C13CE8
-// ??? gUnk_08C13D10
-// ??? gUnk_08C13D28
-// ??? gUnk_08C13DAC
-// ??? gUnk_08C13E30
 // ??? gUnk_08C1419C
 // ??? gUnk_08C141F8
 // ??? gUnk_08C14218
@@ -2098,11 +2187,7 @@ extern struct ProcCmd ProcScr_EfxDrsmmoyaScrollCOL[];
 // ??? gUnk_08C21AB4
 // ??? gUnk_08C21BD8
 // ??? gUnk_08C21CFC
-// ??? gUnk_08C22750
-// ??? gUnk_08C2327C
-// ??? gUnk_08C23694
 // ??? gUnk_08C236C0
-// ??? gUnk_08C23A1C
 // ??? gUnk_08C23A48
 // ??? gUnk_08C24818
 // ??? gUnk_08C25638
@@ -2125,7 +2210,6 @@ extern struct ProcCmd ProcScr_EfxDrsmmoyaScrollCOL[];
 // ??? gUnk_08C2A8E0
 // ??? gUnk_08C2A90C
 // ??? gUnk_08C2ACB0
-// ??? gUnk_08C2D9FC
 // ??? gUnk_08C2DA8C
 // ??? gUnk_08C2EFA8
 // ??? gUnk_08C2F01C

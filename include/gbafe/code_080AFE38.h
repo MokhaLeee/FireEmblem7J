@@ -52,8 +52,6 @@ void sub_08054F30(void *buf);
 void sub_08054EF0(void *buf);
 void sub_08055308(void *buf, int a, int b, int c, int d);
 void sub_080552DC(void *buf);
-void EndActiveClassReelBgColorProc(void);
-void EndActiveClassReelSpell(void);
 int sub_080A86A0(int a, int b, int c, int d, int e);
 int sub_080A8778(int a, int b, int c, int d, int e);
 void sub_0807744C(void);

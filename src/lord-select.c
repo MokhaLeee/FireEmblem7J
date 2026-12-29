@@ -21,7 +21,7 @@ void sub_80AFC3C(struct ProcLordSelect * proc)
     InitBgs(NULL);
 
     NewEfxAnimeDrvProc();
-    sub_80647C8();
+    ResetClassReelSpell();
 
     proc->unk_38 = 0;
     proc->unk_3C = 0;
@@ -115,7 +115,7 @@ void sub_80AFE04(struct ProcLordSelect * proc)
     EndEfxAnimeDrvProc();
 
     sub_8012D60(0);
-    sub_80647F8();
+    EndActiveClassReelBgColorProc();
 }
 
 void StartLordSelect(u8 unk_33, ProcPtr parent)

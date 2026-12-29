@@ -1169,7 +1169,7 @@ _080551D0:
 	cmp r0, #0
 	bne _080551E0
 	adds r0, r4, #0
-	bl sub_8064A2C
+	bl StartClassReelSpellAnim
 _080551E0:
 	ldr r0, [r4, #0x20]
 	adds r0, #4
@@ -8001,7 +8001,7 @@ sub_8058908: @ 0x08058908
 	str r0, [r5, #0x4c]
 	ldr r0, _08058970 @ =gUnk_08C10D60
 	str r0, [r5, #0x50]
-	ldr r0, _08058974 @ =gUnk_08201128
+	ldr r0, _08058974 @ =Img_ThunderSpellBg
 	movs r1, #0x86
 	lsls r1, r1, #5
 	bl SpellFx_RegisterBgGfx
@@ -8026,7 +8026,7 @@ _08058964: .4byte gUnk_08C10D40
 _08058968: .4byte gUnk_081EDEC2
 _0805896C: .4byte gUnk_08C10D58
 _08058970: .4byte gUnk_08C10D60
-_08058974: .4byte gUnk_08201128
+_08058974: .4byte Img_ThunderSpellBg
 _08058978: .4byte gEkrDistanceType
 _0805897C:
 	movs r0, #1
@@ -8119,7 +8119,7 @@ sub_8058A10: @ 0x08058A10
 	str r1, [r0, #0x44]
 	ldr r1, _08058A44 @ =gUnk_081EDECC
 	str r1, [r0, #0x48]
-	ldr r1, _08058A48 @ =gUnk_082019E4
+	ldr r1, _08058A48 @ =Pal_ThunderSpellBg
 	str r1, [r0, #0x4c]
 	pop {r4}
 	pop {r0}
@@ -8128,7 +8128,7 @@ sub_8058A10: @ 0x08058A10
 _08058A3C: .4byte gEfxBgSemaphore
 _08058A40: .4byte gUnk_08C10D68
 _08058A44: .4byte gUnk_081EDECC
-_08058A48: .4byte gUnk_082019E4
+_08058A48: .4byte Pal_ThunderSpellBg
 
 	thumb_func_start sub_8058A4C
 sub_8058A4C: @ 0x08058A4C
@@ -8184,17 +8184,17 @@ sub_8058A98: @ 0x08058A98
 	str r5, [r4, #0x5c]
 	movs r0, #0
 	strh r0, [r4, #0x2c]
-	ldr r3, _08058AE8 @ =gUnk_08C2327C
-	ldr r2, _08058AEC @ =gUnk_08C22750
+	ldr r3, _08058AE8 @ =AnimScr_EfxThunderOBJ_L
+	ldr r2, _08058AEC @ =AnimScr_EfxThunderOBJ_R
 	str r2, [sp]
 	adds r0, r5, #0
 	adds r1, r3, #0
 	bl EfxCreateFrontAnim
 	str r0, [r4, #0x60]
-	ldr r0, _08058AF0 @ =gUnk_082022A8
+	ldr r0, _08058AF0 @ =Pal_BoltingSprites
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _08058AF4 @ =gUnk_08201E10
+	ldr r0, _08058AF4 @ =Img_BoltingSprites
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -8205,10 +8205,10 @@ sub_8058A98: @ 0x08058A98
 	.align 2, 0
 _08058AE0: .4byte gEfxBgSemaphore
 _08058AE4: .4byte gUnk_08C10D88
-_08058AE8: .4byte gUnk_08C2327C
-_08058AEC: .4byte gUnk_08C22750
-_08058AF0: .4byte gUnk_082022A8
-_08058AF4: .4byte gUnk_08201E10
+_08058AE8: .4byte AnimScr_EfxThunderOBJ_L
+_08058AEC: .4byte AnimScr_EfxThunderOBJ_R
+_08058AF0: .4byte Pal_BoltingSprites
+_08058AF4: .4byte Img_BoltingSprites
 
 	thumb_func_start sub_8058AF8
 sub_8058AF8: @ 0x08058AF8
@@ -8445,10 +8445,10 @@ sub_8058CB8: @ 0x08058CB8
 	str r1, [r0, #0x4c]
 	ldr r1, _08058D0C @ =gUnk_08C10E00
 	str r1, [r0, #0x50]
-	ldr r0, _08058D10 @ =gUnk_08202F40
+	ldr r0, _08058D10 @ =Pal_FireSpellBg
 	movs r1, #0x20
 	bl SpellFx_RegisterBgPal
-	ldr r0, _08058D14 @ =gUnk_08202348
+	ldr r0, _08058D14 @ =Img_FireSpellBg
 	movs r1, #0x80
 	lsls r1, r1, #6
 	bl SpellFx_RegisterBgGfx
@@ -8462,8 +8462,8 @@ _08058D00: .4byte gUnk_08C10DB8
 _08058D04: .4byte gUnk_081EDF0E
 _08058D08: .4byte gUnk_08C10DD0
 _08058D0C: .4byte gUnk_08C10E00
-_08058D10: .4byte gUnk_08202F40
-_08058D14: .4byte gUnk_08202348
+_08058D10: .4byte Pal_FireSpellBg
+_08058D14: .4byte Img_FireSpellBg
 
 	thumb_func_start sub_8058D18
 sub_8058D18: @ 0x08058D18
@@ -8524,8 +8524,8 @@ sub_8058D70: @ 0x08058D70
 	str r6, [r4, #0x5c]
 	movs r0, #0
 	strh r0, [r4, #0x2c]
-	ldr r1, _08058DBC @ =gUnk_08C23A1C
-	ldr r2, _08058DC0 @ =gUnk_08C23694
+	ldr r1, _08058DBC @ =AnimScr_EfxFireOBJ_R_Front
+	ldr r2, _08058DC0 @ =AnimScr_EfxFireOBJ_L_Front
 	ldr r3, _08058DC4 @ =gUnk_08C23A48
 	ldr r0, _08058DC8 @ =gUnk_08C236C0
 	str r0, [sp]
@@ -8543,8 +8543,8 @@ sub_8058D70: @ 0x08058D70
 	.align 2, 0
 _08058DB4: .4byte gEfxBgSemaphore
 _08058DB8: .4byte gUnk_08C10E30
-_08058DBC: .4byte gUnk_08C23A1C
-_08058DC0: .4byte gUnk_08C23694
+_08058DBC: .4byte AnimScr_EfxFireOBJ_R_Front
+_08058DC0: .4byte AnimScr_EfxFireOBJ_L_Front
 _08058DC4: .4byte gUnk_08C23A48
 _08058DC8: .4byte gUnk_08C236C0
 _08058DCC:
@@ -8555,10 +8555,10 @@ _08058DD0:
 	ldrh r0, [r6, #4]
 	adds r0, #8
 	strh r0, [r5, #4]
-	ldr r0, _08058DF4 @ =gUnk_08204A74
+	ldr r0, _08058DF4 @ =Pal_FireSpellSprites
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _08058DF8 @ =gUnk_08204478
+	ldr r0, _08058DF8 @ =Img_FireSpellSprites
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -8567,8 +8567,8 @@ _08058DD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08058DF4: .4byte gUnk_08204A74
-_08058DF8: .4byte gUnk_08204478
+_08058DF4: .4byte Pal_FireSpellSprites
+_08058DF8: .4byte Img_FireSpellSprites
 
 	thumb_func_start sub_8058DFC
 sub_8058DFC: @ 0x08058DFC
@@ -9381,7 +9381,7 @@ sub_805947C: @ 0x0805947C
 	ldrh r1, [r0, #2]
 	adds r1, #0x18
 	strh r1, [r0, #2]
-	ldr r0, _080594D8 @ =gUnk_082708B0
+	ldr r0, _080594D8 @ =Pal_HealSprites_Sparkles
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
 	ldr r0, _080594DC @ =gUnk_082224D4
@@ -9396,7 +9396,7 @@ sub_805947C: @ 0x0805947C
 _080594CC: .4byte gEfxBgSemaphore
 _080594D0: .4byte gUnk_08C11028
 _080594D4: .4byte gUnk_08C28508
-_080594D8: .4byte gUnk_082708B0
+_080594D8: .4byte Pal_HealSprites_Sparkles
 _080594DC: .4byte gUnk_082224D4
 
 	thumb_func_start sub_80594E0
@@ -9443,7 +9443,7 @@ sub_8059510: @ 0x08059510
 	movs r1, #1
 	str r1, [r0, #0x44]
 	str r2, [r0, #0x48]
-	ldr r0, _08059554 @ =gUnk_082708B0
+	ldr r0, _08059554 @ =Pal_HealSprites_Sparkles
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
 	ldr r0, _08059558 @ =gUnk_082224D4
@@ -9456,7 +9456,7 @@ sub_8059510: @ 0x08059510
 	.align 2, 0
 _0805954C: .4byte gEfxBgSemaphore
 _08059550: .4byte gUnk_08C11040
-_08059554: .4byte gUnk_082708B0
+_08059554: .4byte Pal_HealSprites_Sparkles
 _08059558: .4byte gUnk_082224D4
 
 	thumb_func_start sub_805955C
@@ -9970,10 +9970,10 @@ sub_805996C: @ 0x0805996C
 	adds r2, r3, #0
 	bl EfxCreateFrontAnim
 	str r0, [r4, #0x60]
-	ldr r0, _080599A8 @ =gUnk_082022A8
+	ldr r0, _080599A8 @ =Pal_BoltingSprites
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _080599AC @ =gUnk_08201E10
+	ldr r0, _080599AC @ =Img_BoltingSprites
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -9985,8 +9985,8 @@ sub_805996C: @ 0x0805996C
 	bx r0
 	.align 2, 0
 _080599A4: .4byte gUnk_08C265CC
-_080599A8: .4byte gUnk_082022A8
-_080599AC: .4byte gUnk_08201E10
+_080599A8: .4byte Pal_BoltingSprites
+_080599AC: .4byte Img_BoltingSprites
 
 	thumb_func_start sub_80599B0
 sub_80599B0: @ 0x080599B0
@@ -17660,10 +17660,10 @@ _0805D884:
 	strb r0, [r1]
 	ldr r0, _0805D8BC @ =gUnk_081EE924
 	str r0, [r5, #0x48]
-	ldr r0, _0805D8C0 @ =gUnk_0826FAFC
+	ldr r0, _0805D8C0 @ =Tsa_HealSpellBg
 	str r0, [r5, #0x4c]
 	str r0, [r5, #0x50]
-	ldr r0, _0805D8C4 @ =gUnk_0826F96C
+	ldr r0, _0805D8C4 @ =Img_HealSpellBg
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl SpellFx_RegisterBgGfx
@@ -17681,8 +17681,8 @@ _0805D884:
 	b _0805D8D0
 	.align 2, 0
 _0805D8BC: .4byte gUnk_081EE924
-_0805D8C0: .4byte gUnk_0826FAFC
-_0805D8C4: .4byte gUnk_0826F96C
+_0805D8C0: .4byte Tsa_HealSpellBg
+_0805D8C4: .4byte Img_HealSpellBg
 _0805D8C8: .4byte gEkrDistanceType
 _0805D8CC:
 	movs r0, #1
@@ -17742,10 +17742,10 @@ _0805D93C: .4byte gUnk_082708D0
 _0805D940:
 	ldr r0, _0805D970 @ =gUnk_081EE92A
 	str r0, [r5, #0x48]
-	ldr r0, _0805D974 @ =gUnk_0826FAFC
+	ldr r0, _0805D974 @ =Tsa_HealSpellBg
 	str r0, [r5, #0x4c]
 	str r0, [r5, #0x50]
-	ldr r0, _0805D978 @ =gUnk_0826F96C
+	ldr r0, _0805D978 @ =Img_HealSpellBg
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl SpellFx_RegisterBgGfx
@@ -17763,8 +17763,8 @@ _0805D940:
 	b _0805D984
 	.align 2, 0
 _0805D970: .4byte gUnk_081EE92A
-_0805D974: .4byte gUnk_0826FAFC
-_0805D978: .4byte gUnk_0826F96C
+_0805D974: .4byte Tsa_HealSpellBg
+_0805D978: .4byte Img_HealSpellBg
 _0805D97C: .4byte gEkrDistanceType
 _0805D980:
 	movs r0, #1
@@ -17871,11 +17871,11 @@ _0805DA46:
 	str r0, [r1, #0x48]
 	cmp r5, #0
 	bne _0805DA58
-	ldr r0, _0805DA54 @ =gUnk_0827045C
+	ldr r0, _0805DA54 @ =Pal_HealSpellBg
 	b _0805DA66
 	.align 2, 0
 _0805DA50: .4byte gUnk_081EE9F2
-_0805DA54: .4byte gUnk_0827045C
+_0805DA54: .4byte Pal_HealSpellBg
 _0805DA58:
 	cmp r5, #1
 	bne _0805DA64
@@ -17931,11 +17931,11 @@ _0805DAB6:
 	str r0, [r1, #0x48]
 	cmp r5, #0
 	bne _0805DAC8
-	ldr r0, _0805DAC4 @ =gUnk_0827045C
+	ldr r0, _0805DAC4 @ =Pal_HealSpellBg
 	b _0805DAD6
 	.align 2, 0
 _0805DAC0: .4byte gUnk_081EE9F2
-_0805DAC4: .4byte gUnk_0827045C
+_0805DAC4: .4byte Pal_HealSpellBg
 _0805DAC8:
 	cmp r5, #1
 	bne _0805DAD4
@@ -18133,17 +18133,17 @@ sub_805DC18: @ 0x0805DC18
 	strh r0, [r4, #0x2c]
 	movs r0, #0x33
 	strh r0, [r4, #0x2e]
-	ldr r3, _0805DC6C @ =gUnk_08C2D9FC
+	ldr r3, _0805DC6C @ =AnimScr_EfxLiveOBJ1
 	str r3, [sp]
 	adds r0, r5, #0
 	adds r1, r3, #0
 	adds r2, r3, #0
 	bl EfxCreateFrontAnim
 	str r0, [r4, #0x60]
-	ldr r0, _0805DC70 @ =gUnk_082708B0
+	ldr r0, _0805DC70 @ =Pal_HealSprites_Sparkles
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _0805DC74 @ =gUnk_0827065C
+	ldr r0, _0805DC74 @ =Img_HealSprites_Sparkles
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -18154,9 +18154,9 @@ sub_805DC18: @ 0x0805DC18
 	.align 2, 0
 _0805DC64: .4byte gEfxBgSemaphore
 _0805DC68: .4byte gUnk_08C12474
-_0805DC6C: .4byte gUnk_08C2D9FC
-_0805DC70: .4byte gUnk_082708B0
-_0805DC74: .4byte gUnk_0827065C
+_0805DC6C: .4byte AnimScr_EfxLiveOBJ1
+_0805DC70: .4byte Pal_HealSprites_Sparkles
+_0805DC74: .4byte Img_HealSprites_Sparkles
 
 	thumb_func_start sub_805DC78
 sub_805DC78: @ 0x0805DC78
@@ -18178,17 +18178,17 @@ sub_805DC78: @ 0x0805DC78
 	strh r0, [r4, #0x2e]
 	movs r0, #0x34
 	strh r0, [r4, #0x30]
-	ldr r3, _0805DCD0 @ =gUnk_08C2D9FC
+	ldr r3, _0805DCD0 @ =AnimScr_EfxLiveOBJ1
 	str r3, [sp]
 	adds r0, r5, #0
 	adds r1, r3, #0
 	adds r2, r3, #0
 	bl EfxCreateFrontAnim
 	str r0, [r4, #0x60]
-	ldr r0, _0805DCD4 @ =gUnk_082708B0
+	ldr r0, _0805DCD4 @ =Pal_HealSprites_Sparkles
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _0805DCD8 @ =gUnk_0827065C
+	ldr r0, _0805DCD8 @ =Img_HealSprites_Sparkles
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -18199,9 +18199,9 @@ sub_805DC78: @ 0x0805DC78
 	.align 2, 0
 _0805DCC8: .4byte gEfxBgSemaphore
 _0805DCCC: .4byte gUnk_08C1248C
-_0805DCD0: .4byte gUnk_08C2D9FC
-_0805DCD4: .4byte gUnk_082708B0
-_0805DCD8: .4byte gUnk_0827065C
+_0805DCD0: .4byte AnimScr_EfxLiveOBJ1
+_0805DCD4: .4byte Pal_HealSprites_Sparkles
+_0805DCD8: .4byte Img_HealSprites_Sparkles
 
 	thumb_func_start sub_805DCDC
 sub_805DCDC: @ 0x0805DCDC
@@ -18615,7 +18615,7 @@ sub_805DFF4: @ 0x0805DFF4
 	ldr r1, _0805E03C @ =gUnk_08C124FC
 	str r1, [r0, #0x4c]
 	str r1, [r0, #0x50]
-	ldr r0, _0805E040 @ =gUnk_0826F96C
+	ldr r0, _0805E040 @ =Img_HealSpellBg
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl SpellFx_RegisterBgGfx
@@ -18628,7 +18628,7 @@ _0805E030: .4byte gEfxBgSemaphore
 _0805E034: .4byte gUnk_08C124E4
 _0805E038: .4byte gUnk_081EEA34
 _0805E03C: .4byte gUnk_08C124FC
-_0805E040: .4byte gUnk_0826F96C
+_0805E040: .4byte Img_HealSpellBg
 
 	thumb_func_start sub_805E044
 sub_805E044: @ 0x0805E044
@@ -18999,13 +18999,13 @@ sub_805E31C: @ 0x0805E31C
 	str r0, [r1, #0x48]
 	cmp r5, #0
 	bne _0805E358
-	ldr r0, _0805E354 @ =gUnk_0827045C
+	ldr r0, _0805E354 @ =Pal_HealSpellBg
 	b _0805E35A
 	.align 2, 0
 _0805E348: .4byte gEfxBgSemaphore
 _0805E34C: .4byte gUnk_08C12548
 _0805E350: .4byte gUnk_081EEB5E
-_0805E354: .4byte gUnk_0827045C
+_0805E354: .4byte Pal_HealSpellBg
 _0805E358:
 	ldr r0, _0805E364 @ =gUnk_08273448
 _0805E35A:

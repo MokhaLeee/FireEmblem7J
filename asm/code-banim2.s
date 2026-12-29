@@ -3948,10 +3948,10 @@ sub_8068F28: @ 0x08068F28
 	adds r2, r3, #0
 	bl EfxCreateFrontAnim
 	str r0, [r5, #0x60]
-	ldr r0, _08068F6C @ =gUnk_082022A8
+	ldr r0, _08068F6C @ =Pal_BoltingSprites
 	movs r1, #0x20
 	bl SpellFx_RegisterObjPal
-	ldr r0, _08068F70 @ =gUnk_08201E10
+	ldr r0, _08068F70 @ =Img_BoltingSprites
 	movs r1, #0x80
 	lsls r1, r1, #5
 	bl SpellFx_RegisterObjGfx
@@ -3962,8 +3962,8 @@ sub_8068F28: @ 0x08068F28
 	.align 2, 0
 _08068F64: .4byte gUnk_08C4A860
 _08068F68: .4byte gUnk_08C265CC
-_08068F6C: .4byte gUnk_082022A8
-_08068F70: .4byte gUnk_08201E10
+_08068F6C: .4byte Pal_BoltingSprites
+_08068F70: .4byte Img_BoltingSprites
 
 	thumb_func_start sub_8068F74
 sub_8068F74: @ 0x08068F74

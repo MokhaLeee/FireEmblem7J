@@ -714,7 +714,7 @@ void ModeSelect_Init(struct ModeSelectProc * proc)
     ApplyPalette(Pal_ModeSelect_Sprites, 0x1A);
 
     NewEfxAnimeDrvProc();
-    sub_80647C8();
+    ResetClassReelSpell();
 
     proc->unk_38 = Proc_Start(ProcScr_ModeSelectSpriteDraw, proc);
     sub_80A8AF0(0, 0x70);

@@ -1,29 +1,5 @@
 	.section .rodata
 
-	.global gUnk_081EF4AC
-gUnk_081EF4AC:	@ 0x081EF4AC
-	.incbin "FireEmblem7J.base.gba", 0x1EF4AC, 0x1EF4DE - 0x1EF4AC
-
-	.global gUnk_081EF4DE
-gUnk_081EF4DE:	@ 0x081EF4DE
-	.incbin "FireEmblem7J.base.gba", 0x1EF4DE, 0x1EF4E8 - 0x1EF4DE
-
-	.global gUnk_081EF4E8
-gUnk_081EF4E8:	@ 0x081EF4E8
-	.incbin "FireEmblem7J.base.gba", 0x1EF4E8, 0x1EF52A - 0x1EF4E8
-
-	.global gUnk_081EF52A
-gUnk_081EF52A:	@ 0x081EF52A
-	.incbin "FireEmblem7J.base.gba", 0x1EF52A, 0x1EF530 - 0x1EF52A
-
-	.global gUnk_081EF530
-gUnk_081EF530:	@ 0x081EF530
-	.incbin "FireEmblem7J.base.gba", 0x1EF530, 0x1EF572 - 0x1EF530
-
-	.global gUnk_081EF572
-gUnk_081EF572:	@ 0x081EF572
-	.incbin "FireEmblem7J.base.gba", 0x1EF572, 0x1EF5F8 - 0x1EF572
-
 	.global gUnk_081EF5F8
 gUnk_081EF5F8:	@ 0x081EF5F8
 	.incbin "FireEmblem7J.base.gba", 0x1EF5F8, 0x1EF9F8 - 0x1EF5F8
@@ -248,36 +224,92 @@ gUnk_082010E8:	@ 0x082010E8
 gUnk_08201108:	@ 0x08201108
 	.incbin "FireEmblem7J.base.gba", 0x201108, 0x201128 - 0x201108
 
-	.global gUnk_08201128
-gUnk_08201128:	@ 0x08201128
+	.global Img_ThunderSpellBg
+Img_ThunderSpellBg:	@ 0x08201128
 	.incbin "FireEmblem7J.base.gba", 0x201128, 0x2019E4 - 0x201128
 
-	.global gUnk_082019E4
-gUnk_082019E4:	@ 0x082019E4
-	.incbin "FireEmblem7J.base.gba", 0x2019E4, 0x201E10 - 0x2019E4
+	.global Pal_ThunderSpellBg
+Pal_ThunderSpellBg:	@ 0x082019E4
+	.incbin "FireEmblem7J.base.gba", 0x2019E4, 0x201BE4 - 0x2019E4
 
-	.global gUnk_08201E10
-gUnk_08201E10:	@ 0x08201E10
+	.global Tsa_EfxThunderBg1
+Tsa_EfxThunderBg1:
+	.incbin "FireEmblem7J.base.gba", 0x201BE4, 0x201CB0 - 0x201BE4
+
+	.global Tsa_EfxThunderBg2
+Tsa_EfxThunderBg2:
+	.incbin "FireEmblem7J.base.gba", 0x201CB0, 0x201E10 - 0x201CB0
+
+	.global Img_BoltingSprites
+Img_BoltingSprites:	@ 0x08201E10
 	.incbin "FireEmblem7J.base.gba", 0x201E10, 0x2022A8 - 0x201E10
 
-	.global gUnk_082022A8
-gUnk_082022A8:	@ 0x082022A8
+	.global Pal_BoltingSprites
+Pal_BoltingSprites:	@ 0x082022A8
 	.incbin "FireEmblem7J.base.gba", 0x2022A8, 0x202348 - 0x2022A8
 
-	.global gUnk_08202348
-gUnk_08202348:	@ 0x08202348
+	.global Img_FireSpellBg
+Img_FireSpellBg:	@ 0x08202348
 	.incbin "FireEmblem7J.base.gba", 0x202348, 0x202F40 - 0x202348
 
-	.global gUnk_08202F40
-gUnk_08202F40:	@ 0x08202F40
-	.incbin "FireEmblem7J.base.gba", 0x202F40, 0x204478 - 0x202F40
+	.global Pal_FireSpellBg
+Pal_FireSpellBg:	@ 0x08202F40
+	.incbin "FireEmblem7J.base.gba", 0x202F40, 0x202F60 - 0x202F40
 
-	.global gUnk_08204478
-gUnk_08204478:	@ 0x08204478
+	.global Tsa_EfxFireBG_L_00
+Tsa_EfxFireBG_L_00:
+	.incbin "FireEmblem7J.base.gba", 0x202F60, 0x203008 - 0x202F60
+
+	.global Tsa_EfxFireBG_L_01
+Tsa_EfxFireBG_L_01:
+	.incbin "FireEmblem7J.base.gba", 0x203008, 0x2030B0 - 0x203008
+
+	.global Tsa_EfxFireBG_L_02
+Tsa_EfxFireBG_L_02:
+	.incbin "FireEmblem7J.base.gba", 0x2030B0, 0x203168 - 0x2030B0
+
+	.global Tsa_EfxFireBG_L_03
+Tsa_EfxFireBG_L_03:
+	.incbin "FireEmblem7J.base.gba", 0x203168, 0x203230 - 0x203168
+
+	.global Tsa_EfxFireBG_L_04
+Tsa_EfxFireBG_L_04:
+	.incbin "FireEmblem7J.base.gba", 0x203230, 0x203300 - 0x203230
+
+	.global Tsa_EfxFireBG_L_05
+Tsa_EfxFireBG_L_05:
+	.incbin "FireEmblem7J.base.gba", 0x203300, 0x203400 - 0x203300
+
+	.global Tsa_EfxFireBG_L_06
+Tsa_EfxFireBG_L_06:
+	.incbin "FireEmblem7J.base.gba", 0x203400, 0x203508 - 0x203400
+
+	.global Tsa_EfxFireBG_L_07
+Tsa_EfxFireBG_L_07:
+	.incbin "FireEmblem7J.base.gba", 0x203508, 0x20361C - 0x203508
+
+	.global Tsa_EfxFireBG_L_08
+Tsa_EfxFireBG_L_08:
+	.incbin "FireEmblem7J.base.gba", 0x20361C, 0x203754 - 0x20361C
+
+	.global Tsa_EfxFireBG_L_09
+Tsa_EfxFireBG_L_09:
+	.incbin "FireEmblem7J.base.gba", 0x203754, 0x203858 - 0x203754
+
+	.global Tsa_EfxFireBG_L_0A
+Tsa_EfxFireBG_L_0A:
+	.incbin "FireEmblem7J.base.gba", 0x203858, 0x20392C - 0x203858
+
+	.global Tsa_EfxFireBG_L_0B
+Tsa_EfxFireBG_L_0B:
+	.incbin "FireEmblem7J.base.gba", 0x20392C, 0x204478 - 0x20392C
+
+	.global Img_FireSpellSprites
+Img_FireSpellSprites:	@ 0x08204478
 	.incbin "FireEmblem7J.base.gba", 0x204478, 0x204A74 - 0x204478
 
-	.global gUnk_08204A74
-gUnk_08204A74:	@ 0x08204A74
+	.global Pal_FireSpellSprites
+Pal_FireSpellSprites:	@ 0x08204A74
 	.incbin "FireEmblem7J.base.gba", 0x204A74, 0x20D68C - 0x204A74
 
 	.global gUnk_0820D68C
@@ -318,7 +350,179 @@ gUnk_0822181C:	@ 0x0822181C
 
 	.global gUnk_082224D4
 gUnk_082224D4:	@ 0x082224D4
-	.incbin "FireEmblem7J.base.gba", 0x2224D4, 0x22CD7C - 0x2224D4
+	.incbin "FireEmblem7J.base.gba", 0x2224D4, 0x222824 - 0x2224D4
+
+	.global Img_LightningBg_00
+Img_LightningBg_00:
+	.incbin "FireEmblem7J.base.gba", 0x222824, 0x2230EC - 0x222824
+
+	.global Img_LightningBg_03
+Img_LightningBg_03:
+	.incbin "FireEmblem7J.base.gba", 0x2230EC, 0x22383C - 0x2230EC
+
+	.global Img_LightningBg_06
+Img_LightningBg_06:
+	.incbin "FireEmblem7J.base.gba", 0x22383C, 0x224200 - 0x22383C
+
+	.global Img_LightningBg_0A
+Img_LightningBg_0A:
+	.incbin "FireEmblem7J.base.gba", 0x224200, 0x224D54 - 0x224200
+
+	.global Img_LightningBg_0D
+Img_LightningBg_0D:
+	.incbin "FireEmblem7J.base.gba", 0x224D54, 0x22585C - 0x224D54
+
+	.global Img_LightningBg_10
+Img_LightningBg_10:
+	.incbin "FireEmblem7J.base.gba", 0x22585C, 0x225B74 - 0x22585C
+
+	.global Img_LightningBg_19
+Img_LightningBg_19:
+	.incbin "FireEmblem7J.base.gba", 0x225B74, 0x226824 - 0x225B74
+
+	.global Img_LightningBg_1C
+Img_LightningBg_1C:
+	.incbin "FireEmblem7J.base.gba", 0x226824, 0x227244 - 0x226824
+
+	.global Pal_LightningBg_00
+Pal_LightningBg_00:
+	.incbin "FireEmblem7J.base.gba", 0x227244, 0x227264 - 0x227244
+
+	.global Pal_LightningBg_01
+Pal_LightningBg_01:
+	.incbin "FireEmblem7J.base.gba", 0x227264, 0x227284 - 0x227264
+
+	.global Tsa_LightningBg_00
+Tsa_LightningBg_00:
+	.incbin "FireEmblem7J.base.gba", 0x227284, 0x2273A8 - 0x227284
+
+	.global Tsa_LightningBg_01
+Tsa_LightningBg_01:
+	.incbin "FireEmblem7J.base.gba", 0x2273A8, 0x2274C8 - 0x2273A8
+
+	.global Tsa_LightningBg_02
+Tsa_LightningBg_02:
+	.incbin "FireEmblem7J.base.gba", 0x2274C8, 0x2275D4 - 0x2274C8
+
+	.global Tsa_LightningBg_03
+Tsa_LightningBg_03:
+	.incbin "FireEmblem7J.base.gba", 0x2275D4, 0x2276D0 - 0x2275D4
+
+	.global Tsa_LightningBg_04
+Tsa_LightningBg_04:
+	.incbin "FireEmblem7J.base.gba", 0x2276D0, 0x2277B8 - 0x2276D0
+
+	.global Tsa_LightningBg_05
+Tsa_LightningBg_05:
+	.incbin "FireEmblem7J.base.gba", 0x2277B8, 0x22789C - 0x2277B8
+
+	.global Tsa_LightningBg_06
+Tsa_LightningBg_06:
+	.incbin "FireEmblem7J.base.gba", 0x22789C, 0x227980 - 0x22789C
+
+	.global Tsa_LightningBg_07
+Tsa_LightningBg_07:
+	.incbin "FireEmblem7J.base.gba", 0x227980, 0x227A5C - 0x227980
+
+	.global Tsa_LightningBg_08
+Tsa_LightningBg_08:
+	.incbin "FireEmblem7J.base.gba", 0x227A5C, 0x227B3C - 0x227A5C
+
+	.global Tsa_LightningBg_09
+Tsa_LightningBg_09:
+	.incbin "FireEmblem7J.base.gba", 0x227B3C, 0x227C30 - 0x227B3C
+
+	.global Tsa_LightningBg_0A
+Tsa_LightningBg_0A:
+	.incbin "FireEmblem7J.base.gba", 0x227C30, 0x227D24 - 0x227C30
+
+	.global Tsa_LightningBg_0B
+Tsa_LightningBg_0B:
+	.incbin "FireEmblem7J.base.gba", 0x227D24, 0x227E28 - 0x227D24
+
+	.global Tsa_LightningBg_0C
+Tsa_LightningBg_0C:
+	.incbin "FireEmblem7J.base.gba", 0x227E28, 0x227F30 - 0x227E28
+
+	.global Tsa_LightningBg_0D
+Tsa_LightningBg_0D:
+	.incbin "FireEmblem7J.base.gba", 0x227F30, 0x228048 - 0x227F30
+
+	.global Tsa_LightningBg_0E
+Tsa_LightningBg_0E:
+	.incbin "FireEmblem7J.base.gba", 0x228048, 0x22816C - 0x228048
+
+	.global Tsa_LightningBg_0F
+Tsa_LightningBg_0F:
+	.incbin "FireEmblem7J.base.gba", 0x22816C, 0x228280 - 0x22816C
+
+	.global Tsa_LightningBg_10
+Tsa_LightningBg_10:
+	.incbin "FireEmblem7J.base.gba", 0x228280, 0x228330 - 0x228280
+
+	.global Tsa_LightningBg_11
+Tsa_LightningBg_11:
+	.incbin "FireEmblem7J.base.gba", 0x228330, 0x228438 - 0x228330
+
+	.global Tsa_LightningBg_12
+Tsa_LightningBg_12:
+	.incbin "FireEmblem7J.base.gba", 0x228438, 0x228574 - 0x228438
+
+	.global Tsa_LightningBg_13
+Tsa_LightningBg_13:
+	.incbin "FireEmblem7J.base.gba", 0x228574, 0x2286E8 - 0x228574
+
+	.global Tsa_LightningBg_14
+Tsa_LightningBg_14:
+	.incbin "FireEmblem7J.base.gba", 0x2286E8, 0x228880 - 0x2286E8
+
+	.global Tsa_LightningBg_15
+Tsa_LightningBg_15:
+	.incbin "FireEmblem7J.base.gba", 0x228880, 0x2289F4 - 0x228880
+
+	.global Tsa_LightningBg_16
+Tsa_LightningBg_16:
+	.incbin "FireEmblem7J.base.gba", 0x2289F4, 0x228B00 - 0x2289F4
+
+	.global Tsa_LightningBg_17
+Tsa_LightningBg_17:
+	.incbin "FireEmblem7J.base.gba", 0x228B00, 0x228BD4 - 0x228B00
+
+	.global Tsa_LightningBg_18
+Tsa_LightningBg_18:
+	.incbin "FireEmblem7J.base.gba", 0x228BD4, 0x228C74 - 0x228BD4
+
+	.global Tsa_LightningBg_19
+Tsa_LightningBg_19:
+	.incbin "FireEmblem7J.base.gba", 0x228C74, 0x228D94 - 0x228C74
+
+	.global Tsa_LightningBg_1A
+Tsa_LightningBg_1A:
+	.incbin "FireEmblem7J.base.gba", 0x228D94, 0x228EB0 - 0x228D94
+
+	.global Tsa_LightningBg_1B
+Tsa_LightningBg_1B:
+	.incbin "FireEmblem7J.base.gba", 0x228EB0, 0x228FC4 - 0x228EB0
+
+	.global Tsa_LightningBg_1C
+Tsa_LightningBg_1C:
+	.incbin "FireEmblem7J.base.gba", 0x228FC4, 0x2290BC - 0x228FC4
+
+	.global Tsa_LightningBg_1D
+Tsa_LightningBg_1D:
+	.incbin "FireEmblem7J.base.gba", 0x2290BC, 0x2291A4 - 0x2290BC
+
+	.global Tsa_LightningBg_1E
+Tsa_LightningBg_1E:
+	.incbin "FireEmblem7J.base.gba", 0x2291A4, 0x229274 - 0x2291A4
+
+	.global Tsa_LightningBg_1F
+Tsa_LightningBg_1F:
+	.incbin "FireEmblem7J.base.gba", 0x229274, 0x229338 - 0x229274
+
+	.global Tsa_LightningBg_20
+Tsa_LightningBg_20:
+	.incbin "FireEmblem7J.base.gba", 0x229338, 0x22CD7C - 0x229338
 
 	.global gUnk_0822CD7C
 gUnk_0822CD7C:	@ 0x0822CD7C
@@ -428,24 +632,24 @@ gUnk_0826F688:	@ 0x0826F688
 gUnk_0826F94C:	@ 0x0826F94C
 	.incbin "FireEmblem7J.base.gba", 0x26F94C, 0x26F96C - 0x26F94C
 
-	.global gUnk_0826F96C
-gUnk_0826F96C:	@ 0x0826F96C
+	.global Img_HealSpellBg
+Img_HealSpellBg:	@ 0x0826F96C
 	.incbin "FireEmblem7J.base.gba", 0x26F96C, 0x26FAFC - 0x26F96C
 
-	.global gUnk_0826FAFC
-gUnk_0826FAFC:	@ 0x0826FAFC
+	.global Tsa_HealSpellBg
+Tsa_HealSpellBg:	@ 0x0826FAFC
 	.incbin "FireEmblem7J.base.gba", 0x26FAFC, 0x27045C - 0x26FAFC
 
-	.global gUnk_0827045C
-gUnk_0827045C:	@ 0x0827045C
+	.global Pal_HealSpellBg
+Pal_HealSpellBg:	@ 0x0827045C
 	.incbin "FireEmblem7J.base.gba", 0x27045C, 0x27065C - 0x27045C
 
-	.global gUnk_0827065C
-gUnk_0827065C:	@ 0x0827065C
+	.global Img_HealSprites_Sparkles
+Img_HealSprites_Sparkles:	@ 0x0827065C
 	.incbin "FireEmblem7J.base.gba", 0x27065C, 0x2708B0 - 0x27065C
 
-	.global gUnk_082708B0
-gUnk_082708B0:	@ 0x082708B0
+	.global Pal_HealSprites_Sparkles
+Pal_HealSprites_Sparkles:	@ 0x082708B0
 	.incbin "FireEmblem7J.base.gba", 0x2708B0, 0x2708D0 - 0x2708B0
 
 	.global gUnk_082708D0

@@ -1,88 +1,6 @@
 	.section .data
 
-	.global gUnk_08C13B24
-gUnk_08C13B24:	@ 0x08C13B24
-	.incbin "FireEmblem7J.base.gba", 0xC13B24, 0xC13B44 - 0xC13B24
-
-	.global gUnk_08C13B44
-gUnk_08C13B44:	@ 0x08C13B44
-	.incbin "FireEmblem7J.base.gba", 0xC13B44, 0xC13B6C - 0xC13B44
-
-	.global gUnk_08C13B6C
-gUnk_08C13B6C:	@ 0x08C13B6C
-	.incbin "FireEmblem7J.base.gba", 0xC13B6C, 0xC13B84 - 0xC13B6C
-
-	.global gUnk_08C13B84
-gUnk_08C13B84:	@ 0x08C13B84
-	.incbin "FireEmblem7J.base.gba", 0xC13B84, 0xC13BB4 - 0xC13B84
-
-	.global gUnk_08C13BB4
-gUnk_08C13BB4:	@ 0x08C13BB4
-	.incbin "FireEmblem7J.base.gba", 0xC13BB4, 0xC13BCC - 0xC13BB4
-
-	.global gUnk_08C13BCC
-gUnk_08C13BCC:	@ 0x08C13BCC
-	.incbin "FireEmblem7J.base.gba", 0xC13BCC, 0xC13BF4 - 0xC13BCC
-
-	.global gUnk_08C13BF4
-gUnk_08C13BF4:	@ 0x08C13BF4
-	.incbin "FireEmblem7J.base.gba", 0xC13BF4, 0xC13C0C - 0xC13BF4
-
-	.global gUnk_08C13C0C
-gUnk_08C13C0C:	@ 0x08C13C0C
-	.incbin "FireEmblem7J.base.gba", 0xC13C0C, 0xC13C14 - 0xC13C0C
-
-	.global gUnk_08C13C14
-gUnk_08C13C14:	@ 0x08C13C14
-	.incbin "FireEmblem7J.base.gba", 0xC13C14, 0xC13C34 - 0xC13C14
-
-	.global gUnk_08C13C34
-gUnk_08C13C34:	@ 0x08C13C34
-	.incbin "FireEmblem7J.base.gba", 0xC13C34, 0xC13C4C - 0xC13C34
-
-	.global gUnk_08C13C4C
-gUnk_08C13C4C:	@ 0x08C13C4C
-	.incbin "FireEmblem7J.base.gba", 0xC13C4C, 0xC13C74 - 0xC13C4C
-
-	.global gUnk_08C13C74
-gUnk_08C13C74:	@ 0x08C13C74
-	.incbin "FireEmblem7J.base.gba", 0xC13C74, 0xC13C8C - 0xC13C74
-
-	.global gUnk_08C13C8C
-gUnk_08C13C8C:	@ 0x08C13C8C
-	.incbin "FireEmblem7J.base.gba", 0xC13C8C, 0xC13C90 - 0xC13C8C
-
-	.global gUnk_08C13C90
-gUnk_08C13C90:	@ 0x08C13C90
-	.incbin "FireEmblem7J.base.gba", 0xC13C90, 0xC13CB0 - 0xC13C90
-
-	.global gUnk_08C13CB0
-gUnk_08C13CB0:	@ 0x08C13CB0
-	.incbin "FireEmblem7J.base.gba", 0xC13CB0, 0xC13CD0 - 0xC13CB0
-
-	.global gUnk_08C13CD0
-gUnk_08C13CD0:	@ 0x08C13CD0
-	.incbin "FireEmblem7J.base.gba", 0xC13CD0, 0xC13CE8 - 0xC13CD0
-
-	.global gUnk_08C13CE8
-gUnk_08C13CE8:	@ 0x08C13CE8
-	.incbin "FireEmblem7J.base.gba", 0xC13CE8, 0xC13D10 - 0xC13CE8
-
-	.global gUnk_08C13D10
-gUnk_08C13D10:	@ 0x08C13D10
-	.incbin "FireEmblem7J.base.gba", 0xC13D10, 0xC13D28 - 0xC13D10
-
-	.global gUnk_08C13D28
-gUnk_08C13D28:	@ 0x08C13D28
-	.incbin "FireEmblem7J.base.gba", 0xC13D28, 0xC13DAC - 0xC13D28
-
-	.global gUnk_08C13DAC
-gUnk_08C13DAC:	@ 0x08C13DAC
-	.incbin "FireEmblem7J.base.gba", 0xC13DAC, 0xC13E30 - 0xC13DAC
-
-	.global gUnk_08C13E30
-gUnk_08C13E30:	@ 0x08C13E30
-	.incbin "FireEmblem7J.base.gba", 0xC13E30, 0xC1419C - 0xC13E30
+	.incbin "FireEmblem7J.base.gba", 0xC13EB4, 0xC1419C - 0xC13EB4
 
 	.global gUnk_08C1419C
 gUnk_08C1419C:	@ 0x08C1419C
@@ -336,24 +254,24 @@ gUnk_08C21BD8:	@ 0x08C21BD8
 gUnk_08C21CFC:	@ 0x08C21CFC
 	.incbin "FireEmblem7J.base.gba", 0xC21CFC, 0xC22750 - 0xC21CFC
 
-	.global gUnk_08C22750
-gUnk_08C22750:	@ 0x08C22750
+	.global AnimScr_EfxThunderOBJ_R
+AnimScr_EfxThunderOBJ_R:	@ 0x08C22750
 	.incbin "FireEmblem7J.base.gba", 0xC22750, 0xC2327C - 0xC22750
 
-	.global gUnk_08C2327C
-gUnk_08C2327C:	@ 0x08C2327C
+	.global AnimScr_EfxThunderOBJ_L
+AnimScr_EfxThunderOBJ_L:	@ 0x08C2327C
 	.incbin "FireEmblem7J.base.gba", 0xC2327C, 0xC23694 - 0xC2327C
 
-	.global gUnk_08C23694
-gUnk_08C23694:	@ 0x08C23694
+	.global AnimScr_EfxFireOBJ_L_Front
+AnimScr_EfxFireOBJ_L_Front:	@ 0x08C23694
 	.incbin "FireEmblem7J.base.gba", 0xC23694, 0xC236C0 - 0xC23694
 
 	.global gUnk_08C236C0
 gUnk_08C236C0:	@ 0x08C236C0
 	.incbin "FireEmblem7J.base.gba", 0xC236C0, 0xC23A1C - 0xC236C0
 
-	.global gUnk_08C23A1C
-gUnk_08C23A1C:	@ 0x08C23A1C
+	.global AnimScr_EfxFireOBJ_R_Front
+AnimScr_EfxFireOBJ_R_Front:	@ 0x08C23A1C
 	.incbin "FireEmblem7J.base.gba", 0xC23A1C, 0xC23A48 - 0xC23A1C
 
 	.global gUnk_08C23A48
@@ -444,8 +362,8 @@ gUnk_08C2A90C:	@ 0x08C2A90C
 gUnk_08C2ACB0:	@ 0x08C2ACB0
 	.incbin "FireEmblem7J.base.gba", 0xC2ACB0, 0xC2D9FC - 0xC2ACB0
 
-	.global gUnk_08C2D9FC
-gUnk_08C2D9FC:	@ 0x08C2D9FC
+	.global AnimScr_EfxLiveOBJ1
+AnimScr_EfxLiveOBJ1:	@ 0x08C2D9FC
 	.incbin "FireEmblem7J.base.gba", 0xC2D9FC, 0xC2DA8C - 0xC2D9FC
 
 	.global gUnk_08C2DA8C
