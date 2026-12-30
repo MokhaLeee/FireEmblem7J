@@ -440,7 +440,6 @@ void Event_WaitForFaceEnd(struct EventProc *proc);
 void EndMapMain(void);
 bool FaceExists(void);
 void sub_8014900(void);
-void sub_806E930(void);
 bool sub_800A378(void);
 bool sub_80B6464(void);
 // EvtCmd_Sleep

@@ -389,21 +389,6 @@ s8 HandlePostActionTraps(ProcPtr proc);
 
 /*mu.h */
 
-// sub_806E630
-// sub_806E678
-// sub_806E698
-// sub_806E6DC
-// sub_806E730
-// sub_806E76C
-// sub_806E7EC
-// sub_806E840
-// sub_806E8DC
-// sub_806E930
-// sub_806E94C
-// sub_806E974
-// SetMuPal
-// sub_806EA64
-// GetUnitMu
 
 /* mapanim.h */
 /* scanline.h */

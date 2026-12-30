@@ -22,7 +22,7 @@ void AgbMain(void)
     SramInit();
     Proc_Init();
     InitSpriteAnims();
-    MU_Init();
+    InitMus();
 
     RandInitB(0x42D690E9);
     RandInit(RandNextB());

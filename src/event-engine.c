@@ -270,7 +270,7 @@ void sub_800B0D4(struct EventProc *proc)
 	Proc_EndEach(gUnk_08BFFD4C);
 
 	if (proc->background == -1)
-		sub_806E930();
+		SetMuMaxWalkSpeed();
 }
 
 bool Event_IsSkipAllowed(struct EventProc *proc)

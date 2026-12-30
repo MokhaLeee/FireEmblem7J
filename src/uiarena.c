@@ -68,7 +68,7 @@ void sub_80B3874(ProcPtr proc)
 {
 	UpdateUnitFromBattle(gArenaSt.player, &gBattleActor);
 	StartMu(gActiveUnit);
-	MU_SetDefaultFacing_Auto();
+	SetAutoMuDefaultFacing();
 }
 void sub_80B38AC(ProcPtr proc)
 {

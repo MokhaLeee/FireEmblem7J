@@ -195,6 +195,7 @@ CLEAN_DIRS += $(BUILD_DIR)
 %/scanline.o:        CFLAG_OPT := -O0
 %/move-data.o:       CFLAG_OPT := -O0
 %/oam.o:             CFLAG_OPT := -O0
+%/mu.o:              CFLAG_OPT := -O0
 %/sound.o:           CFLAG_OPT := -O0
 %/mapanim.o:        CFLAG_OPT := -O0
 %/mapanim_api.o:        CFLAG_OPT := -O0

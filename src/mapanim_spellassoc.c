@@ -12,12 +12,12 @@ struct ProcCmd const *sub_8075E08(void)
 
 void sub_8075E34(ProcPtr proc)
 {
-	sub_806E4A0(gManimSt.actor[gManimSt.attacker_actor].mu);
+	StartMuActionAnim(gManimSt.actor[gManimSt.attacker_actor].mu);
 }
 
 void sub_8075E68(ProcPtr proc)
 {
-	sub_806E51C(gManimSt.actor[gManimSt.attacker_actor].mu);
+	StartMuDelayedFaceDefender(gManimSt.actor[gManimSt.attacker_actor].mu);
 }
 
 void sub_8075E9C(ProcPtr proc)
@@ -50,7 +50,7 @@ void sub_8075FF0(ProcPtr proc)
 
 void sub_807604C(ProcPtr proc)
 {
-	sub_806E5C0(gManimSt.actor[gManimSt.attacker_actor].mu);
+	StartMuSpeedUpAnim(gManimSt.actor[gManimSt.attacker_actor].mu);
 }
 
 void sub_8076080(struct MuProc *mu1, struct MuProc *mu2)
@@ -181,17 +181,17 @@ void sub_8076460(ProcPtr proc)
 	if (gManimSt.hit_attributes & BATTLE_HIT_ATTR_CRIT) {
 		PlaySeSpacial(sfx, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
 
-		sub_806E630(gManimSt.actor[map_target].mu,
+		StartMuCritFlash(gManimSt.actor[map_target].mu,
 			    GetSpellAssocFlashColor(gManimSt.actor[map_actor].bu->weaponBefore));
 
 		sub_80759B0();
 		PlaySeSpacial(0xD8, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
 
-		sub_806E5C0(gManimSt.actor[map_actor].mu);
+		StartMuSpeedUpAnim(gManimSt.actor[map_actor].mu);
 	} else {
 		PlaySeSpacial(sfx, gManimSt.actor[map_target].unit->xPos * 16 - gBmSt.camera.x);
 
-		sub_806E840(gManimSt.actor[map_target].mu,
+		StartMuFlashFadeFrom(gManimSt.actor[map_target].mu,
 			    GetSpellAssocFlashColor(gManimSt.actor[map_actor].bu->weaponBefore));
 	}
 }
@@ -320,12 +320,12 @@ void sub_8076D68(ProcPtr proc)
 
 void sub_8076D98(ProcPtr proc)
 {
-	sub_806E380(gManimSt.actor[gManimSt.defender_actor].mu, 0);
+	StartMuFadeIntoFlash(gManimSt.actor[gManimSt.defender_actor].mu, 0);
 }
 
 void sub_8076DCC(ProcPtr proc)
 {
-	sub_806E400(gManimSt.actor[gManimSt.defender_actor].mu);
+	StartMuFadeFromFlash(gManimSt.actor[gManimSt.defender_actor].mu);
 }
 
 void sub_8076E00(ProcPtr proc)

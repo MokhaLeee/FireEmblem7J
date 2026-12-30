@@ -60,13 +60,29 @@ ProcScr_CallDelayed:	@ 0x08C01CCC
 ProcScr_CallDelayedArg:	@ 0x08C01CDC
 	.incbin "FireEmblem7J.base.gba", 0xC01CDC, 0xC01CEC - 0xC01CDC
 
-	.global gUnk_08C01CEC
-gUnk_08C01CEC:	@ 0x08C01CEC
-	.incbin "FireEmblem7J.base.gba", 0xC01CEC, 0xC01D0C - 0xC01CEC
+	.global Pal_AllBlack
+Pal_AllBlack:	@ 0x08C01CEC
+	.fill 16, 2, 0x0000
 
-	.global gUnk_08C01D0C
-gUnk_08C01D0C:	@ 0x08C01D0C
-	.incbin "FireEmblem7J.base.gba", 0xC01D0C, 0xC01DAC - 0xC01D0C
+	.global Pal_AllWhite
+Pal_AllWhite:	@ 0x08C01D0C
+	.fill 16, 2, 0x7FFF
+
+	.global Pal_AllRed
+Pal_AllRed:	@ 0x08C01D2C
+	.fill 16, 2, 0x001F
+
+	.global Pal_AllGreen
+Pal_AllGreen:	@ 0x08C01D4C
+	.fill 16, 2, 0x03E0
+
+	.global Pal_AllBlue
+Pal_AllBlue:	@ 0x08C01D6C
+	.fill 16, 2, 0x7C00
+
+	.global Pal_AllYellow
+Pal_AllYellow:	@ 0x08C01D8C
+	.fill 16, 2, 0x07FE
 
 	.global gUnk_08C01DAC
 gUnk_08C01DAC:	@ 0x08C01DAC

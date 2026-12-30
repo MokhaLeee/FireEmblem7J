@@ -944,7 +944,7 @@ void BMapDispResume_FromBattleDelayed(void)
 	ApplySystemObjectsGraphics();
 
 	StartMu(&gBattleActor.unit);
-	MU_SetDefaultFacing_Auto();
+	SetAutoMuDefaultFacing();
 
 	Proc_Start(gUnk_08C05540, PROC_TREE_3);
 }
@@ -1081,7 +1081,7 @@ void ResumeMapMainDuringAction(struct MapMainProc *mapMain)
 	HideUnitSprite(GetUnit(gActionSt.instigator));
 
 	StartMu(gActiveUnit);
-	MU_SetDefaultFacing_Auto();
+	SetAutoMuDefaultFacing();
 }
 
 void ResumeMapMainDuringBerserk(struct MapMainProc *mapMain)

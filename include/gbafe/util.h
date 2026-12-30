@@ -37,6 +37,13 @@ void sub_80138E8(s16 *array, int x0, int y0, int x1, int y1);
 // ??? sub_8013A98
 // ??? nullsub_34
 // ??? sub_8013B24
+extern u16 const Pal_AllBlack[];
+extern u16 const Pal_AllWhite[];
+extern u16 const Pal_AllRed[];
+extern u16 const Pal_AllGreen[];
+extern u16 const Pal_AllBlue[];
+extern u16 const Pal_AllYellow[];
+
 // ??? GetPalFadeSt
 void sub_8013B4C(int a, int b, int c);
 // ??? SetPalFadeStClkEnd1
@@ -160,7 +167,7 @@ int sub_80149EC(int number, char *buf);
 // ??? CallDelayed_OnLoop
 // ??? CallDelayedArg_OnLoop
 void CallDelayed(void (*)(), int);
-// ??? CallDelayedArg
+void CallDelayedArg(void (*func)(intptr_t arg), intptr_t arg, int delay);
 // ??? sub_8014FEC
 // ??? sub_8015000
 // ??? sub_8015010

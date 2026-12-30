@@ -90,7 +90,7 @@ void AiPerform_BeginUnitMovement(struct AiPerformProc *proc)
 
 	if (proc->isUnitVisible) {
 		StartMu(gActiveUnit);
-		MU_SetDefaultFacing_Auto();
+		SetAutoMuDefaultFacing();
 		SetAutoMuMoveScript(gWorkingMoveScr);
 	}
 }
@@ -300,7 +300,7 @@ void AiPerform_MoveCameraOntoTarget(struct AiPerformProc *proc)
 			sub_8034C48(gActiveUnit);
 
 			StartMu(gActiveUnit);
-			MU_SetDefaultFacing_Auto();
+			SetAutoMuDefaultFacing();
 		}
 
 		break;

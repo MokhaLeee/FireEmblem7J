@@ -1,15 +1,5 @@
 #include "gbafe.h"
 #include "gbafe/sio_internal.h"
-struct MuEffectProc
-{
-	/* 00 */ PROC_HEADER;
-	STRUCT_PAD(0x29, 0x54);
-	/* 54 */ struct MuProc *mu;
-
-	STRUCT_PAD(0x58, 0x64);
-	/* 64 */ s16 time_left;
-	/* 66 */ s16 frame;
-};
 
 struct SioProc85AA83C
 {
@@ -64,7 +54,7 @@ void StartLinkArenaMUDeathFade(struct MuProc *muProc)
 
 	muProc->state = MU_STATE_DEATHFADE;
 
-	muEffectProc = Proc_Start(gUnk_08D64F84, muProc);
+	muEffectProc = Proc_Start(ProcScr_MuDeathFade, muProc);
 	muEffectProc->mu = muProc;
 	muEffectProc->time_left = 32;
 
@@ -93,7 +83,7 @@ void StartMuRestorePalInfo(struct MuProc *muProc)
 	struct MuEffectProc *muEffectProc;
 
 	StartPalFade(gPal + (muProc->config->pal + 0x10) * 0x10, 0x16, 8, muProc);
-	muEffectProc = Proc_Start(gUnk_08D64FFC, PROC_TREE_3);
+	muEffectProc = Proc_Start(ProcScr_MuRestorePalInfo, PROC_TREE_3);
 	muEffectProc->mu = muProc;
 }
 

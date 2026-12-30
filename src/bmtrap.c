@@ -30,7 +30,7 @@ void ApplyTrapDamageAnim(struct ProcBmTrap *proc)
 	case 1:
 		EndAllMus();
 		StartMu(gActiveUnit);
-		MU_SetDefaultFacing_Auto();
+		SetAutoMuDefaultFacing();
 		break;
 
 	case 2:

@@ -32,9 +32,6 @@ enum
 
 extern struct ProcCmd gUnk_08C060B4[];
 extern struct ProcCmd gUnk_08C06104[];
-extern void MU_SetDefaultFacing_Auto(void);
-extern struct MuProc *GetUnitMu(struct Unit *unit);
-extern void EndMu(struct MuProc *proc);
 extern void BeginUnitCritDamageAnim(struct Unit *unit, int trapType);
 extern void ApplyHazardHealing(ProcPtr proc, struct Unit *unit, int hpAmount, int status);
 extern bool CheckForWaitEvents(void);

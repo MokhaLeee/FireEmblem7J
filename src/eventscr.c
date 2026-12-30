@@ -1071,7 +1071,7 @@ bool DisplayMovement(struct EventProc *proc, struct Unit *unit, u8 const *move_s
 	SetMuMoveScript(mu, move_script);
 
 	if (speed != 0)
-		sub_806DCB8(mu, speed);
+		SetMuConfig(mu, speed);
 
 	gBmMapOther[y][x] = unit->index;
 
@@ -2286,7 +2286,7 @@ int EvtCmd_RemovePositionDisplayed(struct EventProc *proc)
 		HideUnitSprite(unit);
 
 		mu = StartMu(unit);
-		MU_SetDefaultFacing_Auto();
+		SetAutoMuDefaultFacing();
 		StartMuDeathFade(mu);
 
 		proc->idle_func = EventRemoveDisplayedWait;
@@ -2317,7 +2317,7 @@ int EvtCmd_RemovePidDisplayed(struct EventProc *proc)
 		HideUnitSprite(unit);
 
 		mu = StartMu(unit);
-		MU_SetDefaultFacing_Auto();
+		SetAutoMuDefaultFacing();
 		StartMuDeathFade(mu);
 
 		proc->idle_func = EventRemoveDisplayedWait;
@@ -2945,7 +2945,7 @@ int EvtCmd_FightScript(struct EventProc *proc)
 	UnitBeginAction(unit_a);
 	HideUnitSprite(gActiveUnit);
 	StartMu(gActiveUnit);
-	MU_SetDefaultFacing_Auto();
+	SetAutoMuDefaultFacing();
 	BeginBattleAnimations();
 
 	Proc_Mark(proc, 7);

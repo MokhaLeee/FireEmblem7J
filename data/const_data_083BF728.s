@@ -1,8 +1,4 @@
-	.section .rodata
-
-	.global gUnk_083BF728
-gUnk_083BF728:	@ 0x083BF728
-	.incbin "FireEmblem7J.base.gba", 0x3BF728, 0x3F28D0 - 0x3BF728
+.section .rodata
 
 	.global gUnk_083F28D0
 gUnk_083F28D0:	@ 0x083F28D0
@@ -28,8 +24,8 @@ gUnk_083F4464:	@ 0x083F4464
 Obj_WallBreakAnim:	@ 0x083F44FC
 	.incbin "FireEmblem7J.base.gba", 0x3F44FC, 0x3F641C - 0x3F44FC
 
-	.global gUnk_083F641C
-gUnk_083F641C:	@ 0x083F641C
+	.global SpriteAnim_MuFogBump
+SpriteAnim_MuFogBump:	@ 0x083F641C
 	.incbin "FireEmblem7J.base.gba", 0x3F641C, 0x3F64B8 - 0x3F641C
 
 	.global Img_ArenaBuildingFront
@@ -124,8 +120,8 @@ Img_WallBreakAnim:	@ 0x083FAEE0
 Pal_WallBreakAnim:	@ 0x083FB16C
 	.incbin "FireEmblem7J.base.gba", 0x3FB16C, 0x3FB1AC - 0x3FB16C
 
-	.global gUnk_083FB1AC
-gUnk_083FB1AC:	@ 0x083FB1AC
+	.global Img_MuFogBump
+Img_MuFogBump:	@ 0x083FB1AC
 	.incbin "FireEmblem7J.base.gba", 0x3FB1AC, 0x3FB310 - 0x3FB1AC
 
 	.global gUnk_083FB310

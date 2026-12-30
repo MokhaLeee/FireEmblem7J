@@ -362,7 +362,7 @@ void PlayerPhase_InitUnitMovementSelect(void)
         HideUnitSprite(gActiveUnit);
     }
 
-    MU_SetDefaultFacing_Auto();
+    SetAutoMuDefaultFacing();
     TryCallSelectEvents();
 
     gBmSt.flags |= BM_FLAG_1;
@@ -662,7 +662,7 @@ bool TryMakeCantoUnit(ProcPtr proc)
 
     EndAllMus();
     StartMu(gActiveUnit);
-    MU_SetDefaultFacing_Auto();
+    SetAutoMuDefaultFacing();
 
     if (gPlaySt.chapterVisionRange != 0)
         Proc_Goto(proc, PL_PLAYERPHASE_FADE_TO_MOVE);

@@ -1013,7 +1013,7 @@ void sub_8097C30(void)
 	if (gActiveUnit) {
 		HideUnitSprite(gActiveUnit);
 		StartMu(gActiveUnit);
-		MU_SetDefaultFacing_Auto();
+		SetAutoMuDefaultFacing();
 	}
 }
 

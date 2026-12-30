@@ -30,7 +30,7 @@ void sub_806F404(int actor, int target, int facing)
 		break;
 
 	case 1:
-		sub_806C790(gManimSt.actor[actor].mu);
+		SetMuDefaultFacing(gManimSt.actor[actor].mu);
 		break;
 
 	case 2:

@@ -1580,7 +1580,7 @@ StartPalFadeToBlack: @ 0x08013FE8
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r3, r2, #0
-	ldr r0, _08014000 @ =gUnk_08C01CEC
+	ldr r0, _08014000 @ =Pal_AllBlack
 	adds r1, r4, #0
 	adds r2, r5, #0
 	bl StartPalFade
@@ -1588,7 +1588,7 @@ StartPalFadeToBlack: @ 0x08013FE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014000: .4byte gUnk_08C01CEC
+_08014000: .4byte Pal_AllBlack
 
 	thumb_func_start StartPalFadeToWhite
 StartPalFadeToWhite: @ 0x08014004
@@ -1596,7 +1596,7 @@ StartPalFadeToWhite: @ 0x08014004
 	adds r4, r0, #0
 	adds r5, r1, #0
 	adds r3, r2, #0
-	ldr r0, _0801401C @ =gUnk_08C01D0C
+	ldr r0, _0801401C @ =Pal_AllWhite
 	adds r1, r4, #0
 	adds r2, r5, #0
 	bl StartPalFade
@@ -1604,7 +1604,7 @@ StartPalFadeToWhite: @ 0x08014004
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801401C: .4byte gUnk_08C01D0C
+_0801401C: .4byte Pal_AllWhite
 
 	thumb_func_start StartPalFade
 StartPalFade: @ 0x08014020
@@ -1790,7 +1790,7 @@ _0801416C:
 SetBlackPal: @ 0x0801417C
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _08014194 @ =gUnk_08C01CEC
+	ldr r0, _08014194 @ =Pal_AllBlack
 	lsls r1, r1, #5
 	ldr r2, _08014198 @ =gPal
 	adds r1, r1, r2
@@ -1799,14 +1799,14 @@ SetBlackPal: @ 0x0801417C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014194: .4byte gUnk_08C01CEC
+_08014194: .4byte Pal_AllBlack
 _08014198: .4byte gPal
 
 	thumb_func_start sub_801419C
 sub_801419C: @ 0x0801419C
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _080141B4 @ =gUnk_08C01D0C
+	ldr r0, _080141B4 @ =Pal_AllWhite
 	lsls r1, r1, #5
 	ldr r2, _080141B8 @ =gPal
 	adds r1, r1, r2
@@ -1815,7 +1815,7 @@ sub_801419C: @ 0x0801419C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080141B4: .4byte gUnk_08C01D0C
+_080141B4: .4byte Pal_AllWhite
 _080141B8: .4byte gPal
 
 	thumb_func_start sub_80141BC

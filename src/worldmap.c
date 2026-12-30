@@ -1897,7 +1897,7 @@ void sub_80B5E50(void)
 	SetFaceConfig(config.ent);
 
 	ResetUnitSprites();
-	MU_Init();
+	InitMus();
 	ApplyUnitSpritePalettes();
 
 	gBmSt.camera.x = 0;

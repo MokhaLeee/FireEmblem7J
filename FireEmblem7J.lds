@@ -250,6 +250,7 @@ SECTIONS
 		. = 0x002038; gOpInfoRtlOamBuf = .;
 		. = 0x0040BC; gChapterStatusText = .;
 		. = 0x0040CC; gStatusScreenSt = .;
+		. = 0x0040F0; gMuImgBuf = .;
 		. = 0x007838; gOpInfoPalBuf = .;
 		. = 0x0078D8; gOpInfoFrameBuf = .;
 		. = 0x00A2D8; gClassReelMagicAnim = .;
@@ -480,6 +481,9 @@ SECTIONS
 		. = 0x00144C; gUnknown_0300144C = .;
 		. = 0x001458; sMenuOverrides = .;
 		. = 0x0014D8; gUnknown_030014D8 = .;
+		. = 0x0014E0; sKeptPixelsWordMask = .;
+		. = 0x0014E4; sClearedPixelWordMask = .;
+		. = 0x0014E8; sMuConfig = .;
 		. = 0x001618; gText_GoldBox = .;
 		. = 0x001620; gOpAnimFlags = .;
 		. = 0x002778; gArenaLevelBackup = .;
@@ -730,7 +734,7 @@ SECTIONS
 		src/banim-ekrpopup.o(.text);
 		src/banim-ekrhensei.o(.text);
 		src/spellassoc.o(.text);
-		asm/mu.o(.text);
+		src/mu.o(.text);
 		src/mapanim.o(.text);
 		src/mapanim_api.o(.text);
 		src/mapanim_infobox.o(.text);
@@ -889,6 +893,7 @@ SECTIONS
 		. = ALIGN(4); data/const_data_ekrdragon.o(.rodata)
 		. = ALIGN(4); data/const_data_082EB740.o(.rodata)
 		. = ALIGN(4); src/chapterdata.o(.rodata)
+		. = ALIGN(4); data/mu_info_data.o(.rodata)
 		. = ALIGN(4); data/const_data_083BF728.o(.rodata)
 		. = ALIGN(4); src/mapanim.o(.rodata)
 		. = ALIGN(4); src/mapanim_api.o(.rodata)
@@ -1075,6 +1080,8 @@ SECTIONS
 		src/item-class-lists.o(.rodata)
 		. = ALIGN(4); data/data_08D5FBF4.o(.data)
 		. = ALIGN(4); src/chapterdata.o(.data)
+		. = ALIGN(4); data/worldmap_events.o(.data)
+		. = ALIGN(4); src/mu.o(.data)
 		. = ALIGN(4); data/data_08D64CE4.o(.data)
 		. = ALIGN(4); src/events/ch67_tutorial.o(.rodata.events.lists)
 		. = ALIGN(4); src/events/prologue.o(.rodata.events.lists)
@@ -1339,6 +1346,7 @@ SECTIONS
 		src/scanline.o(.rodata)
 		src/bmshop.o(.rodata)
 		src/uiarena.o(.rodata)
+		src/mu.o(.rodata)
 		src/mapanim_expbar_extra.o(.rodata)
 	}
 }
