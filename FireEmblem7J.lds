@@ -839,7 +839,7 @@ SECTIONS
 		src/opanim_scanline.o(.text);
 		src/opanim.o(.text);
 
-		asm/m4a_1.o(.text);
+		src/m4a_1.o(.text);
 		asm/m4a.o(.text);
 		src/gba-syscall.o(.text);
 		src/agb-sram.o(.text);

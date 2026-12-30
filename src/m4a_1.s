@@ -4,11 +4,11 @@
 
 	thumb_func_start MulByQ32
 MulByQ32: @ 0x080BE394
-	add r2, pc, #0x0 @ =sub_80BE398
+	adr r2, 1f
 	bx r2
 
-	arm_func_start sub_80BE398
-sub_80BE398: @ 0x080BE398
+	.arm
+1:
 	umull r2, r3, r0, r1
 	add r0, r3, #0
 	bx lr
