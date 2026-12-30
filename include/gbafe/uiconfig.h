@@ -73,7 +73,6 @@ extern s16 gUnk_020144F4;
 
 void sub_80B2D90(int chr, int pal);
 void sub_80B2DD4(int x, int y, u16 oam2, int flip);
-void sub_808B4C0(ProcPtr proc);
 
 s16 sub_80AEA24(void);
 u8 sub_80AEA50(void);

@@ -582,7 +582,7 @@ bool sub_80AF8F8(struct ConfigProc *proc)
 	Proc_EndEach(gUnk_08DAF3B0);
 
 	if (proc->loadSoloAnimScreen) {
-		sub_808B4C0(proc);
+		StartUnitListScreenForSoloAnim(proc);
 		Proc_Goto(proc, 0);
 
 		return FALSE;

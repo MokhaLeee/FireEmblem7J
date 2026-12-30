@@ -35,7 +35,7 @@ u8 sub_80219F8(struct MenuProc *menu, struct MenuItemProc *menuItem)
 u8 sub_8021A0C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	Proc_Goto(Proc_Find(ProcScr_PlayerPhase), 10);
-	sub_808B450();
+	StartUnitListScreen();
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }

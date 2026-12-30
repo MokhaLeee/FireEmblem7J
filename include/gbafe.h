@@ -108,3 +108,4 @@
 
 #include "gbafe/banim_effects.h"
 #include "gbafe/debug.h"
+#include "gbafe/unitlistscreen.h"

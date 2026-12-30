@@ -122,10 +122,10 @@ ProcPtr LoadUiSpinningArrowGfx(s32 kind, s32 chr, s32 palId)
 
     if (proc != NULL)
     {
-        ApplyPalette(gUnk_08428A40, palId + 0x10);
+        ApplyPalette(Pal_UnitListSprites, palId + 0x10);
 
         if (kind == 0)
-            Decompress(gUnk_08427A48, (void *) (chr + (VRAM + 0x10000)));
+            Decompress(Img_UiSpinningArrowHorizontal, (void *) (chr + (VRAM + 0x10000)));
 
         if (kind == 1)
             Decompress(Img_UiVArrow, (void *) (chr + (VRAM + 0x10000)));

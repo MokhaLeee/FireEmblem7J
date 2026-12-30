@@ -530,45 +530,6 @@ bool sub_80886E0(void);
 bool sub_80893F4(void);
 // sub_808940C
 // StartYesNoChoice
-// sub_808954C
-// sub_80895BC
-// sub_8089638
-// sub_80896EC
-// sub_8089720
-// sub_80897E0
-// sub_808989C
-// sub_8089998
-// sub_8089AA8
-// sub_8089B34
-// sub_8089B60
-// sub_8089B80
-// sub_8089BDC
-// nullsub_21
-// sub_8089EBC
-// sub_8089FCC
-// sub_808A074
-// sub_808A0F4
-// sub_808A4F8
-// sub_808A55C
-// sub_808A604
-// sub_808A6AC
-// sub_808A730
-// sub_808A7CC
-// sub_808AB70
-// sub_808AE64
-// sub_808AF78
-// sub_808B038
-// sub_808B0CC
-// sub_808B288
-// sub_808B450
-void sub_808B468(ProcPtr parent);
-// sub_808B4C0
-// sub_808B4F0
-// sub_808B520
-// sub_808B5E4
-// sub_808B654
-// sub_808BF14
-// SortUnitList
 
 /* prepscreen.h */
 

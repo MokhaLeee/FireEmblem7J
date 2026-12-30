@@ -686,7 +686,7 @@ void ProcPrepUnit_OnGameStart(struct ProcPrepUnit *proc)
 void sub_80947C0(struct ProcPrepUnit *proc)
 {
 	PrepSetLatestCharId(GetUnitFromPrepList(proc->list_num_cur)->pCharacterData->number);
-	sub_808B468(proc);
+	StartUnitListScreenForPrepMenu(proc);
 }
 
 void sub_80947E0(struct ProcPrepUnit *proc)

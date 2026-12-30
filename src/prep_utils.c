@@ -219,7 +219,7 @@ void sub_809186C(void)
 
 	for (i = 0; i < 0x10; i++) {
 		int pal = gPlaySt.config_window_theme;
-		u16 *dst = &gUnk_02012970[i];
+		u16 *dst = &gUnitListCursorColors[i];
 		u16 *src = &Pal_08428A80[pal * 0x10 + i];
 
 		*dst = *src;

@@ -114,8 +114,8 @@ Pal_MenuScrollBar:	@ 0x0841E084
 gUnk_0841E0A4:	@ 0x0841E0A4
 	.incbin "FireEmblem7J.base.gba", 0x41E0A4, 0x41E45C - 0x41E0A4
 
-	.global gUnk_0841E45C
-gUnk_0841E45C:	@ 0x0841E45C
+	.global Pal_UiSpinningArrowHorizontal
+Pal_UiSpinningArrowHorizontal:	@ 0x0841E45C
 	.incbin "FireEmblem7J.base.gba", 0x41E45C, 0x41E49C - 0x41E45C
 
 	.global Img_0841E49C
@@ -214,20 +214,20 @@ Pal_PrepMuralBackground:	@ 0x08427954
 Img_UiVArrow:	@ 0x08427974
 	.incbin "FireEmblem7J.base.gba", 0x427974, 0x427A48 - 0x427974
 
-	.global gUnk_08427A48
-gUnk_08427A48:	@ 0x08427A48
+	.global Img_UiSpinningArrowHorizontal
+Img_UiSpinningArrowHorizontal:	@ 0x08427A48
 	.incbin "FireEmblem7J.base.gba", 0x427A48, 0x427BFC - 0x427A48
 
-	.global gUnk_08427BFC
-gUnk_08427BFC:	@ 0x08427BFC
+	.global Tsa_UnitList
+Tsa_UnitList:	@ 0x08427BFC
 	.incbin "FireEmblem7J.base.gba", 0x427BFC, 0x428114 - 0x427BFC
 
-	.global gUnk_08428114
-gUnk_08428114:	@ 0x08428114
+	.global Img_UnitListSprites
+Img_UnitListSprites:	@ 0x08428114
 	.incbin "FireEmblem7J.base.gba", 0x428114, 0x428A40 - 0x428114
 
-	.global gUnk_08428A40
-gUnk_08428A40:	@ 0x08428A40
+	.global Pal_UnitListSprites
+Pal_UnitListSprites:	@ 0x08428A40
 	.incbin "FireEmblem7J.base.gba", 0x428A40, 0x428A80 - 0x428A40
 
 	.global Pal_08428A80
@@ -317,35 +317,3 @@ gUnk_0842C874:	@ 0x0842C874
 	.global Img_SysBrownBox
 Img_SysBrownBox:	@ 0x0842CCF4
 	.incbin "FireEmblem7J.base.gba", 0x42CCF4, 0x42CE04 - 0x42CCF4
-
-	.global gUnk_0842CE04
-gUnk_0842CE04:	@ 0x0842CE04
-	.incbin "FireEmblem7J.base.gba", 0x42CE04, 0x42CE14 - 0x42CE04
-
-	.global gUnk_0842CE14
-gUnk_0842CE14:	@ 0x0842CE14
-	.incbin "FireEmblem7J.base.gba", 0x42CE14, 0x42CE1C - 0x42CE14
-
-	.global gUnk_0842CE1C
-gUnk_0842CE1C:	@ 0x0842CE1C
-	.incbin "FireEmblem7J.base.gba", 0x42CE1C, 0x42CE28 - 0x42CE1C
-
-	.global gUnk_0842CE28
-gUnk_0842CE28:	@ 0x0842CE28
-	.incbin "FireEmblem7J.base.gba", 0x42CE28, 0x42CE2C - 0x42CE28
-
-	.global gUnk_0842CE2C
-gUnk_0842CE2C:	@ 0x0842CE2C
-	.incbin "FireEmblem7J.base.gba", 0x42CE2C, 0x42CE30 - 0x42CE2C
-
-	.global gUnk_0842CE30
-gUnk_0842CE30:	@ 0x0842CE30
-	.incbin "FireEmblem7J.base.gba", 0x42CE30, 0x42CE38 - 0x42CE30
-
-	.global gUnk_0842CE38
-gUnk_0842CE38:	@ 0x0842CE38
-	.incbin "FireEmblem7J.base.gba", 0x42CE38, 0x42CE40 - 0x42CE38
-
-	.global gUnk_0842CE40
-gUnk_0842CE40:	@ 0x0842CE40
-	.incbin "FireEmblem7J.base.gba", 0x42CE40, 0x42CF1C - 0x42CE40

@@ -457,14 +457,14 @@ void SioTeamList_StartUnitList(struct SioTeamListProc *proc)
 	unit = GetUnit(1);
 	sub_80A2820(gLinkArenaTeamList[proc->unk_40].unk_0f, unit, buf);
 
-	sub_808B4F0(proc);
+	StartUnitListScreenForSio(proc);
 
 	return;
 }
 
 void SioTeamList_WaitForUnitListScreen(ProcPtr proc)
 {
-	if (Proc_Find(gUnk_08D8B82C) == NULL)
+	if (Proc_Find(ProcScr_UnitListScreen_PrepMenu) == NULL)
 		Proc_Break(proc);
 
 	return;

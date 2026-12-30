@@ -834,7 +834,6 @@ extern struct LinkArenaTeamEnt gLinkArenaTeamList[];
 extern const struct LATeamListConfig *const gUnk_08C07F80[];
 extern char gUnk_Sio_0203DC34[][LINKARENA_TEAMNAME_LEN];
 extern struct Text Texts_0203D994;
-extern const struct ProcCmd gUnk_08D8B82C[];
 extern u16 gUnk_08C07EC0[];
 extern const char gUnk_081DAE90[]; // "NO DATA"
 extern const char gUnk_081DAE9C[]; // "NOT SELECTED"
@@ -843,7 +842,6 @@ extern const u8 gUnk_081CDB10[];
 extern u16 Pal_SysBrownBox[];
 extern const s8 gUnk_081DAECB[];
 ProcPtr sub_8048CF0(struct SioTeamListProc *parent, int numActiveOptions, u8 *buf);
-void sub_808B4F0(ProcPtr proc);
 void FE6Link_Init(void);
 void Set_0203DCC0(void);
 extern const s16 gUnk_081DACFE[];

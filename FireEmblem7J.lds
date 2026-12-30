@@ -52,10 +52,22 @@ SECTIONS
 		. = 0x00373C; gUiTmScratchB = .;
 		. = 0x003C3C; gUiTmScratchC = .;
 
+		. = 0x00C8F0; gSortedUnitsBuf = .;
+		. = 0x00CBF0; gSortedUnits = .;
+		. = 0x00CCF0; gUnitListTm = .;
+		. = 0x00D4F0; gUnitListRowTm = .;
+		. = 0x00D570; gUnitListNameText = .;
+		. = 0x00D5A8; gUnitListRowText = .;
+		. = 0x00D650; gUnitListNameHeader = .;
+		. = 0x00D658; gUnitListColumnText = .;
+		. = 0x00D660; gUnitListSortText = .;
+		. = 0x00D668; gUnitListUnitStack = .;
+		. = 0x00E668; gUnitListCount = .;
+		. = 0x00E66C; gUnitListItemIcons = .;
 		. = 0x01068C; src/prepscreen.o(ewram_overlay_0);
 		. = 0x012468; gUnk_02012468 = .;
 		. = 0x012968; gUnk_02012968 = .;
-		. = 0x012970; gUnk_02012970 = .;
+		. = 0x012970; gUnitListCursorColors = .;
 		. = 0x012990; gPrepItemTextFont = .;
 		. = 0x0129A8; gPrepItemTexts = .;
 		. = 0x012AA0; gPrepUnitTexts = .;
@@ -795,7 +807,7 @@ SECTIONS
 
 		src/uichapterstatus.o(.text);
 		src/cgtext.o(.text);
-		asm/unitlistscreen.o(.text);
+		src/unitlistscreen.o(.text);
 		src/prepscreen.o(.text);
 		src/preputil_atmenuitem.o(.text);
 		src/preputil_unitlist.o(.text);
@@ -950,6 +962,8 @@ SECTIONS
 		. = ALIGN(4); src/statscreen-util.o(.rodata)
 		. = ALIGN(4); src/statscreen.o(.rodata)
 		. = ALIGN(4); data/const_data_0841CD8C.o(.rodata)
+		. = ALIGN(4); src/unitlistscreen.o(.rodata)
+		. = ALIGN(4); src/unitlistscreen-data.o(.rodata)
 		. = ALIGN(4); src/prepscreen.o(.rodata)
 		. = ALIGN(4); src/prep_atmenu.o(.rodata)
 		. = ALIGN(4); src/prep_itemscreen.o(.rodata)
@@ -1277,6 +1291,8 @@ SECTIONS
 		. = ALIGN(4); src/statscreen.o(.data)
 		. = ALIGN(4); src/statscreen-helpbox.o(.data)
 		. = ALIGN(4); data/data_08D8A368.o(.data)
+		. = ALIGN(4); src/unitlistscreen-data.o(.data)
+		. = ALIGN(4); data/data_08D8C0A0.o(.data)
 		. = ALIGN(4); src/prepscreen.o(.data)
 		. = ALIGN(4); src/prep_atmenu.o(.data)
 		. = ALIGN(4); src/prepscreenfx.o(.data)

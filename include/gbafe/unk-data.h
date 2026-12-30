@@ -1437,7 +1437,7 @@ extern u8 Tsa_0841D614[];
 extern u8 Img_MenuScrollBar[];
 extern u16 Pal_MenuScrollBar[];
 // ??? gUnk_0841E0A4
-// ??? gUnk_0841E45C
+// ??? Pal_UiSpinningArrowHorizontal
 // ??? Img_0841E49C
 // ??? Img_0841E634
 // ??? gUnk_0841E7F4
@@ -1461,11 +1461,9 @@ extern u8 TSA_08421684[];
 extern u8 Img_PrepMuralBackground[];
 extern u16 TsaConfig_PrepMuralBackground[];
 extern u16 Pal_PrepMuralBackground[];
-extern u8 gUnk_08427A48[];
 extern u8 Img_UiVArrow[];
-// ??? gUnk_08427BFC
-// ??? gUnk_08428114
-extern u16 gUnk_08428A40[];
+// ??? Tsa_UnitList
+// ??? Img_UnitListSprites
 extern u16 Pal_08428A80[];
 extern u8 Img_PrepAtMenuUpfx[];
 extern u16 Pal_PrepAtMenuUpfx[];
@@ -1488,14 +1486,6 @@ extern u8 Img_PrepScreenTitleSprites[];
 // ??? gUnk_0842C3C0
 // ??? gUnk_0842C874
 extern u8 Img_SysBrownBox[];
-// ??? gUnk_0842CE04
-// ??? gUnk_0842CE14
-// ??? gUnk_0842CE1C
-// ??? gUnk_0842CE28
-// ??? gUnk_0842CE2C
-// ??? gUnk_0842CE30
-// ??? gUnk_0842CE38
-// ??? gUnk_0842CE40
 // ??? gUnk_0842CF1C
 // ??? gUnk_0842CF2C
 // ??? gUnk_0842CF3C
@@ -1850,18 +1840,6 @@ extern struct ProcCmd ProcScr_BmMain_08C05F30[];
 // ??? gUnk_08D8B694
 // ??? gUnk_08D8B69C
 // ??? gUnk_08D8B6FC
-// ??? gUnk_08D8B71C
-// ??? gUnk_08D8B82C
-// ??? gUnk_08D8B8F4
-// ??? gUnk_08D8B98C
-// ??? gUnk_08D8B9B4
-// ??? gUnk_08D8B9BA
-// ??? gUnk_08D8BA04
-// ??? gUnk_08D8BA10
-// ??? gUnk_08D8BA18
-// ??? gUnk_08D8BA20
-// ??? gUnk_08D8BAD8
-// ??? gUnk_08D8BB00
 
 /* prepscreen.h */
 /* savemenu.h */

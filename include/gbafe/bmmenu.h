@@ -199,7 +199,6 @@ extern const struct ProcCmd gUnk_08DAF408[];
 
 /* external helpers used by the map menu */
 void sub_80B3D4C(void);
-void sub_808B450(void);
 void BattleGenerateBallistaSimulation(struct Unit *actor, struct Unit *target, int x, int y);
 void BattleGenerateSimulation(struct Unit *actor, struct Unit *target, int x, int y, int itemSlot);
 void sub_80B34A0(void);

@@ -310,7 +310,6 @@ struct Win1H
 
 extern struct Win1H gUnk_02012468[2][160];
 extern struct Win1H *gUnk_02012968[2];
-extern u16 gUnk_02012970[];
 
 struct SallyCirProc
 {
