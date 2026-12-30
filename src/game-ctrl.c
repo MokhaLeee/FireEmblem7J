@@ -622,14 +622,14 @@ PROC_LABEL(14),
 PROC_LABEL(15),
     PROC_CALL(GC_InitSramResetScreen),
 
-    PROC_CALL(StartMidLockingFadeToBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeFromBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_CALL(CallEraseSaveEvent),
     PROC_YIELD,
 
-    PROC_CALL(StartMidFadeFromBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeToBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_CALL(EndMuralBackground),
 

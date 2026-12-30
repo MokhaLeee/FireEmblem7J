@@ -470,7 +470,7 @@ void EfxCircleWINMain(struct ProcEfxCircleWIN *proc)
 	unk_54 = proc->unk_54;
 	var = unk_54[proc->unk_2e];
 
-	vec = sub_8013970(var);
+	vec = GetCircleScanlineBounds(var);
 
 	if (unk_54[proc->unk_2e + 1] != 0xFFFF)
 		proc->unk_2e++;

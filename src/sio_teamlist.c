@@ -240,7 +240,7 @@ int sub_803E7F4(u8 mode, struct SioTeamListProc *proc)
 		for (i = 0; i < gLinkArenaSt.unk_05 + 2; i++) {
 			SioStrCpy(gUnk_081DAE9C, gUnk_Sio_0203DC34[i]);
 			ClearText(&gLinkArenaSt.unk_64[i]);
-			sub_8015324(&gLinkArenaSt.unk_64[i], 1, i * 3 + 5, gUnk_Sio_0203DC34[i], 10);
+			PutDrawTextCentered(&gLinkArenaSt.unk_64[i], 1, i * 3 + 5, gUnk_Sio_0203DC34[i], 10);
 		}
 
 		return gLinkArenaSt.unk_05 + 2;
@@ -260,7 +260,7 @@ int sub_803E7F4(u8 mode, struct SioTeamListProc *proc)
 
 		ClearText(&gUnk_Sio_0203D96C[i]);
 		Text_SetColor(&gUnk_Sio_0203D96C[i], color);
-		sub_8015324(&gUnk_Sio_0203D96C[i], 1, i * 2 + 5, ptr[i].menuText, 7);
+		PutDrawTextCentered(&gUnk_Sio_0203D96C[i], 1, i * 2 + 5, ptr[i].menuText, 7);
 
 		i++;
 	}
@@ -611,7 +611,7 @@ void SioTeamList_8043D8C(struct SioTeamListProc *proc)
 			gLinkArenaSt.unk_06[proc->selectedTeam] = gLinkArenaTeamList[unk_40].unk_0f;
 
 			ClearText(&gLinkArenaSt.unk_64[proc->selectedTeam]);
-			sub_8015324(
+			PutDrawTextCentered(
 					&gLinkArenaSt.unk_64[proc->selectedTeam], 1, proc->selectedTeam * 3 + 5,
 					gUnk_Sio_0203DC34[proc->selectedTeam], 10);
 

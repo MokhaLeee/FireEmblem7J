@@ -100,7 +100,7 @@ void SioWarp_Init(struct SioWarpProc *proc)
 
 void SioWarp_Loop(struct SioWarpProc *proc)
 {
-	sub_8014D78(
+	PutClippedTileMapFrame(
 		gBg2Tm, proc->x - 1, proc->y - 3, 0x3220, 4, 6, (const u16 *)gUnk_083FB904,
 		gUnk_08C095DC[proc->unk_40]);
 

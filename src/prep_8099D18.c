@@ -335,7 +335,7 @@ void sub_809A404(struct PrepRankProc *proc)
 
 	if (proc->unk_3b == 0) {
 		ArchivePalette(0x20);
-		sub_8013B4C(0xC0, 0xC0, 0xC0);
+		SetPalFadeStClkEnd(0xC0, 0xC0, 0xC0);
 	}
 }
 

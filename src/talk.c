@@ -633,7 +633,7 @@ int TalkInterpret(ProcPtr proc)
 			return 3;
 
 		case 0x05:
-			sub_80149EC(sTalkSt->number, sTalkSt->buf_number_str);
+			NumberToString(sTalkSt->number, sTalkSt->buf_number_str);
 
 			sTalkSt->str--;
 			sTalkSt->str_back = sTalkSt->str;
@@ -1713,7 +1713,7 @@ int sub_8009FAC(char const *str, bool isBubbleOpen)
 				break;
 
 			case 0x05:
-				sub_80149EC(sTalkSt->number, buf);
+				NumberToString(sTalkSt->number, buf);
 				currentLineLen += sub_8009FAC(buf, isBubbleOpen);
 
 				str++;

@@ -44,8 +44,6 @@ void PutCompressedTsa(u16 *tm, void const *tsa, u16 tileref);
 bool UnitHasItem(struct Unit *unit, int item);
 extern int const gUnk_08DB7CFC[];
 extern u8 const gUnk_0841E45C[];
-void PlaySeDelayed(int a, int b);
-void StartPartialGameLock(ProcPtr proc);
 
 void InitTalk(int chr, int lines, bool unpack_bubble);
 ProcPtr StartTalkMsg(int x, int y, int id);

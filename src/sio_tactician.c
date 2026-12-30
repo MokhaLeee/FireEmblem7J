@@ -195,7 +195,7 @@ void SioUpdateTeam(char *str, int team)
 			if (!(unit->state & US_NOT_DEPLOYED)) {
 				SetUnitStatus(unit, UNIT_STATUS_NONE);
 				unit->state = 0;
-				sub_801530C(unit, buffer + i, sizeof(struct Unit));
+				SioMemCpy(unit, buffer + i, sizeof(struct Unit));
 			}
 		}
 	}

@@ -8,7 +8,7 @@ void sub_80747F4(int actor, int x, int y)
 
 	Decompress(Img_LevelUpBoxFrame, (void *)(VRAM) + GetBgChrOffset(1) + 0x200 * 0x20);
 	Decompress(Tsa_LevelUpBoxFrame, gBuf);
-	sub_80150CC((u16 const *)gBuf, gBg1Tm, 0x20 * 0x1C, TILEREF(0x200, 5));
+	PutTmLinear((u16 const *)gBuf, gBg1Tm, 0x20 * 0x1C, TILEREF(0x200, 5));
 	ApplyPalette(Pal_LevelUpBoxFrame, 5);
 
 	PutString(
@@ -16,7 +16,7 @@ void sub_80747F4(int actor, int x, int y)
 		DecodeMsg(gManimSt.actor[actor].unit->pClassData->nameTextId));
 
 	for (i = 0; gUnk_08D65CF4[i].x != 0xFF; i++) {
-		sub_8014AB0(
+		PutStringCentered(
 			gBg0Tm + (((gUnk_08D65CF4[i].y + y) << 5) + (gUnk_08D65CF4[i].x + x)),
 			3, 3,
 			gUnk_08D65CF4[i].msg[UnitHasMagicRank(gManimSt.actor[actor].unit) == TRUE][GetLang()]);
@@ -174,14 +174,14 @@ void sub_8074D50(int x, int y, int stat_num, int stat_gain)
 		}
 
 		if (stat_gain < 0) {
-			sub_8015068(digits_chr + 0x20 * 0x20,
+			VramCopy(digits_chr + 0x20 * 0x20,
 				OBJ_VRAM0 + (OAM2_CHR(chr_this_stat + 0x4C) << 5), 0x20);
 		}
 
-		sub_8015068(digits_chr + (OAM2_CHR(ABS(stat_gain)) << 5),
+		VramCopy(digits_chr + (OAM2_CHR(ABS(stat_gain)) << 5),
 			OBJ_VRAM0 + (OAM2_CHR(chr_this_stat + 0x2D) << 5), 0x20);
 
-		sub_8015068(digits_chr + (OAM2_CHR(ABS(stat_gain) + 0x20) << 5),
+		VramCopy(digits_chr + (OAM2_CHR(ABS(stat_gain) + 0x20) << 5),
 			OBJ_VRAM0 + (OAM2_CHR(chr_this_stat + 0x4D) << 5), 0x20);
 	}
 }
@@ -211,9 +211,9 @@ void sub_8074F40(int x, int y, int stat_gain)
 		OAM2_PAL(proc->pal) + chr_common + OAM2_LAYER(proc->sprite_layer),
 		0, 2);
 
-	sub_8015068(digits_chr + (OAM2_CHR(stat_gain) << 5),
+	VramCopy(digits_chr + (OAM2_CHR(stat_gain) << 5),
 		OBJ_VRAM0 + (OAM2_CHR(chr_this_stat + 0x2D) << 5), 0x20);
 
-	sub_8015068(digits_chr + (OAM2_CHR(stat_gain + 0x20) << 5),
+	VramCopy(digits_chr + (OAM2_CHR(stat_gain + 0x20) << 5),
 		OBJ_VRAM0 + (OAM2_CHR(chr_this_stat + 0x4D) << 5), 0x20);
 }

@@ -3381,12 +3381,12 @@ void sub_80A36F8(struct MinimapProc *proc)
 		arr[i].y = ((a2 * unk) >> 20) + 80;
 	}
 
-	sub_80138C8(gMinimapBackWinBuf);
+	ClearScanlineBounds(gMinimapBackWinBuf);
 
-	sub_80138E8(gMinimapBackWinBuf, arr[0].x, arr[0].y, arr[1].x, arr[1].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[1].x, arr[1].y, arr[2].x, arr[2].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[2].x, arr[2].y, arr[3].x, arr[3].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[3].x, arr[3].y, arr[0].x, arr[0].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[0].x, arr[0].y, arr[1].x, arr[1].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[1].x, arr[1].y, arr[2].x, arr[2].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[2].x, arr[2].y, arr[3].x, arr[3].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[3].x, arr[3].y, arr[0].x, arr[0].y);
 
 	sub_80A35BC();
 
@@ -3451,12 +3451,12 @@ void sub_80A3930(struct MinimapProc *proc)
 		arr[i].y = ((a2 * unk) >> 20) + 80;
 	}
 
-	sub_80138C8(gMinimapBackWinBuf);
+	ClearScanlineBounds(gMinimapBackWinBuf);
 
-	sub_80138E8(gMinimapBackWinBuf, arr[0].x, arr[0].y, arr[1].x, arr[1].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[1].x, arr[1].y, arr[2].x, arr[2].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[2].x, arr[2].y, arr[3].x, arr[3].y);
-	sub_80138E8(gMinimapBackWinBuf, arr[3].x, arr[3].y, arr[0].x, arr[0].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[0].x, arr[0].y, arr[1].x, arr[1].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[1].x, arr[1].y, arr[2].x, arr[2].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[2].x, arr[2].y, arr[3].x, arr[3].y);
+	AddScanlineEdge(gMinimapBackWinBuf, arr[3].x, arr[3].y, arr[0].x, arr[0].y);
 
 	sub_80A35BC();
 

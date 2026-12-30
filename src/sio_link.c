@@ -99,10 +99,10 @@ void sub_8047970(s16 *a, int b, int c, int d, int e, int f, int g, int h, int i,
 	x4 = ((k * (x4 >> 0xc)) >> 0x8) + (DISPLAY_WIDTH / 2);
 	y4 = ((k * (y4 >> 0xc)) >> 0x8) + (DISPLAY_HEIGHT / 2);
 
-	sub_80138E8(a, x1, y1, x2, y2);
-	sub_80138E8(a, x2, y2, x3, y3);
-	sub_80138E8(a, x3, y3, x4, y4);
-	sub_80138E8(a, x4, y4, x1, y1);
+	AddScanlineEdge(a, x1, y1, x2, y2);
+	AddScanlineEdge(a, x2, y2, x3, y3);
+	AddScanlineEdge(a, x3, y3, x4, y4);
+	AddScanlineEdge(a, x4, y4, x1, y1);
 }
 
 void sub_8047AE0(struct SioProc85AA7B4 *proc)
@@ -112,8 +112,8 @@ void sub_8047AE0(struct SioProc85AA7B4 *proc)
 	gUnk_Sio_02001184 = gUnk_Sio_02000F00 - 320;
 	gUnk_Sio_02001188 = gUnk_Sio_02000F00;
 
-	sub_80138C8(gUnk_Sio_02001180);
-	sub_80138C8(gUnk_Sio_02001184);
+	ClearScanlineBounds(gUnk_Sio_02001180);
+	ClearScanlineBounds(gUnk_Sio_02001184);
 
 	proc->unk_4c = 0;
 
@@ -134,7 +134,7 @@ void sub_8047B2C(struct SioProc85AA7B4 *proc)
 	a = Interpolate(INTERPOLATE_LINEAR, 0xa0, 0xc0, proc->unk_4c, proc->unk_64);
 	b = Interpolate(INTERPOLATE_SQUARE, 0x10, 0x110, proc->unk_4c, proc->unk_64);
 
-	sub_80138C8(gUnk_Sio_02001184);
+	ClearScanlineBounds(gUnk_Sio_02001184);
 	sub_8047970(gUnk_Sio_02001184, 0, 0, DISPLAY_WIDTH, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT, 0, DISPLAY_HEIGHT, a, b);
 	sub_8047930();
 
@@ -185,7 +185,7 @@ void sub_8047CC4(struct SioProc85AA7B4 *proc)
 	a = Interpolate(INTERPOLATE_RSQUARE, 0xc0, 0xa0, proc->unk_4c, proc->unk_64);
 	b = Interpolate(INTERPOLATE_RCUBIC, 0x110, 0x10, proc->unk_4c, proc->unk_64);
 
-	sub_80138C8(gUnk_Sio_02001184);
+	ClearScanlineBounds(gUnk_Sio_02001184);
 	sub_8047970(gUnk_Sio_02001184, 0, 0, DISPLAY_WIDTH, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT, 0, DISPLAY_HEIGHT, a, b);
 	sub_8047930();
 

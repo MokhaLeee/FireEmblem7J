@@ -154,7 +154,7 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word FE6Link_CallBack
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8014714
+	.word FadeInBlackSpeed20
 	@ PROC_YIELD
 	.short 0xe, 0x0
 	.word 0x0
@@ -181,7 +181,7 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word Set_0203DCC0
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8014690
+	.word FadeInBlackWithCallBack_Speed20
 	@ PROC_YIELD
 	.short 0xe, 0x0
 	.word 0x0
@@ -193,7 +193,7 @@ ProcScr_FE6Link:	@ 0x08C08D34
 	.word sub_80446B4
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8014714
+	.word FadeInBlackSpeed20
 	@ PROC_YIELD
 	.short 0xe, 0x0
 	.word 0x0

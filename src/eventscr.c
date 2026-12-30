@@ -182,7 +182,7 @@ int EvtCmd_ClearSkipFadeToPrep(struct EventProc *proc)
 	} else {
 		if (proc->background == -1) {
 			if (GetChapterInfo(gPlaySt.chapterIndex)->has_prep)
-				StartMidLockingFadeFromBlack(proc);
+				StartMidLockingFadeToBlack(proc);
 		} else {
 			if (!GetChapterInfo(gPlaySt.chapterIndex)->has_prep)
 				Event_FadeOutOfSkip(proc);
@@ -2631,7 +2631,7 @@ int EvtCmd_NextChapter(struct EventProc *proc)
 	proc->flags |= EVENT_FLAG_DISABLESKIP;
 
 	if ((proc->flags & EVENT_FLAG_SKIPPED) == 0)
-		StartSlowLockingFadeFromBlack(proc);
+		StartSlowLockingFadeToBlack(proc);
 
 	if (chapter != CHAPTER_2F)
 		FadeBgmOut(4);
@@ -2777,7 +2777,7 @@ int EvtCmd_FadeToBlack(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
 
-	StartLockingFadeFromBlack(SCR_HI16(proc->script[0]), proc);
+	StartLockingFadeToBlack(SCR_HI16(proc->script[0]), proc);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -2786,7 +2786,7 @@ int EvtCmd_FadeFromBlack(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
 
-	sub_8014470(SCR_HI16(proc->script[0]), proc);
+	StartLockingFadeFromBlack(SCR_HI16(proc->script[0]), proc);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -2795,7 +2795,7 @@ int EvtCmd_LynModeDeathFadeToBlack(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
 
-	StartLockingFadeFromBlack(GetLynModeDeathFlag() ? 0x10 : 4, proc);
+	StartLockingFadeToBlack(GetLynModeDeathFlag() ? 0x10 : 4, proc);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -2804,7 +2804,7 @@ int EvtCmd_FadeToWhite(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
 
-	sub_8014488(SCR_HI16(proc->script[0]), proc);
+	StartLockingFadeToWhite(SCR_HI16(proc->script[0]), proc);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -2813,7 +2813,7 @@ int EvtCmd_FadeFromWhite(struct EventProc *proc)
 	if ((proc->flags & EVENT_FLAG_SKIPPED) != 0)
 		return EVENT_CMDRET_CONTINUE;
 
-	sub_80144A0(SCR_HI16(proc->script[0]), proc);
+	StartLockingFadeFromWhite(SCR_HI16(proc->script[0]), proc);
 	return EVENT_CMDRET_YIELD;
 }
 
@@ -3492,7 +3492,7 @@ int EvtCmd_WmFadeToBlack(struct EventProc *proc)
 		return EVENT_CMDRET_CONTINUE;
 	}
 
-	StartSlowLockingFadeFromBlack(proc);
+	StartSlowLockingFadeToBlack(proc);
 	return EVENT_CMDRET_YIELD;
 }
 

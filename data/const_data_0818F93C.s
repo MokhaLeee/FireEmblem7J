@@ -1,17 +1,5 @@
 	.section .rodata
 
-	.global gUnk_0818F960
-gUnk_0818F960:	@ 0x0818F960
-	.incbin "FireEmblem7J.base.gba", 0x18F960, 0x18F980 - 0x18F960
-
-	.global gUnk_0818F980
-gUnk_0818F980:	@ 0x0818F980
-	.incbin "FireEmblem7J.base.gba", 0x18F980, 0x18F990 - 0x18F980
-
-	.global gUnk_0818F990
-gUnk_0818F990:	@ 0x0818F990
-	.incbin "FireEmblem7J.base.gba", 0x18F990, 0x18F9F0 - 0x18F990
-
 	.global Gfx_MiscUiGraphics
 Gfx_MiscUiGraphics:	@ 0x0818F9F0
 	.incbin "FireEmblem7J.base.gba", 0x18F9F0, 0x18FE70 - 0x18F9F0

@@ -1,3 +1,4 @@
+#pragma once
 #include "global.h"
 
 enum interpolate_method_idx
@@ -10,59 +11,51 @@ enum interpolate_method_idx
 	INTERPOLATE_RCUBIC,
 };
 
+struct CompressionHeader
+{
+	u32 type : 8;
+	u32 size : 24;
+};
+
+struct ChrBuffer
+{
+	u8 *dst;
+	int next_tile;
+};
+
 int Interpolate(int method, int lo, int hi, int x, int end);
-// ??? nullsub_33
+void nullsub_33(void);
 bool StringEquals(char const *strA, char const *strB);
 void StringCopy(char *dst, char const *src);
-// ??? sub_8013614
-// ??? sub_8013658
+void UnpackRaw(void const *src, void *dst);
+void DecompressViaGenericBuf(void const *src, void *dst);
 void Decompress(void const *src, void *dst);
 int GetDataSize(void const *data);
-// ??? sub_80136D0
-// ??? sub_80136E8
-// ??? sub_8013718
+void InitChrBuffer(struct ChrBuffer *buf, int arg_1, int arg_2);
+int DecompressToChrBuffer(struct ChrBuffer *buf, u8 *src);
+int ReserveChrTiles(struct ChrBuffer *buf, int arg_1);
 void Register2dChrMove(u8 const *img, u8 *vram, int width, int height);
 void Copy2dChr(void const *src, u8 *dst, int width, int height);
 void ApplyBitmap(u8 const *src, void *dst, int width, int height);
 void ApplyBitmapLine(u8 const *src, void *dst, int width);
-// ??? sub_80137F4
+void ApplyBitmapTile(u8 const *src, u32 *dst, int width);
 void PutAppliedBitmap(u16 *tm, int tileref, int width, int height);
-// ??? PutDigits
-// ??? sub_80138A0
-// ??? sub_80138A8
-// ??? sub_80138BC
-void sub_80138C8(s16 *array);
-void sub_80138E8(s16 *array, int x0, int y0, int x1, int y1);
-// ??? sub_8013970
-// ??? sub_8013A98
-// ??? nullsub_34
-// ??? sub_8013B24
-extern u16 const Pal_AllBlack[];
-extern u16 const Pal_AllWhite[];
-extern u16 const Pal_AllRed[];
-extern u16 const Pal_AllGreen[];
-extern u16 const Pal_AllBlue[];
-extern u16 const Pal_AllYellow[];
+void PutDigits(u16 *tm, char const *src, int tileref, int len);
+struct CounterProc
+{
+	/* 00 */ STRUCT_PAD(0x00, 0x4C);
+	/* 4C */ u16 unk_4C;
+};
 
-// ??? GetPalFadeSt
-void sub_8013B4C(int a, int b, int c);
-// ??? SetPalFadeStClkEnd1
-// ??? SetPalFadeStClkEnd2
-// ??? SetPalFadeStClkEnd3
-int GetPalFadeStClkEnd1(void);
-int GetPalFadeStClkEnd2(void);
-int GetPalFadeStClkEnd3(void);
-void ArchiveCurrentPalettes(void);
-void ArchivePalette(int index);
-void WriteFadedPaletteFromArchive(int red, int green, int blue, u32 mask);
-// ??? sub_8013E84
-// ??? sub_8013E8C
-void StartEventPaletteFade(int a, int b, int c, int d, int e, int f, int g, int h, ProcPtr parent); // fe8u: sub_8013800
-bool EventPaletteFadeExists(void); // fe8u: sub_8013844
-// ??? SpacialSeTest_OnInit
-// ??? SpacialSeTest_OnLoop
-// ??? StartSpacialSeTest
-// ??? nullsub_35
+void sub_80138A0(struct CounterProc *unk, int value);
+void sub_80138A8(struct CounterProc *unk);
+void sub_80138BC(struct CounterProc *unk);
+void ClearScanlineBounds(s16 *array);
+void AddScanlineEdge(s16 *buf, int x1, int y1, int x2, int y2);
+struct Vec2 *GetCircleScanlineBounds(int arg_0);
+void DarkenPals(int reduction);
+void nullsub_34(void);
+void sub_8013B24(char const *str);
 
 struct PalFadeSt
 {
@@ -74,127 +67,221 @@ struct PalFadeSt
 	/* 2C */ u16 clock_stop;
 };
 
+struct PalFadeSt *GetPalFadeSt(void);
+void SetPalFadeStClkEnd1(int end);
+void SetPalFadeStClkEnd2(int end);
+void SetPalFadeStClkEnd3(int end);
+int GetPalFadeStClkEnd1(void);
+int GetPalFadeStClkEnd2(void);
+int GetPalFadeStClkEnd3(void);
+void SetPalFadeStClkEnd(int end1, int end2, int end3);
+void ArchiveCurrentPalettes(void);
+void ArchivePalette(int index);
+void WriteFadedPaletteFromArchive(int red, int green, int blue, u32 mask);
+void StartEventPaletteFade(int start_red, int start_green, int start_blue, int end_red, int end_green, int end_blue, int mask, int step, ProcPtr parent);
+bool EventPaletteFadeExists(void);
+void StartSpacialSeTest(void);
+void nullsub_35(void);
 void StartPalFadeToBlack(int palid, int duration, ProcPtr parent);
 void StartPalFadeToWhite(int palid, int duration, ProcPtr parent);
 struct PalFadeSt *StartPalFade(u16 const *colors, int pal, int duration, ProcPtr parent);
-// ??? sub_8014080
-// ??? sub_8014090
-// ??? sub_8014094
+void EndPalFade(void);
+void SetPalFadeStop(struct PalFadeSt *st, int val);
 void SetBlackPal(int palid);
-// ??? sub_801419C
-// ??? sub_80141BC
-// ??? sub_80141D4
-// ??? sub_80141EC
-// ??? sub_8014264
-// ??? sub_80142A8
-// ??? sub_8014334
-// ??? sub_8014374
-// ??? sub_80143A4
-// ??? FadeExists
-// ??? StartFadeFromBlack
-// ??? StartLockingFadeToBlack
-void StartLockingFadeFromBlack(int speed, ProcPtr parent);
-void sub_8014470(int speed, ProcPtr parent);
-void sub_8014488(int speed, ProcPtr parent);
-void sub_80144A0(int speed, ProcPtr parent);
+void SetWhitePal(int palid);
+void SetAllBlackPals(void);
+void SetAllWhitePals(void);
+void FadeToBlack_OnInit(struct Proc *proc);
+void FadeToCommon_OnLoop(struct Proc *proc);
+void FadeFromBlack_OnInit(struct Proc *proc);
+void FadeFromCommon_OnLoop(struct Proc *proc);
+void FadeToWhite_OnInit(struct Proc *proc);
+void FadeFromWhite_OnInit(struct Proc *proc);
+bool FadeExists(void);
+void StartFadeToBlack(int q4_speed);
+void StartFadeFromBlack(int q4_speed);
+void StartLockingFadeToBlack(int q4_speed, ProcPtr parent);
+void StartLockingFadeFromBlack(int q4_speed, ProcPtr parent);
+void StartLockingFadeToWhite(int q4_speed, ProcPtr parent);
+void StartLockingFadeFromWhite(int q4_speed, ProcPtr parent);
+void StartMidFadeToBlack(void);
+void StartSlowFadeToBlack(void);
+void StartFastFadeToBlack(void);
 void StartMidFadeFromBlack(void);
 void StartSlowFadeFromBlack(void);
-// ??? StartFastFadeFromBlack
+void StartFastFadeFromBlack(void);
 void StartMidLockingFadeToBlack(ProcPtr parent);
-// ??? StartSlowLockingFadeToBlack
-// ??? StartFastLockingFadeToBlack
+void StartSlowLockingFadeToBlack(ProcPtr parent);
+void StartFastLockingFadeToBlack(ProcPtr parent);
 void StartMidLockingFadeFromBlack(ProcPtr parent);
 void StartSlowLockingFadeFromBlack(ProcPtr parent);
-// ??? StartFastLockingFadeFromBlack
-void sub_8014530(ProcPtr parent);
-// ??? sub_8014540
-// ??? sub_8014550
-// ??? sub_8014560
-// ??? sub_8014570
-// ??? sub_8014580
-// ??? sub_8014598
-// ??? sub_80145B0
-// ??? sub_80145C8
-// ??? sub_80145E0
-// ??? sub_80145F8
-// ??? sub_801460C
-// ??? sub_8014620
-// ??? sub_8014634
-// ??? sub_8014648
-// ??? sub_8014660
-// ??? sub_8014678
-void sub_8014690(ProcPtr proc);
-// ??? sub_80146A8
-// ??? sub_80146C0
-// ??? sub_80146D4
-// ??? sub_80146E8
-// ??? sub_8014700
-void sub_8014714(ProcPtr proc);
-// ??? sub_8014728
-// ??? sub_801473C
-// ??? sub_8014750
-// ??? sub_8014764
-// ??? sub_8014778
-void sub_801478C(ProcPtr proc);
-// ??? sub_80147A0
-void WaitForFade(ProcPtr proc);
-// ??? sub_80147D4
-// ??? StartFadeCore
-// ??? sub_8014834
-// ??? sub_8014844
-// ??? sub_8014850
-// ??? sub_8014874
-// ??? sub_80148C0
-// ??? sub_80148D4
-// ??? sub_80148E4
-// ??? sub_8014900
-// ??? sub_8014970
+void StartFastLockingFadeFromBlack(ProcPtr parent);
+void StartSlowLockingFadeToWhite(ProcPtr parent);
+void StartSlowLockingFadeFromWhite(ProcPtr parent);
+void FadeToBlackWithCallBack_Speed04(ProcPtr parent);
+void FadeToBlackWithCallBack_Speed08(ProcPtr parent);
+void FadeToBlackWithCallBack_Speed10(ProcPtr parent);
+void FadeToBlackWithCallBack_Speed20(ProcPtr parent);
+void FadeToBlackWithCallBack_Speed40(ProcPtr parent);
+void FadeFromBlackSpeed08(ProcPtr parent);
+void FadeFromBlackSpeed10(ProcPtr parent);
+void FadeFromBlackSpeed20(ProcPtr parent);
+void FadeFromBlackSpeed40(ProcPtr parent);
+void FadeInBlackWithCallBack_Speed04(ProcPtr parent);
+void FadeInBlackWithCallBack_Speed08(ProcPtr parent);
+void FadeInBlackWithCallBack_Speed10(ProcPtr parent);
+void FadeInBlackWithCallBack_Speed20(ProcPtr proc);
+void FadeInBlackWithCallBack_Speed40(ProcPtr parent);
+void FadeInBlackSpeed04(ProcPtr parent);
+void FadeInBlackSpeed08(ProcPtr parent);
+void FadeInBlackSpeed08Unk(ProcPtr parent);
+void FadeInBlackSpeed10(ProcPtr parent);
+void FadeInBlackSpeed20(ProcPtr proc);
+void FadeInBlackSpeed40(ProcPtr parent);
+void FadeFromWhiteSpeed10(ProcPtr parent);
+void FadeToWhiteSpeed10(ProcPtr parent);
+void FadeFromWhiteSpeed08(ProcPtr parent);
+void StartColorFadeFromWhite04(ProcPtr parent);
+void StartColorFadeFromWhite08(ProcPtr proc);
+void FadeToWhiteWithCallBack_Speed08(ProcPtr parent);
+void WhileFadeExists(ProcPtr proc);
+void StartFastFadeWithCallback(ProcPtr parent, void *func);
+
+struct FadeCoreProc
+{
+	/* 00 */ PROC_HEADER;
+	/* 29 */ STRUCT_PAD(0x29, 0x4C);
+	/* 4C */ void (*on_end)(void);
+	/* 50 */ STRUCT_PAD(0x50, 0x54);
+	/* 54 */ int speed;
+	/* 58 */ int looper;
+	/* 5C */ int counter;
+};
+
+void StartFadeCore(int kind, int speed, ProcPtr parent, void *end_callback);
+void EndFadeCore(void);
+void ColFade_Init(struct FadeCoreProc *proc);
+void ColFade_Loop(struct FadeCoreProc *proc);
+bool ColFade_Step(struct FadeCoreProc *proc);
+void DisableObjPaletteFade(void);
+void DisablePaletteFadeRange(int a, int b);
+void RemoveFadeCoreCallBack(void);
+void Fade_CommonCallBack(void);
+void FadeToWhiteCallback(void);
 void StartTemporaryLock(ProcPtr proc, int arg_1);
-// ??? sub_80149D0
-int sub_80149EC(int number, char *buf);
-// ??? sub_8014AB0
-// ??? PutString
-// ??? sub_8014B58
-// ??? sub_8014B68
-// ??? sub_8014BA4
-// ??? sub_8014BBC
-// ??? sub_8014BD4
-// ??? sub_8014C38
-// ??? sub_8014CA0
-// ??? sub_8014D78
-// ??? sub_8014E24
-// ??? sub_8014EE4
-// ??? CallDelayed_OnLoop
-// ??? CallDelayedArg_OnLoop
-void CallDelayed(void (*)(), int);
-void CallDelayedArg(void (*func)(intptr_t arg), intptr_t arg, int delay);
-// ??? sub_8014FEC
-// ??? sub_8015000
-// ??? sub_8015010
-// ??? StartPartialGameLock
-// ??? sub_8015044
-// ??? sub_8015068
-// ??? sub_80150A0
-void sub_80150CC(u16 const *src, u16 *dst, int size, u16 tileref);
-// ??? sub_80150F0
-// ??? sub_801514C
-// ??? sub_80151D4
-// ??? PlaySeSpacial
-// ??? PlaySeDelayed
-// ??? sub_8015274
-// ??? sub_8015294
-// ??? sub_80152A4
-// ??? sub_80152B4
-// ??? sub_801530C
-// ??? sub_8015324
-// ??? sub_8015374
-// ??? sub_80153C0
-// ??? sub_8015530
-// ??? sub_8015550
-// ??? sub_8015584
-// ??? sub_80155D0
-// ??? sub_8015618
-// ??? nullsub_36
-// ??? sub_8015664
-// ??? sub_8015688
-// ??? sub_80156C0
+void TemporaryLock_OnLoop(struct Proc *proc);
+int NumberToString(int number, char *buf);
+struct Text *PutStringCentered(u16 *tm, int color, int width, char const *str);
+struct Text *PutString(u16 *tm, int color, char const *str);
+
+struct ProcPaletteAnimator
+{
+	/* 00 */ PROC_HEADER;
+	/* 2C */ u16 const *colors;
+	/* 30 */ u16 palOffset;
+	/* 32 */ u16 colorCount;
+	/* 34 */ u16 clock_end;
+	/* 36 */ u16 clock;
+	/* 38 */ u16 counter;
+	/* 3A */ u16 reverseOrder;
+};
+
+void DeleteAllPaletteAnimator(void);
+ProcPtr StartPaletteAnimatorExt(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
+void StartPaletteAnimatorReverse(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
+void StartPaletteAnimatorNormal(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
+void PaletteAnimator_Loop(struct ProcPaletteAnimator *proc);
+void PutClippedTileRect(u16 *tm, int x, int y, u16 tileref, int width, int height);
+void PutClippedTileMap(u16 *tm, int x, int y, u16 tileref, int width, int height, u16 const *src, bool hflip);
+void PutClippedTileMapFrame(u16 *tm, int x, int y, u16 tileref, int width, int height, u16 const *src, int frame);
+void PutClippedTsaFrame(u16 *tm, int x, int y, u16 tileref, int width, int height, u8 const *src, int frame);
+void PutClippedTsa(u16 *tm, int x, int y, u32 const *arg_3, u16 tileref);
+
+struct CallDelayedProc
+{
+	/* 00 */ PROC_HEADER;
+	/* 2C */ void (*func)();
+	/* 30 */ intptr_t arg; // an int or a pointer
+	/* 34 */ int clock;
+};
+
+void CallDelayed_OnLoop(struct CallDelayedProc *proc);
+void CallDelayedArg_OnLoop(struct CallDelayedProc *proc);
+void CallDelayed(void (*func)(void), int delay);
+void CallDelayedArg(void (*func)(intptr_t), intptr_t arg, int delay);
+void ClearTm(u8 *out, int size);
+void SetTm_unused(u8 *out, int size, int value);
+void SetTm(u16 *out, int size, int value);
+void StartPartialGameLock(ProcPtr proc);
+void PartialGameLock_OnLoop(struct Proc *proc);
+void VramCopy(u8 const *src, u8 *dst, int size);
+void VramCopyInRaw(u8 const *src, u8 *dst, int width, int height);
+void PutTmLinear(u16 const *src, u16 *dst, int size, u16 tileref);
+u16 *GetTmOffsetById(int bgid, int x, int y);
+void Clear4bppFirstTm(void);
+int Screen2Pan(int x);
+void PlaySeSpacial(int song, int x);
+void PlaySeDelayed(int song, int delay);
+void PlaySeFunc(intptr_t song);
+void _StartBgm(short song);
+void _FadeBgmOut(short speed);
+void BrightenPalette(int palid);
+void SioMemCpy(void const *src, void *dst, int size);
+void PutDrawTextCentered(struct Text *text, int x, int y, char const *str, int width);
+void VecMulMat(int const *vec, int const *mat, int *ovec);
+void MatMulMat(int const *lmat, int const *rmat, int *omat);
+void MatIdent(int *mat);
+void MatCopy(int const *src, int *dst);
+void MatRotA(int *mat, short angle);
+void MatRotB(int *mat, short angle);
+void MatRotC(int *mat, short angle);
+void nullsub_36(void);
+int VecDotVec(int const *lvec, int const *rvec);
+void VecCrossVec(int const *lvec, int const *rvec, int *ovec);
+int MatDet2(int a, int b, int c, int d);
+
+struct EventPaletteFadeProc
+{
+	PROC_HEADER;
+
+	int start_red, start_green, start_blue;
+	int end_red, end_green, end_blue;
+	int progress, step;
+	u32 mask;
+};
+
+struct ProcSpacialSeTest
+{
+	PROC_HEADER;
+
+	/* 29 */ STRUCT_PAD(0x29, 0x64);
+	/* 64 */ short unk64;
+	/* 66 */ short unk66;
+};
+
+struct PalFadeProc
+{
+	/* 00 */ PROC_HEADER;
+	/* 2C */ struct PalFadeSt *st;
+};
+
+struct FadeKindEnt
+{
+	ProcPtr (*spawn_proc)(const struct ProcCmd *script, ProcPtr parent);
+	void (*setup_color_fade)(s8 component_step);
+	int unit;
+};
+
+extern struct PalFadeSt sPalFadeSt[0x20];
+extern struct Text sPutStringText;
+extern u16 const Pal_AllBlack[];
+extern u16 const Pal_AllWhite[];
+extern u16 const Pal_AllRed[];
+extern u16 const Pal_AllGreen[];
+extern u16 const Pal_AllBlue[];
+extern u16 const Pal_AllYellow[];
+void PalFade_OnLoop(struct PalFadeProc *proc);
+void SpacialSeTest_OnInit(struct ProcSpacialSeTest *proc);
+void SpacialSeTest_OnLoop(struct ProcSpacialSeTest *proc);
+void EventPaletteFade_OnInit(struct EventPaletteFadeProc *proc);
+void EventPaletteFade_OnLoop(struct EventPaletteFadeProc *proc);

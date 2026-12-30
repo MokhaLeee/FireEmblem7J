@@ -293,7 +293,7 @@ gUnk_08D8B4F8:	@ 0x08D8B4F8
 	.word sub_80877FC
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_8014728
+	.word FadeInBlackSpeed40
 	@ PROC_YIELD
 	.short 0xe, 0x0
 	.word 0x0
@@ -308,7 +308,7 @@ gUnk_08D8B4F8:	@ 0x08D8B4F8
 	.word 0x0
 	@ PROC_CALL
 	.short 0x2, 0x0
-	.word sub_80146A8
+	.word FadeInBlackWithCallBack_Speed40
 	@ PROC_YIELD
 	.short 0xe, 0x0
 	.word 0x0

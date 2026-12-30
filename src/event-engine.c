@@ -88,7 +88,7 @@ void FadeFromBg_FadeToBlack(ProcPtr proc)
 	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
 
 	if ((parent->flags & EVENT_FLAG_SKIPPED) == 0)
-		StartMidLockingFadeFromBlack(proc);
+		StartMidLockingFadeToBlack(proc);
 }
 
 void FadeFromBg_FadeFromBlack(ProcPtr proc)
@@ -96,7 +96,7 @@ void FadeFromBg_FadeFromBlack(ProcPtr proc)
 	struct EventProc *parent = ((struct Proc *)proc)->proc_parent;
 
 	if ((parent->flags & EVENT_FLAG_SKIPPED) == 0)
-		sub_8014530(proc);
+		StartMidLockingFadeFromBlack(proc);
 }
 
 void FadeFromBg_ClearScreen(void)
@@ -127,9 +127,9 @@ void FadeFromSkip_Start(ProcPtr proc)
 
 	if ((parent->flags & EVENT_FLAG_SKIPPED) != 0) {
 		if (parent->unk_4D)
-			sub_8014470(0x20, proc);
+			StartLockingFadeFromBlack(0x20, proc);
 	} else {
-		sub_8014530(proc);
+		StartMidLockingFadeFromBlack(proc);
 	}
 }
 
@@ -266,7 +266,7 @@ void Event_MaybeEndMapMain(struct EventProc *proc)
 
 void sub_800B0D4(struct EventProc *proc)
 {
-	sub_8014900();
+	Fade_CommonCallBack();
 	Proc_EndEach(gUnk_08BFFD4C);
 
 	if (proc->background == -1)

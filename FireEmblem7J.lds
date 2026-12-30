@@ -287,6 +287,7 @@ SECTIONS
 		. = 0x02A5AA; gEventSavedPosY = .;
 		. = 0x02A5B0;
 		. = ALIGN(4); src/msg.o(ewram_data);
+		. = 0x02B5B4; sPalFadeSt = .;
 		. = 0x02BBB4;
 		. = ALIGN(4); src/bm.o(ewram_data);
 		. = 0x02BD44; gActiveUnitId = .;
@@ -451,6 +452,7 @@ SECTIONS
 		. = 0x00010C; gPopupNumber = .;
 		. = 0x000110;
 		. = ALIGN(4); src/sprite-anim.o(.bss);
+		. = 0x000430; sPutStringText = .;
 		. = 0x000438; sInitializingMap = .;
 		. = 0x000440; sBmMapMovementPool = .;
 		. = 0x000BF8; sBmMapRangePool = .;
@@ -579,7 +581,7 @@ SECTIONS
 		src/sprite-anim.o(.text);
 		src/game-ctrl.o(.text);
 		src/msg.o(.text);
-		asm/utils.o(.text);
+		src/utils.o(.text);
 		src/bm.o(.text);
 		src/item.o(.text);
 		src/unit.o(.text);
@@ -861,6 +863,8 @@ SECTIONS
 		. = ALIGN(4); data/const_data_080C7334.o(.rodata)
 		. = ALIGN(4); src/face.o(.rodata)
 		. = ALIGN(4); src/talk.o(.rodata)
+		. = ALIGN(4); data/const_data_0818F960.o(.rodata)
+		. = ALIGN(4); src/utils.o(.rodata)
 		. = ALIGN(4); data/const_data_0818F93C.o(.rodata)
 		. = ALIGN(4); data/EventCallfx_SpriteAnim_SpawnAssassin.o(.rodata)
 		. = ALIGN(4); data/EventCallfx_SpriteAnim_SpawnAssassinAp.o(.rodata)
@@ -964,7 +968,7 @@ SECTIONS
 		. = ALIGN(4); src/eventscr_spriteanim.o(.data)
 		. = ALIGN(4); src/sprite-anim.o(.data)
 		. = ALIGN(4); src/game-ctrl.o(.data)
-		. = ALIGN(4); data/data.o(.data)
+		. = ALIGN(4); src/utils.o(.data)
 		. = ALIGN(4); src/bm.o(.data)
 		. = ALIGN(4); data/data_08C01FE4.o(.data)
 		. = ALIGN(4); src/player-phase.o(.data)

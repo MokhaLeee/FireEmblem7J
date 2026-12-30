@@ -67,8 +67,8 @@ PROC_LABEL(2),
     PROC_CALL(RenderMap),
     PROC_CALL(StartMapSongBgm),
 
-    PROC_CALL(StartMidLockingFadeToBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeFromBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_GOTO(3),
 
@@ -76,8 +76,8 @@ PROC_LABEL(4),
     PROC_CALL(RenderMap),
     PROC_CALL(StartMapSongBgm),
 
-    PROC_CALL(StartMidLockingFadeToBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeFromBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_REPEAT(BmMain_ResumePlayerPhase),
     PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
@@ -95,8 +95,8 @@ PROC_LABEL(6),
     PROC_CALL(RenderMap),
     PROC_CALL(StartMapSongBgm),
 
-    PROC_CALL(StartMidLockingFadeToBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeFromBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_GOTO(7),
 
@@ -104,8 +104,8 @@ PROC_LABEL(5),
     PROC_CALL(RenderMap),
     PROC_CALL(StartMapSongBgm),
 
-    PROC_CALL(StartMidLockingFadeToBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeFromBlack),
+    PROC_REPEAT(WhileFadeExists),
 
     PROC_START_CHILD_BLOCKING(ProcScr_AiPhase_Berserk),
 

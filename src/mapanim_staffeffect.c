@@ -26,14 +26,14 @@ void sub_8071F3C(struct ManimEffectProc *proc)
 	proc->frame = 0;
 	proc->timer = 0;
 
-	sub_8014BA4(gUnk_083FD3D8, 0x80, 0x20, 2, proc);
+	StartPaletteAnimatorReverse(gUnk_083FD3D8, 0x80, 0x20, 2, proc);
 }
 
 void sub_8072074(struct ManimEffectProc *proc)
 {
 	if (proc->timer > 2) {
-		sub_8014B58();
-		sub_8014BBC(gUnk_083FD3D8, 0x80, 0x20, 4, proc);
+		DeleteAllPaletteAnimator();
+		StartPaletteAnimatorNormal(gUnk_083FD3D8, 0x80, 0x20, 4, proc);
 
 		Decompress(gUnk_083FD418, (void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20);
 
@@ -62,7 +62,7 @@ void sub_80721A4(ProcPtr proc)
 
 void sub_80721C8(struct ManimEffectProc *proc)
 {
-	sub_8014B58();
+	DeleteAllPaletteAnimator();
 
 	TmFill(gBg2Tm, 0);
 	EnableBgSync(BG2_SYNC_BIT);
@@ -110,7 +110,7 @@ void sub_8072398(ProcPtr proc)
 
 void sub_80723BC(struct ManimShineProc *proc)
 {
-	sub_8014C38(gBg2Tm, proc->x, proc->y, TILEREF(0x140, 4), proc->size, proc->size);
+	PutClippedTileRect(gBg2Tm, proc->x, proc->y, TILEREF(0x140, 4), proc->size, proc->size);
 
 	EnableBgSync(BG2_SYNC_BIT);
 	SetBlendConfig(1, 0, 0x10, 0);
@@ -190,7 +190,7 @@ void sub_80726B8(struct ManimEffectProc *proc)
 
 void sub_80727BC(struct ManimEffectProc *proc)
 {
-	sub_8014D78(
+	PutClippedTileMapFrame(
 		gBg2Tm,
 		proc->x / 8 - 3,
 		proc->y / 8 - 3,
@@ -241,7 +241,7 @@ void sub_807296C(struct ManimAnimatorProc *proc)
 
 	Decompress(proc->img, (void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20);
 
-	sub_8014C38(
+	PutClippedTileRect(
 		gBg2Tm,
 		(SCREEN_TILE_X(proc->unit->xPos) << 1) - 2,
 		(SCREEN_TILE_Y(proc->unit->yPos) << 1) - 2,
@@ -249,7 +249,7 @@ void sub_807296C(struct ManimAnimatorProc *proc)
 
 	EnableBgSync(BG2_SYNC_BIT);
 
-	sub_8014BBC(proc->pal, 4 * 0x20, 0x20, 4, proc);
+	StartPaletteAnimatorNormal(proc->pal, 4 * 0x20, 0x20, 4, proc);
 
 	proc->ca = 0;
 	proc->cb = 0x10;
@@ -299,7 +299,7 @@ void sub_8072C10(struct ManimAnimatorProc *proc)
 
 void sub_8072D74(ProcPtr proc)
 {
-	sub_8014B58();
+	DeleteAllPaletteAnimator();
 
 	TmFill(gBg2Tm, 0);
 	EnableBgSync(BG2_SYNC_BIT);
@@ -312,7 +312,7 @@ void sub_8072E0C(ProcPtr proc)
 {
 	SetOnHBlankA(NULL);
 
-	sub_8014B58();
+	DeleteAllPaletteAnimator();
 
 	TmFill(gBg2Tm, 0);
 	EnableBgSync(BG2_SYNC_BIT);
@@ -344,7 +344,7 @@ void sub_8072F18(struct ManimEffectProc *proc)
 
 void sub_8072F70(struct ManimEffectProc *proc)
 {
-	sub_8014D78(
+	PutClippedTileMapFrame(
 		gBg2Tm,
 		proc->x - 1,
 		proc->y - 3,
@@ -380,9 +380,9 @@ void sub_80730DC(struct ManimEffectProc *proc)
 	Decompress(gUnk_083FD7F4, OBJ_VRAM0 + 0x1C0 * 0x20);
 	ApplyPalette(gUnk_083FDAAC, 0x10 + 4);
 
-	sub_801419C(4);
-	sub_8015010((void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20, 0x20 / sizeof(u16), 0xFFFF);
-	sub_8015010(gBg2Tm, 0x400, TILEREF(0x140, 4));
+	SetWhitePal(4);
+	SetTm((void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20, 0x20 / sizeof(u16), 0xFFFF);
+	SetTm(gBg2Tm, 0x400, TILEREF(0x140, 4));
 
 	EnableBgSync(BG2_SYNC_BIT);
 
@@ -501,7 +501,7 @@ void sub_8073648(struct ManimEffectProc *proc)
 		0xFF,
 	};
 
-	sub_8014E24(
+	PutClippedTsaFrame(
 		gBg2Tm,
 		proc->x / 8 - 2, proc->y / 8 - 9,
 		TILEREF(0x140, 4),
@@ -560,7 +560,7 @@ void sub_80738E0(struct ManimEffectProc *proc)
 		0xFF,
 	};
 
-	sub_8014E24(
+	PutClippedTsaFrame(
 		gBg2Tm,
 		proc->x / 8 - 2, proc->y / 8 - 9,
 		TILEREF(0x140, 4),
@@ -687,7 +687,7 @@ void sub_8073ED8(struct ManimEffectProc *proc)
 {
 	PlaySeSpacial(0x84, proc->x);
 
-	sub_8014C38(gBg2Tm, proc->x / 8 - 2, proc->y / 8 - 2, TILEREF(0x140, 4), 4, 4);
+	PutClippedTileRect(gBg2Tm, proc->x / 8 - 2, proc->y / 8 - 2, TILEREF(0x140, 4), 4, 4);
 
 	EnableBgSync(BG2_SYNC_BIT);
 
@@ -740,7 +740,7 @@ void sub_807419C(struct ManimEffectProc *proc)
 		0xFF,
 	};
 
-	sub_8014E24(
+	PutClippedTsaFrame(
 		gBg2Tm,
 		proc->x / 8 - 2, proc->y / 8 - 8,
 		TILEREF(0x140, 4),
@@ -779,7 +779,7 @@ void sub_8074300(struct ManimEffectProc *proc)
 	SetBgOffset(2, 0, 0);
 	Decompress(gUnk_083FDB40, (void *)(VRAM) + GetBgChrOffset(2) + 0x140 * 0x20);
 
-	sub_8014E24(
+	PutClippedTsaFrame(
 		gBg2Tm,
 		proc->x / 8 - 2, proc->y / 8 - 2,
 		TILEREF(0x140, 4),
@@ -790,7 +790,7 @@ void sub_8074300(struct ManimEffectProc *proc)
 	Decompress(gUnk_083FDACC, OBJ_VRAM0 + 0x1C0 * 0x20);
 	ApplyPalette(gUnk_083FDB20, 0x10 + 4);
 
-	sub_8014BA4(gUnk_083FDC40, 0x20 * 4, 0x20, 4, proc);
+	StartPaletteAnimatorReverse(gUnk_083FDC40, 0x20 * 4, 0x20, 4, proc);
 
 	InitScanlineEffect();
 	StartScanlineWindowEffect();

@@ -233,7 +233,7 @@ void M4aPlayWithPostionCtrl(int songid, int x, int flag)
 
 		info = gMPlayTable[gSongTable[songid].ms].info;
 		m4aMPlayImmInit(info);
-		MPlayPanpotControl(info, 0xFFFF, sub_80151D4(x));
+		MPlayPanpotControl(info, 0xFFFF, Screen2Pan(x));
 	}
 }
 

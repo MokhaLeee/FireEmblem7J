@@ -7,8 +7,8 @@ struct ProcCmd CONST_DATA ProcScr_SwingSwordfx[] = {
     PROC_CALL(SwingSwordfx_Init),
     PROC_SLEEP(6),
     PROC_REPEAT(SwingSwordfx_Loop),
-    PROC_CALL(StartMidFadeFromBlack),
-    PROC_REPEAT(WaitForFade),
+    PROC_CALL(StartMidFadeToBlack),
+    PROC_REPEAT(WhileFadeExists),
     PROC_CALL(SwingSwordfx_End),
     PROC_END,
 };

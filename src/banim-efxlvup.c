@@ -474,12 +474,12 @@ void PutEkrLvupStatGainLabelGfx1(int stat_num, int stat_gain)
 	if (chr < 0)
 		chr_this_stat = -chr;
 
-	sub_8015068(img + OAM2_CHR(chr_this_stat) * CHR_SIZE,
+	VramCopy(img + OAM2_CHR(chr_this_stat) * CHR_SIZE,
 		(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x2C) << 5), 2 * CHR_SIZE);
 
 	chr_this_stat = chr >= 0 ? chr : -chr;
 
-	sub_8015068(img + OAM2_CHR((chr_this_stat) + 0x20) * CHR_SIZE,
+	VramCopy(img + OAM2_CHR((chr_this_stat) + 0x20) * CHR_SIZE,
 		(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x4C) << 5), 2 * CHR_SIZE);
 }
 
@@ -494,23 +494,23 @@ void PutEkrLvupStatGainLabelGfx2(int chr, int stat_gain)
 	img2 = Img_EkrLvupNumBig;
 
 	if (chr >= 0) {
-		sub_8015068(img2 + 0x18 * CHR_SIZE,
+		VramCopy(img2 + 0x18 * CHR_SIZE,
 			(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x2C) << 5), 2 * CHR_SIZE);
-		sub_8015068(img2 + 0x38 * CHR_SIZE,
+		VramCopy(img2 + 0x38 * CHR_SIZE,
 			(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x4C) << 5), 2 * CHR_SIZE);
 	} else {
-		sub_8015068(img2 + 0x1A * CHR_SIZE,
+		VramCopy(img2 + 0x1A * CHR_SIZE,
 			(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x2C) << 5), 2 * CHR_SIZE);
-		sub_8015068(img2 + 0x3A * CHR_SIZE,
+		VramCopy(img2 + 0x3A * CHR_SIZE,
 			(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x4C) << 5), 2 * CHR_SIZE);
 	}
 
 	chr_this_stat = chr >= 0 ? chr : -chr;
-	sub_8015068(img1 + OAM2_CHR(chr_this_stat) * CHR_SIZE,
+	VramCopy(img1 + OAM2_CHR(chr_this_stat) * CHR_SIZE,
 		(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x2D) << 5), CHR_SIZE);
 
 	chr_this_stat_2 = chr >= 0 ? chr : -chr;
-	sub_8015068(img1 + OAM2_CHR((chr_this_stat_2) + 0x20) * CHR_SIZE,
+	VramCopy(img1 + OAM2_CHR((chr_this_stat_2) + 0x20) * CHR_SIZE,
 		(u8 *)OBJ_VRAM0 + (OAM2_CHR(stat_gain + 0x4D) << 5), CHR_SIZE);
 }
 

@@ -34,7 +34,7 @@ int PreparePopup(struct PopupProc *proc)
 			break;
 
 		case POPUP_OP_NUM:
-			len += sub_80149EC(gPopupNumber, str) * 8;
+			len += NumberToString(gPopupNumber, str) * 8;
 			break;
 
 		case POPUP_OP_ITEM_ICON:
@@ -87,7 +87,7 @@ void PutPopup(struct PopupInstruction const *inst, struct Text text)
 	for (; inst->opcode != POPUP_OP_END; inst++) {
 		switch (inst->opcode) {
 		case POPUP_OP_NUM:
-			sub_80149EC(gPopupNumber, str);
+			NumberToString(gPopupNumber, str);
 			Text_DrawString(&text, str);
 			break;
 

@@ -196,12 +196,12 @@ void sub_8040D4C(void)
 			Text_SetColor(&gLinkArenaSt.texts[i], 0);
 
 			if (gLinkArenaSt.linking_status[i] < 5) {
-				sub_8015324(
+				PutDrawTextCentered(
 					&gLinkArenaSt.texts[i], 10, 5 + i * 3,
 					gUnk_08C07E68[gLinkArenaSt.linking_status[i]], 10);
 				ApplyPalette(gUnk_081CD9F8, 0x13 + i);
 			} else {
-				sub_8015324(&gLinkArenaSt.texts[i], 10, 5 + i * 3, gLinkArenaSt.unk_A1[i], 10);
+				PutDrawTextCentered(&gLinkArenaSt.texts[i], 10, 5 + i * 3, gLinkArenaSt.unk_A1[i], 10);
 				ApplyPalette(gUnk_081CD798 + 0x10 * i, 0x13 + i);
 			}
 

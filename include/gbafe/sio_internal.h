@@ -778,8 +778,6 @@ void SioMenuItem_SetArrowConfig(struct SioMenuItemProc *proc, int xLeft, int xRi
 void SioMenuItem_SetPosition(struct SioMenuItemProc *proc, s16 x, s16 y);
 extern struct SioMessage gUnknown_030045E0;
 
-void sub_801530C(void const *src, void *dst, int size);
-void sub_8015324(struct Text *text, int x, int y, char const *str, int width);
 
 struct AiCombatSimulationSt;
 struct AiState;

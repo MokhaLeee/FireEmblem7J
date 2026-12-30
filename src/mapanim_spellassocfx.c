@@ -15,7 +15,7 @@ void sub_80758E4(ProcPtr proc)
 	CpuFastCopy(gPal + 0x60, gManimSpellAssocPalBackup, 0x140);
 
 	for (i = 0; i < 10; i++)
-		sub_8014090(StartPalFade(Pal_AllBlack, i + 6, 0x3C, proc), 15);
+		SetPalFadeStop(StartPalFade(Pal_AllBlack, i + 6, 0x3C, proc), 15);
 }
 
 void sub_8075938(ProcPtr proc)

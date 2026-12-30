@@ -214,7 +214,7 @@ void sub_8070390(struct ManimInfoWindowProc *proc, int actor, int x_offset)
 
 	EnableBgSync(BG1_SYNC_BIT);
 
-	sub_8014AB0(
+	PutStringCentered(
 		gBg0Tm + ((gManimSt.actor[actor].hp_info_y << 5) + (gManimSt.actor[actor].hp_info_x + 1)),
 		0, 8, DecodeMsg(gManimSt.actor[actor].unit->pCharacterData->nameTextId));
 

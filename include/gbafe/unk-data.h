@@ -32,8 +32,6 @@ extern u16 Pal_NilsInDragonsGate[]; // pal
 // ??? gUnk_0818F93C
 // ??? gUnk_0818F958
 // ??? gUnk_0818F960
-// ??? gUnk_0818F980
-// ??? gUnk_0818F990
 extern u8 Gfx_MiscUiGraphics[];
 extern u16 Pal_MiscUiGraphics[];
 extern u8 Img_UiCursorHandTop[];
@@ -1607,22 +1605,6 @@ extern char gUnk_0842CFBC[];
 /* event.h */
 /* sprite-anim.h */
 
-// ??? gUnk_08C01B84
-// ??? gUnk_08C01BA4
-// ??? ProcScr_SpacialSeTest
-// ??? gUnk_08C01BDC
-// ??? gUnk_08C01BF4
-// ??? gUnk_08C01C14
-// ??? gUnk_08C01C34
-// ??? gUnk_08C01C54
-// ??? gUnk_08C01C74
-// ??? gUnk_08C01CA4
-// ??? gUnk_08C01CBC
-// ??? gUnk_08C01CC0
-// ??? gUnk_08C01CC4
-// ??? ProcScr_CallDelayed
-// ??? ProcScr_CallDelayedArg
-// ??? gUnk_08C01DAC
 // ??? gUnk_08C01DBC
 
 /* bm.h */

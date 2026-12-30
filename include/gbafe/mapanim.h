@@ -511,19 +511,6 @@ void Manim_SpellAssocResetPal(ProcPtr proc);
 
 /* external helpers used by the map animations */
 void PutDigits_int(u16 *tm, char *str, int tileref, int len) asm("PutDigits");
-void sub_8014AB0(u16 *tm, int color, int width, char const *str);
-void PutString(u16 *tm, int color, char const *str);
-void sub_8014B58(void);
-void sub_8014BA4(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
-void sub_8014BBC(u16 const *colors, int pal_offset, int pal_size, int interval, ProcPtr parent);
-void sub_8014C38(u16 *tm, int x, int y, u16 tileref, int width, int height);
-void sub_8014D78(u16 *tm, int x, int y, u16 tileref, int width, int height, u16 const *src, int arg_7);
-void sub_8014E24(u16 *tm, int x, int y, u16 tileref, int width, int height, u8 const *src, int arg_7);
-void sub_8015010(u16 *out, int size, int value);
-void sub_8015068(u8 const *src, u8 *dst, int size);
-void sub_801419C(int palid);
-void sub_8014090(struct PalFadeSt *st, int val);
-void PlaySeSpacial(int song, int x);
 s8 DidBattleUnitBreakWeapon(struct BattleUnit *bu);
 u8 GetWeaponAnimActorCount(u16 item);
 struct ProcCmd *GetWeaponAnimManimSpecialScr(u16 item);

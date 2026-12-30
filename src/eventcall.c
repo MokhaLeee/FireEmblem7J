@@ -1331,7 +1331,7 @@ EventScr const CONST_DATA gEvent_GameOver[] = {
 	EvtSleep(0x1E)
 	EvtAsmc(GameOver_FadeOutBgm)
 	EvtSleep(0xA)
-	EvtAsmc(StartSlowFadeFromBlack)
+	EvtAsmc(StartSlowFadeToBlack)
 	EvtSleep(0x50)
 	EvtAsmc(EndAllMus)
 	EvtGotoIfyFunc(0x1, GameOver_ShouldSkipScreen)
