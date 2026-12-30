@@ -56,19 +56,19 @@ s8 sub_803186C(void)
 	BmMapFill(gBmMapRange, 0);
 	GenerateUnitCompleteAttackRange(gActiveUnit);
 	gSubjectUnit = gActiveUnit;
-	sub_8023E3C(sub_80240AC);
+	ForEachUnitInRange(TryEnlistAttackUnitTarget);
 	return CountTargets() != 0;
 }
 
 s8 sub_80318B4(void)
 {
-	sub_80242C4(gActiveUnit);
+	ListRescueTargets(gActiveUnit);
 	return CountTargets() != 0;
 }
 
 s8 sub_80318D0(void)
 {
-	sub_80241F0(gActiveUnit);
+	ListTradeTargets(gActiveUnit);
 	return CountTargets() != 0;
 }
 

@@ -215,7 +215,7 @@ void AiStaffPhysicRescue(int itemIdx, s8 (*isEnemy)(struct Unit *unit))
 
 				BmMapFill(gBmMapRange, 0);
 
-				sub_801A6B4(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
+				MapAddInRange(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
 
 				if (AiFindGoodMovePositionWithinRange(&pos) == 0)
 					continue;
@@ -264,7 +264,7 @@ void AiStaffFortify(int itemIdx, s8 (*isEnemy)(struct Unit *unit))
 			if (gBmMapUnit[iy][ix] == 0 || gBmMapUnit[iy][ix] == gActiveUnitId) {
 				BmMapFill(gBmMapRange, 0);
 
-				sub_801A6B4(ix, iy, GetUnitMagRange(gActiveUnit), 1);
+				MapAddInRange(ix, iy, GetUnitMagRange(gActiveUnit), 1);
 
 				tempUnk = sub_8037960();
 
@@ -470,7 +470,7 @@ void AiStaffSilence(int itemIdx, s8 (*isEnemy)(struct Unit *unit))
 			if (tmp >= bestUnk) {
 				BmMapFill(gBmMapRange, 0);
 
-				sub_801A6B4(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
+				MapAddInRange(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
 
 				if (AiFindGoodMovePositionWithinRange(&pos) != 0) {
 					bestUnk = tmp;
@@ -532,7 +532,7 @@ void AiStaffSleepBerserk(int itemIdx, s8 (*isEnemy)(struct Unit *unit))
 
 			BmMapFill(gBmMapRange, 0);
 
-			sub_801A6B4(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
+			MapAddInRange(unit->xPos, unit->yPos, GetUnitMagRange(gActiveUnit), 1);
 
 			if (AiFindGoodMovePositionWithinRange(&pos) != 0) {
 				best = unit->level;

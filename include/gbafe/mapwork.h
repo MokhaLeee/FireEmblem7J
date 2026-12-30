@@ -40,7 +40,7 @@ void sub_801A3F0(u8 *begin, u8 *end);
 void UnitApplyWorkingMovementScript(struct Unit *unit, int x, int y);
 void sub_801A4DC(void);
 void sub_801A5C8(void);
-void sub_801A6B4(int x, int y, int range, int value);
+void MapAddInRange(int x, int y, int range, int value);
 void sub_801A7B8(int x, int y, int range, int value);
 void GenerateUnitCompleteAttackRange(struct Unit *unit);
 void sub_801B040(struct Unit *unit, int reach);

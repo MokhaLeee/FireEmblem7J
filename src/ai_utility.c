@@ -677,7 +677,7 @@ void AiMakeMoveRangeUnitPowerMaps(struct Unit *unit)
 			if (gBmMapMovement[iy][ix] > MAP_MOVEMENT_MAX)
 				continue;
 
-			sub_801A6B4(ix, iy, power, 1);
+			MapAddInRange(ix, iy, power, 1);
 		}
 	}
 }

@@ -25,7 +25,7 @@ void InitChapterMap(int chapterId)
 	BmMapFill(gBmMapTerrain, 0);
 
 	sub_8019654();
-	sub_802C100();
+	ApplyEnabledMapChanges();
 	RefreshTerrainMap();
 
 	if (gPlaySt.chapterIndex == 0x26)
@@ -95,19 +95,19 @@ void sub_80192D4(void)
 
 			switch (connexion) {
 			case 1:
-				gUnk_08C02570[iy][ix] = 0x2DC;
+				gBmMapBaseTiles[iy][ix] = 0x2DC;
 				break;
 
 			case 2:
-				gUnk_08C02570[iy][ix] = 0x2D8;
+				gBmMapBaseTiles[iy][ix] = 0x2D8;
 				break;
 
 			case 3:
-				gUnk_08C02570[iy][ix] = 0x358;
+				gBmMapBaseTiles[iy][ix] = 0x358;
 				break;
 
 			case 4:
-				gUnk_08C02570[iy][ix] = 0x35C;
+				gBmMapBaseTiles[iy][ix] = 0x35C;
 				break;
 			}
 		}
@@ -119,7 +119,7 @@ void RefreshAutoWaterShadows(void)
 	UnpackChapterMap(gBmMapBuffer, gPlaySt.chapterIndex);
 
 	sub_8019654();
-	sub_802C100();
+	ApplyEnabledMapChanges();
 	RefreshTerrainMap();
 	sub_80192D4();
 }
@@ -216,24 +216,24 @@ void sub_8019654(void)
 	u16 *tiles;
 	u16 *itBuffer;
 
-	rows = gUnk_08C02570;
+	rows = gBmMapBaseTiles;
 	tiles = gBmMapBuffer;
 
 	gBmMapSize.y++;
 
 	tiles++;
 
-	itBuffer = (u16 *)(gUnk_08C02570 + gBmMapSize.y);
+	itBuffer = (u16 *)(gBmMapBaseTiles + gBmMapSize.y);
 
 	for (iy = 0; iy < gBmMapSize.y; ++iy) {
 		rows[iy] = itBuffer;
 		itBuffer += gBmMapSize.x;
 
 		for (ix = 0; ix < gBmMapSize.x; ++ix)
-			gUnk_08C02570[iy][ix] = *tiles++;
+			gBmMapBaseTiles[iy][ix] = *tiles++;
 	}
 
-	tiles = gUnk_08C02570[iy - 1];
+	tiles = gBmMapBaseTiles[iy - 1];
 
 	for (ix = 0; ix < gBmMapSize.x; ++ix)
 		*tiles++ = 0;
@@ -247,20 +247,20 @@ void RefreshTerrainMap(void)
 
 	for (iy = 0; iy < gBmMapSize.y; ++iy)
 		for (ix = 0; ix < gBmMapSize.x; ++ix)
-			gBmMapTerrain[iy][ix] = gUnk_08C0256C[gUnk_08C02570[iy][ix] >> 2];
+			gBmMapTerrain[iy][ix] = gUnk_08C0256C[gBmMapBaseTiles[iy][ix] >> 2];
 
-	sub_802C140();
+	RefreshAllLightRunes();
 }
 
-int sub_80197A4(int x, int y)
+int GetTrueTerrainAt(int x, int y)
 {
-	return gUnk_08C0256C[gUnk_08C02570[y][x] >> 2];
+	return gUnk_08C0256C[gBmMapBaseTiles[y][x] >> 2];
 }
 
 void sub_80197C8(u16 *bg, int xTileMap, int yTileMap, int xBmMap, int yBmMap)
 {
 	u16 *out = bg + yTileMap * 0x40 + xTileMap * 2;
-	u16 *tile = sTilesetConfig + gUnk_08C02570[yBmMap][xBmMap];
+	u16 *tile = sTilesetConfig + gBmMapBaseTiles[yBmMap][xBmMap];
 
 	u16 base = gBmMapFog[yBmMap][xBmMap] ? (6 << 12) : (11 << 12);
 
@@ -466,7 +466,7 @@ void sub_8019C50(void)
 		gBmMapUnit[unit->yPos][unit->xPos] = i;
 
 		if (gPlaySt.chapterVisionRange)
-			sub_801A6B4(unit->xPos, unit->yPos, GetUnitFogViewRange(unit), 1);
+			MapAddInRange(unit->xPos, unit->yPos, GetUnitFogViewRange(unit), 1);
 	}
 
 	if (gPlaySt.faction != FACTION_RED) {
@@ -480,7 +480,7 @@ void sub_8019C50(void)
 				continue;
 
 			if (UNIT_CATTRIBUTES(unit) & CA_MAGICSEAL)
-				sub_801A6B4(unit->xPos, unit->yPos, 10, -1);
+				MapAddInRange(unit->xPos, unit->yPos, 10, -1);
 
 			if (gPlaySt.chapterVisionRange && !gBmMapFog[unit->yPos][unit->xPos]) {
 				gBmMapHidden[unit->yPos][unit->xPos] |= HIDDEN_BIT_UNIT;
@@ -503,7 +503,7 @@ void sub_8019C50(void)
 				continue;
 
 			if (UNIT_CATTRIBUTES(unit) & CA_MAGICSEAL)
-				sub_801A6B4(unit->xPos, unit->yPos, 10, -1);
+				MapAddInRange(unit->xPos, unit->yPos, 10, -1);
 
 			if (gPlaySt.chapterVisionRange) {
 				if (!gBmMapFog[unit->yPos][unit->xPos])
@@ -524,7 +524,7 @@ void sub_8019E24(void)
 	for (trap = GetTrap(0); trap->type != TRAP_NONE; ++trap) {
 		switch (trap->type) {
 		case TRAP_TORCHLIGHT:
-			sub_801A6B4(trap->xPos, trap->yPos, trap->extra, 1);
+			MapAddInRange(trap->xPos, trap->yPos, trap->extra, 1);
 			break;
 		}
 	}

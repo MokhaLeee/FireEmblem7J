@@ -529,7 +529,7 @@ void ExecMine(ProcPtr proc)
 {
 	BattleInitItemEffect(GetUnit(gActionSt.instigator), gActionSt.item_slot);
 
-	sub_802BF8C(gActionSt.x_target, gActionSt.y_target, TRAP_MINE, 0);
+	AddTrap(gActionSt.x_target, gActionSt.y_target, TRAP_MINE, 0);
 
 	BattleApplyItemEffect(proc);
 
@@ -542,7 +542,7 @@ void ExecLightRune(ProcPtr proc)
 {
 	BattleInitItemEffect(GetUnit(gActionSt.instigator), gActionSt.item_slot);
 
-	sub_802C6A8(gActionSt.x_target, gActionSt.y_target);
+	AddLightRune(gActionSt.x_target, gActionSt.y_target);
 
 	BattleApplyItemEffect(proc);
 
@@ -555,7 +555,7 @@ void ExecTorchStaff(ProcPtr proc)
 {
 	BattleInitItemEffect(GetUnit(gActionSt.instigator), gActionSt.item_slot);
 
-	sub_802BF8C(gActionSt.x_target, gActionSt.y_target, TRAP_TORCHLIGHT, 8);
+	AddTrap(gActionSt.x_target, gActionSt.y_target, TRAP_TORCHLIGHT, 8);
 
 	BattleApplyItemEffect(proc);
 	BeginBattleAnimations();

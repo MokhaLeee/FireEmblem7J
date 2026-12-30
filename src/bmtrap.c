@@ -99,27 +99,27 @@ int ExecTrap(ProcPtr proc, struct Unit *unit, int exec_type)
 	struct ProcBmTrap *proc2;
 
 	switch (GetPickTrapType(unit)) {
-	case TRAP_8:
+	case TRAP_STEP_FIRE:
 		proc2 = Proc_StartBlocking(gUnk_08C060B4, proc);
 		proc2->post_exec_type = exec_type;
 		proc2->unit = unit;
 		break;
 
 	case TRAP_MINE:
-		sub_802BFD0(sub_802BF58(unit->xPos, unit->yPos, TRAP_MINE));
+		RemoveTrap(GetTypedTrapAt(unit->xPos, unit->yPos, TRAP_MINE));
 		proc2 = Proc_StartBlocking(gUnk_08C06104, proc);
 		proc2->post_exec_type = exec_type;
 		proc2->unit = unit;
 		break;
 
 	case TRAP_FIRE_THIEF:
-		sub_802BFD0(GetTrapAt(unit->xPos, unit->yPos));
+		RemoveTrap(GetTrapAt(unit->xPos, unit->yPos));
 		PlaySoundEffect(0xB1);
 		StartItemIconPopup(proc, -1, DecodeMsg(0x6E8));
 		break;
 
 	case TRAP_MINE_ASSASSIN:
-		sub_802BFD0(GetTrapAt(unit->xPos, unit->yPos));
+		RemoveTrap(GetTrapAt(unit->xPos, unit->yPos));
 		PlaySoundEffect(0xB1);
 		StartItemIconPopup(proc, -1, DecodeMsg(0x6E9));
 		UnitAddItem(unit, MakeNewItem(ITEM_MINE));
@@ -182,23 +182,23 @@ void LoadChapterTraps(void)
 			break;
 
 		case TRAP_FIRETILE:
-			sub_802BFE4(data->xPos, data->yPos, data->turn_counter, data->turn);
+			AddFireTrap(data->xPos, data->yPos, data->turn_counter, data->turn);
 			break;
 
 		case TRAP_GAS:
-			sub_802C000(data->xPos, data->yPos, data->subtype, data->turn_counter, data->turn);
+			AddGasTrap(data->xPos, data->yPos, data->subtype, data->turn_counter, data->turn);
 			break;
 
-		case TRAP_8:
-			sub_802C058(data->xPos, data->yPos);
+		case TRAP_STEP_FIRE:
+			AddStepFireTrap(data->xPos, data->yPos);
 			break;
 
-		case TRAP_9:
-			sub_802C068(data->xPos, data->yPos, data->subtype);
+		case TRAP_STEP_PIKE:
+			AddStepPikeTrap(data->xPos, data->yPos, data->subtype);
 			break;
 
 		case TRAP_MINE:
-			sub_802BF8C(data->xPos, data->yPos, data->type, 0);
+			AddTrap(data->xPos, data->yPos, data->type, 0);
 			break;
 		}
 		data++;

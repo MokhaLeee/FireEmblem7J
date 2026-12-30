@@ -331,7 +331,7 @@ void sub_801A5C8(void)
 	gMovMapFillState.maxMovementValue++;
 }
 
-void sub_801A6B4(int x, int y, int range, int value)
+void MapAddInRange(int x, int y, int range, int value)
 {
 	int ix, iy, iRange;
 
@@ -431,8 +431,8 @@ void sub_801A7B8(int x, int y, int range, int value)
 
 inline void MapAddInBoundedRange(short x, short y, short minRange, short maxRange)
 {
-	sub_801A6B4(x, y, maxRange, +1);
-	sub_801A6B4(x, y, minRange - 1, -1);
+	MapAddInRange(x, y, maxRange, +1);
+	MapAddInRange(x, y, minRange - 1, -1);
 }
 
 void GenerateUnitCompleteAttackRange(struct Unit *unit)

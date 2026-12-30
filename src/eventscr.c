@@ -1945,7 +1945,7 @@ int EvtCmd_MapChange(struct EventProc *proc)
 		ApplyMapChange(id);
 
 		if (remove_prev)
-			sub_802C2A8(id - 1);
+			RemoveMapChangeTrap(id - 1);
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
@@ -1957,7 +1957,7 @@ int EvtCmd_MapChange(struct EventProc *proc)
 		ApplyMapChange(id);
 
 		if (remove_prev)
-			sub_802C2A8(id - 1);
+			RemoveMapChangeTrap(id - 1);
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
@@ -1987,7 +1987,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 		ApplyMapChange(id);
 
 		if (remove_prev) {
-			sub_802C2A8(id - 1);
+			RemoveMapChangeTrap(id - 1);
 			PlaySoundEffect(0xBD);
 		} else {
 			PlaySoundEffect(0xBE);
@@ -2004,7 +2004,7 @@ int EvtCmd_MapChangeWithAutoWaterShadows(struct EventProc *proc)
 		ApplyMapChange(id);
 
 		if (remove_prev)
-			sub_802C2A8(id - 1);
+			RemoveMapChangeTrap(id - 1);
 
 		AddMapChangeTrap(id);
 		RefreshTerrainMap();
@@ -2048,7 +2048,7 @@ int EvtCmd_MapChangeInstantNoRender(struct EventProc *proc)
 	ApplyMapChange(id);
 
 	if (remove_prev)
-		sub_802C2A8(id - 1);
+		RemoveMapChangeTrap(id - 1);
 	else
 		AddMapChangeTrap(id);
 

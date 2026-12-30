@@ -56,9 +56,7 @@ extern struct ProcCmd gUnk_08C05540[];
 extern struct ProcCmd ProcScr_BmMain[];
 extern struct ProcCmd ProcScr_MapTask[];
 
-void InitTraps(void);
 void InitChapterMap(int chapterId);
-void InitMapObstacles(void);
 void LoadChapterTraps(void);
 void BMapVSync_End(void);
 void sub_802EF68(struct Unit *unit);

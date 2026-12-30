@@ -91,7 +91,6 @@ void nullsub_7(void);
 void sub_8004F20(int number);
 void sub_8004F5C(int number);
 char *sub_8019EF0(int terrain);
-int sub_802C17C(int x, int y);
 int sub_80872A4(int faction);
 
 int sub_8085110(int x, int y);

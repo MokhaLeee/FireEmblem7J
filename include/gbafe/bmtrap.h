@@ -36,13 +36,6 @@ extern void BeginUnitCritDamageAnim(struct Unit *unit, int trapType);
 extern void ApplyHazardHealing(ProcPtr proc, struct Unit *unit, int hpAmount, int status);
 extern bool CheckForWaitEvents(void);
 extern void RunWaitEvents(void);
-extern struct Trap *sub_802BF58(int x, int y, int type);
-extern void sub_802BFD0(struct Trap *trap);
-extern void sub_802BFE4(int x, int y, int countdown, int interval);
-extern void sub_802C000(int x, int y, int facing, int countdown, int interval);
-extern void sub_802C058(int x, int y);
-extern void sub_802C068(int x, int y, int meta);
-extern struct Trap *sub_802BF8C(int x, int y, int type, int meta);
 extern struct Trap *sub_8034C18(int x, int y, int item);
 extern int GetBattleAnimType(void);
 

@@ -89,6 +89,7 @@
 #include "gbafe/bb.h"
 #include "gbafe/bmusailment.h"
 #include "gbafe/bksel.h"
+#include "gbafe/bmtrade.h"
 #include "gbafe/bmtrap.h"
 #include "gbafe/bmarch.h"
 #include "gbafe/bmdifficulty.h"

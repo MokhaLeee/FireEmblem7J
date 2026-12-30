@@ -311,7 +311,7 @@ void StartStatusHealEffect(struct Unit *unit, ProcPtr proc)
 
 void TerrainHealDisplay_Init(struct BmusAilmentProc *proc)
 {
-	sub_8024774(gPlaySt.faction);
+	ListTerrainHealingTargets(gPlaySt.faction);
 
 	if (CountTargets() == 0)
 		Proc_End(proc);
@@ -382,8 +382,8 @@ void TerrainHealDisplay_Next(struct BmusAilmentProc *proc)
 
 void PoisonDamageDisplay_Init(struct BmusAilmentProc *proc)
 {
-	sub_8024848(gPlaySt.faction);
-	sub_8024F14(4);
+	ListPoisonDamageTargets(gPlaySt.faction);
+	RecordTargetDefeats(4);
 
 	if (CountTargets() == 0)
 		Proc_End(proc);
@@ -517,7 +517,7 @@ void sub_8033710(struct BmusAilmentProc *proc)
 			StartArrowTrapAnim(proc, target->x);
 			break;
 
-		case TRAP_MAPCHANGE2:
+		case TRAP_TIMED_MAPCHANGE:
 			StartShowMapChangeAnim(proc, target->x, target->y);
 			break;
 		}

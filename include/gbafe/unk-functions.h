@@ -7,7 +7,6 @@ void SetForceDisabledMenuItems(u8 const *list);
 #include "global.h"
 
 int GetPlayerLeaderUnitId(void);
-void UnitHideIfUnderRoof(struct Unit *unit);
 void CharStoreAI(struct Unit *unit, const struct UnitDefinition *uDef);
 int GetAutoleveledStatIncrease(int growth, int levelCount);
 int GetCurrentPromotedLevelBonus(void);
@@ -22,21 +21,17 @@ void RenderMap(void);
 void RenderMapForFade(void);
 void RefreshEntityMaps(void);
 char *DecodeMsg(int id);
-void EnableAllLightRunes(void);
-void DisableAllLightRunes(void);
 void PidStatsRecordBattleRes(void);
 void PidStatsAddBattleAmt(struct Unit *unit);
 int GetBallistaItemAt(int xPos, int yPos);
 int GetUnitSupportBonuses(struct Unit *unit, struct SupportBonuses *bonuses);
 void PidStatsAddExpGained(u8 pid, int expGain);
-int GetMapChangeIdAt(int x, int y);
 void StartBattleManim(void);
 void WriteSuspendSave(int slot);
 void PutUiHand(int x, int y);
 void DisplayBmTextShadow(int x, int y);
 void TryLockParentProc(ProcPtr);
 void TryUnlockParentProc(ProcPtr);
-struct Trap *RemoveTrapAndRestoreTerrain(struct Trap *trap);
 
 /* sprite-anim.h */
 /* game-ctrl.h */
@@ -51,7 +46,6 @@ struct Trap *RemoveTrapAndRestoreTerrain(struct Trap *trap);
 
 void nullsub_38(void);
 
-void DecayTraps(void);
 
 int GetTextPrintDelay();
 int IsFirstPlaythrough(void);
@@ -353,7 +347,6 @@ s8 HandlePostActionTraps(ProcPtr proc);
 // LoadChapterTraps
 // sub_8034B70
 // GetBallistaItemAt
-// sub_8034BE8
 // sub_8034C18
 // sub_8034C48
 // sub_8034C80

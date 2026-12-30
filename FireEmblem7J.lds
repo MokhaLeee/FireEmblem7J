@@ -42,6 +42,7 @@ SECTIONS
 		src/bmfx-chapterintrofx.o(ewram_overlay_0);
 		. = 0x002774; gItemSelectMenuFont = .;
 
+		. = 0x00278C; gTradeMenuText = .;
 		. = 0x0027DC; sWeatherEffect = .;
 		. = 0x002ADC; sGradientEffect = .;
 		. = 0x002FDC; gaBattleForecastTextStructs = .;
@@ -318,6 +319,9 @@ SECTIONS
 		. = 0x03A3D4;
 		. = ALIGN(4); src/battle.o(ewram_data);
 
+		. = 0x03A510; gpTradeMenuProc = .;
+		. = 0x03A514; gTrapPool = .;
+		. = 0x03A714; gTrapPoolLast = .;
 		. = 0x03A71C; gConvoyItemArray = .;
 		. = 0x03A7E4; sUnitStackBase = .;
 		. = 0x03A7E8; sUnitStackTop = .;
@@ -488,6 +492,8 @@ SECTIONS
 		. = 0x0014E8; sMuConfig = .;
 		. = 0x001618; gText_GoldBox = .;
 		. = 0x001620; gOpAnimFlags = .;
+		. = 0x002258; verifySramFast_Work = .;
+		. = 0x0022F8; readSramFast_Work = .;
 		. = 0x002778; gArenaLevelBackup = .;
 		. = 0x002780; gOamLoPutIt = .;
 		. = 0x002790; gDispIo = .;
@@ -539,6 +545,7 @@ SECTIONS
 		. = 0x005D10; gMPlayInfo_SE7 = .;
 		. = 0x005D50; gMPlayInfo_SE2 = .;
 		. = 0x005D90; ReadSramFast = .;
+		. = 0x005D94; VerifySramFast = .;
 	}
 
 	. = 0x08000000;
@@ -614,13 +621,13 @@ SECTIONS
 		src/mapmenu.o(.text);
 		src/faction.o(.text);
 		src/gold.o(.text);
-		asm/target-sel.o(.text);
+		src/target-sel.o(.text);
 		src/unit-sprite.o(.text);
 		src/support.o(.text);
 		src/item-use.o(.text);
 		src/battle.o(.text);
-		asm/trade-menu.o(.text);
-		asm/trap.o(.text);
+		src/trade-menu.o(.text);
+		src/trap.o(.text);
 		src/item-action.o(.text);
 		src/bmio.o(.text);
 		src/bmcontainer.o(.text);
@@ -835,7 +842,7 @@ SECTIONS
 		asm/m4a_1.o(.text);
 		asm/m4a.o(.text);
 		src/gba-syscall.o(.text);
-		asm/agb-sram.o(.text);
+		src/agb-sram.o(.text);
 		*libgcc.a:_ashldi3.o(.text);
 		*libgcc.a:_call_via_rX.o(.text);
 		*libgcc.a:_divsi3.o(.text);
@@ -880,6 +887,7 @@ SECTIONS
 		. = ALIGN(4); src/unit-sprite.o(.rodata)
 		. = ALIGN(4); src/support.o(.rodata)
 		. = ALIGN(4); src/battle.o(.rodata)
+		. = ALIGN(4); src/trade-menu.o(.rodata)
 		. = ALIGN(4); data/const_data_081C94C8.o(.rodata)
 		. = ALIGN(4); src/ai_perform.o(.rodata)
 		. = ALIGN(4); src/ai_utility.o(.rodata)
@@ -946,7 +954,7 @@ SECTIONS
 		. = ALIGN(4); data/const_data_086C44EC.o(.rodata)
 		/* . = ALIGN(4); src/msg_data.o(.rodata) */
 		. = ALIGN(4); data/const_data_msg.o(.rodata)
-		. = ALIGN(4); data/const_data_main.o(.rodata)
+		. = ALIGN(4); src/agb-sram.o(.rodata)
 		. = ALIGN(4); src/hardware.o(.data)
 		. = ALIGN(4); data/sound.o(.data)
 		. = ALIGN(4); src/proc.o(.data)
@@ -997,7 +1005,8 @@ SECTIONS
 		. = ALIGN(4); src/support.o(.data)
 		. = ALIGN(4); src/item-use.o(.data)
 		. = ALIGN(4); src/battle.o(.data)
-		. = ALIGN(4); data/data_08C03574.o(.data)
+		. = ALIGN(4); src/trade-menu.o(.data)
+		. = ALIGN(4); src/trap.o(.data)
 		. = ALIGN(4); src/item-action.o(.data)
 		. = ALIGN(4); data/data_08C038BC.o(.data)
 		. = ALIGN(4); src/repair-menu.o(.data)

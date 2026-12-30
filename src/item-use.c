@@ -318,13 +318,13 @@ s8 CanUnitUseChestKeyItem(struct Unit *unit)
 
 s8 CanUnitUseDoorKeyItem(struct Unit *unit)
 {
-	sub_8024724(unit, TERRAIN_DOOR);
+	ListOpenTerrainTargets(unit, TERRAIN_DOOR);
 	return CountTargets();
 }
 
 s8 CanUnitUseBridgeKeyItem(struct Unit *unit)
 {
-	sub_8024724(unit, TERRAIN_DRAWBRIDGE);
+	ListOpenTerrainTargets(unit, TERRAIN_DRAWBRIDGE);
 	return CountTargets();
 }
 

@@ -162,7 +162,11 @@ ProcScr_BmMain_08C05EC8:	@ 0x08C05EC8
 
 	.global ProcScr_BmMain_08C05F30
 ProcScr_BmMain_08C05F30:	@ 0x08C05F30
-	.incbin "FireEmblem7J.base.gba", 0xC05F30, 0xC05FF0 - 0xC05F30
+	.incbin "FireEmblem7J.base.gba", 0xC05F30, 0xC05F88 - 0xC05F30
+
+	.global ProcScr_TrapDamageDisplay
+ProcScr_TrapDamageDisplay: @ 0x08C05F88
+	.incbin "FireEmblem7J.base.gba", 0xC05F88, 0xC05FF0 - 0xC05F88
 
 	.global gUnk_08C05FF0
 gUnk_08C05FF0:	@ 0x08C05FF0

@@ -3,12 +3,7 @@
 #include "global.h"
 #include "proc.h"
 
-extern struct Unit *gSubjectUnit;
 extern void sub_801B040(struct Unit *unit, int reach);
-extern void sub_8023E3C(void (*func)(struct Unit *unit));
-extern void sub_80240AC(struct Unit *unit);
-extern int sub_80241F0(struct Unit *unit);
-extern int sub_80242C4(struct Unit *unit);
 extern s8 sub_8034D5C(struct Unit *unit);
 extern int CountTargets(void);
 

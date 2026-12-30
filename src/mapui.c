@@ -568,7 +568,7 @@ void sub_8085E6C(struct PlayerInterfaceProc *proc)
 	case TERRAIN_WALL_BREAKABLE:
 		TmApplyTsa(gUiTmScratchA + TM_OFFSET(1, 14), gUnk_0841CAAC, TILEREF(0x100, 2));
 
-		num = sub_802C17C(gBmSt.cursor.x, gBmSt.cursor.y);
+		num = GetObstacleHpAt(gBmSt.cursor.x, gBmSt.cursor.y);
 
 		if (num == 100) {
 			TmApplyTsa(gUiTmScratchA + TM_OFFSET(3, 15), gUnk_0841CAB8, TILEREF(0x100, 0));
@@ -584,7 +584,7 @@ void sub_8085E6C(struct PlayerInterfaceProc *proc)
 	case TERRAIN_KILLERBALLISTA:
 		TmApplyTsa(gUiTmScratchA + TM_OFFSET(1, 14), gUnk_0841CAA4, TILEREF(0x100, 0));
 
-		sub_8004F20(sub_802C17C(gBmSt.cursor.x, gBmSt.cursor.y));
+		sub_8004F20(GetObstacleHpAt(gBmSt.cursor.x, gBmSt.cursor.y));
 		PutDigits(gUiTmScratchA + TM_OFFSET(4, 14), gNumberStr + 7, TILEREF(0x128, 0), 2);
 
 		break;

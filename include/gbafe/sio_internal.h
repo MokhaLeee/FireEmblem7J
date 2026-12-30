@@ -1053,7 +1053,6 @@ void StartLinkArenaFogPlaceholders(void);
 void EndLinkArenaFogPlaceholders(void);
 void StartLinkArenaMUDeathFade(struct MuProc *muProc);
 ProcPtr StartSioWarpFx(struct Unit *unit, struct MuProc *muProc, int x, int y, int facing, u8 playStepSe, ProcPtr parent);
-void InitTraps(void);
 void InitChapterMap(int chapterId);
 void RenderMap(void);
 void SetupDebugFontForOBJ(int a, int b);

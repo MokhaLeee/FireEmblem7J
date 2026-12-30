@@ -626,8 +626,6 @@ extern const u16 Pal_SwingSwordfxBg[];
 // ??? gUnk_081C947C
 // ??? gUnk_081C94A0
 
-// ??? gUnk_081C94C8
-// ??? gUnk_081C94CA
 // ??? gUnk_081C97A8
 // ??? gUnk_081C9808
 // ??? gUnk_081C9814
@@ -1611,7 +1609,6 @@ extern char gUnk_0842CFBC[];
 
 
 // ??? gUnk_08C0256C
-// ??? gUnk_08C02570
 // ??? gUnk_08C025F8
 // ??? gUnk_08C02600
 // ??? gUnk_08C02618
@@ -1630,16 +1627,6 @@ extern struct ProcCmd ProcScr_NinianTransformToHunman[];
 // ??? gUnk_08C030C8
 
 
-// ??? gUnk_08C03574
-// ??? gUnk_08C035B4
-// ??? gUnk_08C0366C
-// ??? gUnk_08C0368C
-// ??? gUnk_08C036A4
-// ??? gUnk_08C036BC
-// ??? gUnk_08C036D4
-// ??? gUnk_08C03728
-// ??? gUnk_08C03784
-// ??? gUnk_08C037D8
 extern struct ProcCmd ProcScr_UpdateTraps[];
 // ??? gUnk_08C04B04
 // ??? gUnk_08C04B28

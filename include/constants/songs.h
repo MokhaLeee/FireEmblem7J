@@ -142,6 +142,7 @@ enum
     SONG_37A = 0x37A,
     SONG_385 = 0x385,
     SONG_386 = 0x386,
+    SONG_387 = 0x387,
     SONG_388 = 0x388,
     SONG_389 = 0x389,
     SONG_38A = 0x38A,

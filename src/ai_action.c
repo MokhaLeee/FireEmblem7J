@@ -502,7 +502,7 @@ s8 AiTryDoDanceAdjacent(int x, int y)
 
 	BmMapFill(gBmMapMovement, -1);
 
-	sub_801A6B4(x, y, 1, 1);
+	MapAddInRange(x, y, 1, 1);
 
 	for (iy = gBmMapSize.y - 1; iy >= 0; iy--) {
 		for (ix = gBmMapSize.x - 1; ix >= 0; ix--) {
@@ -545,7 +545,7 @@ s8 AiTryDoStealAdjacent(int x, int y)
 	BmMapFill(gBmMapMovement, -1);
 
 	gBmMapMovement[y][x] = 0;
-	sub_801A6B4(x, y, 1, MAP_MOVEMENT_MAX);
+	MapAddInRange(x, y, 1, MAP_MOVEMENT_MAX);
 
 	if (AiAttemptStealActionWithinMovement() != -1)
 		return 1;

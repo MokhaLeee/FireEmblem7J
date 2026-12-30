@@ -12,8 +12,8 @@ gUnitLut: @ 08C0216C
 gUnk_08C0256C:	@ 0x08C0256C
 	.incbin "FireEmblem7J.base.gba", 0xC0256C, 0xC02570 - 0xC0256C
 
-	.global gUnk_08C02570
-gUnk_08C02570:	@ 0x08C02570
+	.global gBmMapBaseTiles
+gBmMapBaseTiles:	@ 0x08C02570
 	.incbin "FireEmblem7J.base.gba", 0xC02570, 0xC025F8 - 0xC02570
 
 	.global gUnk_08C025F8

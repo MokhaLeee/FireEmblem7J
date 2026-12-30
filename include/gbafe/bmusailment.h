@@ -19,9 +19,6 @@ extern u16 gUnk_08404BB4[];
 extern u8 gUnk_08404BD4[];
 extern struct ProcCmd gUnk_08C05E30[];
 
-extern void sub_8024774(int faction);
-extern void sub_8024848(int faction);
-extern void sub_8024F14(int value);
 extern void sub_806F7B0(void);
 extern void sub_806F83C(void);
 extern void sub_802FC20(ProcPtr proc, struct Unit *unit);

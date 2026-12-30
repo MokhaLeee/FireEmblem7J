@@ -176,7 +176,7 @@ u8 sub_8021C28(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & (US_IN_BALLISTA | US_RESCUING))
 		return MENU_NOTSHOWN;
 
-	sub_80242C4(gActiveUnit);
+	ListRescueTargets(gActiveUnit);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -186,7 +186,7 @@ u8 sub_8021C28(const struct MenuItemDef *def, int number)
 
 u8 sub_8021C60(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80242C4(gActiveUnit);
+	ListRescueTargets(gActiveUnit);
 	sub_804B664(&gUnk_08C04FD4);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -208,7 +208,7 @@ u8 sub_8021C94(const struct MenuItemDef *def, int number)
 	if (!(gActiveUnit->state & US_RESCUING))
 		return MENU_NOTSHOWN;
 
-	sub_8024350(gActiveUnit);
+	ListRescueDropTargets(gActiveUnit);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -218,7 +218,7 @@ u8 sub_8021C94(const struct MenuItemDef *def, int number)
 
 u8 sub_8021CCC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_8024350(gActiveUnit);
+	ListRescueDropTargets(gActiveUnit);
 	sub_804B664(&gUnk_08C04FB4);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
@@ -245,7 +245,7 @@ u8 sub_8021D10(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_RESCUING)
 		return MENU_NOTSHOWN;
 
-	sub_80243F0(gActiveUnit);
+	ListRescueTakeTargets(gActiveUnit);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -255,7 +255,7 @@ u8 sub_8021D10(const struct MenuItemDef *def, int number)
 
 u8 sub_8021D58(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80243F0(gActiveUnit);
+	ListRescueTakeTargets(gActiveUnit);
 	sub_804B664(&gUnk_08C04F94);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -272,7 +272,7 @@ u8 sub_8021D78(const struct MenuItemDef *def, int number)
 	if (!(gActiveUnit->state & US_RESCUING))
 		return MENU_NOTSHOWN;
 
-	sub_80244A4(gActiveUnit);
+	ListRescueGiveTargets(gActiveUnit);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -282,7 +282,7 @@ u8 sub_8021D78(const struct MenuItemDef *def, int number)
 
 u8 sub_8021DC0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
-	sub_80244A4(gActiveUnit);
+	ListRescueGiveTargets(gActiveUnit);
 	sub_804B664(&gUnk_08C04F74);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -400,7 +400,7 @@ u8 sub_8022020(const struct MenuItemDef *def, int number)
 	if (!CanUnitUseWeapon(gActiveUnit, item))
 		return MENU_NOTSHOWN;
 
-	sub_80240E4(gActiveUnit, item);
+	ListAttackTargetsForWeapon(gActiveUnit, item);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -415,7 +415,7 @@ u8 sub_802206C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	ClearUi();
 
-	sub_80240E4(gActiveUnit, gActiveUnit->items[0]);
+	ListAttackTargetsForWeapon(gActiveUnit, gActiveUnit->items[0]);
 
 	sub_804B664(&gUnk_08C04F54);
 
@@ -543,7 +543,7 @@ u8 sub_8022288(const struct MenuItemDef *def, int number)
 	if (UNIT_CATTRIBUTES(gActiveUnit) & CA_SUPPLY)
 		return MENU_NOTSHOWN;
 
-	sub_80241F0(gActiveUnit);
+	ListTradeTargets(gActiveUnit);
 
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
@@ -555,7 +555,7 @@ u8 sub_80222DC(struct MenuProc *menu, struct MenuItemProc *menuItem)
 {
 	ClearUi();
 
-	sub_80241F0(gActiveUnit);
+	ListTradeTargets(gActiveUnit);
 	sub_804B664(&gUnk_08C04F34);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -565,7 +565,7 @@ u8 sub_8022300(ProcPtr proc, struct SelectTarget *target)
 {
 	gActionSt.id = ACTION_TRADED_NOCHANGES;
 
-	sub_802BB28(gActiveUnit, GetUnit(target->uid), 0);
+	StartTradeMenu(gActiveUnit, GetUnit(target->uid), 0);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -631,7 +631,7 @@ u8 sub_802242C(const struct MenuItemDef *def)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	sub_8024904(gActiveUnit);
+	ListRefreshTargets(gActiveUnit);
 
 	if (CountTargets() != 0)
 		return MENU_ENABLED;
@@ -681,7 +681,7 @@ u8 sub_802250C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	s8 itemUsable = 0;
 
-	sub_8024904(gActiveUnit);
+	ListRefreshTargets(gActiveUnit);
 
 	hasTargets = 0;
 	if (CountTargets() != 0)
@@ -1065,7 +1065,7 @@ u8 sub_8022CD0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	gActionSt.item_slot = ITEMSLOT_BALLISTA;
 
-	sub_8024638(gActiveUnit);
+	ListBallistaTargets(gActiveUnit);
 
 	sub_804B664(&gUnk_08C04F54);
 
@@ -1225,7 +1225,7 @@ u8 sub_8022FAC(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	sub_8024520(gActiveUnit);
+	ListTalkTargets(gActiveUnit);
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
@@ -1242,7 +1242,7 @@ u8 sub_8022FF0(struct MenuProc *menu, struct MenuItemProc *menuItem)
 		return MENU_ACT_SND6B;
 	}
 
-	sub_8024520(gActiveUnit);
+	ListTalkTargets(gActiveUnit);
 	sub_804B664(&gSelectInfo_Talk);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -1261,11 +1261,11 @@ u8 sub_8023038(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	sub_8024554(gActiveUnit);
+	ListSupportTargets(gActiveUnit);
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
-	sub_8024520(gActiveUnit);
+	ListTalkTargets(gActiveUnit);
 	if (CountTargets() != 0)
 		return MENU_NOTSHOWN;
 
@@ -1282,7 +1282,7 @@ u8 sub_8023088(struct MenuProc *menu, struct MenuItemProc *menuItem)
 		return MENU_ACT_SND6B;
 	}
 
-	sub_8024554(gActiveUnit);
+	ListSupportTargets(gActiveUnit);
 	sub_804B664(&gSelectInfo_Support);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
@@ -1304,7 +1304,7 @@ u8 sub_80230D0(const struct MenuItemDef *def, int number)
 	if (GetUnitKeyItemSlotForTerrain(gActiveUnit, TERRAIN_DOOR) < 0)
 		return MENU_NOTSHOWN;
 
-	sub_8024724(gActiveUnit, TERRAIN_DOOR);
+	ListOpenTerrainTargets(gActiveUnit, TERRAIN_DOOR);
 
 	return CountTargets() != 0
 		       ? MENU_ENABLED
@@ -1480,7 +1480,7 @@ u8 sub_8023404(const struct MenuItemDef *def, int number)
 	if (gActiveUnit->state & US_HAS_MOVED)
 		return MENU_NOTSHOWN;
 
-	sub_8024990(gActiveUnit);
+	ListStealTargets(gActiveUnit);
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
@@ -1499,7 +1499,7 @@ u8 sub_8023454(struct MenuProc *menu, struct MenuItemProc *menuItem)
 
 	ClearUi();
 
-	sub_8024990(gActiveUnit);
+	ListStealTargets(gActiveUnit);
 
 	sub_804B664(&gSelectInfo_Steal);
 
@@ -1790,7 +1790,7 @@ u8 sub_8023A08(const struct MenuItemDef *def, int number)
 		if (!CanUnitUseWeaponNow(gActiveUnit, item))
 			continue;
 
-		sub_80240E4(gActiveUnit, item);
+		ListAttackTargetsForWeapon(gActiveUnit, item);
 		if (CountTargets() == 0)
 			continue;
 
@@ -1812,7 +1812,7 @@ u8 sub_8023A84(const struct MenuItemDef *def, int number)
 	if (sub_8034CBC_as_int(trap) == 0)
 		return MENU_NOTSHOWN;
 
-	sub_80240E4(gActiveUnit, trap->extra | 0x100);
+	ListAttackTargetsForWeapon(gActiveUnit, trap->extra | 0x100);
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
@@ -1824,7 +1824,7 @@ u8 sub_8023A84(const struct MenuItemDef *def, int number)
 
 u8 sub_8023AE4(const struct MenuItemDef *def, int number)
 {
-	sub_8024904(gActiveUnit);
+	ListRefreshTargets(gActiveUnit);
 	if (CountTargets() == 0)
 		return MENU_NOTSHOWN;
 
@@ -1844,7 +1844,7 @@ u8 sub_8023B4C(struct MenuProc *menu, struct MenuItemProc *menuItem)
 	if (menuItem->availability == MENU_DISABLED)
 		return MENU_ACT_SND6B;
 
-	sub_8024904(gActiveUnit);
+	ListRefreshTargets(gActiveUnit);
 	sub_804B664(&gSelectInfo_Refresh);
 
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_ENDFACE;

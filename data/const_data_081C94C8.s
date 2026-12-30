@@ -1,12 +1,8 @@
 	.section .rodata
 
-	.global gUnk_081C94C8
-gUnk_081C94C8:	@ 0x081C94C8
-	.incbin "FireEmblem7J.base.gba", 0x1C94C8, 0x1C94CA - 0x1C94C8
-
-	.global gUnk_081C94CA
-gUnk_081C94CA:	@ 0x081C94CA
-	.incbin "FireEmblem7J.base.gba", 0x1C94CA, 0x1C9570 - 0x1C94CA
+	.global gUnk_081C94CC
+gUnk_081C94CC: @ 0x081C94CC
+	.incbin "FireEmblem7J.base.gba", 0x1C94CC, 0x1C9570 - 0x1C94CC
 
 	.global gRepairItemEmptyName
 gRepairItemEmptyName:

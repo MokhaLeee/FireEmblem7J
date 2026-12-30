@@ -65,7 +65,7 @@ int GetBallistaItemAt(int x, int y)
 	return sub_8034CD0(trap);
 }
 
-int sub_8034BE8(int x, int y)
+int GetDummyBallistaItemAt(int x, int y)
 {
 	struct Trap *trap = GetTrapAt(x, y);
 	int unk = sub_8034CF8(trap);
@@ -78,7 +78,7 @@ int sub_8034BE8(int x, int y)
 
 struct Trap *sub_8034C18(int x, int y, int ballistaType)
 {
-	struct Trap *trap = sub_802BF8C(x, y, TRAP_BALLISTA, 0);
+	struct Trap *trap = AddTrap(x, y, TRAP_BALLISTA, 0);
 
 	trap->extra = GetItemIndex(ballistaType);
 	trap->data[2] = GetItemUses(MakeNewItem(ballistaType));
