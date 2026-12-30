@@ -76,7 +76,8 @@ struct SoundRoomBgProc
 
 extern struct SoundRoomText gSoundRoomText;
 extern u8 gSoundRoomVolumeGraphBuffer[][0x31];
-extern struct SoundRoomEnt gUnk_08DAE514[];
+extern struct SoundRoomEnt gSoundRoomTable[];
+extern const struct SoundRoomEnt gSoundEffectTable[];
 extern int CONST_DATA gUnk_08DAEB78[];
 extern u16 *CONST_DATA gUnk_08DAEC6C;
 extern u16 *CONST_DATA gUnk_08DAEC70;

@@ -85,11 +85,8 @@ extern char gUnk_0841D0DC[];
 extern char gUnk_0841D0E8[];
 extern char gUnk_0841D0EC[];
 extern u8 gUnk_0841D838[];
-extern char gNumberStr[];
 
 void nullsub_7(void);
-void sub_8004F20(int number);
-void sub_8004F5C(int number);
 char *sub_8019EF0(int terrain);
 int sub_80872A4(int faction);
 

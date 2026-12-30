@@ -1,8 +1,8 @@
 #include "gbafe.h"
 #include "constants/msg.h"
 
-void SetupDebugFontForOBJ(int, int);
-void sub_8005234(int, int, int, int);
+void DebugInitObj(int, int);
+void DebugPutObjNumber(int, int, int, int);
 
 #define TALK_TEXT_BY_LINE(line) (sTalkText + ((line) + sTalkSt->top_text_num) % sTalkSt->lines)
 
@@ -1532,7 +1532,7 @@ void SetTalkNumber(int number)
 	sTalkSt->number = number;
 }
 
-void SetTalkUnkStr(char *buffer)
+void SetTalkUnkStr(const char *buffer)
 {
 	strcpy(sTalkSt->buf_unk_str, buffer);
 }
@@ -1816,11 +1816,11 @@ void sub_800A3C8(struct Proc *proc)
 		return;
 
 	if (!proc->unk34) {
-		SetupDebugFontForOBJ(-1, 9);
+		DebugInitObj(-1, 9);
 		sub_800A3A4(proc);
 	}
 
-	sub_8005234(0x70, 0x64, x, 4);
+	DebugPutObjNumber(0x70, 0x64, x, 4);
 
 	if ((gpKeySt->pressed & 4) != 0) {
 		Proc_Break(proc);
@@ -1846,7 +1846,7 @@ void sub_800A3C8(struct Proc *proc)
 		if (x != proc->x) {
 			ClearTalk();
 			EndTalk();
-			SetupDebugFontForOBJ(-1, 9);
+			DebugInitObj(-1, 9);
 			proc->x = x;
 			InitTalk(0x80, 2, 1);
 			StartTalkMsg(1, 1, proc->x);

@@ -67,8 +67,9 @@ void StartGame(void);
 void SetNextGameAction(int action);
 void SetNextChapterId(int chapter_id);
 // HasNextChapter
-// sub_8013240
-// sub_8013264
-// sub_8013288
+void sub_8013240(void);
+void sub_8013264(void);
+void sub_8013288(void);
 void ForceEnableSounds(void);
 // sub_80132C8
+extern struct ProcCmd ProcScr_GameControl[];

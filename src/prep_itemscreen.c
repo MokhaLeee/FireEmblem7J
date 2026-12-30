@@ -211,7 +211,7 @@ void PrepItemScreen_SetupGfx(struct PrepItemScreenProc *proc)
 
 	SetDispEnable(0, 0, 0, 0, 0);
 
-	SetupDebugFontForOBJ((VRAM + 0x17800), 0);
+	DebugInitObj((VRAM + 0x17800), 0);
 
 	gDispIo.bg0_ct.priority = 0;
 	gDispIo.bg1_ct.priority = 2;

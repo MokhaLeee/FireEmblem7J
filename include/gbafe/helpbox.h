@@ -16,7 +16,6 @@ struct HelpBoxScrollProc
 	s16 step;
 	u16 speed;
 	s16 chars_per_step;
-	s16 unk_64;
 };
 
 struct ProcHelpBoxIntro

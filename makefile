@@ -187,6 +187,7 @@ CLEAN_DIRS += $(BUILD_DIR)
 %/main.o:            CFLAGS += -mtpcs-frame
 
 %/irq.o:             CFLAG_OPT := -O0
+%/ram-funcs.o:       CFLAG_OPT := -O0
 %/bmshop.o:          CFLAG_OPT := -O0
 %/uiarena.o:         CFLAG_OPT := -O0
 %/random.o:          CFLAG_OPT := -O0

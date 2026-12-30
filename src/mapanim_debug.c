@@ -94,7 +94,7 @@ void sub_8070B10(int num, int index, int color)
 
 void sub_8070F70(struct ManimDebugProc *proc)
 {
-	Proc_EndEach(gUnk_08C025F8);
+	Proc_EndEach(ProcScr_DebugMonitor);
 
 	proc->actor = 0;
 	proc->field = 0;

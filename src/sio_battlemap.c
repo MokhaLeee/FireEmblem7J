@@ -504,7 +504,7 @@ void sub_80459EC(ProcPtr proc)
 		gUnk_Sio_0203DC74.unk_2c[i].unitId = 0;
 	}
 
-	SetupDebugFontForOBJ(-1, 9);
+	DebugInitObj(-1, 9);
 
 	return;
 }

@@ -372,17 +372,17 @@ void sub_80859B0(struct PlayerInterfaceProc *proc, struct Unit *unit)
 			EnableBgSync(BG0_SYNC_BIT);
 
 			if (GetUnitCurrentHp(unit) >= 100)
-				sub_8004F5C(0xFF);
+				GenNumberOrBlankStr(0xFF);
 			else
-				sub_8004F5C(GetUnitCurrentHp(unit));
+				GenNumberOrBlankStr(GetUnitCurrentHp(unit));
 
 			proc->hpCurHi = gNumberStr[6] - '0';
 			proc->hpCurLo = gNumberStr[7] - '0';
 
 			if (GetUnitMaxHp(unit) >= 100)
-				sub_8004F5C(0xFF);
+				GenNumberOrBlankStr(0xFF);
 			else
-				sub_8004F5C(GetUnitMaxHp(unit));
+				GenNumberOrBlankStr(GetUnitMaxHp(unit));
 
 			proc->hpMaxHi = gNumberStr[6] - '0';
 			proc->hpMaxLo = gNumberStr[7] - '0';
@@ -556,10 +556,10 @@ void sub_8085E6C(struct PlayerInterfaceProc *proc)
 	TmApplyTsa(gUiTmScratchA + TM_OFFSET(1, 14), gUnk_0841CA98, TILEREF(0x100, 0));
 
 	if (gUnk_08C52C98[terrainId] > 0) {
-		sub_8004F20(gUnk_08C53846[terrainId]);
+		GenNumberStr(gUnk_08C53846[terrainId]);
 		PutDigits(gUiTmScratchA + TM_OFFSET(4, 14), gNumberStr + 7, TILEREF(0x128, 0), 2);
 
-		sub_8004F20(gUnk_08C53805[terrainId]);
+		GenNumberStr(gUnk_08C53805[terrainId]);
 		PutDigits(gUiTmScratchA + TM_OFFSET(4, 15), gNumberStr + 7, TILEREF(0x128, 0), 2);
 	}
 
@@ -573,7 +573,7 @@ void sub_8085E6C(struct PlayerInterfaceProc *proc)
 		if (num == 100) {
 			TmApplyTsa(gUiTmScratchA + TM_OFFSET(3, 15), gUnk_0841CAB8, TILEREF(0x100, 0));
 		} else {
-			sub_8004F20(num);
+			GenNumberStr(num);
 			PutDigits(gUiTmScratchA + TM_OFFSET(4, 15), gNumberStr + 7, TILEREF(0x128, 0), 2);
 		}
 
@@ -584,7 +584,7 @@ void sub_8085E6C(struct PlayerInterfaceProc *proc)
 	case TERRAIN_KILLERBALLISTA:
 		TmApplyTsa(gUiTmScratchA + TM_OFFSET(1, 14), gUnk_0841CAA4, TILEREF(0x100, 0));
 
-		sub_8004F20(GetObstacleHpAt(gBmSt.cursor.x, gBmSt.cursor.y));
+		GenNumberStr(GetObstacleHpAt(gBmSt.cursor.x, gBmSt.cursor.y));
 		PutDigits(gUiTmScratchA + TM_OFFSET(4, 14), gNumberStr + 7, TILEREF(0x128, 0), 2);
 
 		break;

@@ -36,7 +36,7 @@ int sub_80ABC60(void)
 	int i = 0;
 
 	do {
-		if (gUnk_08DAE514[i].bgmId < 0)
+		if (gSoundRoomTable[i].bgmId < 0)
 			break;
 
 		i++;
@@ -50,10 +50,10 @@ int sub_80ABC78(void)
 	int count = 0;
 
 	do {
-		if (gUnk_08DAE514[i].bgmId < 0)
+		if (gSoundRoomTable[i].bgmId < 0)
 			return count;
 
-		if (gUnk_08DAE514[i].displayCondFunc != NULL)
+		if (gSoundRoomTable[i].displayCondFunc != NULL)
 			count++;
 
 		i++;
@@ -73,10 +73,10 @@ int sub_80ABCD0(struct SoundRoomProc *proc)
 	int result = 0;
 
 	do {
-		if (gUnk_08DAE514[i].bgmId < 0)
+		if (gSoundRoomTable[i].bgmId < 0)
 			return result;
 
-		if (gUnk_08DAE514[i].displayCondFunc != NULL) {
+		if (gSoundRoomTable[i].displayCondFunc != NULL) {
 			if ((*(proc->flags + (i >> 5)) >> (i & 0x1f)) & 1)
 				result = i + 1;
 		} else {
@@ -99,11 +99,11 @@ void sub_80ABD24(struct SoundRoomProc *proc)
 	if (LoadAndVerifySoundRoomData(flags)) {
 		int i;
 
-		for (i = 0; gUnk_08DAE514[i].bgmId > -1; i++) {
-			if (gUnk_08DAE514[i].displayCondFunc != NULL)
+		for (i = 0; gSoundRoomTable[i].bgmId > -1; i++) {
+			if (gSoundRoomTable[i].displayCondFunc != NULL)
 				continue;
 
-			if ((flags[gUnk_08DAE514[i].bgmId >> 5] >> (gUnk_08DAE514[i].bgmId & 0x1f)) & 1) {
+			if ((flags[gSoundRoomTable[i].bgmId >> 5] >> (gSoundRoomTable[i].bgmId & 0x1f)) & 1) {
 				*(proc->flags + (i >> 5)) |= 1 << (i & 0x1f);
 				proc->playableSongs++;
 			}
@@ -111,12 +111,12 @@ void sub_80ABD24(struct SoundRoomProc *proc)
 
 		proc->completionPercent = (proc->playableSongs * 100) / (proc->totalSongs - sub_80ABC78());
 
-		for (i = 0; gUnk_08DAE514[i].bgmId > -1; i++) {
-			if (gUnk_08DAE514[i].displayCondFunc == NULL)
+		for (i = 0; gSoundRoomTable[i].bgmId > -1; i++) {
+			if (gSoundRoomTable[i].displayCondFunc == NULL)
 				continue;
 
-			if (!((flags[gUnk_08DAE514[i].bgmId >> 5] >> (gUnk_08DAE514[i].bgmId & 0x1f)) & 1)) {
-				if (!gUnk_08DAE514[i].displayCondFunc(proc))
+			if (!((flags[gSoundRoomTable[i].bgmId >> 5] >> (gSoundRoomTable[i].bgmId & 0x1f)) & 1)) {
+				if (!gSoundRoomTable[i].displayCondFunc(proc))
 					continue;
 			}
 
@@ -421,7 +421,7 @@ void sub_80AC538(struct SoundRoomProc *proc)
 		if (sub_80ABCB0(proc, i)) {
 			color = 0;
 		} else {
-			if ((gUnk_08DAE514[i].displayCondFunc) != 0) {
+			if ((gSoundRoomTable[i].displayCondFunc) != 0) {
 				PutTwoSpecialChar(
 					gBg2Tm + TM_OFFSET(12 + (i % 4) * 4, (((i / 4) * 2 + 8) & 0x1f)),
 					1, 0x14, 0x14);
@@ -552,7 +552,7 @@ bool sub_80AC998(struct SoundRoomProc *proc, int index, int flagsMaybe)
 
 	proc->currentSongIdx = index;
 	proc->currentSongTime = 1;
-	CallSomeSoundMaybe(gUnk_08DAE514[index].bgmId, 0x100, 0x100, flagsMaybe, NULL);
+	CallSomeSoundMaybe(gSoundRoomTable[index].bgmId, 0x100, 0x100, flagsMaybe, NULL);
 
 	return TRUE;
 }
@@ -843,7 +843,7 @@ void sub_80AD058(struct SoundRoomProc *proc)
 		return;
 
 	if (proc->isSongPlaying != 0) {
-		if (proc->currentSongTime >= (gUnk_08DAE514[proc->currentSongIdx].songLength)) {
+		if (proc->currentSongTime >= (gSoundRoomTable[proc->currentSongIdx].songLength)) {
 			sub_80ABEF0(proc);
 			return;
 		}
@@ -942,7 +942,7 @@ void sub_80AD260(int index)
 	if (index == -1)
 		str = gUnk_08DAEB74;
 	else
-		str = (const char *)gUnk_08DAE514[index].nameTextId;
+		str = (const char *)gSoundRoomTable[index].nameTextId;
 
 	SetTextFont(&gSoundRoomText.font);
 	SetTextFontGlyphs(1);
@@ -1055,7 +1055,7 @@ void sub_80AD544(struct SoundRoomSpriteDrawProc *proc)
 		PutSpriteExt(0, 136, OAM0_Y(y + 1), gUnk_08DAEE18, 0x4000);
 
 		PutSpriteExt(
-			0, parent->currentSongTime * 66 / (gUnk_08DAE514[parent->currentSongIdx].songLength + 120) + 136, y,
+			0, parent->currentSongTime * 66 / (gSoundRoomTable[parent->currentSongIdx].songLength + 120) + 136, y,
 			gUnk_08DAEE38, 0x4000);
 
 		sub_80AD460(60, y, parent->currentSongTime);

@@ -44,8 +44,6 @@ void TryUnlockParentProc(ProcPtr);
 /* util.h */
 /* bm.h */
 
-void nullsub_38(void);
-
 
 int GetTextPrintDelay();
 int IsFirstPlaythrough(void);
@@ -1194,5 +1192,3 @@ void StartEndingCgScroll(ProcPtr parent);
 void StartEndingCgScroll2(ProcPtr parent);
 // sub_80BAE6C
 // sub_80BAEA8
-
-void SetupDebugFontForOBJ(int vram, int pal);

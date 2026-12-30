@@ -275,7 +275,10 @@ SECTIONS
 		. = 0x026A28; gProcTreeRootArray = .;
 		. = 0x026A48;
 		. = ALIGN(4); src/icon.o(ewram_data);
+		. = 0x026D28; gDebugTextSt = .;
 		. = 0x028D3C; gNumberStr = .;
+		. = 0x028D48; gDebugObjChr = .;
+		. = 0x028D4C; gDebugObjPal = .;
 		. = 0x028D50; gDefaultFont = .;
 		. = 0x028D68; gActiveFont = .;
 		. = 0x028D6C; sSpecialCharStList = .;
@@ -494,17 +497,25 @@ SECTIONS
 		. = 0x001620; gOpAnimFlags = .;
 		. = 0x002258; verifySramFast_Work = .;
 		. = 0x0022F8; readSramFast_Work = .;
+		. = 0x002378; SoundMainRAM_Buffer = .;
 		. = 0x002778; gArenaLevelBackup = .;
 		. = 0x002780; gOamLoPutIt = .;
 		. = 0x002790; gDispIo = .;
 		. = 0x002800; gIrqFuncs = .;
+		. = 0x002838; gRamFunc_MapFloodCore = .;
 		. = 0x00283C; gOamAffinePutId = .;
+		. = 0x002840; gRamFunc_PutOamHi = .;
 		. = 0x002844; gOnHBlankA = .;
 		. = 0x002850; gOam = .;
+		. = 0x002E50; gRamFunc_DrawGlyph = .;
 		. = 0x002E54; gOamHiPutIt = .;
 		. = 0x002E58; gOnHBlankB = .;
+		. = 0x002E60; gRamFuncBuffer = .;
+		. = 0x003860; gRamFunc_DecodeString = .;
+		. = 0x003864; gRamFunc_PutOamLo = .;
 		. = 0x003868; gOamAffinePutIt = .;
 		. = 0x003870; IntrMainRam = .;
+		. = 0x004070; gRamFunc_MapFloodCoreStep = .;
 		. = 0x004080; gEventQueueCount = .;
 		. = 0x004090; gEventQueue = .;
 		. = 0x0040B0; gSpriteAllocIt = .;
@@ -535,13 +546,17 @@ SECTIONS
 		. = 0x0049F8; gChapterFlagBits = .;
 		. = 0x0049FA; gBlueExpBaseline = .;
 		. = 0x0049FC; gRecordedBlueExp = .;
+		. = 0x004A00; gSoundInfo = .;
 		. = 0x0059B0; gMPlayInfo_SE4 = .;
 		. = 0x0059F0; gMPlayInfo_SE5 = .;
 		. = 0x005A30; gMPlayInfo_BGM1 = .;
+		. = 0x005A70; gMPlayJumpTable = .;
+		. = 0x005B00; gCgbChans = .;
 		. = 0x005C00; gMPlayInfo_SE6 = .;
 		. = 0x005C40; gMPlayInfo_BGM2 = .;
 		. = 0x005C80; gMPlayInfo_SE1 = .;
 		. = 0x005CC0; gMPlayInfo_SE3 = .;
+		. = 0x005D00; gMPlayMemAccArea = .;
 		. = 0x005D10; gMPlayInfo_SE7 = .;
 		. = 0x005D50; gMPlayInfo_SE2 = .;
 		. = 0x005D90; ReadSramFast = .;
@@ -563,10 +578,10 @@ SECTIONS
 		src/move-data.o(.text);
 		src/oam.o(.text);
 		src/sound.o(.text);
-		asm/ram-funcs.o(.text);
+		src/ram-funcs.o(.text);
 		src/proc.o(.text);
 		src/icon.o(.text);
-		asm/debug-text.o(.text);
+		src/debug-text.o(.text);
 		src/text.o(.text);
 		src/anime.o(.text);
 		src/sprite.o(.text);
@@ -594,7 +609,7 @@ SECTIONS
 		src/unit.o(.text);
 		src/map.o(.text);
 		src/mapwork.o(.text);
-		asm/debug-menu.o(.text);
+		src/debug-menu.o(.text);
 		src/player-phase.o(.text);
 		src/rescue-move.o(.text);
 		src/bm-fade.o(.text);
@@ -777,7 +792,7 @@ SECTIONS
 		src/helpbox.o(.text);
 		src/mapui.o(.text);
 		src/sioerror.o(.text);
-		asm/sioerror.o(.text);
+
 		src/uichapterstatus.o(.text);
 		src/cgtext.o(.text);
 		asm/unitlistscreen.o(.text);
@@ -840,7 +855,7 @@ SECTIONS
 		src/opanim.o(.text);
 
 		src/m4a_1.o(.text);
-		asm/m4a.o(.text);
+		src/m4a.o(.text);
 		src/gba-syscall.o(.text);
 		src/agb-sram.o(.text);
 		*libgcc.a:_ashldi3.o(.text);
@@ -865,9 +880,11 @@ SECTIONS
 		. = ALIGN(4); src/move-data.o(.rodata)
 		. = ALIGN(4); src/oam.o(.rodata)
 		. = ALIGN(4); src/sound.o(.rodata)
-		. = ALIGN(4); data/const_data_080C12A0.o(.rodata)
+		. = ALIGN(4); src/ram-funcs.o(.rodata)
 		. = ALIGN(4); data/const_data_icon.o(.rodata)
 		. = ALIGN(4); data/const_data_080C7334.o(.rodata)
+		. = ALIGN(4); src/debug-text.o(.rodata)
+		. = ALIGN(4); data/const_data_0818F8F8.o(.rodata)
 		. = ALIGN(4); src/face.o(.rodata)
 		. = ALIGN(4); src/talk.o(.rodata)
 		. = ALIGN(4); data/const_data_0818F960.o(.rodata)
@@ -878,7 +895,7 @@ SECTIONS
 		. = ALIGN(4); data/const_data_081C83E8.o(.rodata)
 		. = ALIGN(4); src/item.o(.rodata)
 		. = ALIGN(4); src/unit.o(.rodata)
-		. = ALIGN(4); data/const_data_081C9238.o(.rodata)
+		. = ALIGN(4); src/debug-menu.o(.rodata)
 		. = ALIGN(4); src/menu-item-panel.o(.rodata)
 		. = ALIGN(4); src/lightrunefx.o(.rodata)
 		. = ALIGN(4); src/danceringfx.o(.rodata)
@@ -889,6 +906,8 @@ SECTIONS
 		. = ALIGN(4); src/battle.o(.rodata)
 		. = ALIGN(4); src/trade-menu.o(.rodata)
 		. = ALIGN(4); data/const_data_081C94C8.o(.rodata)
+		. = ALIGN(4); src/debug-menu-items.o(.rodata)
+		. = ALIGN(4); data/const_data_081C9630.o(.rodata)
 		. = ALIGN(4); src/ai_perform.o(.rodata)
 		. = ALIGN(4); src/ai_utility.o(.rodata)
 		. = ALIGN(4); src/ai_script.o(.rodata)
@@ -952,6 +971,8 @@ SECTIONS
 		. = ALIGN(4); src/titlescreen.o(.rodata)
 		. = ALIGN(4); src/opanim.o(.rodata)
 		. = ALIGN(4); data/const_data_086C44EC.o(.rodata)
+		. = ALIGN(4); src/m4a-tables.o(.rodata)
+		. = ALIGN(4); data/const_data_086C4838.o(.rodata)
 		/* . = ALIGN(4); src/msg_data.o(.rodata) */
 		. = ALIGN(4); data/const_data_msg.o(.rodata)
 		. = ALIGN(4); src/agb-sram.o(.rodata)
@@ -979,6 +1000,7 @@ SECTIONS
 		. = ALIGN(4); src/utils.o(.data)
 		. = ALIGN(4); src/bm.o(.data)
 		. = ALIGN(4); data/data_08C01FE4.o(.data)
+		. = ALIGN(4); src/debug-menu-procs.o(.data)
 		. = ALIGN(4); src/player-phase.o(.data)
 		. = ALIGN(4); src/rescue-move.o(.data)
 		. = ALIGN(4); src/bm-fade.o(.data)
@@ -1009,8 +1031,10 @@ SECTIONS
 		. = ALIGN(4); src/trap.o(.data)
 		. = ALIGN(4); src/item-action.o(.data)
 		. = ALIGN(4); data/data_08C038BC.o(.data)
+		. = ALIGN(4); src/debug-menu-items.o(.data)
 		. = ALIGN(4); src/repair-menu.o(.data)
 		. = ALIGN(4); data/data_08C03DA8.o(.data)
+		. = ALIGN(4); src/debug-menu.o(.data)
 		. = ALIGN(4); src/repair-menu.o(.rodata)
 		. = ALIGN(4); data/data_08C04BDC.o(.data)
 		. = ALIGN(4); src/item-use.o(.rodata)

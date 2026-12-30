@@ -373,7 +373,7 @@ void SioMenu_End(struct SioMenuProc *proc)
 
 		UnsetBmStLinkArenaFlag();
 
-		Proc_EndEach(gUnk_08C025F8);
+		Proc_EndEach(ProcScr_DebugMonitor);
 		Proc_End(proc);
 	} else {
 		gLinkArenaSt.unk_01 = gLinkArenaSt.unk_00;
@@ -404,7 +404,7 @@ void StartLinkArenaMainMenu(ProcPtr parent)
 	gPlaySt.config_window_theme = 0;
 
 	Proc_StartBlocking(gUnk_08C08924, parent);
-	Proc_Start(gUnk_08C025F8, PROC_TREE_3);
+	Proc_Start(ProcScr_DebugMonitor, PROC_TREE_3);
 
 	return;
 }

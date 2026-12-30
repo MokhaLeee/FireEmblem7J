@@ -139,7 +139,7 @@ void sub_8030998(ProcPtr proc)
 {
 	((struct ProcPrepSallyCursor *)proc)->lastCmd = 0xA;
 	sub_8030870();
-	StartMenu(&gUnk_08C04B94);
+	StartMenu(&gDebugMenuDef);
 	Proc_Goto(proc, 0x3A);
 }
 

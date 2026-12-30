@@ -15,15 +15,3 @@ gUnk_08C0256C:	@ 0x08C0256C
 	.global gBmMapBaseTiles
 gBmMapBaseTiles:	@ 0x08C02570
 	.incbin "FireEmblem7J.base.gba", 0xC02570, 0xC025F8 - 0xC02570
-
-	.global gUnk_08C025F8
-gUnk_08C025F8:	@ 0x08C025F8
-	.incbin "FireEmblem7J.base.gba", 0xC025F8, 0xC02600 - 0xC025F8
-
-	.global gUnk_08C02600
-gUnk_08C02600:	@ 0x08C02600
-	.incbin "FireEmblem7J.base.gba", 0xC02600, 0xC02618 - 0xC02600
-
-	.global gUnk_08C02618
-gUnk_08C02618:	@ 0x08C02618
-	.incbin "FireEmblem7J.base.gba", 0xC02618, 0xC02630 - 0xC02618

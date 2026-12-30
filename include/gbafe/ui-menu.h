@@ -167,4 +167,3 @@ void sub_804B3D0(u8 const *list);
 void sub_804B3F8(int cmdid, int kind, void *func);
 u8 sub_804B428(const struct MenuItemDef *def, int number);
 u8 sub_804B464(struct MenuProc *proc, struct MenuItemProc *item);
-u8 sub_801B624();

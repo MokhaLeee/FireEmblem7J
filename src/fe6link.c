@@ -223,7 +223,7 @@ void FE6Link_OnEnd(void)
 }
 void sub_8043DE0(void)
 {
-	sub_80051E8(8, 16, gUnk_081DB0D4);
+	DebugPutObjStr(8, 16, gUnk_081DB0D4);
 }
 bool sub_8043DF4(void *data)
 {

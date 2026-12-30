@@ -570,7 +570,6 @@ extern u16 const gUnk_083FDC40[];
 extern u16 const gUnk_083FDB20[];
 extern u16 const gUnk_083FB8E4[];
 extern u16 const Pal_WallBreakAnim[];
-extern struct ProcCmd gUnk_08C025F8[];
 extern struct ProcCmd gUnk_08D659BC[];
 extern struct ProcCmd gUnk_08D65C64[];
 extern struct ProcCmd gUnk_08D65574[];

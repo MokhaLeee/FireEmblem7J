@@ -35,15 +35,3 @@ Tsa_NilsInDragonsGate:	@ 0x0818B760
 	.global Pal_NilsInDragonsGate
 Pal_NilsInDragonsGate:	@ 0x0818BC3C
 	.incbin "FireEmblem7J.base.gba", 0x18BC3C, 0x18F8E4 - 0x18BC3C
-
-	.global gUnk_0818F8E4
-gUnk_0818F8E4:	@ 0x0818F8E4
-	.incbin "FireEmblem7J.base.gba", 0x18F8E4, 0x18F8F8 - 0x18F8E4
-
-	.global gUnk_0818F8F8
-gUnk_0818F8F8:	@ 0x0818F8F8
-	.incbin "FireEmblem7J.base.gba", 0x18F8F8, 0x18F8FC - 0x18F8F8
-
-	.global gUnk_0818F8FC
-gUnk_0818F8FC:	@ 0x0818F8FC
-	.incbin "FireEmblem7J.base.gba", 0x18F8FC, 0x18F904 - 0x18F8FC

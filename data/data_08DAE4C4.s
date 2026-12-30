@@ -4,12 +4,12 @@
 gUnk_08DAE4E4:	@ 0x08DAE4E4
 	.incbin "FireEmblem7J.base.gba", 0xDAE4E4, 0xDAE514 - 0xDAE4E4
 
-	.global gUnk_08DAE514
-gUnk_08DAE514:	@ 0x08DAE514
+	.global gSoundRoomTable
+gSoundRoomTable:	@ 0x08DAE514
 	.incbin "FireEmblem7J.base.gba", 0xDAE514, 0xDAEB64 - 0xDAE514
 
-	.global gUnk_08DAEB64
-gUnk_08DAEB64:	@ 0x08DAEB64
+	.global gSoundEffectTable
+gSoundEffectTable:	@ 0x08DAEB64
 	.incbin "FireEmblem7J.base.gba", 0xDAEB64, 0xDAEB74 - 0xDAEB64
 
 	.global gUnk_08DAEB74

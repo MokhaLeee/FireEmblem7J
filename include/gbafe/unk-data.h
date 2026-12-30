@@ -24,7 +24,6 @@ extern u16 Pal_DragonsGate[]; // pal
 extern u8 Img_NilsInDragonsGate[]; // img
 extern u8 Tsa_NilsInDragonsGate[]; // tsa
 extern u16 Pal_NilsInDragonsGate[]; // pal
-// ??? gUnk_0818F8E4
 // ??? gUnk_0818F8F8
 // ??? gUnk_0818F8FC
 // ??? gUnk_0818F904
@@ -586,36 +585,11 @@ extern u8 Tsa_TitleTextFlame[];
 // ??? gUnk_086C450C
 // ??? gUnk_086C4524
 // ??? gUnk_086C4544
-// ??? gUnk_086C4560
-// ??? gUnk_086C45F0
-// ??? gUnk_086C46A4
-// ??? gUnk_086C46D4
-// ??? gUnk_086C46EC
-// ??? gUnk_086C4770
-// ??? gUnk_086C4788
-// ??? gUnk_086C47C4
-// ??? gUnk_086C47D4
-// ??? gUnk_086C4808
 // ??? gMPlayTable
 // ??? gSongTable
 // ??? gMsgTable
 
 
-// ??? gUnk_081C9238
-// ??? gUnk_081C9254
-// ??? gUnk_081C925C
-// ??? gUnk_081C9294
-// ??? gUnk_081C92B0
-// ??? gUnk_081C92B8
-// ??? gUnk_081C92C0
-// ??? gUnk_081C92C8
-// ??? gUnk_081C92DC
-// ??? gUnk_081C92E4
-// ??? gUnk_081C9304
-// ??? gUnk_081C9310
-// ??? gUnk_081C9318
-// ??? gUnk_081C9334
-// ??? gUnk_081C9344
 // ??? gUnk_081C9350
 // ??? gUnk_081C9358
 // ??? gUnk_081C9360
@@ -1589,7 +1563,6 @@ extern char gUnk_0842CFBC[];
 // ??? gUnk_08BBFCD8
 // ??? ProcScr_MusicChange
 // ??? gUnk_08BBFD28
-// ??? gUnk_08BBFD90
 // ??? TextColorLutTable
 // ??? ProcScr_TextPrint
 // ??? ProcScr_GreenTextColor
@@ -1609,9 +1582,6 @@ extern char gUnk_0842CFBC[];
 
 
 // ??? gUnk_08C0256C
-// ??? gUnk_08C025F8
-// ??? gUnk_08C02600
-// ??? gUnk_08C02618
 extern struct ProcCmd ProcScr_ChapterIntro_Bg3Scroll[];
 extern struct ProcCmd ProcScr_ChapterIntroDeamon[];
 extern struct ProcCmd ProcScr_ChapterIntrofx[];
@@ -1628,11 +1598,6 @@ extern struct ProcCmd ProcScr_NinianTransformToHunman[];
 
 
 extern struct ProcCmd ProcScr_UpdateTraps[];
-// ??? gUnk_08C04B04
-// ??? gUnk_08C04B28
-// ??? gUnk_08C04B4C
-// ??? gUnk_08C04B70
-// ??? gUnk_08C04B94
 // ??? gUnk_08C04BDC
 // ??? gUnk_08C04C6C
 // ??? gUnk_08C04C90
@@ -1939,8 +1904,6 @@ extern struct ProcCmd gUnk_08DADFC8[];
 
 extern struct ProcCmd ProcScr_MixPalette[];
 // ??? gUnk_08DAE4E4
-// ??? gUnk_08DAE514
-// ??? gUnk_08DAEB64
 // ??? gUnk_08DAEB74
 // ??? gUnk_08DAEB78
 // ??? gUnk_08DAEC6C

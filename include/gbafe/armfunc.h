@@ -20,6 +20,15 @@ void MapFloodCoreStep(int connect, int x, int y);
 void MapFloodCore(void);
 
 // ramfunc
+extern u8 gRamFuncBuffer[];
+
+extern void (*gRamFunc_DrawGlyph)(u16 const *cvtLut, void *chr, u32 const *glyph, int offset);
+extern void (*gRamFunc_DecodeString)(char const *src, char *dst);
+extern void (*gRamFunc_PutOamHi)(int x, int y, u16 const *oam_list, int oam2);
+extern void (*gRamFunc_PutOamLo)(int x, int y, u16 const *oam_list, int oam2);
+extern void (*gRamFunc_MapFloodCoreStep)(int connect, int x, int y);
+extern void (*gRamFunc_MapFloodCore)(void);
+
 void InitRamFuncs(void);
 void DrawGlyphRam(u16 const * cvtLut, void * chr, u32 const * glyph, int offset);
 void DecodeStringRam(char const * src, char * dst);

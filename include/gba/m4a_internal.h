@@ -101,7 +101,7 @@ struct CgbChannel
     u8 sw; // 0x1F
     u32 fr; // 0x20
     u32 *wp;
-    u32 cp;
+    u32 *cp;
     u32 tp;
     u32 pp;
     u32 np;
@@ -176,14 +176,14 @@ struct SoundInfo
     s32 pcmFreq;
     s32 divFreq;
     struct CgbChannel *cgbChans;
-    u32 func;
-    u32 intp;
+    void (*func)(void);
+    struct MusicPlayerInfo *intp;
     void (*CgbSound)(void);
     void (*CgbOscOff)(u8);
-    u32 (*MidiKeyToCgbFreq)(u8, u8, u8);
-    u32 MPlayJumpTable;
-    u32 plynote;
-    u32 ExtVolPit;
+    u32 (*MidiKey2CgbFr)(u8, u8, u8);
+    void **MPlayJumpTable;
+    void (*plynote)(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+    void (*ExtVolPit)(void);
     u8 gap2[16];
     struct SoundChannel chans[MAX_DIRECTSOUND_CHANNELS];
     s8 pcmBuffer[PCM_DMA_BUF_SIZE * 2];
@@ -312,8 +312,8 @@ struct MusicPlayerInfo
     struct MusicPlayerTrack *tracks;
     struct ToneData *tone;
     u32 ident;
-    u32 func;
-    u32 intp;
+    void (*func)(void);
+    struct MusicPlayerInfo *intp;
 };
 
 struct MusicPlayer
@@ -358,6 +358,9 @@ extern const XcmdFunc gXcmdTable[];
 
 extern struct CgbChannel gCgbChans[];
 
+extern const u8 gCgb3Vol[];
+extern char SoundMainRAM_Buffer[0x400];
+extern struct SoundInfo gSoundInfo;
 extern const u8 gScaleTable[];
 extern const u32 gFreqTable[];
 extern const u16 gPcmSamplesPerVBlankTable[];
@@ -376,31 +379,31 @@ extern char gMaxLines[];
 #define NUM_MUSIC_PLAYERS ((u16)gNumMusicPlayers)
 #define MAX_LINES ((u32)gMaxLines)
 
-u32 umul3232H32(u32 multiplier, u32 multiplicand);
+u32 MulByQ32(u32 multiplier, u32 multiplicand);
 void SoundMain(void);
 void SoundMainBTM(void);
-void TrackStop(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track);
+void TrackStop_rev01(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track);
 void MPlayMain(void);
-void RealClearChain(void *x);
+void ClearChain(void *x);
 
 void MPlayContinue(struct MusicPlayerInfo *mplayInfo);
 void MPlayStart(struct MusicPlayerInfo *mplayInfo, struct SongHeader *songHeader);
 void m4aMPlayStop(struct MusicPlayerInfo *mplayInfo);
-void FadeOutBody(struct MusicPlayerInfo *mplayInfo);
-void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track);
+void FadeOutBody_rev01(struct MusicPlayerInfo *mplayInfo);
+void TrkVolPitSet_rev01(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track);
 void MPlayFadeOut(struct MusicPlayerInfo *mplayInfo, u16 speed);
-void ClearChain(void *x);
-void Clear64byte(void *addr);
-void SoundInit(struct SoundInfo *soundInfo);
+void ClearChain_rev(void *x);
+void Clear64byte_rev(void *addr);
+void SoundInit_rev01(struct SoundInfo *soundInfo);
 void MPlayExtender(struct CgbChannel *cgbChans);
 void m4aSoundMode(u32 mode);
-void MPlayOpen(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track, u8 a3);
+void MPlayOpen_rev01(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track, u8 a3);
 void CgbSound(void);
 void CgbOscOff(u8);
-u32 MidiKeyToCgbFreq(u8, u8, u8);
-void DummyFunc(void);
-void MPlayJumpTableCopy(void **mplayJumpTable);
-void SampleFreqSet(u32 freq);
+u32 MidiKey2CgbFr(u8, u8, u8);
+void DummyFunc_rev(void);
+void MPlyJmpTblCopy(void **mplayJumpTable);
+void SampFreqSet_rev01(u32 freq);
 void m4aSoundVSyncOn(void);
 void m4aSoundVSyncOff(void);
 
@@ -409,13 +412,15 @@ void m4aMPlayFadeOut(struct MusicPlayerInfo * mplayInfo, u16 speed);
 void m4aMPlayFadeOutPause(struct MusicPlayerInfo * mplayInfo, u16 speed);
 void m4aMPlayFadeInContinue(struct MusicPlayerInfo * mplayInfo, u16 speed);
 void m4aMPlayImmInit(struct MusicPlayerInfo * mplayInfo);
+void SoundVSyncOn_rev01(void);
+void SoundVSyncOff_rev01(void);
 void SoundMode_rev01(u32 mode);
 void MPlayStart_rev01(struct MusicPlayerInfo * mplayInfo, struct SongHeader * songHeader);
 void MPlayStop_rev01(struct MusicPlayerInfo * mplayInfo);
 
-void ClearModM(struct MusicPlayerTrack *track);
-void m4aMPlayModDepthSet(struct MusicPlayerInfo *mplayInfo, u16 trackBits, u8 modDepth);
-void m4aMPlayLFOSpeedSet(struct MusicPlayerInfo *mplayInfo, u16 trackBits, u8 lfoSpeed);
+void MP_clear_modM(struct MusicPlayerTrack *track);
+void MPlayModDepthSet(struct MusicPlayerInfo *mplayInfo, u16 trackBits, u8 modDepth);
+void MPlayLFOSpeedSet(struct MusicPlayerInfo *mplayInfo, u16 trackBits, u8 lfoSpeed);
 
 struct MusicPlayerInfo *SetPokemonCryTone(struct ToneData *tone);
 void SetPokemonCryVolume(u8 val);
@@ -444,15 +449,15 @@ void ply_vol(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_pan(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_bend(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_bendr(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
-void ply_lfos(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+void ply_lfos_rev01(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_lfodl(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
-void ply_mod(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+void ply_mod_rev01(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_modt(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_tune(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_port(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 void ply_xcmd(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
-void ply_endtie(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
-void ply_note(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+void ply_endtie_rev01(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
+void ply_note_rev01(struct MusicPlayerInfo *, struct MusicPlayerTrack *);
 
 // extended sound command handler functions
 void ply_xxx(struct MusicPlayerInfo *, struct MusicPlayerTrack *);

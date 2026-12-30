@@ -1,7 +1,7 @@
 	.section .data
 
-	.global gUnk_08BBFD90
-gUnk_08BBFD90:	@ 0x08BBFD90
+	.global Img_DebugFont
+Img_DebugFont:	@ 0x08BBFD90
 	.incbin "FireEmblem7J.base.gba", 0xBBFD90, 0xBC0590 - 0xBBFD90
 
 	.global TextColorLutTable

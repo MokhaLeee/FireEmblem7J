@@ -187,7 +187,7 @@ bool IsTalkActive(void);
 int GetTalkChoiceResult(void);
 void SetTalkChoiceResult(int res);
 void SetTalkNumber(int number);
-// ??? SetTalkUnkStr
+void SetTalkUnkStr(const char *buffer);
 void PrintStringToTexts(struct Text **texts, char const *str, u16 *tm, int count);
 // ??? TalkPutSpriteText_OnIdle
 // ??? sub_8009F8C

@@ -24,7 +24,7 @@ PROC_LABEL(0),
     PROC_START_CHILD_BLOCKING(ProcScr_SALLYCURSOR),
     PROC_START_CHILD_BLOCKING(ProcScr_ChapterIntroFadeToMap),
 
-    PROC_CALL(nullsub_38),
+    PROC_CALL(DebugMenu_NoOp),
 
     // fallthrough
 

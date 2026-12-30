@@ -24,7 +24,6 @@ struct ProcPrepSallyCursor
 
 extern u16 gUnk_08191D7C[];
 extern u8 gUnk_0841D838[];
-extern struct MenuDef gUnk_08C04B94;
 extern struct ProcCmd gUnk_08DAF4B8[];
 extern struct ProcCmd ProcScr_PrepHelpPrompt[];
 extern struct ProcCmd ProcScr_SALLYCURSOR[];

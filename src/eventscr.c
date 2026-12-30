@@ -3995,7 +3995,7 @@ int EvtCmd_MenuOverrideHide(struct EventProc *proc)
 int EvtCmd_MenuOverrideDisable(struct EventProc *proc)
 {
 	sub_804B3F8(proc->script[1], 1, sub_804B0D8);
-	sub_804B3F8(proc->script[1], 2, sub_801B624);
+	sub_804B3F8(proc->script[1], 2, DebugMenu_Cancel);
 	return EVENT_CMDRET_CONTINUE;
 }
 
